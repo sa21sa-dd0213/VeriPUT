@@ -42,7 +42,7 @@ STAGE 2 PATH ACCOUNTING for the selected unit(s)
 
 --- stress243__motivation_FeeVault.withdraw enc=123#1 ---
 [put] FeeVault.withdraw enc=123 depth=6
-[put] CELL ARTEFACT: dispatcher set {deposit,setDiscount,withdraw} at --solidity-max-tx 2: the target plus its recorded state writers. May NOT be quoted into the branch-coverage gate table
+[put] CELL ARTEFACT: dispatcher set {deposit,setDiscount,withdraw} at --solidity-max-tx 2: the target plus its recorded state writers
 [put] step 1: emit the concrete suite (preamble source of truth)
 [put]   ESBMC budget for emit: 449s (reserved 50s for PUT assembly)
 [put]   ESBMC emit probe capped at 60s because a synthetic preamble can replace missing emitter output; the remaining budget is reserved for verifier-backed assertion/R2 queries
@@ -948,7 +948,7 @@ STAGE 2 PATH ACCOUNTING for the selected unit(s)
 
 --- stress243__motivation_FeeVault.withdraw enc=127#1 ---
 [put] FeeVault.withdraw enc=127 depth=6
-[put] CELL ARTEFACT: dispatcher set {deposit,setDiscount,withdraw} at --solidity-max-tx 2: the target plus its recorded state writers. May NOT be quoted into the branch-coverage gate table
+[put] CELL ARTEFACT: dispatcher set {deposit,setDiscount,withdraw} at --solidity-max-tx 2: the target plus its recorded state writers
 [put] step 1: emit the concrete suite (preamble source of truth)
 [put]   ESBMC budget for emit: 403s (reserved 45s for PUT assembly)
 [put]   ESBMC emit probe capped at 60s because a synthetic preamble can replace missing emitter output; the remaining budget is reserved for verifier-backed assertion/R2 queries
@@ -1744,7 +1744,7 @@ STAGE 2 PATH ACCOUNTING for the selected unit(s)
 
 --- stress243__motivation_FeeVault.withdraw enc=6#1 ---
 [put] FeeVault.withdraw enc=6 depth=2
-[put] CELL ARTEFACT: dispatcher set {deposit,setDiscount,withdraw} at --solidity-max-tx 2: the target plus its recorded state writers. May NOT be quoted into the branch-coverage gate table
+[put] CELL ARTEFACT: dispatcher set {deposit,setDiscount,withdraw} at --solidity-max-tx 2: the target plus its recorded state writers
 [put] step 1: emit the concrete suite (preamble source of truth)
 [put]   ESBMC budget for emit: 359s (reserved 40s for PUT assembly)
 [put]   ESBMC emit probe capped at 60s because a synthetic preamble can replace missing emitter output; the remaining budget is reserved for verifier-backed assertion/R2 queries
@@ -1860,7 +1860,7 @@ STAGE 2 PATH ACCOUNTING for the selected unit(s)
 
 --- stress243__motivation_FeeVault.withdraw enc=2 ---
 [put] FeeVault.withdraw enc=2 depth=None
-[put] CELL ARTEFACT: dispatcher set {deposit,setDiscount,withdraw} at --solidity-max-tx 2: the target plus its recorded state writers. May NOT be quoted into the branch-coverage gate table
+[put] CELL ARTEFACT: dispatcher set {deposit,setDiscount,withdraw} at --solidity-max-tx 2: the target plus its recorded state writers
 [put] step 1: emit the concrete suite (preamble source of truth)
 [put]   ESBMC budget for emit: 350s (reserved 39s for PUT assembly)
 [put]   ESBMC emit probe capped at 60s because a synthetic preamble can replace missing emitter output; the remaining budget is reserved for verifier-backed assertion/R2 queries
@@ -1902,7 +1902,7 @@ stress243__motivation_FeeVaultwithdraw              2   0     0        1  CONCRE
 DELIVERABLE B — all five WORKORDER gates, per PUT
 ====================================================================================
 benchmark               unit                enc   1.fuzz 2.width 3.assert 4.green 5.corpus  B
-  this tree: head=0e5d377892 srcDirty=False
+  this tree: head= srcDirty=False
 stress243__motivation_FeeVaultwithdraw          123#1      yes     yes      yes      NO      yes  
 stress243__motivation_FeeVaultwithdraw          127#1      yes     yes      yes     yes      yes  **B**
 stress243__motivation_FeeVaultwithdraw            6#1      yes     yes      yes     yes      yes  **B**

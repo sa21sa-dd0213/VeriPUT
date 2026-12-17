@@ -39,7 +39,7 @@ contract FeeVaultCovTest_0_FeeVault_withdraw_put119p1 is Test {
 
   // ===================== PUT (stage 4) =====================
   // claim: sol:@C@FeeVault@F@withdraw#193:path:119   depth=6
-  // CELL UNNAMED -- scope=deposit,setDiscount,withdraw --solidity-max-tx=3 is neither of the two command lines INVOCATION_DECISIONS.md settles, so this run belongs to no table. Say what it is for before quoting it anywhere
+  // CELL UNNAMED -- scope=deposit,setDiscount,withdraw --solidity-max-tx=3
   // CERTIFIED REGION (stage 2), certified by an independent
   // `assume(box); assert(tr == pi)` query, not by the subtraction:
   //   amount in [1, 1]

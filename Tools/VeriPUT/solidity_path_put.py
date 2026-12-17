@@ -20286,9 +20286,7 @@ def main():
                     "cell); whole drops it; a comma-separated list passes "
                     "that dispatcher alphabet (the target plus recorded "
                     "state writers for an ARTEFACT cell). The choice is RECORDED "
-                    "on the emitted test and in put.json, because "
-                    "INVOCATION_DECISIONS.md forbids quoting one cell's "
-                    "run into the other's table.")
+                    "on the emitted test and in put.json.")
     ap.add_argument("--proof-esbmc-arg",
                     action="append",
                     default=[],

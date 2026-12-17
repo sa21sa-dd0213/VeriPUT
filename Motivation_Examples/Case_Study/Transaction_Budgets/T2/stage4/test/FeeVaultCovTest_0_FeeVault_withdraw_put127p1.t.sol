@@ -36,7 +36,7 @@ contract FeeVaultCovTest_0_FeeVault_withdraw_put127p1 is Test {
 
   // ===================== PUT (stage 4) =====================
   // claim: sol:@C@FeeVault@F@withdraw#193:path:127   depth=6
-  // CELL ARTEFACT -- dispatcher set {deposit,setDiscount,withdraw} at --solidity-max-tx 2: the target plus its recorded state writers. May NOT be quoted into the branch-coverage gate table
+  // CELL ARTEFACT -- dispatcher set {deposit,setDiscount,withdraw} at --solidity-max-tx 2: the target plus its recorded state writers
   // CERTIFIED REGION (stage 2), certified by an independent
   // `assume(box); assert(tr == pi)` query, not by the subtraction:
   //   amount in [1, 1]

@@ -32,9 +32,9 @@ The datasets are `Peer` (182 subjects), `Real` (201), and `Patch` (120). Each `P
 subject also has its vulnerable version, `bug.sol`.
 
 `Results/RQ1/VeriPUT/` holds the 4,986 valid test units of VeriPUT: 2,625 on `Peer`,
-1,401 on `Real`, and 960 on `Patch`. `Results/RQ1/FuzzUtils/` also holds the logs of
-Echidna and fuzz-utils. Machine-specific paths and timestamps are removed from the
-released logs and records.
+1,401 on `Real`, and 960 on `Patch`. `Results/RQ1/SolAR/`, `Results/RQ1/SynTest/`, and
+`Results/RQ1/FuzzUtils/` also hold the records of the runs. Machine-specific paths and
+timestamps are removed from the released logs and records.
 
 ## Requirements
 

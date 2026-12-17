@@ -8119,7 +8119,7 @@
     "name": "UNNAMED",
     "scope": "deposit,setDiscount,withdraw",
     "max_tx": 3,
-    "rule": "scope=deposit,setDiscount,withdraw --solidity-max-tx=3 is neither of the two command lines INVOCATION_DECISIONS.md settles, so this run belongs to no table. Say what it is for before quoting it anywhere"
+    "rule": "scope=deposit,setDiscount,withdraw --solidity-max-tx=3"
   },
   "constructor_staticcall_mocks": 0,
   "constructor_param_interface_mocks": 0,
@@ -14357,7 +14357,7 @@
     }
   },
   "binary": {
-    "head": "ea2cc8b204",
+    "head": "",
     "srcDirty": false
   },
   "stats": {

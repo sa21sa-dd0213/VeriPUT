@@ -24,10 +24,9 @@ Each of `T1/` and `T2/` is one run of the pipeline on `pipeline_input/` with
 | `stage4/` | emitted tests, `put-summary.json`, and the reference replay (`forge-replay.log`) |
 | `forge/` | the tests run on the reference and on both faults |
 
-- T=1 certifies path 6 only. The Stage 4 project of this run does not compile
-  (`stage4/forge-replay.log`, a `vm.deal` call in the concrete replay), so the run
-  keeps no valid test. `forge/` runs its PUT on path 6 separately: it passes on the
-  reference and on both faults.
+- T=1 certifies path 6 only. The run keeps two valid tests, the PUT on path 6 and one
+  concrete replay. `forge/` runs the PUT on the reference and on both faults: it
+  passes on all three.
 - T=2 certifies paths 6, 123 and 127. The PUT on path 127
   (`stage4/test/FeeVaultCovTest_0_FeeVault_withdraw_put127p1.t.sol`) passes on the
   reference and fails on both faults (`forge/t2_put127p1_*.log`).

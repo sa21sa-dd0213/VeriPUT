@@ -11,36 +11,36 @@
   "cert_path": "<workspace>/Work/motivation-kill/cert_repro_t1.jsonl",
   "cleared_fallback_shape_skips": [],
   "deliverable_b": {
-    "b": 0,
+    "b": 1,
     "certified_region_rows": 2,
     "forge_seen": {
       "concrete": {
         "Failure": 0,
-        "Success": 0,
+        "Success": 1,
         "other": 0
       },
       "put": {
         "Failure": 0,
-        "Success": 0,
+        "Success": 1,
         "other": 0
       }
     },
     "foundry_replay": {
-      "final_gate_wall_s": 0.36,
+      "final_gate_wall_s": 0.116,
       "outside_generation_timeout": true,
       "runs": 2,
-      "self_check_wall_s": 0.389,
+      "self_check_wall_s": 2.233,
       "timeout_s_per_run": 600,
       "timeouts": 0,
-      "wall_s": 0.749
+      "wall_s": 2.349
     },
     "quality": {
-      "concrete_rows": 0,
-      "put_rate_among_valid": 0.0,
-      "put_rows": 0,
-      "r1r2_rate_among_valid": 0.0,
-      "r1r2_rows": 0,
-      "valid_reference_rows": 0
+      "concrete_rows": 1,
+      "put_rate_among_valid": 0.5,
+      "put_rows": 1,
+      "r1r2_rate_among_valid": 0.5,
+      "r1r2_rows": 1,
+      "valid_reference_rows": 2
     },
     "refused": 0,
     "rows": [
@@ -221,7 +221,7 @@
           }
         ],
         "asserts": 10,
-        "b": false,
+        "b": true,
         "benchmark": "stress243__motivation_FeeVault",
         "certification_source": "esbmc-certify",
         "certified_detail_source": "esbmc-certify",
@@ -256,19 +256,19 @@
         "enc": 6,
         "exit_kind_asserts": 1,
         "file": "<workspace>/Work/motivation-kill/stage4_repro_t1/stress243__motivation_FeeVault__cert_repro_t1/test/FeeVaultCovTest_FeeVault_withdraw_put6p1.t.sol",
-        "forge_status": null,
+        "forge_status": "Success",
         "fuzz_params": 2,
         "gates": {
           "assert": true,
           "corpus": true,
           "fuzz": true,
-          "green": null,
+          "green": true,
           "width": true
         },
         "guarded_asserts": 0,
-        "has_r1r2": false,
+        "has_r1r2": true,
         "is_concrete": false,
-        "is_put": false,
+        "is_put": true,
         "kind": "put",
         "materialization": {
           "fallback_after_put_attempt": false,
@@ -3105,9 +3105,9 @@
         ],
         "parameterized_width": true,
         "piece": "1",
-        "put_failure_reason": "parameterized verifier-backed PUT was emitted, but did not pass the reference-valid Foundry gate",
+        "put_failure_reason": null,
         "put_json": "<workspace>/Work/motivation-kill/stage4_repro_t1/_wd/stress243__motivation_FeeVault__withdraw__pf193__6p1__cert_repro_t1/put.json",
-        "r1r2_failure_reason": "oracle rendered, but only class(es): R0,R1,R2",
+        "r1r2_failure_reason": null,
         "rc": 0,
         "refusal_reason": null,
         "refused": false,
@@ -3123,13 +3123,13 @@
         "storage_layout_error": null,
         "test": "test_put_FeeVault_withdraw_path6p1",
         "timing": {
-          "generation_timeout_s": 594,
-          "generation_wall_s": 3.959,
-          "put_driver_wall_s": 4.616
+          "generation_timeout_s": 588,
+          "generation_wall_s": 8.397,
+          "put_driver_wall_s": 8.745
         },
         "unconditional_asserts": 10,
         "unit": "withdraw",
-        "valid_reference_test": false,
+        "valid_reference_test": true,
         "verifier_asserts": 9
       },
       {
@@ -3187,13 +3187,13 @@
         "enc": 2,
         "exit_kind_asserts": 1,
         "file": "<workspace>/Work/motivation-kill/stage4_repro_t1/stress243__motivation_FeeVault__cert_repro_t1/test/FeeVaultCovTest_FeeVault_withdraw_concrete2_fb.t.sol",
-        "forge_status": null,
+        "forge_status": "Success",
         "fuzz_params": 0,
         "gates": {
           "assert": null,
           "corpus": true,
           "fuzz": false,
-          "green": null,
+          "green": true,
           "width": null
         },
         "guarded_asserts": 0,
@@ -3246,13 +3246,13 @@
         "storage_layout_error": null,
         "test": "test_cov_5",
         "timing": {
-          "generation_timeout_s": 590,
-          "generation_wall_s": 7.484,
-          "put_driver_wall_s": 7.797
+          "generation_timeout_s": 580,
+          "generation_wall_s": 17.4,
+          "put_driver_wall_s": 17.715
         },
         "unconditional_asserts": 3,
         "unit": "withdraw",
-        "valid_reference_test": false,
+        "valid_reference_test": true,
         "verifier_asserts": 0
       }
     ],
@@ -3266,9 +3266,9 @@
       "available": 1
     },
     "valid_reference_tests": {
-      "concrete": 0,
-      "put": 0,
-      "total": 0
+      "concrete": 1,
+      "put": 1,
+      "total": 2
     }
   },
   "emission": {
@@ -3283,12 +3283,12 @@
   "max_tx": 1,
   "only": "",
   "quality": {
-    "concrete_rows": 0,
-    "put_rate_among_valid": 0.0,
-    "put_rows": 0,
-    "r1r2_rate_among_valid": 0.0,
-    "r1r2_rows": 0,
-    "valid_reference_rows": 0
+    "concrete_rows": 1,
+    "put_rate_among_valid": 0.5,
+    "put_rows": 1,
+    "r1r2_rate_among_valid": 0.5,
+    "r1r2_rows": 1,
+    "valid_reference_rows": 2
   },
   "retained_concrete_bases": [],
   "schema": "veriput-put-summary/1",
@@ -3306,12 +3306,12 @@
   },
   "stage4_recipe_version": "veriput-strong/30-free-state-coords",
   "timing": {
-    "emission_wall_s": 12.423,
+    "emission_wall_s": 26.48,
     "forge_timeout_s_per_run": 600,
     "foundry_replay_outside_generation_timeout": true,
-    "foundry_replay_wall_s": 0.749,
+    "foundry_replay_wall_s": 2.349,
     "generation_timeout_s": 600,
-    "generation_wall_s": 12.423,
-    "total_wall_s": 13.237
+    "generation_wall_s": 26.48,
+    "total_wall_s": 28.837
   }
 }

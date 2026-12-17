@@ -1,5 +1,5 @@
-### 1. initial exit=0 wall=4.8s
-/usr/bin/python3 -u <workspace>/Tools/VeriPUT/solidity_path_generalise.py --esbmc <esbmc>/build/src/esbmc/esbmc --sol <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol --ast <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol.solast --contract FeeVault --unit withdraw --scope deposit,setDiscount,withdraw --max-tx 1 --probes 8 --claim-budget 0 --refine-rounds 1 --shrink-rounds 4 --safety-retreat-after-tiny-cuts 2 --timeout 600 --memlimit 12g --workdir Work/motivation-kill/wd_repro_t1/cert_repro_t1/stress243__motivation_FeeVault/withdraw --max-holes 3 --max-region-pieces 4 --level0 --level0-perturb --probe-witnesses 16 --probe-ladder --probe-ladder-budget 8 --free-entry-state --query-max-tx 1 --log-ladder --certify-esbmc-arg=--overflow-check --certify-esbmc-arg=--div-by-zero-check --certify-esbmc-arg=--path-cov-arith-resolve --skip-bracket --env-coord-disagreed --pin-agreed-establishable-env --pin-agreed-state --slot-coords 20 --state-struct-fields --pin extcall.ok1=1 --pin extcall.ok2=1 --cut-policy spec --esbmc-arg=--extcall-nondet --esbmc-arg=--unwindsetname --esbmc-arg=_ESBMC_alloc_nested_2d:0:16,nondet_string:0:33
+### 1. initial exit=0 wall=10.8s
+python3 -u <workspace>/Tools/VeriPUT/solidity_path_generalise.py --esbmc <esbmc>/build/src/esbmc/esbmc --sol <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol --ast <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol.solast --contract FeeVault --unit withdraw --scope deposit,setDiscount,withdraw --max-tx 1 --probes 8 --claim-budget 0 --refine-rounds 1 --shrink-rounds 4 --safety-retreat-after-tiny-cuts 2 --timeout 600 --memlimit 12g --workdir Work/motivation-kill/wd_repro_t1/cert_repro_t1/stress243__motivation_FeeVault/withdraw --max-holes 3 --max-region-pieces 4 --level0 --level0-perturb --probe-witnesses 16 --probe-ladder --probe-ladder-budget 8 --free-entry-state --query-max-tx 1 --log-ladder --certify-esbmc-arg=--overflow-check --certify-esbmc-arg=--div-by-zero-check --certify-esbmc-arg=--path-cov-arith-resolve --skip-bracket --env-coord-disagreed --pin-agreed-establishable-env --pin-agreed-state --slot-coords 20 --state-struct-fields --pin extcall.ok1=1 --pin extcall.ok2=1 --cut-policy spec --esbmc-arg=--extcall-nondet --esbmc-arg=--unwindsetname --esbmc-arg=_ESBMC_alloc_nested_2d:0:16,nondet_string:0:33
 
 [esbmc-arg] passing to EVERY ESBMC invocation: --extcall-nondet --unwindsetname _ESBMC_alloc_nested_2d:0:16,nondet_string:0:33
 [workdir] Work/motivation-kill/wd_repro_t1/cert_repro_t1/stress243__motivation_FeeVault/withdraw
@@ -27,8 +27,8 @@
 [coords] slot candidate(s) NOT proposed: state.deposits$19[...] fallback cross-product suppressed: solc resolved concrete key chain(s) for this mapping in the target's callable closure, so the budget is spent on source slots before guessed same-type key combinations; state.discountBps$23[...] fallback cross-product suppressed: solc resolved concrete key chain(s) for this mapping in the target's callable closure, so the budget is spent on source slots before guessed same-type key combinations
 [coords] NO mapping slot was added. This is a statement about the source and the budget, not about the tool: see the lines above for each candidate's reason
 [coords] FREE: amount, state.feeReceiver   [pinned: {'extcall.ok1': 1, 'extcall.ok2': 1, 'msg.value': 0, 'block.basefee': 0, 'block.blobbasefee': 0, 'block.chainid': 0, 'block.coinbase': 0, 'block.difficulty': 0, 'block.number': 0, 'block.prevrandao': 0, 'block.timestamp': 0, 'tx.gasprice': 0, 'state.feeBps': 250, 'state.maxFee': 100000000000000000}]
-[round] level-0: 0.3s wall, 2 coordinate(s), ~2 candidate value(s) per direction, 1 path(s)
-[round] accounting: 2 of 4 probe(s) reached the solver; per-query wall: n=2 max=0.004s median=0.004s total=0.0s; verdicts PASSED=2 FAILED=2
+[round] level-0: 0.7s wall, 2 coordinate(s), ~2 candidate value(s) per direction, 1 path(s)
+[round] accounting: 2 of 4 probe(s) reached the solver; per-query wall: n=2 max=0.008s median=0.008s total=0.0s; verdicts PASSED=2 FAILED=2
 [level0] enc=6 single-point on: (none)
 [level0] no coordinate was a single point for every path; every coordinate descends to level 2. Note this is NOT the same as 'no path has a point projection' -- the per-path results are printed above
 [probe] ⚠ --probe-witnesses 16 was requested and every path came back with ONE input vector. Nothing below can fire. That is a statement about this report, not about the paths: it is what a run without --all-witnesses looks like
@@ -40,8 +40,8 @@
 [round] SINGLE-PATH CLAIM SHARDS: at least 44 directional claim(s) split into 2 coordinate query(ies); the original total timeout is shared
 [round] outer-box coordinate shard 1/2: amount
 [round] outer-box coordinate shard 2/2: state.feeReceiver
-[round] linear-refine: 0.8s wall, 2 coordinate(s), ~22 candidate value(s) per direction, 1 path(s)
-[round] accounting: 21 of 22 probe(s) reached the solver; per-query wall: n=44 max=0.013s median=0.002s total=0.1s; verdicts PASSED=2 FAILED=42
+[round] linear-refine: 1.8s wall, 2 coordinate(s), ~22 candidate value(s) per direction, 1 path(s)
+[round] accounting: 21 of 22 probe(s) reached the solver; per-query wall: n=44 max=0.022s median=0.005s total=0.2s; verdicts PASSED=2 FAILED=42
 [refine 1] spans={'amount': (0, 115792089237316195423570985008687907853269984665640564039457584007913129639935), 'state.feeReceiver': (0, 1461501637330902918203684832716283019655932542975)} regions={6: {'amount': (0, 115792089237316195423570985008687907853269984665640564039457584007913129639935), 'state.feeReceiver': (0, 1461501637330902918203684832716283019655932542975)}}
 
 === CERTIFIED REGIONS ===

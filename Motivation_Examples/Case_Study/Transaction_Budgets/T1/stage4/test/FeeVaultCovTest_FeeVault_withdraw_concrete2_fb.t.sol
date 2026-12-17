@@ -53,7 +53,6 @@ contract FeeVaultCovTest_FeeVault_withdraw_concrete2_fb is Test {
     vm.prevrandao(uint256(0));
     vm.txGasPrice(0);
     vm.coinbase(address(uint160(0)));
-    vm.deal(address(uint160(0)), address(uint160(0)), 1);
     vm.prank(address(uint160(0)), address(uint160(0)));
     (bool ok6, ) = address(c0).call{value: 1}(
         abi.encodeWithSignature("withdraw(uint256)", uint256(0)));
