@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.13;
 
-
-
-
+/// --------------------------------------------------------------------
+/// @notice This file was automatically generated using fuzz-utils 
+/// --------------------------------------------------------------------
 
 import "forge-std/Test.sol";
 import "forge-std/console2.sol";
@@ -15,12 +15,14 @@ contract ConfiguratorStorage_Echidna_Test is Test {
     function setUp() public {
         target = new ConfiguratorStorage();
     }
-
-    function test_auto_() public {
+    // Reproduced from: corpus/coverage/895267135372464907.txt
+    function test_auto_() public { 
     }
-
-
-    function test_auto_() public {
+    
+    // Reproduced from: corpus/coverage/3299718594530342668.txt
+    function test_auto_() public { 
     }
-
+    
 }
+
+    

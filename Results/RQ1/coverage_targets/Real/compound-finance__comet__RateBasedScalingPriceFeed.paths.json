@@ -1,0 +1,181 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 3,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "RateBasedScalingPriceFeed",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 11,
+  "path_reachable_branch_items": 3,
+  "runtime_anchor_pcs": 3,
+  "runtime_instructions": 1159,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "846107e9d5b407e807e8f6ef10d0b738b92e51125530c8986cf182032bdf8f6f",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "compound-finance__comet__RateBasedScalingPriceFeed",
+  "unanchored_branch_items": 1,
+  "units": {
+    "0x2ac0a1a5": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [],
+      "entry_states": 0,
+      "language_states": 1,
+      "machine_states": 0,
+      "path_count": 1,
+      "source_range": null,
+      "unit_kind": "getter",
+      "unresolved_jump_states": 0
+    },
+    "0x313ce567": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [],
+      "entry_states": 0,
+      "language_states": 1,
+      "machine_states": 0,
+      "path_count": 1,
+      "source_range": null,
+      "unit_kind": "getter",
+      "unresolved_jump_states": 0
+    },
+    "0x54fd4d50": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        360
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 62,
+      "path_count": 1,
+      "source_range": [
+        2267,
+        2349
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x7284e416": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [],
+      "entry_states": 0,
+      "language_states": 1,
+      "machine_states": 0,
+      "path_count": 1,
+      "source_range": null,
+      "unit_kind": "getter",
+      "unresolved_jump_states": 0
+    },
+    "0xfeaf968c": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:1": 1,
+            "104:2:0": 3,
+            "104:2:1": 3,
+            "98:1:0": 2
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        511
+      ],
+      "entry_states": 1,
+      "language_states": 4,
+      "machine_states": 680,
+      "path_count": 6,
+      "source_range": [
+        1438,
+        1798
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xffa1ad74": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [],
+      "entry_states": 0,
+      "language_states": 1,
+      "machine_states": 0,
+      "path_count": 1,
+      "source_range": null,
+      "unit_kind": "getter",
+      "unresolved_jump_states": 0
+    }
+  },
+  "unresolved_jump_states": 0
+}

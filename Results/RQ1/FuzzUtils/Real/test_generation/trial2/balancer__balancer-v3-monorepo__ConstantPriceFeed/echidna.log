@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (0.78145604s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/balancer__balancer-v3-monorepo__ConstantPriceFeed/src/flat.sol:ConstantPriceFeed
 Running slither on `src/flat.sol`... Done! (0.837505565s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 647 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/7761803411575789489.txt
+ Saved reproducer to corpus/coverage/7761803411575789489.txt
 [Worker 0] New coverage: 650 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/4511163663544594750.txt
+ Saved reproducer to corpus/coverage/4511163663544594750.txt
 [status] tests: 0/6, fuzzing: 19431/100000000, values: [], cov: 650, corpus: 2, gas/s: 209770794
 [status] tests: 0/6, fuzzing: 38092/100000000, values: [], cov: 650, corpus: 2, gas/s: 134374025
 [status] tests: 0/6, fuzzing: 53325/100000000, values: [], cov: 650, corpus: 2, gas/s: 109651249
@@ -225,3 +225,4 @@ Saving test reproducers... Done! (0.000002192s)
 Saving corpus... Done! (0.000264307s)
 Saving foundry reproducers... Done! (0.001145933s)
 Saving coverage... Done! (0.018991081s)
+

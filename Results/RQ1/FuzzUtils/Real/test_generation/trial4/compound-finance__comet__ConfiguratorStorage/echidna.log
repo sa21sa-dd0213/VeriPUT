@@ -1,10 +1,10 @@
 Compiling `src/flat.sol`... Done! (0.59952637s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/compound-finance__comet__ConfiguratorStorage/src/flat.sol:ConfiguratorStorage
 Running slither on `src/flat.sol`... Done! (0.572150641s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 447 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/1892684126277022884.txt
+ Saved reproducer to corpus/coverage/1892684126277022884.txt
 [status] tests: 0/5, fuzzing: 20566/100000000, values: [], cov: 447, corpus: 1, gas/s: 160981278
 [status] tests: 0/5, fuzzing: 41297/100000000, values: [], cov: 447, corpus: 1, gas/s: 162278012
 [status] tests: 0/5, fuzzing: 59578/100000000, values: [], cov: 447, corpus: 1, gas/s: 143094122
@@ -222,3 +222,4 @@ Saving test reproducers... Done! (0.000033207s)
 Saving corpus... Done! (0.000131415s)
 Saving foundry reproducers... Done! (0.001124526s)
 Saving coverage... Done! (0.01392483s)
+

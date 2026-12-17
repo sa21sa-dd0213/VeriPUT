@@ -1,21 +1,21 @@
 Compiling `src/flat.sol`... Done! (0.56661249s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ensdomains__ens-contracts__ERC20Recoverable/src/flat.sol:ERC20Recoverable
 Running slither on `src/flat.sol`... Done! (0.450213045s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 561 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/597087747966508181.txt
+ Saved reproducer to corpus/coverage/597087747966508181.txt
 [Worker 0] New coverage: 718 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/3114649086732676460.txt
+ Saved reproducer to corpus/coverage/3114649086732676460.txt
 [Worker 0] New coverage: 758 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/5307697227693554544.txt
+ Saved reproducer to corpus/coverage/5307697227693554544.txt
 [Worker 0] New coverage: 758 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/4969755706421292916.txt
+ Saved reproducer to corpus/coverage/4969755706421292916.txt
 [status] tests: 0/5, fuzzing: 16802/100000000, values: [], cov: 758, corpus: 4, gas/s: 135332329
 [Worker 0] New coverage: 839 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/1642166571530623971.txt
+ Saved reproducer to corpus/coverage/1642166571530623971.txt
 [Worker 0] New coverage: 850 instr, 1 contracts, 6 seqs in corpus
-Saved reproducer to corpus/coverage/6890169147853518427.txt
+ Saved reproducer to corpus/coverage/6890169147853518427.txt
 [status] tests: 0/5, fuzzing: 32956/100000000, values: [], cov: 850, corpus: 6, gas/s: 130097131
 [status] tests: 0/5, fuzzing: 47487/100000000, values: [], cov: 850, corpus: 6, gas/s: 116957252
 [status] tests: 0/5, fuzzing: 59825/100000000, values: [], cov: 850, corpus: 6, gas/s: 99350992
@@ -232,3 +232,4 @@ Saving test reproducers... Done! (0.000002038s)
 Saving corpus... Done! (0.00061514s)
 Saving foundry reproducers... Done! (0.001513263s)
 Saving coverage... Done! (0.030304621s)
+

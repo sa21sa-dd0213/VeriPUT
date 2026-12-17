@@ -1,5 +1,4 @@
 
-
 import json
 import os
 import re
@@ -8,7 +7,6 @@ SLOT_DEPENDENCY_POLICY = "solc-reference-closure/3"
 
 
 def path_function_declaration_id(path_function):
-    pass
     if not isinstance(path_function, str):
         return None
     match = re.search(r"#([0-9]+)$", path_function)
@@ -16,7 +14,6 @@ def path_function_declaration_id(path_function):
 
 
 def path_function_artifact_suffix(path_function):
-    pass
     declaration_id = path_function_declaration_id(path_function)
     return f"__pf{declaration_id}" if declaration_id is not None else ""
 
@@ -186,7 +183,6 @@ def _unit_not_found_reason(kind, contract, unit, arity=None, declaration_id=None
 
 def unit_callable_facts(ast_path, contract, unit, arity=None,
                         declaration_id=None):
-    pass
     ast = _ast_root(ast_path)
     if ast is None:
         return None, ["callable facts unavailable: AST is absent or unreadable"]
@@ -252,7 +248,6 @@ def unit_callable_facts(ast_path, contract, unit, arity=None,
 
 
 def contract_state_esbmc_store_names(ast_path, contract):
-    pass
     ast = _ast_root(ast_path)
     if ast is None:
         return {}, ["state store aliases unavailable: AST is absent or unreadable"]
@@ -291,7 +286,6 @@ def contract_state_esbmc_store_names(ast_path, contract):
 
 
 def unit_state_dependencies(ast_path, contract, unit, arity=None, declaration_id=None):
-    pass
     ast = _ast_root(ast_path)
     if ast is None:
         return None, ["dependency walk unavailable: AST is absent or unreadable"]
@@ -370,7 +364,6 @@ def unit_state_dependencies(ast_path, contract, unit, arity=None, declaration_id
 
 
 def unit_state_member_dependencies(ast_path, contract, unit, arity=None, declaration_id=None):
-    pass
     ast = _ast_root(ast_path)
     if ast is None:
         return None, ["member dependency walk unavailable: AST is absent or unreadable"]
@@ -391,7 +384,6 @@ def unit_state_member_dependencies(ast_path, contract, unit, arity=None, declara
         if getter is None:
             return None, _unit_not_found_reason("member dependency walk", contract, unit,
                                                 arity, declaration_id)
-
         return {getter["name"]: None}, [
             f"state.{getter['name']}: whole variable (public state getter)"]
     callables = _callables(by_id)
@@ -451,7 +443,6 @@ def unit_state_member_dependencies(ast_path, contract, unit, arity=None, declara
 
 def unit_contains_inline_assembly(ast_path, contract, unit, arity=None,
                                   declaration_id=None):
-    pass
     ast = _ast_root(ast_path)
     if ast is None:
         return True, ["assembly check unavailable: AST is absent or unreadable"]
@@ -509,7 +500,6 @@ def unit_contains_inline_assembly(ast_path, contract, unit, arity=None,
 
 
 def unit_env_dependencies(ast_path, contract, unit, arity=None, declaration_id=None):
-    pass
     ast = _ast_root(ast_path)
     if ast is None:
         return None, ["env dependency walk unavailable: AST is absent or unreadable"]
@@ -678,7 +668,6 @@ def _expr_coord_name(expr, state_by_id=None, constant_by_id=None,
 
 
 def _state_slot_coord_parts(coord):
-    pass
     if not isinstance(coord, str) or not coord.startswith("state."):
         return None
     rest = coord[len("state."):]
@@ -756,7 +745,6 @@ def _struct_member_slot_chain(node, state_by_id=None, constant_by_id=None,
 def unit_mapping_slot_accesses(
         ast_path, contract, unit, arity=None, declaration_id=None,
         access_mode="all"):
-    pass
     if access_mode not in ("all", "read"):
         raise ValueError("access_mode must be 'all' or 'read'")
     ast = _ast_root(ast_path)
@@ -991,8 +979,6 @@ def unit_mapping_slot_accesses(
                             old = found.get((name, keys))
                             if old is None or candidate < old:
                                 found[(name, keys)] = candidate
-
-
                     scan(value.get("indexExpression"))
                     return
                 if value.get("nodeType") == "MemberAccess":

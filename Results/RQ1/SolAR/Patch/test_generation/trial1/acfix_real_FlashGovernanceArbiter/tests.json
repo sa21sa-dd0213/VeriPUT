@@ -1,154 +1,154 @@
 [
-  [
-    {
-      "args": [
-        "anonymous_hex_00020"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00016",
-        "anonymous_hex_00022",
-        "anonymous_hex_00021",
-        106292639501407237521190026351657705650360381010268745630785870455144048330969
-      ],
-      "frm": "anonymous_hex_00019",
-      "method": "burnFlashGovernanceAsset",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [
-        "anonymous_hex_00020"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        0,
-        21866572417377159530202473192319991257789630638691596104216277592252656092816
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "enforceToleranceInt",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00016",
-        "anonymous_hex_00022",
-        "anonymous_hex_00021",
-        106292639501407237521190026351657705650360381010268745630785870455144048330969
-      ],
-      "frm": "anonymous_hex_00019",
-      "method": "burnFlashGovernanceAsset",
-      "n": 3,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [
-        "anonymous_hex_00028"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        113235014806198660345006863306282556225566503653477876275520660742143054349400,
-        12704155716624666124963141765633035012653265911545762097016252271673699752175
-      ],
-      "frm": "anonymous_hex_00021",
-      "method": "enforceTolerance",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [
-        "anonymous_hex_00026"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        0,
-        20,
-        190
-      ],
-      "frm": "anonymous_hex_00017",
-      "method": "configureSecurityParameters",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [
-        "anonymous_hex_00020"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        false
-      ],
-      "frm": "anonymous_hex_00021",
-      "method": "setEnforcement",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [
-        "anonymous_hex_00021"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00020",
-        "anonymous_hex_00022",
-        false
-      ],
-      "frm": "anonymous_hex_00028",
-      "method": "assertGovernanceApproved",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        210,
-        100,
-        1
-      ],
-      "frm": "anonymous_hex_00021",
-      "method": "configureSecurityParameters",
-      "n": 3,
-      "value": 0
-    }
-  ]
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [
+    "0x2488918781150C8428DB81A7f72FAD955Ac9491c"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "burnFlashGovernanceAsset",
+   "args": [
+    "0x04652563659ad343922d0347b49bCfdc526B4695",
+    "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+    "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+    106292639501407237521190026351657705650360381010268745630785870455144048330969
+   ],
+   "frm": "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [
+    "0x2488918781150C8428DB81A7f72FAD955Ac9491c"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "enforceToleranceInt",
+   "args": [
+    0,
+    21866572417377159530202473192319991257789630638691596104216277592252656092816
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "burnFlashGovernanceAsset",
+   "args": [
+    "0x04652563659ad343922d0347b49bCfdc526B4695",
+    "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+    "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+    106292639501407237521190026351657705650360381010268745630785870455144048330969
+   ],
+   "frm": "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [
+    "0xb4B5c555876D057122a84e628A29222C7c0eeaD0"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "enforceTolerance",
+   "args": [
+    113235014806198660345006863306282556225566503653477876275520660742143054349400,
+    12704155716624666124963141765633035012653265911545762097016252271673699752175
+   ],
+   "frm": "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [
+    "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "configureSecurityParameters",
+   "args": [
+    0,
+    20,
+    190
+   ],
+   "frm": "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [
+    "0x2488918781150C8428DB81A7f72FAD955Ac9491c"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "setEnforcement",
+   "args": [
+    false
+   ],
+   "frm": "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [
+    "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "assertGovernanceApproved",
+   "args": [
+    "0x2488918781150C8428DB81A7f72FAD955Ac9491c",
+    "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+    false
+   ],
+   "frm": "0xb4B5c555876D057122a84e628A29222C7c0eeaD0",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "configureSecurityParameters",
+   "args": [
+    210,
+    100,
+    1
+   ],
+   "frm": "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+   "value": 0
+  }
+ ]
 ]

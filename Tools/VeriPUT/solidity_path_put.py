@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-
 import argparse
 import hashlib
 import itertools
@@ -13,6 +12,7 @@ import signal
 import subprocess
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
 
 
@@ -47,7 +47,6 @@ UINT256_MAX = (1 << 256) - 1
 ADDRESS_MAX = (1 << 160) - 1
 PRECOMPILE_MAX = 9
 def nonprecompile_sender(value):
-    pass
     v = int(value)
     if 1 <= v <= PRECOMPILE_MAX:
         return v + 0x1000
@@ -56,62 +55,487 @@ CHAIN_ID_MAX = (1 << 64) - 1
 DYNAMIC_RENDERED_WIDTH = 2
 
 
+@dataclass
+class OracleInputPart:
+
+    part_id: str
+    region: dict
+    holes: dict
+    witness: dict
+    representative_ce: dict = None
+    representative_claim: dict = None
+    assertions: tuple = ()
+    depth: int = 0
+
+
+def make_oracle_input_part(part_id,
+                           region,
+                           holes,
+                           witness,
+                           representative_ce=None,
+                           representative_claim=None,
+                           assertions=(),
+                           depth=0):
+    normalized_region = {}
+    normalized_holes = {}
+    normalized_witness = {}
+    normalized_representative_ce = None
+    for name, bounds in sorted((region or {}).items()):
+        if not isinstance(bounds, (list, tuple)) or len(bounds) != 2:
+            raise ValueError(f"oracle input part {part_id}: invalid bounds for {name}")
+        lo, hi = (int(str(value), 0) for value in bounds)
+        if lo > hi:
+            raise ValueError(f"oracle input part {part_id}: empty interval for {name}")
+        normalized_region[str(name)] = (lo, hi)
+        excluded = sorted({
+            int(str(value), 0)
+            for value in (holes or {}).get(name, ()) if lo <= int(str(value), 0) <= hi
+        })
+        if excluded:
+            normalized_holes[str(name)] = tuple(excluded)
+        if name not in (witness or {}):
+            raise ValueError(f"oracle input part {part_id}: witness lacks {name}")
+        value = int(str(witness[name]), 0)
+        if value < lo or value > hi or value in excluded:
+            raise ValueError(f"oracle input part {part_id}: witness is outside {name}")
+        normalized_witness[str(name)] = value
+    if representative_ce is not None:
+        if not isinstance(representative_ce, dict):
+            raise ValueError(f"oracle input part {part_id}: representative CE is not an object")
+        normalized_representative_ce = {}
+        for raw_name, raw_value in representative_ce.items():
+            name = str(raw_name)
+            if not name:
+                raise ValueError(f"oracle input part {part_id}: representative CE has empty key")
+            normalized_representative_ce[name] = str(raw_value)
+
+        def representative_value_for(coord_name):
+            if coord_name in normalized_representative_ce:
+                return normalized_representative_ce[coord_name]
+            if not coord_name.startswith("state."):
+                return None
+            wanted = coord_name[len("state."):]
+            normalized = lambda value: re.sub(r"\$\d+(?=\.|\[|$)", "", str(value))
+            matches = [
+                value for key, value in normalized_representative_ce.items()
+                if key.startswith("state.") and normalized(key[len("state."):]) == wanted
+            ]
+            return matches[0] if len(matches) == 1 else None
+
+        for name, value in normalized_witness.items():
+            ce_raw_value = representative_value_for(name)
+            if ce_raw_value is None:
+                raise ValueError(f"oracle input part {part_id}: representative CE lacks {name}")
+            try:
+                ce_value = int(str(ce_raw_value), 0)
+            except (TypeError, ValueError) as exc:
+                raise ValueError(
+                    f"oracle input part {part_id}: representative CE has non-scalar {name}") from exc
+            if ce_value != value:
+                raise ValueError(
+                    f"oracle input part {part_id}: representative CE differs on {name}")
+    if representative_claim is not None and not isinstance(representative_claim, dict):
+        raise ValueError(f"oracle input part {part_id}: representative claim is not an object")
+    return OracleInputPart(str(part_id), normalized_region, normalized_holes,
+                           normalized_witness, normalized_representative_ce,
+                           dict(representative_claim) if representative_claim is not None else None,
+                           tuple(assertions or ()), int(depth))
+
+
+def split_oracle_input_part(part, counterexample, coordinate_order=None):
+    if not isinstance(part, OracleInputPart):
+        raise TypeError("oracle input split requires OracleInputPart")
+    if isinstance(counterexample, dict) and isinstance(counterexample.get("coordinates"), dict):
+        coordinate_values = counterexample.get("coordinates")
+        refuting_ce = counterexample.get("ce")
+        refuting_claim = counterexample.get("claim")
+    else:
+        coordinate_values = counterexample or {}
+        refuting_ce = counterexample if isinstance(counterexample, dict) else None
+        refuting_claim = None
+    try:
+        refuting = {
+            name: int(str(coordinate_values[name]), 0)
+            for name in part.region
+        }
+    except (KeyError, TypeError, ValueError):
+        return None
+    for name, value in refuting.items():
+        lo, hi = part.region[name]
+        if value < lo or value > hi or value in part.holes.get(name, ()):
+            return None
+    ordered = []
+    for name in list(coordinate_order or ()) + sorted(part.region):
+        if name in part.region and name not in ordered:
+            ordered.append(name)
+    coordinate = next(
+        (name for name in ordered if part.witness[name] != refuting[name]), None)
+    if coordinate is None:
+        return None
+    lo, hi = part.region[coordinate]
+    witness_value = part.witness[coordinate]
+    refuting_value = refuting[coordinate]
+    if witness_value < refuting_value:
+        witness_bounds = (lo, refuting_value - 1)
+        refuting_bounds = (refuting_value, hi)
+    else:
+        refuting_bounds = (lo, refuting_value)
+        witness_bounds = (refuting_value + 1, hi)
+    if witness_bounds[0] > witness_bounds[1] or refuting_bounds[0] > refuting_bounds[1]:
+        return None
+
+    def child(suffix, bounds, representative, representative_ce, representative_claim):
+        region = dict(part.region)
+        region[coordinate] = bounds
+        holes = {
+            name: tuple(value for value in values
+                        if region[name][0] <= value <= region[name][1])
+            for name, values in part.holes.items()
+        }
+        holes = {name: values for name, values in holes.items() if values}
+        return make_oracle_input_part(f"{part.part_id}.{suffix}", region, holes,
+                                      representative,
+                                      representative_ce=representative_ce,
+                                      representative_claim=representative_claim,
+                                      assertions=part.assertions,
+                                      depth=part.depth + 1)
+
+    return (child("w", witness_bounds, part.witness, part.representative_ce,
+                  part.representative_claim),
+            child("r", refuting_bounds, refuting, refuting_ce, refuting_claim), coordinate)
+
+
+def refine_oracle_candidate_parts(part,
+                                  candidate,
+                                  family,
+                                  initial_verdict,
+                                  initial_refutation,
+                                  verifier,
+                                  coordinate_order=None,
+                                  max_parts=4,
+                                  max_depth=2):
+    if family not in ("R1", "R2.1", "R2.3"):
+        raise ValueError(f"input-part refinement is unsupported for {family}")
+    if not isinstance(part, OracleInputPart):
+        raise TypeError("oracle refinement requires OracleInputPart")
+    max_parts = max(1, int(max_parts))
+    max_depth = max(0, int(max_depth))
+    results = []
+    queries = []
+
+    def retain(current, proved):
+        assertions = current.assertions
+        if proved and candidate not in assertions:
+            assertions += (candidate,)
+        results.append(
+            make_oracle_input_part(current.part_id, current.region, current.holes,
+                                   current.witness,
+                                   representative_ce=current.representative_ce,
+                                   representative_claim=current.representative_claim,
+                                   assertions=assertions,
+                                   depth=current.depth))
+
+    current = part
+    verdict = str(initial_verdict or "UNDECIDED")
+    refutation = initial_refutation
+    while True:
+        if verdict == "HOLDS":
+            retain(current, True)
+            break
+        if verdict != "REFUTED" or current.depth >= max_depth or len(results) + 2 > max_parts:
+            retain(current, False)
+            break
+        split = split_oracle_input_part(current, refutation, coordinate_order)
+        if split is None:
+            retain(current, False)
+            break
+        witness_child, refuting_child, coordinate = split
+        retain(refuting_child, False)
+        queries.append({
+            "parent_part_id": current.part_id,
+            "part_id": witness_child.part_id,
+            "coordinate": coordinate,
+            "candidate": candidate,
+            "family": family,
+        })
+        verdict, refutation = verifier(witness_child, candidate)
+        verdict = str(verdict or "UNDECIDED")
+        current = witness_child
+    return sorted(results, key=lambda value: value.part_id), queries
+
+
+def refine_oracle_parts(parts,
+                        candidates,
+                        verifier,
+                        coordinate_order=None,
+                        max_parts=4,
+                        max_depth=2):
+    current_parts = list(parts or [])
+    all_queries = []
+    for candidate, family in candidates or ():
+        next_parts = []
+        for part in current_parts:
+            verdict, refutation = verifier(part, candidate)
+            all_queries.append({
+                "part_id": part.part_id,
+                "candidate": candidate,
+                "family": family,
+                "initial": True,
+            })
+            remaining = max(1, int(max_parts) - len(next_parts))
+            refined, queries = refine_oracle_candidate_parts(
+                part,
+                candidate,
+                family,
+                verdict,
+                refutation,
+                verifier,
+                coordinate_order,
+                remaining,
+                max_depth)
+            next_parts.extend(refined)
+            all_queries.extend(queries)
+        current_parts = sorted(next_parts, key=lambda value: value.part_id)
+    return current_parts, all_queries
+
+
+def oracle_part_assert_spec(base_spec, part, variable=None, exact_vars=None,
+                            variables=None):
+    if not isinstance(part, OracleInputPart):
+        raise TypeError("oracle assertion query requires OracleInputPart")
+    spec = json.loads(json.dumps(base_spec or {}))
+    pinned = []
+    for entry in spec.get("region", []):
+        if not isinstance(entry, dict) or not entry.get("name"):
+            continue
+        name = str(entry["name"])
+        if name not in part.region:
+            pinned.append(entry)
+    narrowed = []
+    for name, (lo, hi) in sorted(part.region.items()):
+        entry = {"name": name, "lo": str(lo), "hi": str(hi)}
+        excluded = part.holes.get(name, ())
+        if excluded:
+            entry["holes"] = [str(value) for value in excluded]
+        narrowed.append(entry)
+    spec["region"] = narrowed + pinned
+    if exact_vars is not None:
+        spec["candidate_policy"] = "exact"
+        spec["vars"] = json.loads(json.dumps(exact_vars))
+    elif variables:
+        spec["vars_policy"] = "state-exact"
+        spec["vars"] = [{"name": str(name)} for name in variables]
+    elif variable is not None:
+        spec["vars_policy"] = "state-exact"
+        spec["vars"] = [{"name": str(variable)}]
+    return spec
+
+
+ORACLE_PART_MIN_BUDGET_S = 10
+
+
+def oracle_part_query_plan(candidate, candidate_families, exact_vars, var_name_of):
+    exact = (exact_vars or {}).get(candidate)
+    if exact is not None:
+        return (("exact", json.dumps(exact, sort_keys=True)), {"exact_vars": exact})
+    names = []
+    for other, family in candidate_families or ():
+        if family != "R1" or (exact_vars or {}).get(other) is not None:
+            continue
+        name = str(var_name_of(other[0]))
+        if name not in names:
+            names.append(name)
+    own = str(var_name_of(candidate[0]))
+    if own not in names:
+        names.append(own)
+    return (("state-exact", tuple(names)), {"variables": names})
+
+
+def oracle_part_candidate_verdict(rows, summary, candidate, refutations=None):
+    if summary is None or not isinstance(candidate, (list, tuple)) or len(candidate) != 2:
+        return "UNDECIDED", None
+    wanted = (str(candidate[0]), canonical_oracle_rung_text(candidate[1]))
+    matches = [(verdict, (refutations or {}).get(wanted)) for var, text, verdict in rows
+               if (str(var), canonical_oracle_rung_text(text)) == wanted]
+    if len(matches) != 1 or matches[0][0] not in ("HOLDS", "REFUTED"):
+        return "UNDECIDED", None
+    return matches[0]
+
+
+def oracle_part_verdict_cache(rows, summary, refutations=None):
+    if summary is None:
+        return {}
+    grouped = {}
+    for var, text, verdict in rows or ():
+        key = (str(var), canonical_oracle_rung_text(text))
+        grouped.setdefault(key, []).append(str(verdict))
+    return {
+        key: (verdicts[0], (refutations or {}).get(key))
+        for key, verdicts in grouped.items()
+        if len(verdicts) == 1 and verdicts[0] in ("HOLDS", "REFUTED")
+    }
+
+
+def oracle_input_part_record(part):
+    if not isinstance(part, OracleInputPart):
+        raise TypeError("oracle input part record requires OracleInputPart")
+    record = {
+        "part_id": part.part_id,
+        "region": {name: [str(lo), str(hi)] for name, (lo, hi) in part.region.items()},
+        "holes": {name: [str(value) for value in values]
+                  for name, values in part.holes.items()},
+        "representative": {name: str(value) for name, value in part.witness.items()},
+        "assertions": [{"var": candidate[0], "text": candidate[1]}
+                       if isinstance(candidate, (tuple, list)) and len(candidate) == 2
+                       else candidate for candidate in part.assertions],
+        "depth": part.depth,
+    }
+    if part.representative_ce is not None:
+        record["representative_ce"] = dict(part.representative_ce)
+    if part.representative_claim is not None:
+        record["representative_claim"] = dict(part.representative_claim)
+    return record
+
+
+def oracle_input_part_suffix(part):
+    if not isinstance(part, OracleInputPart):
+        raise TypeError("oracle input part suffix requires OracleInputPart")
+    suffix = re.sub(r"[^A-Za-z0-9_]+", "_", part.part_id).strip("_")
+    if not suffix:
+        suffix = "part"
+    if suffix[0].isdigit():
+        suffix = "p_" + suffix
+    return f"part_{suffix}"
+
+
+def oracle_input_part_ladder_rows(part):
+    if not isinstance(part, OracleInputPart):
+        raise TypeError("oracle input part rows require OracleInputPart")
+    rows = []
+    seen = set()
+    for assertion in part.assertions:
+        if not isinstance(assertion, (tuple, list)) or len(assertion) != 2:
+            continue
+        var = str(assertion[0])
+        text = canonical_oracle_rung_text(assertion[1])
+        key = (var, text)
+        if key in seen:
+            continue
+        seen.add(key)
+        rows.append((var, text, "HOLDS"))
+    return rows
+
+
+def oracle_input_part_build_rows(base_rows, part, refined_candidates=None):
+    refined = {
+        (str(candidate[0]), canonical_oracle_rung_text(candidate[1]))
+        for candidate in (refined_candidates or ())
+        if isinstance(candidate, (tuple, list)) and len(candidate) == 2
+    }
+    rows = []
+    for row in base_rows or ():
+        if not isinstance(row, (tuple, list)) or len(row) != 3:
+            continue
+        key = (str(row[0]), canonical_oracle_rung_text(row[1]))
+        if key in refined:
+            continue
+        rows.append(row)
+    rows.extend(oracle_input_part_ladder_rows(part))
+    return rows
+
+
+def merge_adjacent_oracle_parts(parts, coordinate_order=None):
+    current = sorted(list(parts or []), key=lambda part: tuple(
+        part.region[name] for name in (coordinate_order or sorted(part.region))))
+    changed = True
+    while changed:
+        changed = False
+        merged = []
+        index = 0
+        while index < len(current):
+            left = current[index]
+            if index + 1 >= len(current):
+                merged.append(left)
+                break
+            right = current[index + 1]
+            differing = [name for name in left.region
+                         if left.region.get(name) != right.region.get(name)]
+            coordinate = differing[0] if len(differing) == 1 else None
+            adjacent = (coordinate is not None and
+                        left.region[coordinate][1] + 1 == right.region[coordinate][0])
+            other_equal = (set(left.region) == set(right.region)
+                           and left.assertions == right.assertions
+                           and left.holes == right.holes)
+            if not (adjacent and other_equal):
+                merged.append(left)
+                index += 1
+                continue
+            region = dict(left.region)
+            region[coordinate] = (left.region[coordinate][0], right.region[coordinate][1])
+            representative = left.witness
+            merged.append(make_oracle_input_part(
+                left.part_id + "+" + right.part_id, region, left.holes,
+                representative,
+                representative_ce=left.representative_ce,
+                representative_claim=left.representative_claim,
+                assertions=left.assertions,
+                depth=min(left.depth, right.depth)))
+            index += 2
+            changed = True
+        current = merged
+    return current
+
+
+def prepare_oracle_part_publications(parts, authenticate_representative):
+    published, refused = [], []
+    for part in parts or ():
+        evidence = authenticate_representative(part)
+        if not isinstance(evidence, dict) or evidence.get("authenticated") is not True:
+            refused.append({"part_id": part.part_id,
+                            "reason": "authenticated representative replay unavailable"})
+            continue
+        coordinates = evidence.get("coordinates")
+        if coordinates != {name: str(value) for name, value in part.witness.items()}:
+            refused.append({"part_id": part.part_id,
+                            "reason": "representative replay does not match part witness"})
+            continue
+        published.append({"part": part, "representative": evidence})
+    return published, refused
+
+
+def oracle_part_materialization_plan(parts, authenticate_representative):
+    published, refused = prepare_oracle_part_publications(parts, authenticate_representative)
+    plans = []
+    for entry in published:
+        part = entry["part"]
+        representative = entry["representative"]
+        suffix = oracle_input_part_suffix(part)
+        representative_ce = representative.get("ce")
+        if not isinstance(representative_ce, dict):
+            refused.append({
+                "part_id": part.part_id,
+                "reason": "authenticated representative replay lacks a complete CE",
+            })
+            continue
+        plan = {
+            "part": part,
+            "suffix": suffix,
+            "region": dict(part.region),
+            "holes": {name: tuple(values) for name, values in part.holes.items()},
+            "ladder_rows": oracle_input_part_ladder_rows(part),
+            "representative_ce": {str(name): str(value)
+                                  for name, value in representative_ce.items()},
+            "representative": representative,
+        }
+        plans.append(plan)
+    return plans, refused
+
+
 class ConcreteFallback(Exception):
-    pass
 
     def __init__(self, reason):
         super().__init__(reason)
         self.reason = reason
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -165,7 +589,6 @@ ESBMC_SINGLETON_ARGS = {
 
 
 def check_esbmc_args(extra):
-    pass
     for a in extra:
         if a in STRATEGY_FLAGS_REFUSED:
             return (f"--esbmc-arg {a} is not accepted: "
@@ -190,12 +613,10 @@ def check_esbmc_args(extra):
 
 
 def esbmc_args_select_solver(extra):
-    pass
     return any(a in SOLVER_SELECTION_ARGS for a in extra or [])
 
 
 def dedup_esbmc_singleton_args(args):
-    pass
     out = []
     seen = set()
     for arg in args or []:
@@ -237,7 +658,6 @@ K_INDUCTION_PROOF_FLAGS = {
 
 
 def k_induction_proof_args(existing):
-    pass
     out = []
     skip_value = False
     for raw in existing or ():
@@ -255,40 +675,9 @@ def k_induction_proof_args(existing):
     return out + ["--k-induction", "--enable-forward-condition", "--max-k-step", "30"]
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 CELLS = {
-    ("whole", 2): ("ARTEFACT", "whole contract at --solidity-max-tx 2: the only "
-                   "configuration measured to reach cross-function state. May "
-                   "NOT be quoted into the branch-coverage gate table"),
-    ("focus", 1): ("GATE", "--focus-function at --solidity-max-tx 1, matching the "
-                   "LOCKED branch-coverage baseline, which is measured to run "
-                   "at one transaction. May NOT be quoted as the method's "
-                   "reach"),
+    ("whole", 2): ("ARTEFACT", "whole contract at --solidity-max-tx 2"),
+    ("focus", 1): ("GATE", "--focus-function at --solidity-max-tx 1"),
 }
 
 SYNTHETIC_EMITTER_PROBE_CAP_S = 60
@@ -297,20 +686,14 @@ SYNTHETIC_EMITTER_MIN_PROBE_S = 10
 
 
 def cell_of(scope, max_tx):
-    pass
     if scope not in ("focus", "whole") and max_tx == 2:
         return ("ARTEFACT", f"dispatcher set {{{scope}}} at --solidity-max-tx 2: the "
-                f"target plus its recorded state writers. May NOT be quoted "
-                f"into the branch-coverage gate table")
+                f"target plus its recorded state writers")
     return CELLS.get((scope, max_tx),
-                     ("UNNAMED", f"scope={scope} --solidity-max-tx={max_tx} is neither of "
-                      f"the two command lines INVOCATION_DECISIONS.md settles, "
-                      f"so this run belongs to no table. Say what it is for "
-                      f"before quoting it anywhere"))
+                     ("UNNAMED", f"scope={scope} --solidity-max-tx={max_tx}"))
 
 
 def synthetic_emitter_probe_budget(full_budget, timeout_s, synthetic_available):
-    pass
 
     if not synthetic_available:
         return full_budget
@@ -323,7 +706,6 @@ def synthetic_emitter_probe_budget(full_budget, timeout_s, synthetic_available):
 
 
 def budget_with_followup_reserve(full_budget, reserve_s, enabled):
-    pass
 
     full_budget = max(1, int(full_budget))
     reserve_s = max(0, int(reserve_s))
@@ -345,7 +727,6 @@ def run_esbmc(esbmc,
               timeout,
               memlimit,
               scope="focus"):
-    pass
     esbmc = os.path.abspath(esbmc)
     cmd = ["setsid", "timeout", "-k", "30s", f"{timeout}s", esbmc]
     if ast:
@@ -361,46 +742,44 @@ def run_esbmc(esbmc,
     elif scope != "whole":
         cmd += ["--focus-function", scope]
     cmd += dedup_esbmc_singleton_args(extra)
+
+    def _fingerprint(name):
+        try:
+            st = os.stat(os.path.join(cwd, name))
+            return (st.st_mtime_ns, st.st_size, st.st_ino)
+        except OSError:
+            return None
+
+    before = {name: _fingerprint(name) for name in ("cov-ce-journal.json", "cov-report.json")}
     t0 = time.time()
     p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
     out = p.stdout + p.stderr
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    with open(os.path.join(cwd, "run.log"), "w") as f:
-        f.write(" ".join(cmd) + "\n\n" + out)
     n = 1
     while os.path.exists(os.path.join(cwd, f"run.{n}.log")):
         n += 1
+    wall = time.time() - t0
+    changed = [name for name, fp in before.items()
+               if _fingerprint(name) is not None and _fingerprint(name) != fp]
+    try:
+        flags = [x for x in cmd if x.startswith("--path-cov") or x.startswith("--r2")]
+        with open(os.path.join(cwd, "esbmc-queries.jsonl"), "a") as f:
+            f.write(json.dumps({"kind": "esbmc", "stage": sys._getframe(1).f_code.co_name,
+                                "run": n, "wall_s": round(wall, 3),
+                                "timeout_s": timeout, "max_tx": max_tx, "rc": p.returncode,
+                                "mode_flags": sorted(set(flags)),
+                                "rewrote": changed}) + "\n")
+    except Exception:
+        pass
+    with open(os.path.join(cwd, "run.log"), "w") as f:
+        f.write(" ".join(cmd) + "\n\n" + out)
     with open(os.path.join(cwd, f"run.{n}.log"), "w") as f:
         f.write(" ".join(cmd) + "\n\n" + out)
+    for name in changed:
+        try:
+            shutil.copyfile(os.path.join(cwd, name), os.path.join(cwd, f"run.{n}.{name}"))
+        except OSError:
+            pass
     return out, p.returncode, time.time() - t0
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -419,78 +798,17 @@ LADDER_SUMMARY_RE = re.compile(
 LADDER_REFUSAL_RE = re.compile(r"--path-cov-assert: unit '[^']*' -- "
                                r"REFUSING THE LADDER(?::|,|\s+)(.*)$")
 LADDER_VACUOUS_RE = re.compile(r"--path-cov-assert: THE REGION IS VACUOUS")
-
-
-
 LADDER_FAILED_CLAIM_RE = re.compile(r"FAILED: '(.+?)(?: at file .*| at)'")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 LADDER_RESULT_RE = re.compile(r"^(?:ERROR: )?--path-cov-assert: RESULT: ([A-Z][A-Z-]*)")
 LADDER_RESULT_MAP = {
     "UNDECIDED-TRUNCATED": "truncated",
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 TRUNC_LOOP_RE = re.compile(r"loop (\d+) at file (\S+) line (\d+)(?: column \d+)? function (\S+)")
 
 
 def truncated_loops(log):
-    pass
     found, shapes = [], {"assert-gate": 0, "under-report-warning": 0}
     for line in log.splitlines():
         s = line.strip()
@@ -509,7 +827,6 @@ def truncated_loops(log):
 
 
 def unwindset_args(loops, k):
-    pass
     ids = sorted({lid for lid, _f, _l, _fn in loops})
     if not ids:
         return []
@@ -517,12 +834,10 @@ def unwindset_args(loops, k):
 
 
 def attempt_is_usable(rows, blocker):
-    pass
     return bool(rows) or blocker is not None
 
 
 def parse_ladder(log):
-    pass
     rows, partial_rows, summary, refusal, blocker = [], [], None, None, None
     for line in log.splitlines():
         s = line.strip()
@@ -567,7 +882,6 @@ def parse_ladder(log):
 
 
 def r2_refutation_observations(log, report, coordinate_names=None):
-    pass
     if isinstance(report, str):
         try:
             with open(report) as stream:
@@ -634,7 +948,6 @@ def r2_refutation_observations(log, report, coordinate_names=None):
 
 
 def claim_oracle_ce_values(claim):
-    pass
     if not isinstance(claim, dict):
         return None
     groups = ((claim.get("inputs"), ""), (claim.get("env"), ""),
@@ -647,13 +960,6 @@ def claim_oracle_ce_values(claim):
             return None
         for raw_name, raw_value in group.items():
             name = prefix + str(raw_name)
-
-
-
-
-
-
-
             try:
                 int(str(raw_value), 0)
                 values[name] = str(raw_value)
@@ -679,7 +985,6 @@ def claim_oracle_ce_values(claim):
 
 
 def claim_oracle_coordinate_values(claim, coordinate_names):
-    pass
     if not isinstance(claim, dict):
         return None
     inputs = claim.get("inputs") if isinstance(claim.get("inputs"), dict) else {}
@@ -708,7 +1013,6 @@ def claim_oracle_coordinate_values(claim, coordinate_names):
 
 
 def should_retry_exact_mapping_r2_with_cvc5(spec, rows, extra_args):
-    pass
     if esbmc_args_select_solver(extra_args):
         return False
     if not spec or spec.get("candidate_policy") != "exact":
@@ -728,7 +1032,6 @@ def should_retry_exact_mapping_r2_with_cvc5(spec, rows, extra_args):
 
 
 def ladder_answer_gap(asked, rows):
-    pass
     asked_set = set(asked or [])
     answered = {v for v, _t, _d in rows}
     return (sorted(asked_set - answered), sorted(answered - asked_set))
@@ -745,40 +1048,26 @@ CHANGE_UNDER_CATCH = ("this rung asserts the state CHANGED, and the emitted call
 
 
 def rung_asserts_a_change(text):
-    pass
     text = canonical_oracle_rung_text(text)
     if re.match(r"^(?:post (!=|>|<) pre|pre (!=|>|<) post)$", text):
         return True
-
-
-
-
     if text.startswith("post == ") and text != "post == pre":
         return True
     if text.startswith("post in ["):
         return True
-
-
-
     m = re.match(r"^(?:post - pre|pre - post) in \[([^,]+),", text)
     return bool(m) and m.group(1).strip() != "0"
 
 
 def rung_is_revert_observable_frame(text):
-    pass
     text = canonical_oracle_rung_text(text)
     return re.match(r"^(?:post (?:==|>=|<=) pre|pre (?:==|>=|<=) post)$", text) is not None
-
-
-
-
 
 
 _BND = r"([0-9]+|[A-Za-z_]\w*)"
 
 
 def bound_term(tok, idents):
-    pass
     if tok.isdigit():
         return tok
     if idents and tok in idents:
@@ -788,16 +1077,7 @@ def bound_term(tok, idents):
 
 NUMERIC_TY = re.compile(r"^u?int(\d+)?$")
 BOOL_TY = re.compile(r"^bool$")
-
-
-
-
-
 IDENTITY_TY = re.compile(r"^(address|contract\s|interface\s|enum\s)")
-
-
-
-
 
 R2_MAX_QUERIES = 6
 R2_TERM_BUDGET = 96
@@ -805,20 +1085,15 @@ R2_CANDIDATE_BUDGET = 128
 RETURN_VAR = "return"
 RETLIVE_PREFIX = "a value IS returned on this path"
 
-
-
-
 IDENTITY_BYTES = {"address": 20, "address payable": 20}
 
 
 def fixed_bytes_width(sol_type):
-    pass
     m = re.match(r"^bytes([1-9]|[12]\d|3[0-2])$", _norm_ty(sol_type))
     return int(m.group(1)) if m else None
 
 
 def endpoint_bytes(t):
-    pass
     b = fixed_bytes_width(t)
     if b is not None:
         return b
@@ -830,7 +1105,6 @@ def endpoint_bytes(t):
 
 
 def endpoint_candidate(name, sol_type):
-    pass
     if not name:
         return None
     t = _norm_ty(sol_type)
@@ -844,7 +1118,6 @@ def endpoint_candidate(name, sol_type):
 
 
 def endpoint_candidates(params):
-    pass
     out = []
     for pn, pt in params or []:
         candidate = endpoint_candidate(pn, pt)
@@ -854,7 +1127,6 @@ def endpoint_candidates(params):
 
 
 def propose_r2_specs(ladder_rows, params, log=None, var_bytes=None):
-    pass
     say = log or (lambda _m: None)
     verdicts = {}
     for var, text, verdict in ladder_rows or []:
@@ -880,10 +1152,6 @@ def propose_r2_specs(ladder_rows, params, log=None, var_bytes=None):
             say(f"[put]   R2 not proposed for {var}: the ordering rungs did "
                 f"not both decide (ge={ge}, le={le})")
 
-
-
-
-
     allvars = sorted(verdicts)
     ends = [e for e in endpoint_candidates(params) if e[1] != "bool"]
     numeric = [pn for pn, k, _b in ends if k == "num"]
@@ -898,20 +1166,6 @@ def propose_r2_specs(ladder_rows, params, log=None, var_bytes=None):
             "candidate, so there is nothing for a bound to be about")
         return []
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     if var_bytes is None:
         slotted, unslotted = allvars, []
     else:
@@ -925,7 +1179,6 @@ def propose_r2_specs(ladder_rows, params, log=None, var_bytes=None):
 
     out, dropped = [], []
     for p in numeric:
-
         entries = []
         for v in slotted:
             e = {"name": v, "abs_lo": p, "abs_hi": p}
@@ -947,14 +1200,6 @@ def propose_r2_specs(ladder_rows, params, log=None, var_bytes=None):
             fit = [v for v in allvars if var_bytes.get(v) == pbytes]
             unfit = [v for v in allvars if v not in fit]
         if unfit:
-
-
-
-
-
-
-
-
             say(f"[put]     identity `{p}` is {pbytes} byte(s), so "
                 f"{len(unfit)} candidate(s) of a different (or unknown) "
                 f"width are NOT asked about it -- an equality between values "
@@ -976,11 +1221,7 @@ def propose_r2_specs(ladder_rows, params, log=None, var_bytes=None):
                 "abs_hi": p
             } for v in fit]
         })
-
-
     for p in numeric:
-
-
         cap_vars = [v for v in sorted(direction) if v in slotted]
         if cap_vars:
             out.append({
@@ -1023,7 +1264,6 @@ def propose_r2_specs(ladder_rows, params, log=None, var_bytes=None):
 
 
 def r2_term_text(term):
-    pass
     kind = term.get("kind")
     if kind == "pre":
         return "pre"
@@ -1039,7 +1279,6 @@ def r2_term_text(term):
 
 
 def r2_term_mentions_pre(term):
-    pass
     kind = term.get("kind")
     if kind == "pre":
         return True
@@ -1051,7 +1290,6 @@ def r2_term_mentions_pre(term):
 
 
 def source_r2_literals(ast_path, contract, unit, arity=None, declaration_id=None):
-    pass
     try:
         target = _select_def(_function_defs(ast_path, contract, unit), arity, declaration_id)
     except (OSError, ValueError):
@@ -1140,7 +1378,6 @@ def source_assignment_r2_specs(ast_path,
                                rettypes=None,
                                maps=None,
                                log=print):
-    pass
     try:
         target = _select_def(_function_defs(ast_path, contract, unit), arity, declaration_id)
         ast = _load_ast(ast_path)
@@ -1190,11 +1427,6 @@ def source_assignment_r2_specs(ast_path,
     definition_scopes = []
     if owner is not None:
         chain = owner.get("linearizedBaseContracts") or [owner.get("id")]
-
-
-
-
-
         state_scopes = [by_id[c] for c in reversed(chain) if c in by_id]
         definition_scopes = state_scopes
     if not state_scopes:
@@ -1647,7 +1879,7 @@ def source_assignment_r2_specs(ast_path,
         if constant is not None and constant[0].get("kind") == "literal":
             return constant
         env_name = env_coord_name(n)
-        if env_name in ({"msg.value"} | set(NUMERIC_ENV_SETTERS))\
+        if env_name in ({"msg.value"} | set(NUMERIC_ENV_SETTERS)) \
                 and env_name in rendered_numeric:
             return {"kind": "coord", "name": env_name}, env_name
         return unitless_number_term(n)
@@ -2130,7 +2362,7 @@ def source_assignment_r2_specs(ast_path,
         old_storage_ids = set(local_storage_ids)
         try:
             for formal, actual in zip(formals, actuals):
-                formal_ref = formal.get("id") if isinstance(formal, dict)\
+                formal_ref = formal.get("id") if isinstance(formal, dict) \
                     else None
                 if isinstance(formal_ref, int):
                     local_aliases[formal_ref] = actual
@@ -2373,7 +2605,6 @@ def propose_r2_batch(ladder_rows,
                      term_budget=R2_TERM_BUDGET,
                      candidate_budget=R2_CANDIDATE_BUDGET,
                      log=print):
-    pass
     if depth not in (0, 1):
         raise ValueError("the implemented R2 grammar supports depth 0 or 1")
     if term_budget < 1:
@@ -2603,7 +2834,6 @@ def _r2_refresh_candidate_count(spec):
 
 
 def schedule_source_r2_specs(source_specs, typed_specs, log=print):
-    pass
     source = json.loads(json.dumps(source_specs or []))
     typed = json.loads(json.dumps(typed_specs or []))
     if not source:
@@ -2622,7 +2852,6 @@ def schedule_source_r2_specs(source_specs, typed_specs, log=print):
 
 
 def r2_coord_tuple_from_type(name, sol_type):
-    pass
     lk = lift_kind(sol_type)
     if lk is None:
         return None
@@ -2637,7 +2866,6 @@ def r2_coord_tuple_from_type(name, sol_type):
 
 
 def append_r2_coord_once(coords, entry):
-    pass
     if entry is None:
         return False
     key = (entry[0], entry[1])
@@ -2648,7 +2876,6 @@ def append_r2_coord_once(coords, entry):
 
 
 def r2_terms_from_specs(specs):
-    pass
     out = {}
 
     def remember(term):
@@ -2672,7 +2899,6 @@ def r2_terms_from_specs(specs):
 
 
 def region_r2_literals(region, pins, params, state_types=None):
-    pass
 
     coord_types = {name: sol_type for name, sol_type in params or []}
     for name, sol_type in (state_types or {}).items():
@@ -2712,7 +2938,6 @@ def region_r2_literals(region, pins, params, state_types=None):
 
 
 def boundary_observation_points(region, params, witness=None, max_points=None):
-    pass
     param_types = {name: sol_type for name, sol_type in (params or [])}
     numeric = []
     bounds = {}
@@ -2765,15 +2990,10 @@ def boundary_observation_points(region, params, witness=None, max_points=None):
     return points
 
 
+BOUNDARY_OBSERVATION_REFINEMENT_ROUNDS = 5
 
 
-
-
-
-
-
-def boundary_observation_r2_spec(observations, directions=None):
-    pass
+def boundary_observation_r2_spec(observations, directions=None, refinement_rounds=0):
     directions = dict(directions or {})
     grouped = {}
     for observation in observations or []:
@@ -2800,14 +3020,6 @@ def boundary_observation_r2_spec(observations, directions=None):
     for name, samples in sorted(grouped.items()):
         posts = [post for _pre, post in samples]
         lo, hi = min(posts), max(posts)
-
-
-
-
-
-
-
-
         absolute_candidates = [_r22_abs_candidate("boundary_abs", lo, hi)]
         if lo > 0:
             absolute_candidates.append(_r22_abs_candidate("boundary_abs_lo", lo, UINT256_MAX))
@@ -2818,10 +3030,6 @@ def boundary_observation_r2_spec(observations, directions=None):
             "equals": [],
             "abs": absolute_candidates,
             "deltas": [],
-
-
-
-
             "search": {"lo_obs": str(lo), "hi_obs": str(hi),
                        "up": {"refuted": None, "proved": None},
                        "down": {"refuted": None, "proved": None}},
@@ -2859,13 +3067,12 @@ def boundary_observation_r2_spec(observations, directions=None):
         "kind": "boundary-observation",
         "r2_subfamily": "R2.2",
         "depth": 0,
+        "refinement_budget": max(0, int(refinement_rounds)),
+        "refinement_round": 0,
         "candidate_count": sum(len(entry["abs"]) + len(entry["deltas"]) for entry in entries),
         "observation_count": len(observations or []),
         "vars": entries,
     }]
-
-
-
 
 
 R22_GALLOP_RUNGS = 24
@@ -2884,7 +3091,6 @@ def _r22_abs_rung_text(name, lo, hi):
 
 
 def _r22_next_upper(hi_obs, refuted, proved):
-    pass
     if proved is not None and proved <= hi_obs:
         return []
     if proved is None:
@@ -2898,7 +3104,6 @@ def _r22_next_upper(hi_obs, refuted, proved):
 
 
 def _r22_next_lower(lo_obs, refuted, proved):
-    pass
     if proved is not None and proved >= lo_obs:
         return []
     if proved is None:
@@ -2911,8 +3116,162 @@ def _r22_next_lower(lo_obs, refuted, proved):
     return sorted({proved + ((r - proved) * i) // (n + 1) for i in range(1, n + 1)} - {r, proved})
 
 
+def refine_boundary_observation_r2_spec(spec, refutations, verdicts=None):
+    refined = json.loads(json.dumps(spec or {}))
+    if refined.get("r2_subfamily") != "R2.2":
+        return refined, False
+    round_index = int(refined.get("refinement_round") or 0)
+    budget = int(refined.get("refinement_budget") or 0)
+    if round_index >= budget:
+        return refined, False
+    verdict_of = {}
+    for row in verdicts or []:
+        try:
+            v, t, d = row[0], row[1], row[2]
+        except (TypeError, IndexError):
+            continue
+        verdict_of[(v, canonical_oracle_rung_text(t))] = d
+    changed = False
+    for entry in refined.get("vars", []):
+        name = entry.get("name")
+        cands = entry.get("abs") or []
+        if cands:
+            search = entry.get("search") or {}
+            try:
+                lo_obs = int(str(search.get("lo_obs")), 0)
+                hi_obs = int(str(search.get("hi_obs")), 0)
+            except (TypeError, ValueError):
+                vals = []
+                for c in cands:
+                    try:
+                        vals += [int(str(c["lo"]["value"]), 0), int(str(c["hi"]["value"]), 0)]
+                    except (KeyError, TypeError, ValueError):
+                        pass
+                lo_obs, hi_obs = (min(vals), max(vals)) if vals else (0, 0)
+            up = dict(search.get("up") or {"refuted": None, "proved": None})
+            down = dict(search.get("down") or {"refuted": None, "proved": None})
+
+            def _int_or_none(x):
+                try:
+                    return None if x is None else int(str(x), 0)
+                except (TypeError, ValueError):
+                    return None
+            up_ref, up_prv = _int_or_none(up.get("refuted")), _int_or_none(up.get("proved"))
+            dn_ref, dn_prv = _int_or_none(down.get("refuted")), _int_or_none(down.get("proved"))
+            proved_pairs = set()
+            for c in cands:
+                try:
+                    lo = int(str(c["lo"]["value"]), 0)
+                    hi = int(str(c["hi"]["value"]), 0)
+                except (KeyError, TypeError, ValueError):
+                    continue
+                text = _r22_abs_rung_text(name, lo, hi)
+                d = verdict_of.get((name, text))
+                obs = (refutations or {}).get((name, text))
+                if d == "HOLDS":
+                    proved_pairs.add((lo, hi))
+                    if hi < UINT256_MAX:
+                        up_prv = hi if up_prv is None else min(up_prv, hi)
+                    if lo > 0:
+                        dn_prv = lo if dn_prv is None else max(dn_prv, lo)
+                    continue
+                if d != "REFUTED" and obs is None:
+                    continue
+                y = None
+                if isinstance(obs, dict):
+                    try:
+                        y = int(str(obs["post"]), 0)
+                    except (KeyError, TypeError, ValueError):
+                        y = None
+                if y is not None and 0 <= y <= UINT256_MAX:
+                    lo_obs, hi_obs = min(lo_obs, y), max(hi_obs, y)
+                    if y > hi:
+                        up_ref = hi if up_ref is None else max(up_ref, hi)
+                    elif y < lo:
+                        dn_ref = lo if dn_ref is None else min(dn_ref, lo)
+                    continue
+                if lo == 0 and hi < UINT256_MAX:
+                    up_ref = hi if up_ref is None else max(up_ref, hi)
+                elif hi == UINT256_MAX and lo > 0:
+                    dn_ref = lo if dn_ref is None else min(dn_ref, lo)
+            if up_prv is not None and up_prv < hi_obs:
+                up_prv = None
+            if dn_prv is not None and dn_prv > lo_obs:
+                dn_prv = None
+            new_cands = []
+            for H in _r22_next_upper(hi_obs, up_ref, up_prv):
+                if 0 < H < UINT256_MAX or (H == UINT256_MAX and False):
+                    new_cands.append(_r22_abs_candidate(f"r22_up_{round_index + 1}_{H}", 0, H))
+            for L in _r22_next_lower(lo_obs, dn_ref, dn_prv):
+                if 0 < L:
+                    new_cands.append(_r22_abs_candidate(f"r22_dn_{round_index + 1}_{L}", L, UINT256_MAX))
+            if (up_prv is not None and dn_prv is not None
+                    and (dn_prv, up_prv) not in proved_pairs
+                    and not (dn_prv == 0 and up_prv == UINT256_MAX)):
+                new_cands.append(_r22_abs_candidate(f"r22_both_{round_index + 1}", dn_prv, up_prv))
+            entry["abs"] = new_cands
+            entry["search"] = {"lo_obs": str(lo_obs), "hi_obs": str(hi_obs),
+                               "up": {"refuted": None if up_ref is None else str(up_ref),
+                                      "proved": None if up_prv is None else str(up_prv)},
+                               "down": {"refuted": None if dn_ref is None else str(dn_ref),
+                                        "proved": None if dn_prv is None else str(dn_prv)}}
+            if new_cands:
+                changed = True
+        candidates = entry.get("deltas") or []
+        if len(candidates) == 1:
+            candidate = candidates[0]
+            increasing = candidate.get("dir") == "inc"
+            prefix = "post - pre" if increasing else "pre - post"
+            relation = "post >= pre" if increasing else "pre >= post"
+            rung = f"{prefix} in [{r2_term_text(candidate['lo'])}, " \
+                   f"{r2_term_text(candidate['hi'])}] with {relation}"
+            observation = (refutations or {}).get((name, canonical_oracle_rung_text(rung)))
+            if not isinstance(observation, dict):
+                entry["deltas"] = []
+            else:
+                try:
+                    post = int(str(observation["post"]), 0)
+                    pre = observation.get("pre")
+                    pre = None if pre is None else int(str(pre), 0)
+                    old_lo = int(str(candidate["lo"]["value"]), 0)
+                    old_hi = int(str(candidate["hi"]["value"]), 0)
+                except (KeyError, TypeError, ValueError):
+                    entry["deltas"] = []
+                    post = pre = old_lo = old_hi = None
+                if post is not None:
+                    if pre is None:
+                        entry["deltas"] = []
+                    else:
+                        value = post - pre if increasing else pre - post
+                        if value < 0:
+                            entry["deltas"] = []
+                        else:
+                            new_lo, new_hi = min(old_lo, value), max(old_hi, value)
+                            if new_lo == old_lo and new_hi == old_hi:
+                                pass
+                            elif new_lo == 0 and new_hi == UINT256_MAX:
+                                entry["deltas"] = []
+                                changed = True
+                            else:
+                                candidate["id"] = f"boundary_deltas_refine_{round_index + 1}"
+                                candidate["lo"] = {"kind": "literal", "value": str(new_lo)}
+                                candidate["hi"] = {"kind": "literal", "value": str(new_hi)}
+                                changed = True
+        elif candidates:
+            entry["deltas"] = []
+    if changed:
+        refined["refinement_round"] = round_index + 1
+        refined["vars"] = [
+            entry for entry in refined.get("vars", [])
+            if any(entry.get(kind) for kind in ("equals", "abs", "deltas"))
+        ]
+        refined["candidate_count"] = sum(
+            len(entry.get(kind) or []) for entry in refined.get("vars", [])
+            for kind in ("equals", "abs", "deltas"))
+    return refined, changed
+
+
 def fix_put_parameters_at_boundary(lines, values):
-    pass
     source = list(lines or [])
     declaration = next(
         (index for index, line in enumerate(source) if re.match(r"\s*function\s+test_put_", line)),
@@ -2955,7 +3314,6 @@ def fix_put_parameters_at_boundary(lines, values):
 
 
 def boundary_probe_observed_uint(marker, result):
-    pass
     if not isinstance(result, dict):
         return None
     if result.get("status") == "Success":
@@ -2969,7 +3327,6 @@ def boundary_probe_observed_uint(marker, result):
 
 
 def _fixed_return_uint_observation_expr(sol_type, observed):
-    pass
     typ = _norm_ty(sol_type)
     if re.fullmatch(r"uint(?:[0-9]+)?", typ):
         return f"uint256({observed})"
@@ -2992,7 +3349,6 @@ def observe_fixed_scalar_return_with_forge(source,
                                            contract_name,
                                            timeout,
                                            normal_exit=False):
-    pass
     if not rettypes or len(rettypes) != 1:
         return None, "fixed return observation supports one scalar return"
     return_type = rettypes[0][1]
@@ -3082,7 +3438,6 @@ FORGE_RESULT_RE = re.compile(r"^\s*\[(PASS|FAIL[^\]]*)\]\s+(\w+)\s*\(")
 
 
 def fuzz_prefilter_verdicts(labels, forge_out):
-    pass
     seen = {}
     for ln in (forge_out or "").splitlines():
         m = FORGE_RESULT_RE.match(ln)
@@ -3101,7 +3456,6 @@ def fuzz_prefilter_verdicts(labels, forge_out):
 
 
 def forge_json_test_results(forge_out):
-    pass
     try:
         data = json.loads(forge_out or "")
     except (TypeError, ValueError):
@@ -3140,7 +3494,6 @@ def forge_json_test_results(forge_out):
 
 
 def fuzz_prefilter_json_verdicts(labels, forge_out):
-    pass
     seen = forge_json_test_results(forge_out)
     out = {}
     for name, label in labels.items():
@@ -3158,7 +3511,6 @@ def fuzz_prefilter_json_verdicts(labels, forge_out):
 
 
 def forge_failure_is_unlabeled_call_revert(reason):
-    pass
     text = str(reason or "").lower()
     if not text:
         return False
@@ -3167,7 +3519,6 @@ def forge_failure_is_unlabeled_call_revert(reason):
 
 
 def stable_unlabeled_revert_from_forge_prefilter(prefilter):
-    pass
     rendered = [
         c for c in (prefilter or {}).get("candidates", []) if c.get("test") and c.get("marker")
     ]
@@ -3184,7 +3535,6 @@ def stable_unlabeled_revert_from_forge_prefilter(prefilter):
 
 
 def r2_candidates(specs):
-    pass
     variable_queues = []
     for si, spec in enumerate(specs or []):
         subfamily = spec.get("r2_subfamily")
@@ -3247,13 +3597,11 @@ def r2_candidates(specs):
 
 
 def r2_subfamily_lookup(specs):
-    pass
     return {(candidate["var"], canonical_oracle_rung_text(candidate["text"])):
             candidate.get("r2_subfamily") for candidate in r2_candidates(specs)}
 
 
 def dedup_r2_specs_by_normalized_text(specs, point_values=None, log=print):
-    pass
     filtered = json.loads(json.dumps(specs or []))
     seen = {}
     remove = set()
@@ -3291,7 +3639,6 @@ def dedup_r2_specs_by_normalized_text(specs, point_values=None, log=print):
 
 
 def skipped_forge_r2_evidence(specs, candidate_budget, reason, fuzz_runs):
-    pass
     candidates = r2_candidates(specs)
     return {
         "refutation_only":
@@ -3336,7 +3683,6 @@ def skipped_forge_r2_evidence(specs, candidate_budget, reason, fuzz_runs):
 
 
 def r2_class_counter(candidates_or_rows):
-    pass
     counts = {}
     for item in candidates_or_rows or []:
         text = item.get("text") if isinstance(item, dict) else item[1]
@@ -3348,7 +3694,6 @@ def r2_class_counter(candidates_or_rows):
 
 
 def r2_subfamily_for_rung(text, provenance=None):
-    pass
     canonical = canonical_oracle_rung_text(text)
     if re.fullmatch(r"(?:post|pre)\s*(?:>=|>|<=|<)\s*(?:pre|post)", canonical):
         return "R2.1"
@@ -3358,7 +3703,6 @@ def r2_subfamily_for_rung(text, provenance=None):
 
 
 def r2_verifier_row_accounting(rows, family_lookup=None):
-    pass
     r2_rows = []
     for var, text, verdict in rows or []:
         classes = oracle_classes_for_rung(text)
@@ -3401,7 +3745,6 @@ def r2_ladder_accounting(specs,
                          dedup_dropped=0,
                          skip_reason=None,
                          family_lookup=None):
-    pass
     candidates = r2_candidates(specs)
     filtered = r2_candidates(filtered_specs if filtered_specs is not None else specs)
     candidate_families = {(candidate["var"], canonical_oracle_rung_text(candidate["text"])):
@@ -3462,7 +3805,6 @@ def r2_ladder_accounting(specs,
 
 
 def filter_r2_specs(specs, verdicts):
-    pass
     filtered = json.loads(json.dumps(specs or []))
     for si, spec in enumerate(filtered):
         kept = 0
@@ -3483,13 +3825,8 @@ def filter_r2_specs(specs, verdicts):
 
 
 def run_r2_passes(specs, base_spec, write_spec, runner, parse, log=print, provenance=None):
-    pass
     seen = set()
     out = []
-
-
-
-
     exact_delta = {}
     proven_r2_vars = set()
     pending_specs = list(specs or [])
@@ -3529,7 +3866,9 @@ def run_r2_passes(specs, base_spec, write_spec, runner, parse, log=print, proven
         queried["vars"] = entries
         if provenance is not None:
             provenance.update(r2_subfamily_lookup([queried]))
-        path = write_spec(f".r2_{s['param']}_s{stage}", spec)
+        refinement_round = int(s.get("refinement_round") or 0)
+        refinement_suffix = f"_refine{refinement_round}" if refinement_round else ""
+        path = write_spec(f".r2_{s['param']}_s{stage}{refinement_suffix}", spec)
         log(f"[put]   R2 pass {i + 1}/{len(pending_specs)}: stage {stage} {kind} "
             f"bound by `{s['param']}` on {len(entries)} variable(s)")
         run_result = runner(path)
@@ -3545,11 +3884,6 @@ def run_r2_passes(specs, base_spec, write_spec, runner, parse, log=print, proven
                 "after the candidates, so partial HOLDS rows alone are not "
                 "proofs and cannot enter a PUT oracle")
             continue
-
-
-
-
-
 
         def is_r2_row(text):
             if text.startswith(("post in [", "post - pre in [", "pre - post in [", "return in [")):
@@ -3582,6 +3916,13 @@ def run_r2_passes(specs, base_spec, write_spec, runner, parse, log=print, proven
         for v, t, d in fresh:
             log(f"[put]     {v}: {t}  {d}")
         out += fresh
+        if kind == "boundary-observation" and any(d == "REFUTED" for _v, _t, d in fresh):
+            refined, changed = refine_boundary_observation_r2_spec(queried, refutations, fresh)
+            if changed and refined.get("vars"):
+                pending_specs.insert(i + 1, refined)
+                log(f"[put]     R2.2 counterexample refinement scheduled round "
+                    f"{refined.get('refinement_round')} with "
+                    f"{refined.get('candidate_count')} expanded candidate(s)")
     return out
 
 
@@ -3595,7 +3936,6 @@ def maybe_run_r2_passes(specs,
                         notes=None,
                         log=print,
                         provenance=None):
-    pass
     if not (rollback_here or revert_here):
         return run_r2_passes(specs,
                              base_spec,
@@ -3617,7 +3957,6 @@ def maybe_run_r2_passes(specs,
 
 
 def partial_ladder_already_has_strict_oracle(rows, summary, stats):
-    pass
     if not stats:
         return False
     oracle_classes = set(stats.get("oracle_classes") or [])
@@ -3627,7 +3966,6 @@ def partial_ladder_already_has_strict_oracle(rows, summary, stats):
 
 
 def inconsistent_partial_r1_vars(rows, summary):
-    pass
     if summary is not None:
         return []
     incompatible = {
@@ -3647,7 +3985,6 @@ def inconsistent_partial_r1_vars(rows, summary):
 
 
 def oracle_classes_for_rung(text):
-    pass
     out = []
     if not text:
         return out
@@ -3679,7 +4016,6 @@ def oracle_classes_for_rung(text):
 
 
 def canonical_oracle_rung_text(text):
-    pass
 
     s = re.sub(r"\s+", " ", (text or "").strip())
     s = re.sub(r"\(\s*(post|pre|return(?:\.\d+)?)\s*\)", r"\1", s)
@@ -3696,7 +4032,6 @@ def canonical_oracle_rung_text(text):
 
 
 def oracle_class_summary(details):
-    pass
     order = {"R0": 0, "R1": 1, "R2": 2}
     seen = set()
     for d in details or []:
@@ -3706,7 +4041,6 @@ def oracle_class_summary(details):
 
 
 def oracle_coordinate_class(name):
-    pass
     if not name:
         return "unknown"
     if name == RETURN_VAR or name.startswith(RETURN_VAR + "."):
@@ -3723,7 +4057,6 @@ def oracle_coordinate_class(name):
 
 
 def oracle_coordinate_names_for_rung(text, r2_terms=None):
-    pass
     text = canonical_oracle_rung_text(text)
     out, seen = [], set()
     spellings = return_rung_term_spellings(text) + post_rung_term_spellings(text)
@@ -3750,7 +4083,6 @@ def oracle_detail(layer,
                   guarded=False,
                   r2_terms=None,
                   r2_subfamilies=None):
-    pass
     canonical = canonical_oracle_rung_text(text)
     classes = list(classes if classes is not None else oracle_classes_for_rung(canonical))
     combo = "+".join(oracle_class_summary([{"classes": classes}]))
@@ -3776,15 +4108,12 @@ def oracle_detail(layer,
         "emitted_in_test": emitted_in_test,
         "guarded": bool(guarded),
         "r2_subfamily": r2_subfamily,
-
-
-
-
+        "refinement_source":
+        ("oracle-refinement" if any(c in ("R1", "R2") for c in classes) else None),
     }
 
 
 def oracle_stats_summary(details):
-    pass
     class_counts = {"R0": 0, "R1": 0, "R2": 0}
     combo_counts = {}
     coord_classes = set()
@@ -3821,7 +4150,6 @@ def oracle_stats_summary(details):
 
 
 def empty_oracle_stats():
-    pass
     return {
         "oracle_classes": [],
         "oracle_class_counts": {},
@@ -3834,7 +4162,6 @@ def empty_oracle_stats():
 
 
 def concrete_oracle_stats(oracles):
-    pass
     rows = [oracle for oracle in (oracles or []) if isinstance(oracle, dict)]
     assertion_count = sum(
         len([line for line in str(oracle.get("assertion") or "").splitlines() if line.strip()])
@@ -3864,7 +4191,6 @@ def stage4_materialization_metadata(kind,
                                     fallback_after_put_attempt=False,
                                     r2_requested=False,
                                     r2_fuzz_prefilter=None):
-    pass
     stats = stats or {}
     oracle_classes = stats.get("oracle_classes") or []
     rendered_width = stats.get("rendered_width") or {}
@@ -3908,7 +4234,6 @@ def stage4_materialization_metadata(kind,
 
 
 def _norm_ty(t):
-    pass
     t = (t or "").strip()
     for suf in (" payable", " memory", " calldata", " storage"):
         t = t.replace(suf, "")
@@ -3916,7 +4241,6 @@ def _norm_ty(t):
 
 
 def _source_identity_type_name(sol_type, *, allow_bare=False):
-    pass
     t = _norm_ty(sol_type)
     for prefix in ("contract ", "interface "):
         if t.startswith(prefix):
@@ -3945,7 +4269,6 @@ def _address_expr_for_source_type(sol_type, addr_expr, *, allow_bare=False, sour
 
 
 def state_key_expr_for_type(sol_type, read_expr):
-    pass
     t = _norm_ty(sol_type)
     if t == "address" or t.startswith(("contract ", "interface ")):
         return f"address(uint160({read_expr}))"
@@ -3957,7 +4280,6 @@ def state_key_expr_for_type(sol_type, read_expr):
 
 
 def state_key_type_compatible(state_ty, expected_ty):
-    pass
     actual = _norm_ty(state_ty)
     expected = _norm_ty(expected_ty)
     if actual == expected:
@@ -3973,7 +4295,6 @@ SLOT_VAR_BUDGET = 24
 
 
 def mapping_source_key(spec):
-    pass
     if not spec or len(spec) < 6:
         return None
     base, member = spec[4], spec[5]
@@ -3983,7 +4304,6 @@ def mapping_source_key(spec):
 
 
 def mapping_query_base(name, spec):
-    pass
     if not name:
         return ""
     member = spec[5] if spec and len(spec) >= 6 else None
@@ -3993,7 +4313,6 @@ def mapping_query_base(name, spec):
 
 
 def mapping_query_key(maps, source_key):
-    pass
     if not maps or not source_key:
         return None
     aliases = sorted(name for name, spec in maps.items()
@@ -4006,7 +4325,6 @@ def mapping_query_key(maps, source_key):
 
 
 def add_esbmc_mapping_aliases(maps, state_store_names):
-    pass
     out = dict(maps or {})
     for name, spec in list((maps or {}).items()):
         if not spec or len(spec) < 6:
@@ -4023,7 +4341,6 @@ def add_esbmc_mapping_aliases(maps, state_store_names):
 
 
 def layout_scalar_key(name, layout, state_store_names=None):
-    pass
     if not name or parse_slot_name(name)[0] is not None:
         return None
     if name in (layout or {}):
@@ -4035,14 +4352,12 @@ def layout_scalar_key(name, layout, state_store_names=None):
 
 
 def assert_query_var_name(name, layout, state_store_names=None):
-    pass
     if parse_slot_name(name)[0] is not None:
         return name
     return layout_scalar_key(name, layout, state_store_names) or name
 
 
 def restore_ladder_row_names(rows, state_store_names=None):
-    pass
     if not rows or not state_store_names:
         return rows
     source_by_store = {store: source for source, store in state_store_names.items()}
@@ -4053,7 +4368,6 @@ def restore_ladder_row_names(rows, state_store_names=None):
 
 
 def canonical_state_coord_name(name, state_store_names=None):
-    pass
     if not name.startswith("state."):
         return name
     svar = name[len("state."):]
@@ -4084,7 +4398,6 @@ def promote_zero_sender_owner_slice(region,
                                     state_types=None,
                                     state_store_names=None,
                                     state_dependencies=None):
-    pass
 
     region = dict(region or {})
     holes = {k: list(v) for k, v in (holes or {}).items()}
@@ -4126,12 +4439,6 @@ def promote_zero_sender_owner_slice(region,
             canonical = canonical_state_coord_name(name, state_store_names)
             candidates.append((name, canonical))
 
-
-
-
-
-
-
     raw_had_candidates = bool(candidates)
     if dep_coords:
         candidates = [c for c in candidates if c[0] in dep_coords or c[1] in dep_coords]
@@ -4163,18 +4470,6 @@ def promote_zero_sender_owner_slice(region,
         return region, holes, pins, establish, note
 
     if not raw_had_candidates:
-
-
-
-
-
-
-
-
-
-
-
-
         pins.pop("msg.sender", None)
         if region.get("msg.sender") == (0, 0) or region.get("msg.sender") == [0, 0]:
             region.pop("msg.sender", None)
@@ -4192,7 +4487,6 @@ def promote_zero_sender_owner_slice(region,
 
 
 def mapping_source_coord_alias(name, maps):
-    pass
     if not name.startswith("state."):
         return None
     svar = name[len("state."):]
@@ -4213,7 +4507,6 @@ def mapping_source_coord_alias(name, maps):
 
 
 def mapping_store_coord_alias(name, maps):
-    pass
     if not name.startswith("state."):
         return None
     svar = name[len("state."):]
@@ -4232,7 +4525,6 @@ def mapping_store_coord_alias(name, maps):
 
 
 def mapping_source_slot_var(name, spec, keys):
-    pass
     source = mapping_source_key(spec) or name
     source_base, dot, source_member = source.partition(".")
     source_tail = f".{source_member}" if dot else ""
@@ -4240,7 +4532,6 @@ def mapping_source_slot_var(name, spec, keys):
 
 
 def expand_path_guard_coord_idents(coord_ident_abs, maps=None, state_store_names=None):
-    pass
     out = dict(coord_ident_abs or {})
     source_by_store = {store: source for source, store in (state_store_names or {}).items()}
 
@@ -4326,7 +4617,6 @@ def _source_function_name_candidates(internal_name, source):
 
 
 def source_return_scalar_terms_for_path_guards(path_decisions, source_text=None):
-    pass
     source = _source_text_for_path_decisions(path_decisions, source_text)
     if not source:
         return {}
@@ -4360,9 +4650,6 @@ def source_return_scalar_terms_for_path_guards(path_decisions, source_text=None)
             if not calls or call_fname is None:
                 continue
             decl_cache.setdefault(call_fname, _source_function_decl_infos(source, call_fname))
-
-
-
             call_index = [s for s, f in symbols].index(symbol)
             call = calls[min(call_index, len(calls) - 1)]
             args = split_top_level(call.group(1))
@@ -4396,7 +4683,6 @@ def source_path_guard_aliases(path_decisions,
                               maps=None,
                               state_store_names=None,
                               source_text=None):
-    pass
     source = _source_text_for_path_decisions(path_decisions, source_text)
     if not source:
         return {}
@@ -4551,7 +4837,6 @@ def source_path_guard_aliases(path_decisions,
         return None
 
     def balance_return_aliases(aliases):
-        pass
         source_lines = source.splitlines()
         out = {}
         balance_access = re.compile(r"((?:address|payable)\s*\([^)]*\)|msg\.sender|tx\.origin|"
@@ -4670,7 +4955,6 @@ def source_path_guard_aliases(path_decisions,
 
 
 def prefer_esbmc_mapping_aliases(maps):
-    pass
     aliases_by_source = {}
     for name, spec in (maps or {}).items():
         source = mapping_source_key(spec)
@@ -4692,7 +4976,6 @@ def propose_slot_vars(maps,
                       dependencies=None,
                       state_types=None,
                       layout=None):
-    pass
     out = []
     if dependencies is None:
         map_names = sorted(maps)
@@ -4705,10 +4988,6 @@ def propose_slot_vars(maps,
             log(f"[put]   mapping candidates excluded by "
                 f"{SLOT_DEPENDENCY_POLICY}: {', '.join(excluded)}")
     for mname in map_names:
-
-
-
-
         _s, ktype, _n, _o, base, member = maps[mname][:6]
         query_base = mapping_query_base(mname, maps[mname])
         if not map_esbmc_certifiable(query_base):
@@ -4720,11 +4999,6 @@ def propose_slot_vars(maps,
         ktypes = list(ktype) if isinstance(ktype, tuple) else [ktype]
         per_level = []
         for kt in ktypes:
-
-
-
-
-
             cands = sorted(pn for pn, pt in (params or []) if pn and _norm_ty(pt) == _norm_ty(kt))
             state_cands = sorted("state." + sn for sn, st in (state_types or {}).items()
                                  if sn in (layout or {}) and state_key_type_compatible(st, kt))
@@ -4732,16 +5006,9 @@ def propose_slot_vars(maps,
                 cands = ["msg.sender"] + cands
             cands += state_cands
             per_level.append(cands)
-
-
-
         if not all(per_level):
             continue
         combos = list(itertools.product(*per_level))
-
-
-
-
         if len(combos) > budget:
             log(f"[put]   {base}: {len(ktypes)} level(s) x per-level matches "
                 f"{[len(x) for x in per_level]} = {len(combos)} candidate slot "
@@ -4752,9 +5019,6 @@ def propose_slot_vars(maps,
         for keys in combos:
             out.append(mapping_source_slot_var(mname, maps[mname], keys))
     return out
-
-
-
 
 
 IMPLIED_BY = {
@@ -4800,7 +5064,6 @@ def _literal_text(value):
 
 
 def point_value_texts(region, pins):
-    pass
     out = {}
     for name, bounds in (region or {}).items():
         try:
@@ -4937,7 +5200,6 @@ def _zero_lower_interval(text):
 
 
 def antichain(rows, revert_tolerant=False, point_values=None):
-    pass
     point_values = {
         str(k): v
         for k, v in (point_values or {}).items() if _literal_text(v) is not None
@@ -4973,10 +5235,6 @@ def antichain(rows, revert_tolerant=False, point_values=None):
                     d.add(exact)
                 if term == "0":
                     for candidate in texts:
-
-
-
-
                         if _zero_lower_interval(candidate):
                             d.add(candidate)
             ret_lit = _return_literal(text)
@@ -5016,7 +5274,6 @@ def antichain(rows, revert_tolerant=False, point_values=None):
 
 
 def preserve_reverting_frame_rows(raw_rows, kept_rows, reverting_path):
-    pass
     if not reverting_path:
         return kept_rows
     present = {(var, canonical_oracle_rung_text(text))
@@ -5031,7 +5288,6 @@ def preserve_reverting_frame_rows(raw_rows, kept_rows, reverting_path):
 
 
 def render_r2_term(term, pre, idents, typed_arith=False):
-    pass
     kind = term.get("kind")
     if kind == "pre":
         return f"uint256({pre})" if typed_arith else pre
@@ -5056,7 +5312,6 @@ def render_r2_term(term, pre, idents, typed_arith=False):
 
 
 def scalar_dependency_vars(slot_dependencies, layout):
-    pass
     if not slot_dependencies or not layout:
         return []
     out, seen = [], set()
@@ -5074,7 +5329,6 @@ def scalar_dependency_vars(slot_dependencies, layout):
 
 
 def r1_priority_oracle_vars(region, pins, layout, query_maps, state_store_names=None, params=None):
-    pass
 
     out, skipped, seen = [], [], set()
     for coord in sorted(set(region or {}) | set(pins or {})):
@@ -5115,7 +5369,6 @@ def select_ladder_oracle_vars(r1_priority_vars,
                               slot_vars,
                               layout,
                               state_store_names=None):
-    pass
 
     candidates = list(r1_priority_vars) + list(scalar_vars) + list(slot_vars)
     exact_mapping_priority = (len(r1_priority_vars) == 1 and not scalar_vars
@@ -5134,7 +5387,6 @@ def select_ladder_oracle_vars(r1_priority_vars,
 
 
 def r2_term_coord_names(term):
-    pass
     if not isinstance(term, dict):
         return []
     kind = term.get("kind")
@@ -5147,7 +5399,6 @@ def r2_term_coord_names(term):
 
 
 def return_rung_term_spellings(text):
-    pass
     text = canonical_oracle_rung_text(text)
     if text.startswith("return == "):
         return [text[len("return == "):]]
@@ -5158,7 +5409,6 @@ def return_rung_term_spellings(text):
 
 
 def post_rung_term_spellings(text):
-    pass
     text = canonical_oracle_rung_text(text)
     if text.startswith("post == ") and text != "post == pre":
         return [text[len("post == "):]]
@@ -5181,7 +5431,6 @@ def _oracle_assert_line(line):
 
 
 def rung_assertions(text, pre, post, label, idents=None, idents_abs=None, r2_terms=None):
-    pass
     text = canonical_oracle_rung_text(text)
     if idents_abs is None:
         idents_abs = idents
@@ -5235,14 +5484,12 @@ def rung_assertions(text, pre, post, label, idents=None, idents_abs=None, r2_ter
         return [f"    assertTrue({lhs} != {rhs}, {lit});"]
 
     def ends(m):
-        pass
         lo = bound_term(m.group(1), idents)
         hi = bound_term(m.group(2), idents)
         return None if lo is None or hi is None else (lo, hi)
 
     m = re.match(r"^post in \[%s, %s\]$" % (_BND, _BND), text)
     if m:
-
         lo = bound_term(m.group(1), idents_abs)
         hi = bound_term(m.group(2), idents_abs)
         e = None if lo is None or hi is None else (lo, hi)
@@ -5275,28 +5522,7 @@ def rung_assertions(text, pre, post, label, idents=None, idents_abs=None, r2_ter
     return None
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 def return_kind(sol_type):
-    pass
     t = (sol_type or "").strip()
     if t == "bool":
         return ("bool", None)
@@ -5317,7 +5543,6 @@ def return_kind(sol_type):
 
 
 def return_rung_assertions(text, kind, var, label, idents_abs=None, r2_terms=None):
-    pass
     text = canonical_oracle_rung_text(text)
     decl_t, tou = kind
     lit = json.dumps(label)
@@ -5377,7 +5602,6 @@ def return_rung_assertions(text, kind, var, label, idents_abs=None, r2_terms=Non
 
 
 def bind_return_lhs(call_line, unit, lhs, normal_exit=False):
-    pass
     if normal_exit:
         call_line, _unwrapped = unwrap_normal_try_call(call_line)
     stripped = call_line.lstrip()
@@ -5399,7 +5623,6 @@ def bind_return_lhs(call_line, unit, lhs, normal_exit=False):
 
 
 def unwrap_normal_try_call(call_line):
-    pass
     m = re.match(r"^(\s*)try\s+(.+?)\s*\{\s*\}\s*catch\s*\{\s*\}\s*;?\s*$", call_line)
     if not m:
         return call_line, False
@@ -5410,20 +5633,7 @@ def unwrap_normal_try_call(call_line):
 
 
 def bind_return(call_line, unit, decl_type, var, normal_exit=False):
-    pass
     return bind_return_lhs(call_line, unit, f"{decl_type} {var}", normal_exit=normal_exit)
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -5435,21 +5645,6 @@ def map_key_type_ok(label):
     return MAP_KEY_OK.match((label or "").strip()) is not None
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 SLOT_IDENT = r"[A-Za-z_][A-Za-z0-9_$]*"
 SLOT_NAME_RE = re.compile(rf"^({SLOT_IDENT}(?:\.{SLOT_IDENT})*)((?:\[[^\[\]]+\])+)"
                           rf"((?:\.{SLOT_IDENT})*)$")
@@ -5457,7 +5652,6 @@ SLOT_KEY_RE = re.compile(r"\[([^\[\]]+)\]")
 
 
 def parse_slot_name(s):
-    pass
     m = SLOT_NAME_RE.match(s)
     if not m:
         return None, [], ""
@@ -5468,7 +5662,6 @@ ESBMC_MAP_BASE_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_$]*$")
 
 
 def map_esbmc_certifiable(base):
-    pass
     return ESBMC_MAP_BASE_RE.match(base or "") is not None
 
 
@@ -5491,7 +5684,6 @@ def esbmc_certifiable_maps(maps):
 
 
 def region_slot_vars(region, maps, params=None, layout=None):
-    pass
     out = []
     for name in region or {}:
         if not name.startswith("state."):
@@ -5516,7 +5708,6 @@ def region_slot_vars(region, maps, params=None, layout=None):
 
 
 def source_access_slot_vars(accesses, maps, params=None, state_types=None, layout=None):
-    pass
     out, used_mkeys, skipped = [], set(), []
     param_types = {pn: pt for pn, pt in (params or []) if pn}
 
@@ -5603,7 +5794,6 @@ def source_access_slot_vars(accesses, maps, params=None, state_types=None, layou
 
 
 def assert_query_pins(pins, layout, maps, params=None):
-    pass
     keep, skipped = {}, []
     for name, value in sorted((pins or {}).items()):
         if name.startswith("extcall."):
@@ -5648,7 +5838,6 @@ def assert_query_pins(pins, layout, maps, params=None):
 
 
 def assert_query_slot_key(key, params=None, layout=None):
-    pass
     key = (key or "").strip()
     if "$" in key or "_ESBMC" in key:
         return False
@@ -5666,7 +5855,6 @@ def assert_query_slot_key(key, params=None, layout=None):
 
 
 def assert_query_region_entries(region, holes, layout, maps, params=None):
-    pass
     entries, skipped = [], []
     for name, (lo, hi) in (region or {}).items():
         if name.startswith("state."):
@@ -5814,23 +6002,11 @@ def _storage_layout_struct_mappings(label, base_slot, members, types):
 
 
 def storage_layout(project, contract):
-    pass
     p = subprocess.run(["forge", "inspect", contract, "storageLayout", "--json"],
                        cwd=project,
                        capture_output=True,
                        text=True)
     if p.returncode != 0:
-
-
-
-
-
-
-
-
-
-
-
         text = (p.stdout + p.stderr).lower()
         config = os.path.join(project, "foundry.toml")
         if (("too deep in the stack" in text or "stack too deep" in text)
@@ -5859,113 +6035,6 @@ def storage_layout(project, contract):
         if enc == "mapping":
             kt = (types.get(ty.get("key")) or {}).get("label") or ""
             vt = types.get(ty.get("value")) or {}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             maps.update(_storage_layout_mapping_entries(e["label"], e["slot"], kt, vt, types))
             continue
         if enc == "dynamic_array":
@@ -5974,9 +6043,6 @@ def storage_layout(project, contract):
             except (KeyError, TypeError, ValueError):
                 pass
             continue
-
-
-
         if enc != "inplace":
             continue
         nb = ty.get("numberOfBytes")
@@ -5996,28 +6062,11 @@ def storage_layout(project, contract):
     return out, maps, None
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 def _mask_lit(v):
     return str(v)
 
 
 def slot_read_expr_at(addr, slot_expr, off, nbytes):
-    pass
     mask = (1 << (8 * nbytes)) - 1
     inner = f"uint256(vm.load({addr}, {slot_expr}))"
     if off:
@@ -6028,12 +6077,10 @@ def slot_read_expr_at(addr, slot_expr, off, nbytes):
 
 
 def slot_read_expr(addr, slot, off, nbytes):
-    pass
     return slot_read_expr_at(addr, f"bytes32(uint256({slot}))", off, nbytes)
 
 
 def map_slot_expr(key_exprs, slot):
-    pass
     if isinstance(key_exprs, str):
         key_exprs = [key_exprs]
     acc = f"uint256({slot})"
@@ -6043,7 +6090,6 @@ def map_slot_expr(key_exprs, slot):
 
 
 def map_value_slot_expr(key_exprs, spec):
-    pass
     slot_expr = map_slot_expr(key_exprs, spec[0])
     member_slot = int(spec[6]) if len(spec) >= 7 else 0
     if not member_slot:
@@ -6051,13 +6097,11 @@ def map_value_slot_expr(key_exprs, spec):
     return f"bytes32(uint256({slot_expr}) + {member_slot})"
 
 
-
 def _slot_ident(var):
     return re.sub(r"[^0-9A-Za-z_]", "_", var).strip("_")
 
 
 def slot_write_lines_at(addr, slot_expr, off, nbytes, value_expr, indent="    "):
-    pass
     mask = (1 << (8 * nbytes)) - 1
     s = _mask_lit(mask << (8 * off))
     return [
@@ -6071,12 +6115,10 @@ def slot_write_lines_at(addr, slot_expr, off, nbytes, value_expr, indent="    ")
 
 
 def slot_write_lines(addr, slot, off, nbytes, value_expr, indent="    "):
-    pass
     return slot_write_lines_at(addr, f"bytes32(uint256({slot}))", off, nbytes, value_expr, indent)
 
 
 def slot_landing_check_at(addr, slot_expr, off, nbytes, value_expr, what, indent="    "):
-    pass
     rd = slot_read_expr_at(addr, slot_expr, off, nbytes)
     msg = json.dumps(f"entry pin {what} did NOT land: vm.store wrote a word the contract "
                      f"does not read back at this slot, so the test is not inside the "
@@ -6085,13 +6127,11 @@ def slot_landing_check_at(addr, slot_expr, off, nbytes, value_expr, what, indent
 
 
 def slot_landing_check(addr, slot, off, nbytes, value_expr, what, indent="    "):
-    pass
     return slot_landing_check_at(addr, f"bytes32(uint256({slot}))", off, nbytes, value_expr, what,
                                  indent)
 
 
 def slot_inside_region_check_at(addr, slot_expr, off, nbytes, lo, hi, what, indent="    "):
-    pass
     rd = slot_read_expr_at(addr, slot_expr, off, nbytes)
     msg = json.dumps(f"the entry state is OUTSIDE the certified region: {what} was assumed "
                      f"in [{lo}, {hi}] when the path was certified, so a value outside it "
@@ -6107,29 +6147,16 @@ def slot_inside_region_check_at(addr, slot_expr, off, nbytes, lo, hi, what, inde
 
 
 def slot_inside_region_check(addr, slot, off, nbytes, lo, hi, what, indent="    "):
-    pass
     return slot_inside_region_check_at(addr, f"bytes32(uint256({slot}))", off, nbytes, lo, hi, what,
                                        indent)
 
 
-
-
-
-
-
 _KEY_LIT_RE = re.compile(r"^(?:0[xX][0-9a-fA-F]+|[0-9]+)$")
-
-
-
-
-
-
 
 _STORE_ALIAS_RE = re.compile(r"^([A-Za-z_$][\w$]*?)\$\d+$")
 
 
 def store_alias_variants(mname):
-    pass
     out = [mname]
     m = _STORE_ALIAS_RE.match(mname or "")
     if m and m.group(1) not in out:
@@ -6143,15 +6170,11 @@ def key_expr_typed(text):
 
 
 def numeric_literal_expr(text):
-    pass
     text = (text or "").strip()
     m = _ADDRESS_SIZED_HEX_RE.match(text)
     if m:
         return str(int(m.group(1), 16))
     return text
-
-
-
 
 
 
@@ -6162,7 +6185,6 @@ def _load_ast(ast_path):
 
 
 def _decl_list(node, key):
-    pass
     out = []
     for p in ((node.get(key) or {}).get("parameters") or []):
         ty = ((p.get("typeDescriptions") or {}).get("typeString") or "")
@@ -6171,7 +6193,6 @@ def _decl_list(node, key):
 
 
 def _function_defs(ast_path, contract, unit):
-    pass
     ast = _load_ast(ast_path)
     by_id, target = {}, None
 
@@ -6224,25 +6245,6 @@ def _visible_contract_scopes(ast_path, contract):
     index(ast)
     if target is None:
         return [ast]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     chain = []
     for base_id in target.get("linearizedBaseContracts") or [target.get("id")]:
         base = by_id.get(base_id)
@@ -6252,7 +6254,6 @@ def _visible_contract_scopes(ast_path, contract):
 
 
 def _public_state_getter_decl(ast_path, contract, unit):
-    pass
     for sc in _visible_contract_scopes(ast_path, contract):
         for n in sc.get("nodes", []) or []:
             if (isinstance(n, dict) and n.get("nodeType") == "VariableDeclaration"
@@ -6308,7 +6309,6 @@ def _array_type_part(type_string):
 
 
 def _public_getter_signature_from_type(type_string):
-    pass
     params = []
     cur = (type_string or "").strip()
     depth = 0
@@ -6346,7 +6346,6 @@ def _struct_type_names(type_string):
 
 
 def _public_getter_struct_returns(ast_path, final_type):
-    pass
     names = set(_struct_type_names(final_type))
     if not names:
         return None
@@ -6402,7 +6401,6 @@ def public_state_getter_signature(ast_path, contract, unit):
 
 
 def _select_def(defs, arity, declaration_id=None):
-    pass
     if not defs:
         return None
     if declaration_id is not None:
@@ -6414,7 +6412,6 @@ def _select_def(defs, arity, declaration_id=None):
         fit = [d for d in defs if len(_decl_list(d, "parameters")) == arity]
         if len(fit) == 1:
             return fit[0]
-
         if fit:
             return fit[-1]
     return defs[-1]
@@ -6425,7 +6422,7 @@ def _expr_text_for_path(node, id_names):
         return None
     if node.get("nodeType") == "Identifier":
         ref = node.get("referencedDeclaration")
-        return id_names.get(ref, node.get("name")) if isinstance(ref, int)\
+        return id_names.get(ref, node.get("name")) if isinstance(ref, int) \
             else node.get("name")
     if node.get("nodeType") == "Literal":
         if node.get("kind") == "number" and not node.get("subdenomination"):
@@ -6638,7 +6635,6 @@ def normal_exit_region_retreat(ast_path,
 
 
 def function_params(ast_path, contract, unit, arity=None, declaration_id=None):
-    pass
     d = _select_def(_function_defs(ast_path, contract, unit), arity, declaration_id)
     if d is not None:
         return _decl_list(d, "parameters")
@@ -6647,7 +6643,6 @@ def function_params(ast_path, contract, unit, arity=None, declaration_id=None):
 
 
 def function_returns(ast_path, contract, unit, arity=None, declaration_id=None):
-    pass
     d = _select_def(_function_defs(ast_path, contract, unit), arity, declaration_id)
     if d is not None:
         return _decl_list(d, "returnParameters")
@@ -6656,7 +6651,6 @@ def function_returns(ast_path, contract, unit, arity=None, declaration_id=None):
 
 
 def function_state_mutability(ast_path, contract, unit, arity=None, declaration_id=None):
-    pass
     d = _select_def(_function_defs(ast_path, contract, unit), arity, declaration_id)
     if d is None and public_state_getter_signature(ast_path, contract, unit):
         return "view"
@@ -6671,7 +6665,6 @@ def function_state_mutability(ast_path, contract, unit, arity=None, declaration_
 
 
 def contract_state_types(ast_path, contract):
-    pass
     ast = _load_ast(ast_path)
     by_id, target = {}, None
     struct_by_id = {}
@@ -6731,7 +6724,6 @@ def contract_state_types(ast_path, contract):
 
 
 def overload_artifact_label(ast_path, contract, unit, declaration_id):
-    pass
     if not ast_path or declaration_id is None:
         return ""
     try:
@@ -6746,7 +6738,6 @@ def overload_artifact_label(ast_path, contract, unit, declaration_id):
 
 
 def select_path_claim(report, unit, enc, path_function=None):
-    pass
     claims = [claim for claim in report.get("claims", []) if str(claim.get("path_id")) == str(enc)]
     if path_function:
         claims = [claim for claim in claims if claim.get("path_function") == path_function]
@@ -6768,9 +6759,6 @@ def select_path_claim(report, unit, enc, path_function=None):
     return claims[0], None
 
 
-
-
-
 def lift_kind(sol_type):
     t = _norm_ty(sol_type)
     if t == "bool":
@@ -6787,7 +6775,6 @@ def lift_kind(sol_type):
 
 
 def full_lift_bounds(sol_type):
-    pass
     lk = lift_kind(sol_type)
     if lk is None:
         return None
@@ -6798,7 +6785,6 @@ def full_lift_bounds(sol_type):
 
 
 def dynamic_calldata_signature_type(sol_type):
-    pass
     t = _norm_ty(sol_type)
     if t == "string":
         return "string memory"
@@ -6815,7 +6801,6 @@ def dynamic_calldata_signature_type(sol_type):
 
 
 def dynamic_default_call_arg(sol_type):
-    pass
     t = _norm_ty(sol_type)
     if t == "string":
         return '""'
@@ -6829,7 +6814,6 @@ def dynamic_default_call_arg(sol_type):
 
 
 def dynamic_fixed_length_call_arg(sol_type, n):
-    pass
     t = _norm_ty(sol_type)
     n = int(n)
     if n < 0:
@@ -6846,7 +6830,6 @@ def dynamic_fixed_length_call_arg(sol_type, n):
 
 
 def default_call_arg(sol_type):
-    pass
     lk = lift_kind(sol_type)
     if lk is None:
         return dynamic_default_call_arg(sol_type)
@@ -6861,7 +6844,6 @@ def default_call_arg(sol_type):
 
 
 def signature_type(sol_type):
-    pass
     t = _norm_ty(sol_type)
     dyn_base = _source_dynamic_array_base_type(t)
     if dyn_base is not None:
@@ -6900,7 +6882,6 @@ def abi_signature_from_params(unit, params, flat_source=""):
 
 
 def call_arg_expr(sol_type, kind, width, var, source=""):
-    pass
     if kind == "bytes":
         return f"bytes{width // 8}({var})"
     if kind == "address":
@@ -6940,7 +6921,6 @@ def _source_sol_param_name(raw):
 
 
 def repair_payable_replay_call_args(lines, unit, params, source=""):
-    pass
 
     def needs_payable(typ):
         name = _source_identity_type_name(typ, allow_bare=True)
@@ -7002,7 +6982,6 @@ def _source_contract_chunk(source, contract):
 
 
 def _source_contract_accepts_value(source, contract):
-    pass
     pending = [str(contract or "").rsplit(".", maxsplit=1)[-1]]
     visited = set()
     while pending:
@@ -7022,7 +7001,6 @@ def _source_contract_accepts_value(source, contract):
 
 
 def _source_contract_has_immutable(source, contract):
-    pass
     pending = [str(contract or "").rsplit(".", maxsplit=1)[-1]]
     visited = set()
     while pending:
@@ -7082,7 +7060,6 @@ def _source_bare_identity_type_name(source, name):
 
 
 def _source_inheritance_names(chunk):
-    pass
     if not chunk:
         return []
     match = re.search(
@@ -7125,7 +7102,6 @@ def _constructor_param_bound_literal(typ, value):
 CONSTRUCTOR_GUARD_MAX_LITERAL = (1 << 128) - 1
 
 
-
 SOLIDITY_TIME_UNITS = {
     "seconds": 1,
     "minutes": 60,
@@ -7136,7 +7112,6 @@ SOLIDITY_TIME_UNITS = {
 
 
 def _source_named_uint_constants(chunk):
-    pass
     constants = {}
     for name, value, unit in re.findall(
             r"\b(?:u?int(?:[0-9]+)?)\s+(?:public\s+|private\s+|internal\s+)?"
@@ -7150,7 +7125,6 @@ def _source_named_uint_constants(chunk):
 
 
 def _constructor_guard_lower_bounds(body, params, constants):
-    pass
     names = {name: idx for idx, (name, _typ) in enumerate(params) if name}
     if not names:
         return {}
@@ -7186,8 +7160,6 @@ def _constructor_guard_lower_bounds(body, params, constants):
     for name, rhs in re.findall(
             r"if\s*\(\s*" + ident + r"\s*<\s*" + operand + r"\s*\)\s*(?:revert|\{)", body):
         raise_to(name, value_of(rhs))
-
-
     for lhs, rhs in re.findall(
             r"if\s*\(\s*" + ident + r"\s*<=\s*" + ident + r"\s*\)\s*(?:revert|\{)", body):
         if lhs in names and rhs in names:
@@ -7196,7 +7168,6 @@ def _constructor_guard_lower_bounds(body, params, constants):
 
 
 def _authority_state_vars_reachable_from_constructor(chunk, body):
-    pass
     authority_modifiers = {}
     for match in re.finditer(r"\bmodifier\s+([A-Za-z_$][\w$]*)\s*(?:\([^)]*\))?\s*\{", chunk):
         name = match.group(1)
@@ -7224,7 +7195,6 @@ def _authority_state_vars_reachable_from_constructor(chunk, body):
 
 
 def constructor_guard_param_overrides(source, contract, constructor_params):
-    pass
     chunk = _source_contract_chunk(source or "", contract)
     if not chunk:
         return {}, []
@@ -7239,9 +7209,6 @@ def constructor_guard_param_overrides(source, contract, constructor_params):
     bounds = _constructor_guard_lower_bounds(body, params, constants)
     overrides = {}
     notes = []
-
-
-
 
     authority = _authority_state_vars_reachable_from_constructor(masked_chunk, body)
     if authority:
@@ -7275,7 +7242,6 @@ def constructor_guard_param_overrides(source, contract, constructor_params):
 
 
 def constructor_state_region_param_overrides(source, contract, constructor_params, region):
-    pass
     chunk = _source_contract_chunk(source or "", contract)
     if not chunk:
         return {}, []
@@ -7309,7 +7275,6 @@ def constructor_state_region_param_overrides(source, contract, constructor_param
 
 
 def _immutable_constructor_param_route(source, contract, var, _depth=0):
-    pass
     if _depth > 4 or not source or not contract or not var:
         return None
     chunk = _source_contract_chunk(source, contract)
@@ -7323,7 +7288,6 @@ def _immutable_constructor_param_route(source, contract, var, _depth=0):
     for idx, (pname, ptype) in enumerate(params):
         if re.search(r"(?<![\w.])" + re.escape(var) + r"\s*=\s*" + re.escape(pname) + r"\s*;", body):
             return idx, pname, ptype
-
     pindex = {pname: i for i, (pname, _t) in enumerate(params)}
     for base, args in _constructor_initializer_calls(chunk):
         if base == contract:
@@ -7340,7 +7304,6 @@ def _immutable_constructor_param_route(source, contract, var, _depth=0):
 
 
 def _deployment_statement(lines, contract):
-    pass
     rx = re.compile(r"(?:^|[^\w.])([A-Za-z_]\w*)\s*=\s*new\s+" + re.escape(contract) + r"\s*\(")
     for i, ln in enumerate(lines or []):
         m = rx.search(ln)
@@ -7356,14 +7319,7 @@ def _deployment_statement(lines, contract):
 
 
 def deployment_coordinate_param(name, ptype, lo, hi, coord_holes, used, sig, rendered_width):
-    pass
     ptype = (ptype or "").strip()
-
-
-
-
-
-
     if ptype in ("address", "address payable") or re.fullmatch(r"[A-Z]\w*", ptype):
         return None
     lo, hi = int(lo), int(hi)
@@ -7381,9 +7337,6 @@ def deployment_coordinate_param(name, ptype, lo, hi, coord_holes, used, sig, ren
         if m.group(1) == "u":
             var, lines = freed_state_fuzz_param(name, bits, lo, hi, hs, used, sig, rendered_width)
             return var, lines
-
-
-
         var, lines = freed_state_fuzz_param(name, bits, lo, hi, hs, used, sig, rendered_width)
         return f"int{bits}({var})", lines
     if ptype == "bool":
@@ -7396,11 +7349,6 @@ def _source_constructor_params_from_source(source, contract):
     chunk = _source_contract_chunk(source, contract)
     if not chunk:
         return []
-
-
-
-
-
     chunk = _mask_solidity_comments_and_strings(chunk)
     m = re.search(r"\bconstructor\s*\((.*?)\)", chunk, re.S)
     if m is None:
@@ -7436,7 +7384,6 @@ def _constructor_body_text(chunk):
 
 
 def _constructor_preamble_text(chunk):
-    pass
     m = re.search(r"\bconstructor\s*\(", chunk or "")
     if m is None:
         return ""
@@ -7458,7 +7405,6 @@ def _constructor_preamble_text(chunk):
 
 
 def _constructor_initializer_calls(chunk):
-    pass
     preamble = _mask_solidity_comments_and_strings(_constructor_preamble_text(chunk))
     if not preamble:
         return []
@@ -7541,7 +7487,6 @@ def _constructor_preamble_top_level_names(chunk):
 
 
 def _source_transitive_base_names(source, chunk, _seen=None):
-    pass
     seen = set() if _seen is None else _seen
     out = set()
     for name in _source_inheritance_names(chunk):
@@ -7594,7 +7539,6 @@ def _constructor_arg_span(stmt, contract):
 
 
 def repair_payable_constructor_args(lines, contract, constructor_params):
-    pass
     if not contract or not constructor_params:
         return list(lines), 0
     if not any(_is_address_payable_type(ty) for ty in constructor_params):
@@ -7645,7 +7589,6 @@ def _is_zero_address_expr(expr):
 
 
 def _split_top_level_or(condition):
-    pass
     parts, depth, current, i = [], 0, [], 0
     while i < len(condition):
         char = condition[i]
@@ -7667,7 +7610,6 @@ def _split_top_level_or(condition):
 
 
 def _body_has_nonzero_address_disjunct_guard(body, name):
-    pass
     clean = _mask_solidity_comments_and_strings(body or "")
     plain = re.escape(name)
     zero_terms = [
@@ -7782,7 +7724,6 @@ def _interface_bool_guard_matches(clean, receiver, fname, iface=None):
 
 
 def _interface_bool_mock_preferences(body, receiver, fname, iface=None):
-    pass
     clean = _mask_solidity_comments_and_strings(body or "")
     preferences = set()
     for value, match in _interface_bool_guard_matches(clean, receiver, fname, iface):
@@ -7827,7 +7768,6 @@ def _source_function_decls(chunk, fname):
 
 
 def source_returned_immutable_names(source, contract, unit):
-    pass
     chunk = _source_contract_chunk(source or "", contract)
     if not chunk:
         return {}
@@ -7850,13 +7790,11 @@ def source_returned_immutable_names(source, contract, unit):
 
 
 def source_returned_immutable_indices(source, contract, unit):
-    pass
     return set(source_returned_immutable_names(source, contract, unit))
 
 
 def established_returned_immutable_indices(source, contract, unit, emitted_lines, call_line, region,
                                            pins):
-    pass
     returned = source_returned_immutable_names(source, contract, unit)
     if not returned:
         return set()
@@ -7911,7 +7849,6 @@ def established_returned_immutable_indices(source, contract, unit, emitted_lines
 
 
 def source_inherited_function_params(source, contract, unit, arity=None):
-    pass
     if not source or not contract or not unit:
         return None
     visited = set()
@@ -7930,9 +7867,6 @@ def source_inherited_function_params(source, contract, unit, arity=None):
                 matches.extend(params for params, _body in defs if len(params) == arity)
             else:
                 matches.extend(params for params, _body in defs)
-
-
-
         for base_name in _source_inheritance_names(chunk):
             visit(base_name)
         for base_name, _args in _constructor_initializer_calls(chunk):
@@ -7947,7 +7881,6 @@ def source_inherited_function_params(source, contract, unit, arity=None):
 
 
 def source_inherited_function_returns(source, contract, unit, arity=None):
-    pass
     if not source or not contract or not unit:
         return None
     visited = set()
@@ -7990,7 +7923,6 @@ def _source_function_header_has_modifier(header_tail):
 
 
 def assigned_source_locals(source, contract, unit):
-    pass
     chunk = _source_contract_chunk(source, contract)
     if not source or not chunk or not unit:
         return set()
@@ -8213,7 +8145,6 @@ def _constructor_arg_controls_sender_guarded_call(chunk, ctor_body, pname):
 
 
 def _modifier_always_runs_body(source, chunk, name):
-    pass
     if not name:
         return False
     bodies = []
@@ -8223,8 +8154,6 @@ def _modifier_always_runs_body(source, chunk, name):
         body = _source_modifier_body(text, name)
         if body is not None:
             bodies.append(body)
-
-
     for match in re.finditer(r"modifier\s+" + re.escape(name) + r"\s*(?:\([^)]*\))?\s*[^;{]*\{",
                              source or "", re.S):
         body = _source_modifier_body((source or "")[match.start():], name)
@@ -8257,7 +8186,6 @@ def _modifier_always_runs_body(source, chunk, name):
 
 
 def _constructor_callee_modifiers_are_mandatory(source, chunk, header_tail):
-    pass
     tail = re.sub(r"\breturns\s*\([^)]*\)", " ", header_tail or "", flags=re.S)
     names = _source_modifier_names_from_header(tail)
     if not names:
@@ -8500,7 +8428,6 @@ def _body_has_code_address_guard(body, pname, source="", current_chunk=""):
 
 
 def _body_has_mandatory_code_check_call(body, pname, source=""):
-    pass
     clean_body = _mask_solidity_comments_and_strings(body or "")
     name = re.escape(pname)
     call_rx = re.compile(r"(?:(?P<qualifier>[A-Za-z_]\w*)\s*\.\s*)?"
@@ -8577,7 +8504,6 @@ def _interface_call_result_has_nonzero_guard(body, iface, pname, fname):
 
 
 def constructor_param_nonzero_specs(source, contract):
-    pass
     chunk = _source_contract_chunk(source, contract)
     if not source or not chunk or _constructor_has_nontrivial_modifier(chunk, source):
         return []
@@ -8651,7 +8577,6 @@ def constructor_param_nonzero_specs(source, contract):
 
 
 def constructor_sender_needs_nonzero(source, contract):
-    pass
     chunk = _source_contract_chunk(source, contract)
     if not source or not chunk:
         return False
@@ -8675,7 +8600,6 @@ def constructor_sender_needs_nonzero(source, contract):
 
 
 def apply_constructor_param_nonzero_args(lines, contract, specs):
-    pass
     if not contract or not specs:
         return list(lines), 0
     out, changed, i = [], 0, 0
@@ -8717,7 +8641,6 @@ def apply_constructor_param_nonzero_args(lines, contract, specs):
 
 
 def constructor_param_strict_order_specs(source, contract, unit=None):
-    pass
     chunk = _source_contract_chunk(source, contract)
     if not chunk or _constructor_has_nontrivial_modifier(chunk, source):
         return []
@@ -8751,8 +8674,6 @@ def constructor_param_strict_order_specs(source, contract, unit=None):
         return []
     specs = []
     for left, op, right in comparisons:
-
-
         if op == "<=" and left in indices and right in indices:
             higher, lower = left, right
         elif op == ">=" and left in indices and right in indices:
@@ -8793,7 +8714,6 @@ def _unsigned_literal_value(expr):
 
 
 def apply_constructor_param_strict_orders(lines, contract, specs):
-    pass
     if not contract or not specs:
         return list(lines), 0
     out, changed, i = [], 0, 0
@@ -8854,8 +8774,6 @@ def _body_has_nonempty_dynamic_guard(body, name):
     if not body or not name:
         return False
     name_rx = re.compile(r"\b" + re.escape(name) + r"\b")
-
-
     for stmt in body.split(";"):
         if not name_rx.search(stmt):
             continue
@@ -8867,7 +8785,6 @@ def _body_has_nonempty_dynamic_guard(body, name):
 
 
 def constructor_param_nonempty_specs(source, contract):
-    pass
     chunk = _source_contract_chunk(source, contract)
     if not source or not chunk:
         return []
@@ -8895,7 +8812,6 @@ def _is_empty_dynamic_expr(expr):
 
 
 def apply_constructor_param_nonempty_args(lines, contract, specs):
-    pass
     if not contract or not specs:
         return list(lines), 0
     out, changed, i = [], 0, 0
@@ -8936,7 +8852,6 @@ def apply_constructor_param_nonempty_args(lines, contract, specs):
 
 
 def constructor_param_dynarray_min_lengths(source, contract):
-    pass
     out = {}
     if not source or not contract:
         return out
@@ -8967,9 +8882,6 @@ def constructor_param_dynarray_min_lengths(source, contract):
             rx = re.compile(r"\b" + re.escape(pname) + r"\s*\[\s*(\d+)\s*\]")
             for match in rx.finditer(body):
                 value = int(match.group(1))
-
-
-
                 guarded = False
                 for guard in re.finditer(r"\bif\s*\([^{};]*>\s*(\d+)\s*\)\s*\{"
                                          r"(.*?)\}", body, re.S):
@@ -9018,7 +8930,6 @@ def constructor_param_dynarray_min_lengths(source, contract):
 
 
 def apply_constructor_param_dynarray_lengths(lines, contract, specs):
-    pass
     if not contract or not specs:
         return list(lines), 0
     out, changed, i = [], 0, 0
@@ -9125,7 +9036,6 @@ def _outside_setup_without_declarations(lines, setup_span):
 
 
 def tolerate_unused_setup_deployments(lines, target_contract=None):
-    pass
     setup_spans = _setup_body_spans(lines)
     if not setup_spans:
         return list(lines), 0
@@ -9178,7 +9088,6 @@ def tolerate_unused_setup_deployments(lines, target_contract=None):
 
 
 def drop_abstract_helper_unsupported_markers(lines):
-    pass
     rx = re.compile(r"^\s*//\s*UNSUPPORTED:\s+[A-Za-z_]\w*\s+is\s+abstract\s*/\s*"
                     r"an\s+interface\s*/\s*a\s+library\s+and\s+cannot\s+be\s+"
                     r"instantiated\s+with\s+`new`\s*$")
@@ -9206,7 +9115,6 @@ def _setup_try_call(line, unit):
 
 
 def tolerate_setup_unit_calls(lines, call_i, unit):
-    pass
     out = list(lines)
     changed = 0
     for i in range(max(0, call_i)):
@@ -9226,7 +9134,6 @@ def tolerate_setup_unit_calls(lines, call_i, unit):
 
 
 def named_params(params):
-    pass
     out, used = [], set()
     for idx, (name, ty) in enumerate(params or []):
         base = (name or "").strip() or f"arg{idx}"
@@ -9242,11 +9149,7 @@ def named_params(params):
 
 
 
-
-
-
 def split_top_level(s):
-    pass
     out, depth, cur, instr = [], 0, "", False
     i = 0
     while i < len(s):
@@ -9282,7 +9185,6 @@ def split_top_level(s):
 
 
 class EmittedFile:
-    pass
 
     CONTRACT_RE = re.compile(r"^contract (\w+) is Test \{")
     CLAIM_RE = re.compile(r"^\s*// claim: (.*)$")
@@ -9315,13 +9217,6 @@ class EmittedFile:
                 if mh:
                     pending_fingerprint = mh.group(1)
                 mf = self.FN_RE.match(ln)
-
-
-
-
-
-
-
                 if mf:
                     j, d2 = i + 1, 1
                     while j < len(self.lines) and d2 > 0:
@@ -9342,7 +9237,6 @@ class EmittedFile:
             i += 1
 
     def case_for(self, path_function, enc):
-        pass
         want = f"{path_function}:path:{enc}"
         for c in self.cases:
             ids = [x.strip() for x in c[2].split(",")]
@@ -9356,74 +9250,7 @@ class EmittedFile:
         return self.case_fingerprints.get((case[0], case[1]))
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ENV_PREFIXES = ("msg.", "tx.", "block.")
-
-
-
-
-
-
 NUMERIC_ENV_SETTERS = {
     "block.timestamp": ("vm.warp", "p_block_timestamp", "warp"),
     "block.number": ("vm.roll", "p_block_number", "roll"),
@@ -9452,7 +9279,6 @@ ENV_CHEATCODE_RE = {
 
 
 def _lit_int(expr):
-    pass
     if expr is None:
         return None
     s = expr.strip()
@@ -9463,13 +9289,6 @@ def _lit_int(expr):
     while True:
         m = re.match(r"^(?:address|payable|u?int\d*|bytes\d+)\s*\(\s*(.*)\s*\)$", s)
         if m is None:
-
-
-
-
-
-
-
             m = re.match(r"^[A-Za-z_]\w*(?:\s*\.\s*[A-Za-z_]\w*)*\s*\(\s*"
                          r"((?:address|uint8)\s*\(.*\))\s*\)$", s)
         if not m:
@@ -9481,6 +9300,7 @@ def _lit_int(expr):
         return None
 
 
+ABI_VALUE_GATE_PROJECTION = "abi-value-gate-before-body/v1"
 EXTCALL_FIXTURE_PROJECTION = "strict-low-level-call-fixture/v1"
 CONSTRUCTOR_SETUP_PROJECTION = "constructor-or-setup-exact/v1"
 TARGET_CALL_CALldata_PROJECTION = "selected-target-call-calldata/v1"
@@ -9510,7 +9330,6 @@ EXACT_SOURCE_ENV_METHODS = {
 
 
 def prevrandao_difficulty_ce_projection(expected):
-    pass
     expected_ce = normalized_concrete_ce(expected)
     if expected_ce is None or "block.difficulty" not in expected_ce:
         return None
@@ -9526,9 +9345,29 @@ def prevrandao_difficulty_ce_projection(expected):
     }
 
 
+def abi_value_gate_ce_projection(expected, params, stage4_kind=None):
+    if stage4_kind not in ("abi-value-gate", "getter-value-gate"):
+        return None
+    expected_ce = normalized_concrete_ce(expected)
+    if expected_ce is None:
+        return None
+    param_names = {name for name, _typ in named_params(params or [])}
+    evidence = {}
+    for name in expected_ce:
+        if name == "msg.value" or name in param_names:
+            continue
+        if name in ("msg.data", "msg.sig"):
+            kind = "calldata-determined"
+        else:
+            kind = "path-irrelevant"
+        evidence[name] = {
+            "kind": kind,
+            "certificate": ABI_VALUE_GATE_PROJECTION,
+        }
+    return evidence
+
 
 def extcall_fixture_ce_projection(source, contract, unit, expected, params, region, extcall_pins):
-    pass
     expected_ce = normalized_concrete_ce(expected)
     chunk = _source_contract_chunk(source or "", contract)
     declarations = _source_function_decl_infos(chunk, unit) if chunk else []
@@ -9539,7 +9378,6 @@ def extcall_fixture_ce_projection(source, contract, unit, expected, params, regi
     source_params = [(name, _norm_ty(typ)) for name, typ in named_params(declared_params)]
     if requested_params != source_params:
         return None
-
     header_words = set(re.findall(r"[A-Za-z_]\w*", header_tail or ""))
     if header_words - {
             "public", "external", "view", "pure", "payable", "virtual", "override", "returns"
@@ -9658,7 +9496,8 @@ def _ce_projection_error(name,
             return "prevrandao difficulty evidence does not carry the exact CE value"
         return None
     if kind in ("path-irrelevant", "calldata-determined"):
-        if certificate not in (EXTCALL_FIXTURE_PROJECTION, TARGET_CALL_CALldata_PROJECTION):
+        if certificate not in (ABI_VALUE_GATE_PROJECTION, EXTCALL_FIXTURE_PROJECTION,
+                               TARGET_CALL_CALldata_PROJECTION):
             return f"unsupported projection certificate {certificate!r}"
         if certificate == TARGET_CALL_CALldata_PROJECTION and kind != "calldata-determined":
             return "selected-target-call projection is restricted to calldata"
@@ -9666,6 +9505,8 @@ def _ce_projection_error(name,
             return "calldata-determined evidence is restricted to msg.data/msg.sig"
         if certificate == TARGET_CALL_CALldata_PROJECTION:
             return None
+        if name == "msg.value" and certificate == ABI_VALUE_GATE_PROJECTION:
+            return "msg.value governs the ABI value gate and cannot be projected"
         if (certificate == EXTCALL_FIXTURE_PROJECTION and name == "msg.value"
                 and expected_value != 0):
             return "strict low-level-call fixture requires the default zero msg.value"
@@ -9692,10 +9533,6 @@ def _ce_projection_error(name,
         if (not isinstance(source_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", source_sha)):
             return "strict low-level-call fixture lacks its source function hash"
         return None
-
-
-
-
     if not name.startswith("state."):
         return "constructor/setup evidence is restricted to state coordinates"
     if certificate != CONSTRUCTOR_SETUP_PROJECTION:
@@ -9714,7 +9551,6 @@ def _ce_projection_error(name,
 
 
 def _call_arguments_at(line, open_idx):
-    pass
     depth = 1
     index = open_idx + 1
     start = index
@@ -9787,7 +9623,6 @@ def _extcall_fixture_mock_error(body, call_i, params, args, coordinate_evidence)
 
 
 def observed_complete_env(body, call_i, call_line):
-    pass
     observed = observed_env(body, call_i, call_line)
     start = statement_start(body, call_i) if 0 <= call_i < len(body) else call_i
     prefix = body[:max(0, start)]
@@ -9806,8 +9641,6 @@ def observed_complete_env(body, call_i, call_line):
         if arguments is None or len(arguments) < 2:
             continue
         origin = arguments[1].strip()
-
-
         if origin in ("true", "false"):
             continue
         observed["tx.origin"] = (_lit_int(origin), line.strip())
@@ -9822,7 +9655,6 @@ def bind_emitted_source_to_certified_ce(body,
                                         coordinate_evidence=None,
                                         audit=None,
                                         setup_source_sha256=None):
-    pass
     expected_ce = normalized_concrete_ce(expected)
     if expected_ce is None or call_i is None or params is None:
         return None, "certified CE or emitted target signature is unavailable"
@@ -9841,9 +9673,6 @@ def bind_emitted_source_to_certified_ce(body,
     bindings = {}
     unconstrained_dynamic = {}
     for index, ((name, typ), expr) in enumerate(zip(params, args)):
-
-
-
         alias = f"omitted_param_{index}"
         if (name not in expected_ce
                 and not any(k.startswith((name + ".", name + "[")) for k in expected_ce)
@@ -9875,12 +9704,6 @@ def bind_emitted_source_to_certified_ce(body,
                     "certified": 0,
                 }
                 continue
-
-
-
-
-
-
             fixed_len = None
             m_arr = re.match(r"^new\s+[A-Za-z_][\w.]*(?:\[\d*\])*\[\]\(\s*(\d+)\s*\)$",
                              expr.strip())
@@ -9902,10 +9725,6 @@ def bind_emitted_source_to_certified_ce(body,
                     "certified": fixed_len,
                 }
                 continue
-
-
-
-
             dynamic = (str(typ).strip() in ("bytes", "bytes memory", "bytes calldata", "string",
                                             "string memory", "string calldata")
                        or dynamic_calldata_signature_type(typ) is not None)
@@ -9986,7 +9805,7 @@ def bind_emitted_source_to_certified_ce(body,
                 bindings[name][key] = evidence[key]
     extra = sorted(set(coordinate_evidence) - set(expected_ce))
     if extra:
-        return None, "projection evidence names coordinates absent from the certified CE: " +\
+        return None, "projection evidence names coordinates absent from the certified CE: " + \
             ",".join(extra)
     encoded = json.dumps(expected_ce, sort_keys=True, separators=(",", ":"))
     digest = hashlib.sha256(encoded.encode("utf-8")).hexdigest()
@@ -10000,15 +9819,11 @@ def bind_emitted_source_to_certified_ce(body,
             "coordinates": bindings,
         })
         if unconstrained_dynamic:
-
-
-
             audit["unconstrained_dynamic_arguments"] = unconstrained_dynamic
     return digest, None
 
 
 def _arg0(line, open_idx):
-    pass
     depth, i = 1, open_idx + 1
     start = i
     while i < len(line) and depth:
@@ -10025,12 +9840,10 @@ def _arg0(line, open_idx):
 
 
 def _strip_strings(s):
-    pass
     return re.sub(r'"(?:\\.|[^"\\])*"', '""', s)
 
 
 def statement_start(lines, i):
-    pass
     j = i
     t = _strip_strings(lines[i])
     depth = t.count(")") - t.count("(")
@@ -10042,7 +9855,6 @@ def statement_start(lines, i):
 
 
 def observed_env(body, call_i, call_line):
-    pass
     start, text = call_i, call_line
     if 0 <= call_i < len(body):
         start = statement_start(body, call_i)
@@ -10062,7 +9874,6 @@ def observed_env(body, call_i, call_line):
 
 
 def observable_sender_expr_for_abs_r2(body, call_i, env_sender_expr=None):
-    pass
     if env_sender_expr is not None:
         return env_sender_expr
     if not (0 <= call_i < len(body)):
@@ -10088,7 +9899,6 @@ def observable_sender_expr_for_abs_r2(body, call_i, env_sender_expr=None):
 
 
 def observable_value_expr_for_r2(body, call_i):
-    pass
     if not (0 <= call_i < len(body)):
         return None
     got, _ev = observed_env(body, call_i, body[call_i])["msg.value"]
@@ -10098,7 +9908,6 @@ def observable_value_expr_for_r2(body, call_i):
 
 
 def observable_block_expr_for_r2(body, call_i, pattern):
-    pass
     if not (0 <= call_i < len(body)):
         return None
     stmt_i = statement_start(body, call_i)
@@ -10112,7 +9921,6 @@ def observable_block_expr_for_r2(body, call_i, pattern):
 
 
 def observable_address_env_expr_for_r2(body, call_i, pattern):
-    pass
     if not (0 <= call_i < len(body)):
         return None
     stmt_i = statement_start(body, call_i)
@@ -10134,7 +9942,6 @@ def observable_address_env_expr_for_r2(body, call_i, pattern):
 
 
 def rendered_env_coords_for_r2(body, call_i, region):
-    pass
     out = []
     if ("msg.sender" in region or observable_sender_expr_for_abs_r2(body, call_i) is not None):
         out.append(("msg.sender", "id", 20))
@@ -10154,7 +9961,6 @@ def rendered_env_coords_for_r2(body, call_i, region):
 
 
 def emitted_case_body_and_call(emitted, case, unit):
-    pass
     if emitted is None or case is None:
         return [], None
     try:
@@ -10166,7 +9972,6 @@ def emitted_case_body_and_call(emitted, case, unit):
 
 
 def _source_type_default_expr(sol_type, seed=1, source=""):
-    pass
     t = _norm_ty(sol_type)
     if t == "string":
         return f'"VeriPUT{seed}"'
@@ -10247,7 +10052,6 @@ def _point_int_for_name(name, region, pins):
 
 
 def _source_point_expr(name, sol_type, region, pins, source=""):
-    pass
 
     t = _norm_ty(sol_type)
     ivalue = _point_int_for_name(name, region, pins)
@@ -10287,7 +10091,6 @@ def _source_dynamic_array_base_type(sol_type):
 
 
 def _source_array_leaf_type(sol_type):
-    pass
     t = _norm_ty(sol_type).strip()
     while re.search(r"\[[0-9]*\]$", t):
         t = re.sub(r"\[[0-9]*\]$", "", t).strip()
@@ -10324,7 +10127,6 @@ def _source_custom_type_symbol(sol_type):
 
 
 def _source_custom_type_import_symbol(sol_type, source=""):
-    pass
     t = _source_array_leaf_type(sol_type)
     for prefix in ("struct ", "enum "):
         if t.startswith(prefix):
@@ -10347,7 +10149,6 @@ def synthesize_unsupported_case_replay(emitted,
                                        flat_source="",
                                        path_function=None,
                                        enc=None):
-    pass
     if emitted is None or case is None or not contract or not unit:
         return emitted, case, False
     body, call_i = emitted_case_body_and_call(emitted, case, unit)
@@ -10425,7 +10226,6 @@ def synthesize_unsupported_case_replay(emitted,
 
 
 def _certified_ce_call_arg_expr(name, sol_type, certified_ce):
-    pass
     if not certified_ce or not name:
         return None
     expected = normalized_concrete_ce(certified_ce)
@@ -10433,15 +10233,11 @@ def _certified_ce_call_arg_expr(name, sol_type, certified_ce):
         return None
     value = expected[name]
     if not isinstance(value, int) or isinstance(value, bool):
-
-
-
         return None
     return _concrete_return_literal(sol_type, value)
 
 
 def _synthetic_args_ce(a, certified_ce):
-    pass
     if isinstance(certified_ce, dict) and certified_ce:
         return certified_ce
     raw = getattr(a, "synthetic_args_ce_json", None)
@@ -10466,7 +10262,6 @@ def synthesize_minimal_emitted_case(out_dir,
                                     pins=None,
                                     flat_source="",
                                     certified_ce=None):
-    pass
     if not contract or not unit or not path_function:
         notes.append("synthetic emitter fallback unavailable: missing "
                      "contract, unit, or path_function")
@@ -10490,11 +10285,9 @@ def synthesize_minimal_emitted_case(out_dir,
         call_args.append(expr)
 
     constructor_params = list(constructor_params or [])
-
-
     guard_overrides, guard_notes = constructor_guard_param_overrides(
         flat_source or "", contract, constructor_params)
-    ctor_overrides, ctor_override_notes =\
+    ctor_overrides, ctor_override_notes = \
         constructor_state_region_param_overrides(
             flat_source or "", contract, constructor_params, region or {})
     ctor_overrides = {**guard_overrides, **ctor_overrides}
@@ -10570,7 +10363,6 @@ def synthesize_minimal_emitted_case(out_dir,
 
 def synthesize_missing_emitted_case_for_claim(out_dir, contract, unit, path_function, enc, ast_path,
                                               declaration_id, forge_project, region, pins, notes):
-    pass
     params = function_params(ast_path, contract, unit, None, declaration_id)
     constructor_params = source_constructor_params(forge_project, contract)
     flat_source = _flat_source_for_project(forge_project)
@@ -10589,9 +10381,44 @@ def synthesize_missing_emitted_case_for_claim(out_dir, contract, unit, path_func
                                            flat_source=flat_source)
 
 
+def assemble_deploy_only_source(contract, unit, enc, constructor_params, flat_source=""):
+    ctor_args = []
+    for idx, ty in enumerate(constructor_params or []):
+        expr = _source_type_default_expr(ty, 1000 + idx, flat_source)
+        if expr is None:
+            raise ValueError("deploy-only replay constructor parameter "
+                             f"{idx} has unsynthesizable type `{ty}`")
+        ctor_args.append(expr)
+    import_symbols = [contract]
+    for sym in sorted({
+            _source_custom_type_import_symbol(ty, flat_source)
+            for ty in (constructor_params or [])
+            if _source_custom_type_import_symbol(ty, flat_source)
+    }):
+        if sym not in import_symbols:
+            import_symbols.append(sym)
+    new_contract = f"{contract}_{unit}_deploy_concrete{enc}_fb"
+    lines = [
+        "// SPDX-License-Identifier: MIT",
+        "// Auto-generated by VeriPUT for a deploy-only Stage-2 row.",
+        "pragma solidity >=0.8.0;",
+        "",
+        'import {Test} from "forge-std/Test.sol";',
+        f'import {{{", ".join(import_symbols)}}} from "./flat.sol";',
+        "",
+        f"contract {new_contract} is Test {{",
+        f"  function test_deploy_only_{enc}() public {{",
+        f"    new {contract}({', '.join(ctor_args)});",
+        "  }",
+        "}",
+    ]
+    source = "\n".join(lines) + "\n"
+    source, _abstract_harness = materialize_abstract_target(source, flat_source, contract,
+                                                            constructor_params, new_contract)
+    return source, new_contract
+
 
 def rendered_env_coords_for_emitted_case(emitted, case, unit, region):
-    pass
     body, call_i = emitted_case_body_and_call(emitted, case, unit)
     if call_i is None:
         return []
@@ -10599,7 +10426,6 @@ def rendered_env_coords_for_emitted_case(emitted, case, unit, region):
 
 
 def low_level_value_gate_asserts_exit(body, call_i, call_line):
-    pass
     if not (0 <= call_i < len(body)):
         return False
     stmt_i = statement_start(body, call_i)
@@ -10617,7 +10443,6 @@ def low_level_value_gate_asserts_exit(body, call_i, call_line):
 
 
 def establish_env_sender(body, call_i, region, holes, pins, used, call_value_expr=None):
-    pass
     lo = hi = None
     if "msg.sender" in region:
         lo, hi = region["msg.sender"]
@@ -10627,55 +10452,12 @@ def establish_env_sender(body, call_i, region, holes, pins, used, call_value_exp
         return body, call_i, None, None, [], None, None
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     sig_add, pre_add = None, []
     if hi > lo:
         var = "p_msg_sender"
         while var in used:
             var += "_"
         sig_add = ("address", var)
-
-
-
-
-
-
-
-
         sender_holes = set(holes.get("msg.sender", ()))
         if lo <= 0 <= hi:
             sender_holes.add(0)
@@ -10706,27 +10488,7 @@ def establish_env_sender(body, call_i, region, holes, pins, used, call_value_exp
                 f"not the value this region is a statement about")
 
     new_body = list(body)
-
-
-
     stmt_i = (statement_start(new_body, call_i) if 0 <= call_i < len(new_body) else call_i)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     fund = None
     if call_value_expr is not None:
@@ -10768,9 +10530,6 @@ def establish_env_sender(body, call_i, region, holes, pins, used, call_value_exp
     else:
         note += f" (replacing `{new_body[last].strip()}`)"
         new_body[last] = prank
-
-
-
         if fund:
             new_body.insert(last, fund)
             call_i += 1
@@ -10791,7 +10550,6 @@ def _high_level_value_call_statement(statement, unit):
 
 
 def _add_value_option_to_high_level_call(line, unit, value_var):
-    pass
     m = re.search(r"(\.\s*" + re.escape(unit) + r"\s*)(?:\{([^{}]*)\}\s*)?\(", line)
     if m is None:
         return None
@@ -10822,7 +10580,6 @@ def planned_env_value(body,
                       unit=None,
                       allow_high_level_value=False,
                       nonpayable_abi_signature=None):
-    pass
     bounds = _env_value_bounds(region, pins)
     if bounds is None:
         return None
@@ -10833,9 +10590,6 @@ def planned_env_value(body,
     stmt_i = statement_start(body, call_i)
     statement = "\n".join(body[stmt_i:call_i + 1])
     if ".call" in statement and _VALUE_RE.search(statement):
-
-
-
         return value_expr if hi > lo else None
     if (allow_high_level_value and unit and _high_level_value_call_statement(statement, unit)):
         return value_expr
@@ -10855,7 +10609,6 @@ def establish_env_value(body,
                         unit=None,
                         allow_high_level_value=False,
                         nonpayable_abi_signature=None):
-    pass
     if value_expr is None:
         return body, call_i, None, None, [], None
 
@@ -10903,9 +10656,6 @@ def establish_env_value(body,
     if not replaced:
         return body, call_i, None, None, [], None
 
-
-
-
     if sender_expr is None:
         payer = "address(this)"
         prank_i = None
@@ -10936,7 +10686,6 @@ def establish_env_value(body,
 
 
 def establish_block_env(body, call_i, region, holes, pins, used, coord, cheatcode, var_base):
-    pass
     if coord in region:
         lo, hi = region[coord]
         coord_holes = sorted(holes.get(coord, ()))
@@ -10945,11 +10694,6 @@ def establish_block_env(body, call_i, region, holes, pins, used, coord, cheatcod
         coord_holes = []
     else:
         return body, call_i, None, None, [], None, None
-
-
-
-
-
 
     if coord == "block.chainid" and (lo < 0 or hi > CHAIN_ID_MAX):
         return (body, call_i, None, None, [],
@@ -10965,7 +10709,7 @@ def establish_block_env(body, call_i, region, holes, pins, used, coord, cheatcod
         pre_add = bound_lines(var, "uint", 256, lo, hi, coord_holes)
         coord_expr = var
         cheat_arg = f"uint256({coord_expr})" if coord in ("block.difficulty",
-                                                          "block.prevrandao")\
+                                                          "block.prevrandao") \
             else coord_expr
         note = (f"{coord} in [{lo}, {hi}]" +
                 ("  \\ {" + ", ".join(str(h) for h in coord_holes) + "}" if coord_holes else "") +
@@ -10976,7 +10720,7 @@ def establish_block_env(body, call_i, region, holes, pins, used, coord, cheatcod
     else:
         coord_expr = str(lo)
         cheat_arg = f"uint256({coord_expr})" if coord in ("block.difficulty",
-                                                          "block.prevrandao")\
+                                                          "block.prevrandao") \
             else coord_expr
         note = (f"{coord} == {lo} is ESTABLISHED with "
                 f"`{cheatcode}({cheat_arg})` before the target call")
@@ -10993,7 +10737,6 @@ def establish_block_env(body, call_i, region, holes, pins, used, coord, cheatcod
 
 
 def establish_address_env(body, call_i, region, holes, pins, used, coord, cheatcode, var_base):
-    pass
     if coord in region:
         lo, hi = region[coord]
         coord_holes = sorted(holes.get(coord, ()))
@@ -11045,66 +10788,33 @@ def establish_addr_env(body, call_i, region, holes, pins, used, coord):
 
 
 def establish_env_timestamp(body, call_i, region, holes, pins, used):
-    pass
     return establish_numeric_env(body, call_i, region, holes, pins, used, "block.timestamp")
 
 
 def establish_env_block_number(body, call_i, region, holes, pins, used):
-    pass
     return establish_numeric_env(body, call_i, region, holes, pins, used, "block.number")
 
 
 def establish_env_chainid(body, call_i, region, holes, pins, used):
-    pass
     return establish_numeric_env(body, call_i, region, holes, pins, used, "block.chainid")
 
 
 def env_disagreements(body, call_i, call_line, region, pins, established=()):
-    pass
     want, ranged = {}, {}
     for n, (lo, hi) in region.items():
         if not n.startswith(ENV_PREFIXES):
             continue
-
-
-
-
-
-
         if n in established:
             continue
         if lo == hi:
             want[n] = lo
         else:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             ranged[n] = (lo, hi)
     for n, v in pins.items():
         if n.startswith(ENV_PREFIXES) and n not in want and n not in established:
             want[n] = v
     obs = observed_env(body, call_i, call_line)
     refusals, unchecked = [], []
-
-
-
-
-
-
-
     for n, (lo, hi) in sorted(ranged.items()):
         if n not in obs:
             refusals.append(f"{n} is certified over [{lo}, {hi}], but this emitter cannot "
@@ -11150,7 +10860,6 @@ def env_disagreements(body, call_i, call_line, region, pins, established=()):
 
 
 def slot_key_expr(kname, key_expr_of):
-    pass
     k = (kname or "").strip()
     if k in key_expr_of:
         return key_expr_typed(key_expr_of[k]), None
@@ -11169,45 +10878,15 @@ def slot_key_expr(kname, key_expr_of):
 
 
 def member_call_re(unit, anchored=False):
-    pass
     prefix = r"^\s*" if anchored else ""
     return re.compile(prefix + r"(?:try\s+)?\w+\s*\.\s*" + re.escape(unit) +
                       r"\s*(?:\{[^{}]*\}\s*)?\(")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 LOWLEVEL_CALL_RE_TMPL = r'abi\.encodeWithSignature\(\s*"{unit}\('
 
 
 def call_arg_span(line, unit):
-    pass
     sig_offset = 0
     m_call = member_call_re(unit).search(line)
     if m_call is not None:
@@ -11223,7 +10902,6 @@ def call_arg_span(line, unit):
         m = re.search(LOWLEVEL_CALL_RE_TMPL.format(unit=re.escape(unit)), line)
         if not m:
             return None
-
         k = line.find("(", m.start())
         start = k + 1
         sig_offset = 1
@@ -11245,12 +10923,8 @@ def call_arg_span(line, unit):
 
 
 def find_unit_call(lines, unit):
-    pass
     rx = member_call_re(unit, anchored=True)
     rx_any = member_call_re(unit, anchored=False)
-
-
-
     rx_low = re.compile(LOWLEVEL_CALL_RE_TMPL.format(unit=re.escape(unit)))
     special = None
     if unit in ("fallback", "receive"):
@@ -11265,16 +10939,6 @@ def find_unit_call(lines, unit):
 
 
 def rewrite_call_args(line, unit, replacements):
-    pass
-
-
-
-
-
-
-
-
-
     span = call_arg_span(line, unit)
     if span is None:
         return None, None
@@ -11283,14 +10947,10 @@ def rewrite_call_args(line, unit, replacements):
     for idx, txt in replacements.items():
         if idx + sig_offset < len(new):
             new[idx + sig_offset] = txt
-
-
-
     return line[:start] + ", ".join(new) + line[i:], args[sig_offset:]
 
 
 def complete_missing_call_args(line, unit, params, args):
-    pass
     if len(args) >= len(params):
         return line, args, [], None
     span = call_arg_span(line, unit)
@@ -11332,7 +10992,6 @@ def complete_missing_call_args(line, unit, params, args):
 
 
 def complete_setup_call_args(lines, call_i, unit, params):
-    pass
     out = list(lines)
     changed = 0
     for i in range(max(0, call_i)):
@@ -11349,7 +11008,6 @@ def complete_setup_call_args(lines, call_i, unit, params):
 
 
 def complete_concrete_replay_call_args(lines, unit, params):
-    pass
     if params is None:
         return list(lines), 0, "declared parameters unavailable"
     params = named_params(params)
@@ -11369,8 +11027,167 @@ def complete_concrete_replay_call_args(lines, unit, params):
     return out, changed, None
 
 
+def _concrete_point_for_region(name, region, pins, avoid_zero=False):
+    if name in pins:
+        value = int(pins[name])
+        if avoid_zero and value == 0:
+            return None
+        return value
+    if name not in region:
+        return None
+    lo, hi = region[name]
+    value = int(lo)
+    if avoid_zero and value == 0 and int(hi) > 0:
+        value = 1
+    if avoid_zero and 1 <= value <= PRECOMPILE_MAX and value + 0x1000 <= int(hi):
+        value = value + 0x1000
+    if value < int(lo) or value > int(hi):
+        return None
+    return value
+
+
+def _fresh_generated_identifier(lines, base):
+    used = set(re.findall(r"\b[A-Za-z_$][A-Za-z0-9_$]*\b", "\n".join(lines)))
+    if base not in used:
+        return base
+    suffix = 1
+    while f"{base}_{suffix}" in used:
+        suffix += 1
+    return f"{base}_{suffix}"
+
+
+def materialize_concrete_nonpayable_value_gate(lines,
+                                               unit,
+                                               params,
+                                               region,
+                                               pins,
+                                               certified_ce=None):
+    bounds = _env_value_bounds(region or {}, pins or {})
+    if bounds is None or int(bounds[0]) <= 0:
+        return list(lines), 0, None
+    if params is None:
+        return list(lines), 0, "declared parameters unavailable"
+    params = named_params(params)
+    sig_types = []
+    for _name, ty in params:
+        sty = signature_type(ty)
+        if sty is None:
+            return list(lines), 0, (f"nonpayable value-gate concrete basis cannot render `{ty}` "
+                                    "in an ABI signature")
+        sig_types.append(sty)
+    exact_ce = normalized_concrete_ce(certified_ce) if certified_ce is not None else None
+    if certified_ce is not None and exact_ce is None:
+        return list(lines), 0, "certified value-gate CE is non-scalar or malformed"
+    if exact_ce is not None:
+        if "msg.value" not in exact_ce or "msg.sender" not in exact_ce:
+            return list(lines), 0, ("certified value-gate CE lacks exact msg.sender or "
+                                    "msg.value")
+        value = int(exact_ce["msg.value"])
+        sender = int(exact_ce["msg.sender"])
+        if value <= 0 or value < int(bounds[0]) or value > int(bounds[1]):
+            return list(lines), 0, "certified CE msg.value is outside the value-gate region"
+        if "msg.value" in (pins or {}) and value != int(pins["msg.value"]):
+            return list(lines), 0, "certified CE msg.value differs from the certified pin"
+        if "msg.sender" in (pins or {}) and sender != int(pins["msg.sender"]):
+            return list(lines), 0, "certified CE msg.sender differs from the certified pin"
+        if sender == 0:
+            sender = 1
+        sender = nonprecompile_sender(sender)
+        if "msg.sender" in (region or {}):
+            sender_lo, sender_hi = region["msg.sender"]
+            if sender < int(sender_lo) or sender > int(sender_hi):
+                return list(lines), 0, ("certified value-gate sender cannot be rendered "
+                                        "by Foundry inside the certified region")
+    else:
+        value = _concrete_point_for_region("msg.value", region or {}, pins or {})
+        if value is None or value <= 0:
+            value = int(bounds[0])
+        sender = _concrete_point_for_region("msg.sender", region or {}, pins or {}, avoid_zero=True)
+        if sender is None:
+            sender = 1
+    out = list(lines)
+    changed = 0
+
+    def stale_value_gate_prelude_start(statement_i):
+        start = statement_i
+        saw_target_prelude = False
+        j = statement_i - 1
+        while j >= 0:
+            stripped = out[j].strip()
+            if not stripped or stripped.startswith("//"):
+                start = j
+                j -= 1
+                continue
+            if _PRANK_RE.search(out[j]) or stripped.startswith("vm.expectRevert("):
+                start = j
+                saw_target_prelude = True
+                j -= 1
+                continue
+            break
+        return start if saw_target_prelude else statement_i
+
+    for i, line in reversed(list(enumerate(out))):
+        _rewritten, args = rewrite_call_args(line, unit, {})
+        if args is None:
+            continue
+        _completed, completed_args, _implicit, cerr = complete_missing_call_args(
+            line, unit, params, args)
+        if cerr is not None:
+            return out, changed, cerr
+        statement_i = statement_start(out, i)
+        statement = "\n".join(out[statement_i:i + 1])
+        receiver = re.search(
+            r"(?:try\s+)?([A-Za-z_]\w*)\s*\.\s*" + re.escape(unit) + r"\s*(?:\{[^{}]*\}\s*)?\(",
+            statement)
+        if receiver is None or ".call" in statement:
+            continue
+        encoded_args = (", " + ", ".join(completed_args)) if completed_args else ""
+        signature = f"{unit}({','.join(sig_types)})"
+        okvar = _fresh_generated_identifier(out, "_esbmc_value_gate_ok")
+        replacement = [
+            f"    vm.deal(address(uint160({sender})), {value});",
+            f"    vm.prank(address(uint160({sender})));",
+            f"    (bool {okvar}, ) = address({receiver.group(1)}).call"
+            f"{{value: {value}}}(abi.encodeWithSignature("
+            f"\"{signature}\"{encoded_args}));",
+            f"    assertFalse({okvar}, \"value sent to a non-payable entry must revert\");",
+        ]
+        prelude_i = stale_value_gate_prelude_start(statement_i)
+        out[prelude_i:i + 1] = replacement
+        changed += 1
+    return out, changed, None
+
+
+def materialize_concrete_certified_sender_point(lines, region, pins):
+    sender = _concrete_point_for_region("msg.sender", region or {}, pins or {}, avoid_zero=True)
+    if sender is None:
+        return list(lines), 0
+    value = _concrete_point_for_region("msg.value", region or {}, pins or {})
+    out = list(lines)
+    changed = 0
+    zero_prank = re.compile(
+        r"^\s*vm\.prank\(\s*address\s*\(\s*uint160\s*\(\s*0\s*\)\s*\)\s*\)\s*;\s*$")
+    target_raw_call = re.compile(r"\baddress\s*\([^)]*\)\s*\.\s*call(?:\s*\{[^{}]*\})?\s*\(")
+    for i, line in enumerate(list(out)):
+        if not zero_prank.match(line):
+            continue
+        j = i + 1
+        while j < len(out) and (not out[j].strip() or out[j].lstrip().startswith("//")):
+            j += 1
+        if j >= len(out) or not target_raw_call.search(out[j]):
+            continue
+        replacement = []
+        if value is not None and int(value) > 0:
+            deal = f"    vm.deal(address(uint160({sender})), {int(value)});"
+            if deal not in out[max(0, i - 3):i]:
+                replacement.append(deal)
+        replacement.append(f"    vm.prank(address(uint160({sender})));")
+        out[i:i + 1] = replacement
+        changed += 1
+    return out, changed
+
+
 def target_call_calldata_ce_projection(expected):
-    pass
     expected_ce = normalized_concrete_ce(expected)
     if expected_ce is None:
         return None
@@ -11385,7 +11202,6 @@ def target_call_calldata_ce_projection(expected):
 
 
 def unobserved_auxiliary_env_ce_projection(expected, flat_source, region=None, pins=None):
-    pass
     expected_ce = normalized_concrete_ce(expected)
     if expected_ce is None:
         return None
@@ -11440,7 +11256,6 @@ def _target_env_prelude_start(body, stmt_i):
 
 
 def materialize_concrete_certified_env_point(source, test_name, unit, certified_ce):
-    pass
     expected_ce = normalized_concrete_ce(certified_ce)
     if expected_ce is None:
         return source, 0, "certified CE is non-scalar or malformed"
@@ -11487,16 +11302,6 @@ def materialize_concrete_certified_env_point(source, test_name, unit, certified_
         return source, 0, None
     prelude_start = _target_env_prelude_start(body, stmt_i)
     if prelude_start < stmt_i:
-
-
-
-
-
-
-
-
-
-
         kept = [line for line in body[prelude_start:stmt_i] if line.strip().startswith("//")]
         del lines[start + 1 + prelude_start:start + 1 + stmt_i]
         stmt_i = prelude_start
@@ -11514,7 +11319,6 @@ def materialize_concrete_certified_state_point(source,
                                                state_store_names=None,
                                                maps=None,
                                                deployment_established=()):
-    pass
     expected_ce = normalized_concrete_ce(certified_ce)
     if expected_ce is None:
         return source, 0, "certified CE is non-scalar or malformed"
@@ -11522,13 +11326,6 @@ def materialize_concrete_certified_state_point(source,
                    if name.startswith("state.")]
     if not state_items:
         return source, 0, None
-
-
-
-
-
-
-
     if not isinstance(layout, dict):
         return source, 0, "certified CE has state coordinates but storage layout is unavailable"
     lines = source.splitlines()
@@ -11559,14 +11356,6 @@ def materialize_concrete_certified_state_point(source,
         if not isinstance(scalar_value, int):
             return source, 0, f"certified state coordinate {name} is not a scalar integer"
         raw_state_name = name[len("state."):]
-
-
-
-
-
-
-
-
         dyn_len = re.match(r"^([A-Za-z_$][A-Za-z0-9_$]*)_dynarray_len\[", raw_state_name)
         if dyn_len is not None:
             length_key = layout_scalar_key(dyn_len.group(1) + ".length", layout,
@@ -11580,32 +11369,9 @@ def materialize_concrete_certified_state_point(source,
             continue
         mname, map_keys, map_tail = parse_slot_name(raw_state_name)
         if mname is not None:
-
-
-
-
-
-
-
-
-
             mkey = mname + map_tail
             spec = (maps or {}).get(mkey)
             if not spec and name in (deployment_established or ()):
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                 projected[name] = {
                     "kind": "fixed-replay-state-deployment-established",
                     "certificate": FIXED_REPLAY_STATE_DEPLOYMENT_PROJECTION,
@@ -11628,33 +11394,13 @@ def materialize_concrete_certified_state_point(source,
                     kexprs.append(key_expr_typed(k))
                     continue
                 key_value = expected_ce.get(k)
-
-
-
-
-
-
                 if key_value is None:
-
-
                     obj_member = re.fullmatch(
                         r"(?:\(\s*(?:unsigned\s+|signed\s+)?_ExtInt\(\d+\)\s*\)\s*)?"
                         r"\(\s*&\s*_ESBMC_Object_[A-Za-z_]\w*\s*\)\s*->\s*"
                         r"([A-Za-z_$][\w$]*)", k)
                     if obj_member is not None:
                         member = obj_member.group(1)
-
-
-
-
-
-
-
-
-
-
-
-
                         if member == "$address":
                             kexprs.append(key_expr_typed(receiver))
                             continue
@@ -11689,7 +11435,6 @@ def materialize_concrete_certified_state_point(source,
 
 
 def fixed_replay_state_ce_projection(expected, rendered_test_body):
-    pass
     expected_ce = normalized_concrete_ce(expected)
     if expected_ce is None or rendered_test_body is None:
         return None
@@ -11720,7 +11465,6 @@ def fixed_replay_state_ce_projection(expected, rendered_test_body):
 
 
 def target_instance_for_call(lines, call_i, unit):
-    pass
     if call_i is None or not (0 <= call_i < len(lines)):
         return None
     start = statement_start(lines, call_i)
@@ -11737,18 +11481,13 @@ def target_instance_for_call(lines, call_i, unit):
 
 
 def target_address_expr_for_call(lines, call_i, unit):
-    pass
     inst = target_instance_for_call(lines, call_i, unit)
     return f"address({inst})" if inst is not None else None
 
 
 
 
-
-
-
 def bound_lines(pname, kind, width, lo, hi, holes):
-    pass
     out = []
     if kind == "bool":
         if lo == hi:
@@ -11772,7 +11511,6 @@ def bound_lines(pname, kind, width, lo, hi, holes):
 
 
 def freed_state_fuzz_param(name, bits, lo, hi, coord_holes, used, sig, rendered_width):
-    pass
     bits = max(8, min(256, int(bits)))
     var = "s_" + _slot_ident(name[6:] if name.startswith("state.") else name)
     while var in used:
@@ -11786,7 +11524,6 @@ def freed_state_fuzz_param(name, bits, lo, hi, coord_holes, used, sig, rendered_
 
 
 def fixed_length_dynamic_ctor(var, sol_type, lo, hi, holes):
-    pass
     if int(lo) != int(hi):
         return None
     n = int(lo)
@@ -11803,7 +11540,6 @@ def fixed_length_dynamic_ctor(var, sol_type, lo, hi, holes):
 
 
 def dynamic_length_assume_lines(var, sol_type, lo, hi, holes):
-    pass
     t = _norm_ty(sol_type)
     length = f"bytes({var}).length" if t == "string" else f"{var}.length"
     expr = f"uint256({length})"
@@ -11818,7 +11554,6 @@ def dynamic_length_assume_lines(var, sol_type, lo, hi, holes):
 
 
 def assembly_no_iteration_length_cap(source, contract, unit, param):
-    pass
     chunk = _source_contract_chunk(source or "", contract)
     if not chunk:
         return None
@@ -11839,36 +11574,6 @@ def assembly_no_iteration_length_cap(source, contract, unit, param):
     return min(caps) if caps else None
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ROLLBACK_EXIT_RE = re.compile(r"--path-cov-assert: unit '([^']*)' path enc=(\d+) exits through a "
                               r"ROLLBACK revert")
 
@@ -11883,7 +11588,6 @@ REVERT_UNOBSERVABLE = ("this path exits through a revert according to the Stage-
 
 
 def rollback_exit_paths(log):
-    pass
     return {(m.group(1), int(m.group(2))) for m in ROLLBACK_EXIT_RE.finditer(log or "")}
 
 
@@ -11908,7 +11612,6 @@ def unwrap_decision_not(text):
 
 
 def strip_balanced_outer_parens(text):
-    pass
     text = (text or "").strip()
     changed = True
     while changed and text.startswith("(") and text.endswith(")"):
@@ -11933,7 +11636,6 @@ def strip_balanced_outer_parens(text):
 
 
 def split_top_level_bool(text, op):
-    pass
     text = strip_balanced_outer_parens(text)
     parts, start, depth = [], 0, 0
     i = 0
@@ -11986,7 +11688,6 @@ def _path_condition_from_unwrapped(inner, negated, arm=None):
 
 
 def path_conditions_from_branch_claim(branch_claim, arm=None):
-    pass
     groups = path_condition_groups_from_branch_claim(branch_claim, arm)
     if groups is None or any(len(group) != 1 for group in groups):
         return None
@@ -12005,7 +11706,6 @@ def path_condition_terms_from_branch_claim(branch_claim, arm=None):
 
 
 def path_condition_groups_from_branch_claim(branch_claim, arm=None):
-    pass
     inner, negated = unwrap_decision_not(branch_claim)
     if negated:
         conjuncts = split_top_level_bool(inner, "&&")
@@ -12050,7 +11750,6 @@ def path_condition_groups_from_branch_claim(branch_claim, arm=None):
 
 
 def path_condition_from_branch_claim(branch_claim, arm=None):
-    pass
     rels = path_conditions_from_branch_claim(branch_claim, arm)
     return rels[0] if rels else None
 
@@ -12108,7 +11807,6 @@ def constant_relation_truth(lhs, op, rhs):
 
 
 def path_decision_assumes(path_decisions, coord_ident_abs, assigned_terms=None):
-    pass
     lines, skipped = [], []
     assigned_terms = set(assigned_terms or ())
     seen = set()
@@ -12123,15 +11821,6 @@ def path_decision_assumes(path_decisions, coord_ident_abs, assigned_terms=None):
             texts = []
             tautology = False
             for lhs, op, rhs in group:
-
-
-
-
-
-
-
-
-
                 stale_terms = [
                     t for t in (lhs, rhs)
                     if re.match(r"^[A-Za-z_]\w*(?:\$\d+)?$", t)
@@ -12176,7 +11865,6 @@ def path_decision_assumes(path_decisions, coord_ident_abs, assigned_terms=None):
 
 
 def rendered_width_for_region(name, region, holes):
-    pass
     if name not in region:
         return None
     lo, hi = region[name]
@@ -12203,7 +11891,6 @@ def potential_rendered_widths_for_put(unit,
                                       region,
                                       holes,
                                       lift_unconstrained_calldata=False):
-    pass
     if params is None:
         return None
     c_idx, _cname, _claims, (fs, fe) = case
@@ -12266,7 +11953,6 @@ _FREE_ORDER_PRE_EQ = re.compile(r"vm\.assume\(\s*_pre_(\w+)\s*==\s*uint256\(uint
 
 
 def drop_free_param_ordering_asserts(assert_lines, body_lines):
-    pass
     if not assert_lines:
         return assert_lines, []
     text = "\n".join(body_lines)
@@ -12278,8 +11964,6 @@ def drop_free_param_ordering_asserts(assert_lines, body_lines):
         return assert_lines, []
     post_bound = dict(_FREE_ORDER_POST_EQ.findall(text))
     pre_bound = dict(_FREE_ORDER_PRE_EQ.findall(text))
-
-
     def pre_param(var):
         return next((v for k, v in pre_bound.items() if k == var or k.startswith(var + "_")),
                     None)
@@ -12321,6 +12005,7 @@ def build_put(contract,
               r2_terms=None,
               r2_subfamilies=None,
               oracle_label_prefix="",
+              label_return_oracles=False,
               exit_kind=None,
               state_types=None,
               lift_unconstrained_calldata=False,
@@ -12331,7 +12016,6 @@ def build_put(contract,
               state_store_names=None,
               flat_source=None,
               extcall_length_coordinates=None):
-    pass
     c_idx, cname, claims, (fs, fe) = case
     body = emitted.lines[fs + 1:fe]
 
@@ -12340,7 +12024,6 @@ def build_put(contract,
         notes.append(f"no call to `{unit}` found in {cname}; nothing to lift")
         return None, None
     call_line = body[call_i]
-
 
     _new, args = rewrite_call_args(call_line, unit, {})
     if args is None:
@@ -12386,11 +12069,6 @@ def build_put(contract,
                      "revert-tolerant setup; the PUT's exit oracle belongs only to "
                      "the lifted target call")
 
-
-
-
-
-
     if (lift_unconstrained_sender and "msg.sender" not in region and "msg.sender" not in pins):
         region = dict(region)
         region["msg.sender"] = (1, (1 << 160) - 1)
@@ -12401,33 +12079,10 @@ def build_put(contract,
     lifted, repl, sig, pre_lines = [], {}, [], []
     implicit_full = set(implicit_full)
     point_texts = point_value_texts(region, pins)
-
-
     rendered_width = {}
     dynamic_fuzz_coords = []
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     coord_ident = {}
-
-
-
     coord_ident_abs = {}
-
-
-
-
     coord_ident_return = {}
     used = {b[0] for b in emitted.blocks}
     param_interface_specs_by_name = {}
@@ -12439,17 +12094,6 @@ def build_put(contract,
         if isinstance(spec, dict) and spec.get("coord")
     ]
 
-
-
-
-
-
-
-
-
-
-
-
     nonpayable_abi_signature = None
     env_value_bounds = _env_value_bounds(region, pins)
     if (not unit_payable and env_value_bounds is not None and env_value_bounds[0] > 0):
@@ -12457,6 +12101,8 @@ def build_put(contract,
             _source_function_abis(flat_source or "").get(unit) or [], len(params))
         if abi_choice is not None:
             nonpayable_abi_signature = abi_choice[0]
+        elif path_function == getter_only_path_function(contract, unit):
+            nonpayable_abi_signature = abi_signature_from_params(unit, params, flat_source or "")
     env_value_expr = planned_env_value(body,
                                        call_i,
                                        region,
@@ -12481,20 +12127,8 @@ def build_put(contract,
             pre_lines += pre_add
             lifted.append("msg.sender")
             used.add(sig_add[1])
-
-
-
             if "msg.sender" in region:
                 _slo, _shi = region["msg.sender"]
-
-
-
-
-
-
-
-
-
                 sender_render_holes = set(holes.get("msg.sender", ()))
                 if _slo <= 0 <= _shi:
                     sender_render_holes.add(0)
@@ -12745,14 +12379,6 @@ def build_put(contract,
                 else:
                     fixed_ctor = fixed_length_dynamic_ctor(var, ptype, lo, hi, param_holes)
                     if fixed_ctor is not None:
-
-
-
-
-
-
-
-
                         pre_lines.append(fixed_ctor)
                     else:
                         pre_lines += dynamic_length_assume_lines(var, ptype, lo, hi, param_holes)
@@ -12800,27 +12426,6 @@ def build_put(contract,
             param_interface_mock_calls += 1
         repl[idx] = call_arg_expr(ptype, kind, width, var, flat_source or "")
         lifted.append(pname)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         if kind == "address":
             coord_ident_abs[pname] = f"uint256(uint160({var}))"
         elif kind == "bool":
@@ -12833,63 +12438,7 @@ def build_put(contract,
         else:
             coord_ident[pname] = var
             coord_ident_abs[pname] = var
-
-
-
-
-
-
-
-
-
         rendered_width[pname] = (hi - lo + 1) - len({h for h in param_holes if lo <= h <= hi})
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     _empty = sorted(n for n, w in rendered_width.items() if w < 1)
     if _empty:
@@ -12916,10 +12465,6 @@ def build_put(contract,
                      "emitted call; refusing to guess storage oracle address")
         return None, None
 
-
-
-
-
     key_expr_of = {}
     for idx, (pname, _pt) in enumerate(params):
         key_expr_of[pname] = repl.get(idx, args[idx].strip())
@@ -12931,9 +12476,6 @@ def build_put(contract,
         if lk is None:
             continue
         kind, _width = lk
-
-
-
         if kind == "address":
             coord_ident_abs[pname] = f"uint256(uint160({expr}))"
         elif kind == "bool":
@@ -12958,79 +12500,16 @@ def build_put(contract,
             store_name = (state_store_names or {}).get(sname)
             if store_name and store_name != sname:
                 key_expr_of["state." + store_name] = expr
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     if env_sender_expr is not None:
         key_expr_of["msg.sender"] = env_sender_expr
     for env_key in (["msg.value"] + list(NUMERIC_ENV_SETTERS) + list(ADDRESS_ENV_SETTERS)):
         if env_key in coord_ident:
             key_expr_of[env_key] = coord_ident[env_key]
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     store_lines, stored, state_skipped = [], [], []
-
-
-
-
-
-
-
-
-
     projected_constants = {}
     established_relations = []
     established_state_targets = set()
-
-
-
-
     freed_state_targets = set()
     for rel in establish or []:
         if not isinstance(rel, dict):
@@ -13045,53 +12524,13 @@ def build_put(contract,
             notes.append(f"REFUSED: establish target `{target}` is not an entry-state "
                          "coordinate")
             return None, None
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         if source == "*":
-
-
-
-
-
-
-
-
             canonical_target = canonical_state_coord_name(target, state_store_names)
             if (target in (region or {}) or target in (pins or {})
                     or canonical_target in (region or {}) or canonical_target in (pins or {})):
                 freed_state_targets.add(target)
                 freed_state_targets.add(canonical_target)
-
-
-
-
-
-
-
-
                 continue
-
-
-
-
-
-
-
-
-
             notes.append(f"freed entry-state coordinate `{target}` is not bounded by this "
                          "build's region or pins: the statement holds for all its "
                          "values, nothing is established for it")
@@ -13129,27 +12568,6 @@ def build_put(contract,
         if canonical_name in established_state_targets:
             continue
         v = name[6:]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         mname, pin_keys, pin_tail = parse_slot_name(v)
         if mname is not None:
             kname = ", ".join(pin_keys)
@@ -13161,15 +12579,6 @@ def build_put(contract,
                                      f"word the contract never reads)")
                 continue
             if lo != hi:
-
-
-
-
-
-
-
-
-
                 _mspec = maps[mkey]
                 _mslot, _kt2, vnb2, voff2, _mb2, _mm2 = _mspec[:6]
                 kx, kerr2 = [], None
@@ -13182,33 +12591,8 @@ def build_put(contract,
                 chk = ([] if kerr2 is not None else slot_inside_region_check_at(
                     target_addr, map_value_slot_expr(kx, _mspec), voff2, vnb2, lo, hi, name))
                 if chk:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                     if (name in freed_state_targets
                             or canonical_name in freed_state_targets):
-
-
-
-
-
-
-
-
-
-
                         _fv, _fpre = freed_state_fuzz_param(name, vnb2 * 8, lo, hi,
                                                             holes.get(name, ()), used, sig,
                                                             rendered_width)
@@ -13233,13 +12617,6 @@ def build_put(contract,
                 continue
             _mspec = maps[mkey]
             _mslot, _kt, vnb, voff, _mb, _mm = _mspec[:6]
-
-
-
-
-
-
-
             nlev = 1 if isinstance(_kt, str) else len(_kt)
             if len(pin_keys) != nlev:
                 state_skipped.append(f"{name} (`{mname}` is a {nlev}-level store but the name "
@@ -13257,37 +12634,21 @@ def build_put(contract,
                 state_skipped.append(f"{name} ({kerr})")
                 continue
             kexpr = kexprs
-
-
-
             store_lines += slot_write_lines_at(target_addr, map_value_slot_expr(kexpr, _mspec),
                                                voff, vnb, str(lo))
-
-
-
-
-
             store_lines += slot_landing_check_at(target_addr, map_value_slot_expr(kexpr, _mspec),
                                                  voff, vnb, str(lo), name)
             stored.append(f"{name} := {lo}")
             continue
         layout_name = layout_scalar_key(v, layout, state_store_names)
         if layout_name is None:
-
-
-
-
-
-
-
-
             _route = _immutable_constructor_param_route(flat_source or "", contract, v)
             _deploy = _deployment_statement(emitted.lines, contract) if _route else None
             if _route is not None and _deploy is not None:
                 _idx, _pname, _ptype = _route
                 _dargs = _deploy[3]
                 _rend = deployment_coordinate_param(name, _ptype, lo, hi, holes.get(name, ()),
-                                                    used, sig, rendered_width)\
+                                                    used, sig, rendered_width) \
                     if _idx < len(_dargs) else None
                 if _rend is not None:
                     _dexpr, _dpre = _rend
@@ -13318,59 +12679,10 @@ def build_put(contract,
             continue
         slot, off, nb = layout[layout_name]
         if lo != hi:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             chk = slot_inside_region_check(target_addr, slot, off, nb, lo, hi, name)
             if chk:
-
-
-
-
-
-
-
-
                 if (name in freed_state_targets
                         or canonical_name in freed_state_targets):
-
                     _fv, _fpre = freed_state_fuzz_param(name, nb * 8, lo, hi,
                                                         holes.get(name, ()), used, sig,
                                                         rendered_width)
@@ -13396,28 +12708,11 @@ def build_put(contract,
             continue
         val = str(lo)
         store_lines += slot_write_lines(target_addr, slot, off, nb, val)
-
-
-
         store_lines += slot_landing_check(target_addr, slot, off, nb, val, name)
         stored.append(f"{name} := {val}")
         established_state_targets.add(canonical_name)
 
-
-
-
-
-
-
-
     call_is_revert_tolerant = new_call.strip().startswith("try ")
-
-
-
-
-
-
-
 
     ret_rows_all = [(var, t, v) for var, t, v in ladder_rows
                     if var == RETURN_VAR or var.startswith(RETURN_VAR + ".")]
@@ -13434,7 +12729,6 @@ def build_put(contract,
         live = [
             v for var, t, v in ret_rows_all if var == RETURN_VAR and t.startswith(RETLIVE_PREFIX)
         ]
-
         holds = {}
         for var, t, v in ret_rows_all:
             if t.startswith(RETLIVE_PREFIX) or v != "HOLDS":
@@ -13494,10 +12788,6 @@ def build_put(contract,
                     lhs = f"{rk[0]} {base}"
                     plan = [(None, rk, base)]
             else:
-
-
-
-
                 slots = []
                 for i, (_nm, ty) in enumerate(rettypes):
                     rk = return_kind(ty)
@@ -13595,7 +12885,9 @@ def build_put(contract,
                 for idx, rk, vn in plan:
                     label_var = (RETURN_VAR if idx is None else f"{RETURN_VAR}.{idx}")
                     for t in holds[idx]:
-                        a = return_rung_assertions(t, rk, vn, f"{label_var}: {t}",
+                        a = return_rung_assertions(t, rk, vn,
+                                                   (oracle_label_prefix if label_return_oracles
+                                                    else "") + f"{label_var}: {t}",
                                                    ret_coord_ident_abs, r2_terms)
                         if a is None:
                             ret_skipped.append(f"{label_var}: {t} (rung shape not renderable "
@@ -13612,18 +12904,12 @@ def build_put(contract,
                 if planned_ret_asserts:
                     ret_pre_reads += planned_ret_pre_reads
                 if not ret_asserts:
-
-
-
                     new_call, _ = rewrite_call_args(call_line, unit, repl)
         if why is not None:
             ret_skipped.append(f"all return rungs DROPPED: {why}")
 
-
     pre_reads, post_reads = list(ret_pre_reads), []
     asserts, oracle_skipped = [], []
-
-
     guarded, guard_notes = [], []
     okvar = "_put_ok"
     while any(okvar in ln for ln in body):
@@ -13730,20 +13016,8 @@ def build_put(contract,
                       or layout_scalar_key(svar, layout, state_store_names) is not None):
                     materialize_r2_state_coord(cname)
 
-
-
-
-
-
-
-
-
     raw_ladder_rows = list(ladder_rows)
     ladder_rows, implied_rows = antichain(raw_ladder_rows, call_is_revert_tolerant, point_texts)
-
-
-
-
     ladder_rows = preserve_reverting_frame_rows(raw_ladder_rows, ladder_rows,
                                                 bool(rollback_exit or exit_kind == "revert"))
     retained_frame_keys = {(var, canonical_oracle_rung_text(text))
@@ -13759,28 +13033,10 @@ def build_put(contract,
         f"one misses)" for v, t, _d in implied_rows
     ]
     for var, text, verdict in ladder_rows:
-
-
-
-
-
         if var == RETURN_VAR or var.startswith(RETURN_VAR + "."):
             continue
         if verdict != "HOLDS":
             continue
-
-
-
-
-
-
-
-
-
-
-
-
-
         mname, slot_keys, slot_tail = parse_slot_name(var)
         if mname is not None:
             kname = ", ".join(slot_keys)
@@ -13793,18 +13049,12 @@ def build_put(contract,
                 continue
             _mspec = maps[mkey]
             _mslot, _ktype, vnb, voff, _mb, _mm = _mspec[:6]
-
-
-
             nlev = 1 if isinstance(_ktype, str) else len(_ktype)
             if len(slot_keys) != nlev:
                 oracle_skipped.append(f"{var} (`{mname}` is a {nlev}-level store but the name "
                                       f"gives {len(slot_keys)} key(s); a name with the wrong "
                                       f"depth reads a word nothing wrote)")
                 continue
-
-
-
             kexprs, kerr = [], None
             for kn in slot_keys:
                 ke, err = slot_key_expr(kn, key_expr_of)
@@ -13826,7 +13076,6 @@ def build_put(contract,
             coord_ident_abs["state." + var] = "_pre_" + ident
             if not materialize_r2_state_terms(text):
                 continue
-
             _chg = ((call_is_revert_tolerant or rollback_exit) and rung_asserts_a_change(text))
             a = rung_assertions(text, f"_pre_{ident}", f"_post_{ident}",
                                 oracle_label_prefix + f"{var}: {text}", coord_ident,
@@ -13868,7 +13117,6 @@ def build_put(contract,
         coord_ident_abs["state." + var] = "_pre_" + _slot_ident(var)
         if not materialize_r2_state_terms(text):
             continue
-
         _chg = ((call_is_revert_tolerant or rollback_exit) and rung_asserts_a_change(text))
         ident = _slot_ident(var)
         a = rung_assertions(text, f"_pre_{ident}", f"_post_{ident}",
@@ -13899,10 +13147,6 @@ def build_put(contract,
     path_guard_coord_ident_abs.update(
         source_path_guard_aliases(path_decisions, path_guard_coord_ident_abs, maps,
                                   state_store_names, flat_source))
-
-
-
-
     path_guard_coord_ident_abs.update(
         expand_path_guard_coord_idents(point_texts, maps, state_store_names))
     assigned_path_guard_terms = assigned_source_locals(flat_source or "", contract, unit)
@@ -13911,21 +13155,6 @@ def build_put(contract,
                                                                  assigned_path_guard_terms)
     early_path_guard_lines = [item for item in path_guard_lines if ".balance" not in item[1]]
     late_path_guard_lines = [item for item in path_guard_lines if ".balance" in item[1]]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     existing_expect_revert = any("vm.expectRevert()" in ln for ln in body[:call_i])
     low_level_exit_asserted = low_level_value_gate_asserts_exit(
         list(body[:call_i]) + [new_call] + list(body[call_i + 1:]), call_i, new_call)
@@ -13972,23 +13201,6 @@ def build_put(contract,
             oracle_details = [d for d in oracle_details if not d.get("guarded")]
     oracle_skipped += ret_skipped
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     fname = f"test_put_{contract}_{unit}_path{enc}{piece_label}"
     sig_txt = ", ".join(f"{t} {n}" for t, n in sig)
 
@@ -14015,11 +13227,6 @@ def build_put(contract,
         hs = sorted(holes.get(n, ()))
         out.append(f"  //   {n} in [{lo}, {hi}]" +
                    ("  \\ {" + ", ".join(str(h) for h in hs) + "}" if hs else ""))
-
-
-
-
-
     established = {s.split(" := ", 1)[0] for s in stored}
     for n, v in sorted(pins.items()):
         if n in established:
@@ -14030,18 +13237,6 @@ def build_put(contract,
                        f"dropped-bound line]")
         else:
             out.append(f"  //   PIN {n} == {v}")
-
-
-
-
-
-
-
-
-
-
-
-
     if derived_by:
         _ladder = bool(derived_by.get("geometric_bracket"))
         _subtract = bool(derived_by.get("sibling_subtraction"))
@@ -14126,28 +13321,6 @@ def build_put(contract,
                    f"when this path was")
         out.append(f"  // shown to reach a return at all.")
     else:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         headline, why = no_oracle_reason(ladder_rows)
         if insert_expect_revert or exit_kind_asserted(
                 list(body[:call_i]) + [new_call] + list(body[call_i + 1:]), unit):
@@ -14198,21 +13371,7 @@ def build_put(contract,
     for s in env_unchecked:
         out.append(f"  //   environment NOT CHECKED: {s}")
     for s in env_established:
-
-
-
-
-
         out.append(f"  //   environment ESTABLISHED: {s}")
-
-
-
-
-
-
-
-
-
     _snapshot_locals = len(pre_reads) + len(post_reads)
     hoisted_decls = []
     if len(sig) + _snapshot_locals > PUT_LOCAL_STACK_BUDGET:
@@ -14237,28 +13396,6 @@ def build_put(contract,
         out += hoisted_decls
     out.append(f"  function {fname}({sig_txt}) public {{")
     out += pre_lines
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     head_end = statement_start(body, call_i)
     while head_end > 0:
         prev = body[head_end - 1].strip()
@@ -14328,14 +13465,8 @@ def build_put(contract,
     if insert_expect_revert:
         out.append("    vm.expectRevert();")
     out.append(new_call)
-
-
-
-
-
-
     if post_reads or asserts or guarded or ret_asserts:
-        out.append("    // VERIPUT_ORACLE_ASSERTIONS_BEGIN")
+        out.append("    // VERIPUT_ORACLE_REFINEMENT_BEGIN")
     out += post_reads
     asserts, dropped_free_order = drop_free_param_ordering_asserts(asserts, out)
     for line in dropped_free_order:
@@ -14349,12 +13480,8 @@ def build_put(contract,
         out.append("    }")
     out += ret_asserts
     if post_reads or asserts or guarded or ret_asserts:
-        out.append("    // VERIPUT_ORACLE_ASSERTIONS_END")
+        out.append("    // VERIPUT_ORACLE_REFINEMENT_END")
     if catch_assert_revert:
-
-
-
-
         out.append(f'    assertFalse({okvar}, "path enc={enc}{piece_label} exits '
                    f'through a REVERT: the call must fail on the unmodified '
                    f'contract");')
@@ -14380,35 +13507,17 @@ def build_put(contract,
         "rendered_width": dict(sorted(rendered_width.items())),
         "wide_fuzz_coords": sorted(n for n, width in rendered_width.items() if width > 1),
         "dynamic_fuzz_coords": sorted(dynamic_fuzz_coords),
-
-
-
-
-
-
-
-
-
-
-
         "asserts": (len(asserts) + len(ret_asserts) + len(guarded) + exit_kind_asserts),
         "verifier_asserts": verifier_asserts,
         "state_asserts": len(asserts) + len(guarded),
         "guarded_asserts": len(guarded),
         "exit_kind_asserts": exit_kind_asserts,
-
-
-
         "rollback_exit": bool(rollback_exit),
         "exit_kind": exit_kind,
         "return_asserts": len(ret_asserts),
         **oracle_summary,
         "assertion_oracles": oracle_details,
         "oracle_skipped": oracle_skipped,
-
-
-
-
         "oracle_implied": oracle_implied,
         "state_stored": stored,
         "state_skipped": state_skipped,
@@ -14430,22 +13539,9 @@ def build_put(contract,
 
 
 def no_oracle_reason(ladder_rows):
-    pass
     held = [(v, t) for v, t, d in ladder_rows
             if d == "HOLDS" and not (v == RETURN_VAR and t.startswith(RETLIVE_PREFIX))]
     if held:
-
-
-
-
-
-
-
-
-
-
-
-
         return ("EVERY RUNG THAT HOLDS WAS DROPPED",
                 f"{len(held)} rung(s) HOLD over the certified region and not "
                 f"one could be rendered as an assertion. WHY differs per rung "
@@ -14457,7 +13553,6 @@ def no_oracle_reason(ladder_rows):
 
 
 def exit_kind_asserted(body_lines, unit=None):
-    pass
     body_lines = "\n".join(body_lines).splitlines()
     txt = "\n".join(body_lines)
     if "[asserted]" in txt or "vm.expectRevert()" in txt:
@@ -14483,7 +13578,6 @@ def normalize_exit_kind(kind):
 
 
 def effective_exit_kind(cli_kind, claim):
-    pass
     cli = normalize_exit_kind(cli_kind)
     if cli is not None:
         return cli
@@ -14495,14 +13589,21 @@ def effective_exit_kind(cli_kind, claim):
     return None
 
 
+def getter_only_path_function(contract, unit):
+    return f"sol:{contract}.{unit}#0"
 
-def can_synthesize_missing_emitter_output(path_function, ast_path):
-    pass
-    return bool(ast_path and path_function)
+
+def can_synthesize_missing_emitter_output(path_function, ast_path, stage4_kind=None):
+    return bool(
+        ast_path and
+        (path_function or stage4_kind in ("getter-only", "getter-value-gate", "abi-value-gate")))
 
 
 def stage4_kind_from_stage2_source(source, *, concrete_only=False):
-    pass
+    if source in ("structural_deploy_only", "structural-deploy-only"):
+        return "deploy-only"
+    if source in ("structural_getter_only", "structural-getter-only"):
+        return "getter-only"
     if source in ("certified-region-concrete-fallback", "certified_region_concrete_fallback"):
         return "certified-region-concrete-fallback"
     if source in ("no-coordinate-concrete-fallback", "no_coordinate_concrete_fallback"):
@@ -14524,7 +13625,6 @@ def stage4_timing_record(start_monotonic, timeout_s):
 
 
 def concrete_stage2_source_record(source, witness_check=None, reason=None):
-    pass
     record = {
         "stage2_source": source,
         "stage4_kind": stage4_kind_from_stage2_source(source, concrete_only=True),
@@ -14562,7 +13662,6 @@ def write_put_refusal_record(workdir,
                              extra=None,
                              timing_start=None,
                              timeout_s=None):
-    pass
     os.makedirs(workdir, exist_ok=True)
     notes = list(notes or [])
     stats = {
@@ -14625,7 +13724,6 @@ def write_put_refusal_record(workdir,
 
 
 def fixture_from_esbmc_args(extra):
-    pass
     i = 0
     while i < len(extra):
         if extra[i] == "--path-cov-fixture" and i + 1 < len(extra):
@@ -14635,7 +13733,6 @@ def fixture_from_esbmc_args(extra):
 
 
 def load_fixture_json(path):
-    pass
     if not path:
         return None
     try:
@@ -14720,7 +13817,6 @@ def repair_constructor_arg_count(lines, contract, constructor_params):
 
 
 def _fixture_arg_is_single_expression(arg):
-    pass
     text = str(arg or "").strip()
     if not text:
         return False
@@ -14768,7 +13864,6 @@ def _fixture_foundry_skip(fixture):
 
 
 def apply_foundry_fixture_target_call_mode(lines, fixture, inst, unit):
-    pass
     foundry = (fixture or {}).get("foundry") or {}
     mode = foundry.get("target_call_mode")
     if mode not in {"low-level-success", "low-level-revert"}:
@@ -14797,7 +13892,6 @@ def apply_foundry_fixture_target_call_mode(lines, fixture, inst, unit):
 
 
 def _bytesn_literal_value(raw):
-    pass
     if not isinstance(raw, str):
         return None
     match = re.fullmatch(
@@ -14818,14 +13912,6 @@ def _bytesn_literal_value(raw):
     if width is None:
         return 0 if all(byte == 0 for byte in values) else None
     if len(values) > width:
-
-
-
-
-
-
-
-
         if any(byte != 0 for byte in values[width:]):
             return None
         values = values[:width]
@@ -14837,7 +13923,6 @@ def _bytesn_literal_value(raw):
 
 
 def _normalized_concrete_ce_value(raw):
-    pass
     if isinstance(raw, bool):
         return int(raw)
     if isinstance(raw, int):
@@ -14870,7 +13955,6 @@ def _normalized_concrete_ce_value(raw):
 
 
 def normalized_concrete_ce(raw):
-    pass
 
     if not isinstance(raw, dict):
         return None
@@ -14887,7 +13971,6 @@ def normalized_concrete_ce(raw):
 
 
 def _struct_literal_members(raw):
-    pass
     if not isinstance(raw, str):
         return None
     text = raw.strip()
@@ -14928,7 +14011,6 @@ def _struct_literal_members(raw):
 
 
 def flatten_rendered_aggregate(text, prefix=""):
-    pass
     out = {}
     if not isinstance(text, str):
         return out
@@ -14949,7 +14031,6 @@ def flatten_rendered_aggregate(text, prefix=""):
             name = t[i + 1:j].strip()
             k = j + 1
             if t[k:].lstrip().startswith("{"):
-
                 k = t.find("{", k)
                 d2, m = 0, k
                 while m < n:
@@ -14980,7 +14061,6 @@ def flatten_rendered_aggregate(text, prefix=""):
 
 
 def claim_concrete_ce(claim, params=None):
-    pass
 
     if not isinstance(claim, dict):
         return None
@@ -14994,27 +14074,10 @@ def claim_concrete_ce(claim, params=None):
         for raw_name, raw_value in values.items():
             name = prefix + str(raw_name)
             value = _normalized_concrete_ce_value(raw_value)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             if value is None and not prefix and param_types.get(name) in ("bytes", "bytes memory",
                                                                           "bytes calldata"):
                 match = re.search(r"\.length\s*=\s*(0x[0-9A-Fa-f]+|[0-9]+)", str(raw_value))
                 if match is None or int(match.group(1), 0) != 0:
-
-
-
                     return None
                 name = name + ".length"
                 value = 0
@@ -15036,7 +14099,6 @@ def claim_concrete_ce(claim, params=None):
 
 
 def bind_emitted_claim_to_certified_ce(claim, expected, params=None):
-    pass
 
     expected_ce = normalized_concrete_ce(expected)
     actual_ce = claim_concrete_ce(claim, params=params)
@@ -15044,51 +14106,18 @@ def bind_emitted_claim_to_certified_ce(claim, expected, params=None):
         return None, "certified CE contains a non-scalar or malformed coordinate"
     if actual_ce is None:
         return None, "emitted claim contains a non-scalar or malformed coordinate"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     for name in [n for n in actual_ce if n.startswith("state.") and n not in expected_ce]:
         sibling = name + ".length"
         if (sibling in expected_ce and sibling in actual_ce
                 and expected_ce[sibling] == actual_ce[sibling]
                 and isinstance(actual_ce[name], int)):
             del actual_ce[name]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     _member_key_re = re.compile(r"\[\(&[A-Za-z0-9_]+\)->([A-Za-z_$][A-Za-z0-9_$]*)\]")
 
     def _resolve_member(match):
         field = match.group(1)
         for spelled in ("state." + field, "state." + field.split("$", 1)[0]):
             value = actual_ce.get(spelled, expected_ce.get(spelled))
-
-
-
-
             if isinstance(value, str) and value.lstrip("-").isdigit():
                 value = int(value)
             if isinstance(value, int):
@@ -15102,20 +14131,7 @@ def bind_emitted_claim_to_certified_ce(claim, expected, params=None):
         if resolved not in actual_ce:
             actual_ce[resolved] = actual_ce.pop(name)
         elif actual_ce[resolved] == actual_ce[name]:
-
-
-
             del actual_ce[name]
-
-
-
-
-
-
-
-
-
-
     for name in [n for n in expected_ce if n.startswith("state.") and n not in actual_ce]:
         mname, keys, tail = parse_slot_name(name[len("state."):])
         if mname is None:
@@ -15138,9 +14154,6 @@ def bind_emitted_claim_to_certified_ce(claim, expected, params=None):
             if literal_name in actual_ce and literal_name not in expected_ce:
                 actual_ce[name] = actual_ce.pop(literal_name)
                 break
-
-
-
     for name in [n for n in expected_ce
                  if n.startswith("state.") and "(&" in n and n not in actual_ce]:
         resolved = _member_key_re.sub(_resolve_member, name)
@@ -15170,7 +14183,6 @@ def bind_emitted_claim_to_certified_ce(claim, expected, params=None):
 
 
 def synthetic_claim_with_report(report_path, unit, enc, path_function, fallback):
-    pass
 
     if not os.path.exists(report_path):
         return fallback
@@ -15187,7 +14199,6 @@ def synthetic_claim_with_report(report_path, unit, enc, path_function, fallback)
 
 
 def synthetic_claim_with_certified_ce(certified_ce, params, fallback):
-    pass
     expected_ce = normalized_concrete_ce(certified_ce)
     if expected_ce is None:
         return fallback
@@ -15242,7 +14253,6 @@ def apply_foundry_fixture(lines,
                           layout,
                           constructor_params=None,
                           flat_source=""):
-    pass
     if not fixture:
         return lines
     if fixture.get("contract") and fixture.get("contract") != contract:
@@ -15300,11 +14310,6 @@ def apply_foundry_fixture(lines,
                 else:
                     out.append(f"{indent}vm.etch(_esbmc_fixture_{inst}, "
                                f"type({contract}).runtimeCode);")
-
-
-
-
-
                 out.append(f"{indent}{inst} = "
                            f"{contract}(payable(_esbmc_fixture_{inst}));")
             else:
@@ -15428,7 +14433,6 @@ def _source_function_abis(source):
 
 
 def _source_type_function_abis(source, type_name):
-    pass
     out = {}
     visited = set()
 
@@ -15494,7 +14498,6 @@ def _interface_declaration(source, iface):
 
 
 def _source_interface_function_stubs(source, iface):
-    pass
     seen_ifaces = set()
     out = {}
 
@@ -15558,7 +14561,6 @@ def _source_interface_function_stubs(source, iface):
 
 
 def complete_esbmc_interface_mocks(source, flat_source):
-    pass
     if not flat_source or "ESBMCMock_" not in source:
         return source
     lines = source.splitlines()
@@ -15634,7 +14636,6 @@ def complete_esbmc_interface_mocks(source, flat_source):
 
 
 def _abstract_harness_param_type(sol_type, flat_source):
-    pass
     typ = re.sub(r"\b(?:calldata|storage)\b", "", str(sol_type or ""))
     typ = re.sub(r"\s+", " ", typ).strip()
     if not typ or re.search(r"\bmapping\s*\(", typ):
@@ -15664,7 +14665,6 @@ def _source_inheritance_initializer_names(chunk):
 
 
 def _abstract_harness_missing_base_calls(flat_source, contract):
-    pass
     closure = []
     work = list(_source_inheritance_names(_source_contract_chunk(flat_source, contract)))
     while work:
@@ -15696,7 +14696,6 @@ def _abstract_harness_missing_base_calls(flat_source, contract):
 
 
 def materialize_abstract_target(source, flat_source, contract, constructor_params, identity):
-    pass
     if not source or not flat_source or not contract:
         return source, None
     if re.search(r"\babstract\s+contract\s+" + re.escape(contract) + r"\b", flat_source) is None:
@@ -15841,7 +14840,6 @@ def _mock_lines_for_interface_calls(source, iface_vars, indent, *, mock_zero_cha
 
 
 def _zero_address_chained_cast_mock_lines(source, var, fname, indent, seen):
-    pass
     out = []
     rx = re.compile(r"\b([A-Za-z_]\w*)\s*\(\s*" + re.escape(var) + r"\s*\.\s*" + re.escape(fname) +
                     r"\s*\([^)]*\)\s*\)\s*\.\s*([A-Za-z_]\w*)\s*\(")
@@ -15866,7 +14864,6 @@ def _zero_address_chained_cast_mock_lines(source, var, fname, indent, seen):
 
 
 def runtime_interface_mock_lines(forge_project, indent):
-    pass
     source = _flat_source_for_project(forge_project)
     if not source:
         return []
@@ -15875,7 +14872,6 @@ def runtime_interface_mock_lines(forge_project, indent):
 
 
 def runtime_sender_interface_mock_lines_for_source(source, contract, unit, indent, callers):
-    pass
     chunk = _source_contract_chunk(source or "", contract)
     if not source or not chunk or not unit:
         return []
@@ -15924,14 +14920,12 @@ def runtime_sender_interface_mock_lines_for_source(source, contract, unit, inden
 
 
 def runtime_sender_interface_mock_lines(forge_project, contract, unit, indent):
-    pass
     source = _flat_source_for_project(forge_project)
     return runtime_sender_interface_mock_lines_for_source(source, contract, unit, indent,
                                                           ("address(0)", "address(this)"))
 
 
 def runtime_self_interface_cast_mock_lines(forge_project, contract, unit, target_expr, indent):
-    pass
     source = _flat_source_for_project(forge_project)
     chunk = _source_contract_chunk(source or "", contract)
     if not source or not chunk or not unit or not target_expr:
@@ -16003,7 +14997,6 @@ def runtime_self_interface_cast_mock_lines(forge_project, contract, unit, target
 
 
 def runtime_zero_interface_cast_mock_lines(forge_project, contract, unit, indent):
-    pass
     source = _flat_source_for_project(forge_project)
     chunk = _source_contract_chunk(source or "", contract)
     if not source or not chunk or not unit:
@@ -16067,7 +15060,6 @@ def constructor_external_interface_mock_lines(forge_project, indent):
 
 
 def unit_param_interface_mock_specs(source, contract, unit):
-    pass
     chunk = _source_contract_chunk(source, contract)
     if not source or not chunk or not unit:
         return []
@@ -16102,7 +15094,6 @@ def unit_param_interface_mock_specs(source, contract, unit):
 
 
 def _public_state_getter_scopes(source, name, _seen=None):
-    pass
     seen = _seen if _seen is not None else []
     if not name or name in seen:
         return seen
@@ -16115,7 +15106,6 @@ def _public_state_getter_scopes(source, name, _seen=None):
 
 
 def _public_state_getter_choice(source, iface, fname):
-    pass
     for scope in _public_state_getter_scopes(source, iface):
         chunk = _source_contract_chunk(source, scope)
         if not chunk:
@@ -16142,7 +15132,6 @@ def _public_state_getter_choice(source, iface, fname):
 
 
 def _constructor_nested_deployments(body):
-    pass
     out = []
     clean = _mask_solidity_comments_and_strings(body or "")
     for match in re.finditer(r"\bnew\s+([A-Za-z_]\w*)\s*\(", clean):
@@ -16163,7 +15152,6 @@ def _constructor_nested_deployments(body):
 
 
 def constructor_param_interface_mock_specs(forge_project, contract):
-    pass
     source = _flat_source_for_project(forge_project)
     chunk = _source_contract_chunk(source, contract)
     if not source or not chunk:
@@ -16244,11 +15232,6 @@ def constructor_param_interface_mock_specs(forge_project, contract):
                 "_bool_mock_preferences":
                 set(bool_preferences),
             })
-
-
-
-
-
         cast_rx = re.compile(r"\(?\s*\b([A-Za-z_]\w*)\s*\(\s*address\s*\(\s*" +
                              re.escape(spec_pname) + r"\s*\)\s*\)\s*\.\s*"
                              r"([A-Za-z_]\w*)\s*(?:\{[^}]*\})?\s*\(")
@@ -16302,15 +15285,6 @@ def constructor_param_interface_mock_specs(forge_project, contract):
             continue
         add_cast_calls(body, pname, pname, idx)
 
-
-
-
-
-
-
-
-
-
     interface_aliases = {}
     alias_rx = re.compile(r"\b([A-Za-z_]\w*)\s+([A-Za-z_]\w*)\s*=\s*"
                           r"([A-Za-z_]\w*)\s*\(\s*([A-Za-z_]\w*)\s*\)\s*;")
@@ -16323,18 +15297,10 @@ def constructor_param_interface_mock_specs(forge_project, contract):
             continue
         interface_aliases[alias_name] = (idx, param_name, _alias_type)
 
-
-
-
-
     for pname, (idx, ptype) in by_name.items():
         if not contract_like_type(ptype):
             continue
         interface_aliases.setdefault(pname, (idx, pname, ptype))
-
-
-
-
 
     for state_name, source_name in re.findall(r"\b([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\s*;", body):
         found = by_name.get(source_name)
@@ -16409,13 +15375,10 @@ def constructor_param_interface_mock_specs(forge_project, contract):
     nested_return_aliases = {}
 
     def add_nested_aliases(scan_body, aliases):
-
-
-
         nested_rx = re.compile(r"\b([A-Za-z_]\w*)\s+([A-Za-z_]\w*)\s*=\s*"
                                r"([A-Za-z_]\w*)\s*\(\s*([A-Za-z_]\w*)\s*\.\s*"
                                r"([A-Za-z_]\w*)\s*\(([^()]*)\)\s*\)\s*;")
-        for outer_iface, alias_name, cast_type, param_name, first_name, raw_args in\
+        for outer_iface, alias_name, cast_type, param_name, first_name, raw_args in \
                 nested_rx.findall(scan_body):
             alias_info = aliases.get(param_name)
             if alias_info is None:
@@ -16435,14 +15398,10 @@ def constructor_param_interface_mock_specs(forge_project, contract):
                              guard_body=scan_body)
 
     def add_return_aliases(scan_body, aliases):
-
-
-
-
         return_rx = re.compile(r"\b([A-Za-z_]\w*)\s+([A-Za-z_]\w*)\s*=\s*"
                                r"([A-Za-z_]\w*)\s*\.\s*([A-Za-z_]\w*)\s*"
                                r"\(([^()]*)\)\s*;")
-        for alias_type, alias_name, receiver, first_name, raw_args in\
+        for alias_type, alias_name, receiver, first_name, raw_args in \
                 return_rx.findall(scan_body):
             alias_info = aliases.get(receiver)
             if alias_info is None:
@@ -16538,11 +15497,6 @@ def constructor_param_interface_mock_specs(forge_project, contract):
                                  fname,
                                  "address(0)",
                                  array_element=True)
-
-
-
-
-
             if scan_chunk is None:
                 continue
             passed_rx = re.compile(r"\b([A-Za-z_]\w*)\s*\(\s*" + re.escape(alias_name) +
@@ -16573,19 +15527,12 @@ def constructor_param_interface_mock_specs(forge_project, contract):
     add_return_alias_cast_methods(body, interface_aliases)
     add_array_element_methods(body, interface_aliases)
 
-
-
-
-
-
-
-
     chained_rx = re.compile(r"\b([A-Za-z_]\w*)\s*\(\s*"
                             r"([A-Za-z_]\w*)\s*\.\s*([A-Za-z_]\w*)\s*\([^)]*\)\s*\)"
                             r"\s*\.\s*([A-Za-z_]\w*)\s*\(")
 
     def add_chained_methods(scan_body, aliases):
-        for outer_iface, alias_name, first_name, second_name in\
+        for outer_iface, alias_name, first_name, second_name in \
                 chained_rx.findall(scan_body):
             alias_info = aliases.get(alias_name)
             if alias_info is None:
@@ -16741,12 +15688,6 @@ def constructor_param_interface_mock_specs(forge_project, contract):
             idx, ptype = found
             if not contract_like_type(ptype):
                 continue
-
-
-
-
-
-
             matches = [
                 (params2, body2)
                 for params2, header_tail, body2 in _source_function_decl_infos(chunk, m.group(1)) if
@@ -16763,19 +15704,6 @@ def constructor_param_interface_mock_specs(forge_project, contract):
             if _norm_ty(callee_type) not in ("address", "address payable"):
                 continue
             add_cast_calls(body2, arg, callee_name, idx)
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     for base_name, init_args in _constructor_initializer_calls(chunk):
         base_params = _source_constructor_params_from_source(source, base_name)
@@ -16802,11 +15730,6 @@ def constructor_param_interface_mock_specs(forge_project, contract):
             add_member_methods(base_body, interface_aliases)
             add_array_element_methods(base_body, interface_aliases, base_chunk)
             add_chained_methods(base_body, {base_pname: (idx, arg.strip(), base_ptype)})
-
-
-
-
-
 
     def resolve_binding(expr, bindings):
         text = (expr or "").strip()
@@ -16838,11 +15761,6 @@ def constructor_param_interface_mock_specs(forge_project, contract):
             if contract_like_type(local_type):
                 local_aliases[local_name] = (idx, target_name, local_type)
             add_cast_calls(base_body, target_name, local_name, idx)
-
-
-
-
-
         for alias_type, alias_name, _cast_type, param_name in alias_rx.findall(base_body):
             binding = local_aliases.get(param_name)
             if binding is None:
@@ -16892,10 +15810,6 @@ def constructor_param_interface_mock_specs(forge_project, contract):
                 base_bindings[base_pname] = binding
         if base_bindings:
             scan_base_chain(base_name, base_bindings, set())
-
-
-
-
 
     for nested_name, nested_args in _constructor_nested_deployments(body):
         nested_params = _source_constructor_params_from_source(source, nested_name)
@@ -16962,7 +15876,6 @@ def constructor_param_interface_mock_specs(forge_project, contract):
 
 
 def constructor_param_runtime_interface_mock_specs(forge_project, contract, unit=None):
-    pass
     source = _flat_source_for_project(forge_project)
     if not source or not _source_contract_chunk(source, contract):
         return []
@@ -16996,12 +15909,6 @@ def constructor_param_runtime_interface_mock_specs(forge_project, contract, unit
         visited.add(name)
         chunks.append(chunk)
         body = _constructor_body_text(chunk)
-
-
-
-
-
-
         for lhs, rhs in re.findall(
                 r"\b([A-Za-z_]\w*)\s*=\s*(?:[A-Za-z_]\w*\s*\(\s*)?([A-Za-z_]\w*)\s*\)?\s*;",
                 body):
@@ -17038,7 +15945,6 @@ def constructor_param_runtime_interface_mock_specs(forge_project, contract, unit
     specs, seen = [], set()
 
     def bytes_payload_returns(body, state_var, fname):
-        pass
         clean_body = _mask_solidity_comments_and_strings(body or "")
 
         def matching_paren(text, start):
@@ -17131,11 +16037,6 @@ def constructor_param_runtime_interface_mock_specs(forge_project, contract, unit
                 found = assigned.get(state_var)
                 if found is None:
                     continue
-
-
-
-
-
                 typed = _source_type_function_abis(source, iface).get(fname) or []
                 choice = _unique_function_choice(typed or functions.get(fname) or [])
                 if choice is None:
@@ -17163,14 +16064,8 @@ def constructor_param_runtime_interface_mock_specs(forge_project, contract, unit
                     bytes_payload_returns(chunk, state_var, fname)
                     if returns == ["bytes"] and allow_bytes_payload_returns else [],
                 })
-
-
-
-
         for state_var, (idx, pname) in sorted(assigned.items()):
             direct_rx = re.compile(r"\b" + re.escape(state_var) + r"\s*\.\s*([A-Za-z_]\w*)\s*\(")
-
-
             decl_rx = re.compile(
                 r"^\s*([A-Za-z_][\w.]*)\s+(?:(?:public|private|internal|immutable|constant|"
                 r"override|payable)\s+)*" + re.escape(state_var) + r"\s*(?:=|;)", re.M)
@@ -17223,7 +16118,6 @@ def _mock_return_expr_for_spec(source, returns, spec, *, prefer_zero_numeric=Fal
 
 
 def constructor_param_hascode_specs(forge_project, contract):
-    pass
     source = _flat_source_for_project(forge_project)
     if not source or not _source_contract_chunk(source, contract):
         return []
@@ -17343,7 +16237,6 @@ def constructor_param_hascode_specs(forge_project, contract):
 
 
 def apply_constructor_param_hascode_mocks(lines, contract, specs, indent="    "):
-    pass
     if not contract or not specs:
         return list(lines), 0
     out, changed, i = [], 0, 0
@@ -17429,7 +16322,6 @@ def _immediate_revert_if_conditions(body):
 
 
 def _constructor_interface_mock_return_expr(source, contract, args, spec, typ):
-    pass
     params = _source_constructor_params_from_source(source, contract)
     signature = spec.get("signature") or ""
     has_direct_comparison = False
@@ -17491,7 +16383,6 @@ def _constructor_interface_mock_return_expr(source, contract, args, spec, typ):
 
 
 def repair_flat_source_imports(lines, source):
-    pass
     if not source:
         return list(lines)
     import_rx = re.compile(r"^(\s*import\s*\{)([^}]*)(\}\s*from\s*\"[^\"]*flat\.sol\";\s*)$")
@@ -17517,7 +16408,6 @@ def repair_flat_source_imports(lines, source):
 
 
 def apply_constructor_param_interface_mocks(lines, contract, specs, source, indent="    "):
-    pass
     if not contract or not specs:
         return list(lines), 0
     out, changed, i = [], 0, 0
@@ -17600,10 +16490,6 @@ def apply_constructor_param_interface_mocks(lines, contract, specs, source, inde
                 if idx < len(ctor_params):
                     param_type = ctor_params[idx][1]
             if spec.get("array_element"):
-
-
-
-
                 local.append(f"{indent}vm.mockCall({target_expr}, "
                              f"abi.encodeWithSignature(\"{signature}\"), {ret});")
                 continue
@@ -17733,7 +16619,6 @@ def _returned_runtime_interface_from_unit_decls(decls, assigned_name):
 
 
 def constructor_param_struct_field_interface_mock_specs(forge_project, contract, unit=None):
-    pass
     source = _flat_source_for_project(forge_project)
     chunk = _source_contract_chunk(source, contract)
     if not source or not chunk:
@@ -17872,7 +16757,6 @@ def apply_constructor_param_struct_field_interface_mocks(lines,
                                                          specs,
                                                          source,
                                                          indent="    "):
-    pass
     if not contract or not specs:
         return list(lines), 0
     out, changed, i = [], 0, 0
@@ -17962,7 +16846,6 @@ def apply_constructor_param_struct_field_interface_mocks(lines,
 
 
 def apply_constructor_param_runtime_interface_mocks(lines, contract, specs, source, indent="    "):
-    pass
     if not contract or not specs:
         return list(lines), 0
     out, changed, i = [], 0, 0
@@ -18352,7 +17235,6 @@ def runtime_staticcall_mock_lines(forge_project, claim, indent):
 
 
 def _source_chain_chunks(source, contract):
-    pass
     out, visited = [], set()
 
     def visit(name):
@@ -18373,7 +17255,6 @@ def _source_chain_chunks(source, contract):
 
 
 def _erc7201_storage_member_slot(source, contract, getter, member):
-    pass
     masked = _mask_solidity_comments_and_strings(source or "")
     getters = list(re.finditer(
         r"\bfunction\s+" + re.escape(getter) +
@@ -18418,7 +17299,6 @@ def _erc7201_storage_member_slot(source, contract, getter, member):
 
 
 def _high_level_bool_call_sites(source, contract):
-    pass
     rx = re.compile(r"\bbool\s+([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\s*\(")
     out = {}
     for cname, chunk in _source_chain_chunks(source, contract):
@@ -18447,7 +17327,6 @@ def _high_level_bool_call_sites(source, contract):
 
 
 def _render_high_level_bool_pin(source, contract, name, pin_value, indent):
-    pass
     sites = _high_level_bool_call_sites(source, contract).get(name) or []
     renders = set()
     reason = None
@@ -18490,7 +17369,6 @@ _SCALAR_PIN_TYPE_RE = r"(bool|address|uint(?:8|16|32|64|128|160|256)?|int(?:8|16
 
 
 def _scalar_pin_value_expr(typ, value):
-    pass
     typ = _norm_ty(typ)
     if typ == "bool":
         return "true" if value else "false"
@@ -18510,7 +17388,6 @@ def _scalar_pin_value_expr(typ, value):
 
 
 def _source_state_variable_type(source, contract, name):
-    pass
     rx = re.compile(r"\b([A-Za-z_][\w.]*)((?:\s+(?:public|private|internal|immutable|constant))*)\s+"
                     + re.escape(name) + r"\s*(?:=|;)")
     for _cname, chunk in _source_chain_chunks(source, contract):
@@ -18524,7 +17401,6 @@ def _source_state_variable_type(source, contract, name):
 
 
 def _high_level_scalar_call_sites(source, contract):
-    pass
     rx = re.compile(r"\b" + _SCALAR_PIN_TYPE_RE + r"\s+([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\s*([(.])")
     out = {}
     for cname, chunk in _source_chain_chunks(source, contract):
@@ -18560,7 +17436,6 @@ def _high_level_scalar_call_sites(source, contract):
 
 
 def _render_high_level_scalar_pin(source, contract, name, pin_value, indent):
-    pass
     sites = _high_level_scalar_call_sites(source, contract).get(name) or []
     renders = set()
     reason = None if sites else f"no `<scalar> {name} = <iface>.fn(...)` site"
@@ -18616,7 +17491,6 @@ def _render_high_level_scalar_pin(source, contract, name, pin_value, indent):
 
 
 def runtime_low_level_success_mock_lines(forge_project, contract, unit, extcall_pins, indent):
-    pass
     pins = dict(extcall_pins or {})
     if not pins:
         return [], None
@@ -18624,20 +17498,6 @@ def runtime_low_level_success_mock_lines(forge_project, contract, unit, extcall_
     chunk = _source_contract_chunk(source, contract)
     fm = re.search(r"\bfunction\s+" + re.escape(unit) + r"\s*\([^)]*\)[^{]*\{", chunk)
     if not fm:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         seen = set()
         queue = list(_source_inheritance_names(chunk))
         while queue and not fm:
@@ -18668,8 +17528,6 @@ def runtime_low_level_success_mock_lines(forge_project, contract, unit, extcall_
         name: typ
         for name, typ in (source_inherited_function_params(source, contract, unit, None) or [])
     }
-
-
 
     rx = re.compile(
         r"\(\s*bool\s+([A-Za-z_]\w*)\s*,[^)]*\)\s*=\s*\(?\s*"
@@ -18712,32 +17570,10 @@ def runtime_low_level_success_mock_lines(forge_project, contract, unit, extcall_
             pin_value = int(str(raw_value), 0)
         except ValueError:
             return [], f"external-call pin `{full_name}` is not numeric"
-
-
-
-
-
-
-
-
-
-
-
-
         if carries_value and pin_value == 1:
             lines.append(f"{indent}// VERIPUT_EXTCALL_DEAL_CONTRACT")
         target_param = None
         if target == "msg.sender":
-
-
-
-
-
-
-
-
-
-
             if pin_value != 1:
                 return [], ("external-call FAILURE pin on `msg.sender` is not "
                             "renderable: a reverting caller cannot be chosen for "
@@ -18749,14 +17585,6 @@ def runtime_low_level_success_mock_lines(forge_project, contract, unit, extcall_
                 r"\baddress(?:\s+payable)?\s+" + re.escape(target) +
                 r"\s*=\s*(0x[0-9A-Fa-f]{40})\s*;", body)
             target_type = str(params.get(target) or "").strip()
-
-
-
-
-
-
-
-
             state_decl = re.search(
                 r"\baddress(?:\s+payable)?(?:\s+(?:public|private|internal|immutable))*\s+" +
                 re.escape(target) + r"\b", chunk)
@@ -18896,9 +17724,6 @@ def apply_runtime_interface_mocks(lines, emitted, case, unit, contract, mock_lin
             out += static_mock_lines
             if deal_contract and inst is not None:
                 indent_ = m.group(1)
-
-
-
                 out.append(f"{indent_}// certified extcall success pin: the value "
                            "transfer must not fail for want of balance")
                 out.append(f"{indent_}vm.deal(address({inst}), uint256(1) << 128);")
@@ -18908,9 +17733,6 @@ def apply_runtime_interface_mocks(lines, emitted, case, unit, contract, mock_lin
         out.append(lines[i])
         i += 1
     if sender_eoa:
-
-
-
         call_idx = None
         for idx, line in enumerate(out):
             _rw, args = rewrite_call_args(line, unit, {})
@@ -18930,15 +17752,6 @@ def apply_runtime_interface_mocks(lines, emitted, case, unit, contract, mock_lin
                     ]
                     break
     if iface_slot_specs or iface_state_specs:
-
-
-
-
-
-
-
-
-
         rendered, placed = [], False
         for line in out:
             _rewritten, args = rewrite_call_args(line, unit, {})
@@ -18983,10 +17796,6 @@ def apply_runtime_interface_mocks(lines, emitted, case, unit, contract, mock_lin
                 calldata_expr = args[calldata_i]
                 if re.fullmatch(r'\s*hex"[0-9A-Fa-f]*"\s*', calldata_expr):
                     calldata_expr = f"bytes({calldata_expr.strip()})"
-
-
-
-
                 rendered.append(f"{indent}vm.assume({args[target_i]} != "
                                 "address(uint160(uint256(keccak256(\"hevm cheat code\")))));")
                 rendered.append(f"{indent}vm.assume({args[target_i]} != "
@@ -18998,7 +17807,6 @@ def apply_runtime_interface_mocks(lines, emitted, case, unit, contract, mock_lin
 
 
 def repair_pranked_constructor_origins(lines, contract):
-    pass
     out = []
     for i, line in enumerate(lines):
         m = re.match(r"^(\s*)vm\.startPrank\((.*)\);\s*$", line)
@@ -19027,7 +17835,6 @@ def repair_pranked_constructor_origins(lines, contract):
 
 
 def repair_zero_sender_constructor_pranks(lines, contract, needs_nonzero):
-    pass
     if not contract or not needs_nonzero:
         return list(lines), 0
     out, changed = [], 0
@@ -19103,26 +17910,17 @@ def assemble_put_source(emitted,
                         constructor_param_runtime_mocks=None,
                         constructor_param_hascode_mocks=None,
                         flat_source=None):
-    pass
     cname, _cstart, cend = emitted.blocks[case[0]]
     lines = list(emitted.lines)
     inserted = []
     seen_hoisted = set()
     for put in puts:
         for ln in put:
-
-
             if ln.endswith("// VERIPUT_HOISTED_SNAPSHOT"):
                 if ln in seen_hoisted:
                     continue
                 seen_hoisted.add(ln)
             inserted.append(ln)
-
-
-
-
-
-
     insert_at = cend
     for _ci, _name, _claims, (fs, fe) in emitted.cases:
         if fs < cend:
@@ -19140,44 +17938,44 @@ def assemble_put_source(emitted,
     if contract is not None and unit is not None:
         constructor_param_nonzero_mocks = constructor_param_nonzero_specs(
             flat_source or "", contract)
-        lines, _constructor_param_nonzero_repairs =\
+        lines, _constructor_param_nonzero_repairs = \
             apply_constructor_param_nonzero_args(
                 lines, contract, constructor_param_nonzero_mocks)
         constructor_param_order_mocks = constructor_param_strict_order_specs(
             flat_source or "", contract, unit)
-        lines, _constructor_param_order_repairs =\
+        lines, _constructor_param_order_repairs = \
             apply_constructor_param_strict_orders(
                 lines, contract, constructor_param_order_mocks)
-        lines, _constructor_sender_repairs =\
+        lines, _constructor_sender_repairs = \
             repair_zero_sender_constructor_pranks(
                 lines, contract, True)
         constructor_param_nonempty_mocks = constructor_param_nonempty_specs(
             flat_source or "", contract)
-        lines, _constructor_param_nonempty_repairs =\
+        lines, _constructor_param_nonempty_repairs = \
             apply_constructor_param_nonempty_args(
                 lines, contract, constructor_param_nonempty_mocks)
-        constructor_param_dynarray_mocks =\
+        constructor_param_dynarray_mocks = \
             constructor_param_dynarray_min_lengths(flat_source or "", contract)
-        lines, _constructor_param_dynarray_repairs =\
+        lines, _constructor_param_dynarray_repairs = \
             apply_constructor_param_dynarray_lengths(
                 lines, contract, constructor_param_dynarray_mocks)
         lines = apply_constructor_staticcall_mocks(lines, emitted, case, unit, contract,
                                                    constructor_mocks or [])
         lines = apply_runtime_interface_mocks(lines, emitted, case, unit, contract, runtime_mocks
                                               or [], flat_source or "")
-        lines, _constructor_param_repairs =\
+        lines, _constructor_param_repairs = \
             apply_constructor_param_interface_mocks(
                 lines, contract, constructor_param_mocks or [],
                 flat_source or "")
-        lines, _constructor_param_struct_field_repairs =\
+        lines, _constructor_param_struct_field_repairs = \
             apply_constructor_param_struct_field_interface_mocks(
                 lines, contract, constructor_param_struct_field_mocks or [],
                 flat_source or "")
-        lines, _constructor_param_runtime_repairs =\
+        lines, _constructor_param_runtime_repairs = \
             apply_constructor_param_runtime_interface_mocks(
                 lines, contract, constructor_param_runtime_mocks or [],
                 flat_source or "")
-        lines, _constructor_param_hascode_repairs =\
+        lines, _constructor_param_hascode_repairs = \
             apply_constructor_param_hascode_mocks(
                 lines, contract, constructor_param_hascode_mocks or [])
         lines = repair_flat_source_imports(lines, flat_source or "")
@@ -19186,7 +17984,7 @@ def assemble_put_source(emitted,
             lines, contract, constructor_params or [])
         lines, _unused_setup_deployments = tolerate_unused_setup_deployments(
             lines, target_contract=contract)
-        lines, _abstract_helper_unsupported =\
+        lines, _abstract_helper_unsupported = \
             drop_abstract_helper_unsupported_markers(lines)
     source = "\n".join(lines) + "\n"
     mock_return_symbols = set()
@@ -19195,17 +17993,6 @@ def assemble_put_source(emitted,
         for mock_spec in mock_spec_group:
             for mock_type in (mock_spec.get("returns", []) +
                               mock_spec.get("runtime_return_types", [])):
-
-
-
-
-
-
-
-
-
-
-
                 symbol = (_source_custom_type_import_symbol(mock_type, flat_source or "")
                           or _source_custom_type_symbol(mock_type))
                 if symbol:
@@ -19217,7 +18004,6 @@ def assemble_put_source(emitted,
     source, _abstract_harness = materialize_abstract_target(source, flat_source or "", contract,
                                                             constructor_params, new_contract)
     source = re.sub(r'from "\./', 'from "../src/', source)
-
     for mock in sorted(set(re.findall(r"ESBMCMock_(\w+)", source)), key=len, reverse=True):
         source = re.sub(r"ESBMCMock_" + re.escape(mock) + r"\b", f"ESBMCMock_{mock}_{new_contract}",
                         source)
@@ -19229,8 +18015,19 @@ _PRANK_TARGET_RE = re.compile(r"^\s*vm\.prank\(\s*(.+?)\s*\)\s*;\s*$")
 _CALL_VALUE_RE = re.compile(r"\{\s*value\s*:\s*([^}]+?)\s*\}")
 
 
+def _first_call_argument(text):
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            return text[:i].strip()
+    return text.strip()
+
+
 def fund_pranked_value_calls_for_case(source, test_name):
-    pass
     lines = source.splitlines()
     rx = re.compile(r"^\s*function\s+" + re.escape(test_name) + r"\s*\(")
     start = end = None
@@ -19252,7 +18049,7 @@ def fund_pranked_value_calls_for_case(source, test_name):
         m = _PRANK_TARGET_RE.match(lines[i])
         if not m:
             continue
-        target = m.group(1)
+        target = _first_call_argument(m.group(1))
         j = i + 1
         while j < end and (not lines[j].strip() or lines[j].lstrip().startswith("//")):
             j += 1
@@ -19279,7 +18076,6 @@ _REPLAY_DEAL_TARGET_RE = re.compile(
 
 
 def remap_precompile_replay_senders(source, region=None, pins=None):
-    pass
     region = region or {}
     pins = pins or {}
     pinned = pins.get("msg.sender")
@@ -19301,9 +18097,6 @@ def remap_precompile_replay_senders(source, region=None, pins=None):
             if not lo <= nonprecompile_sender(value) <= hi:
                 return source, 0, ("the non-precompile representative falls outside the "
                                    "certified msg.sender region")
-
-
-
     origins = set()
     for match in _REPLAY_PRANK_ORIGIN_RE.finditer(source):
         value = int(match.group(2))
@@ -19333,8 +18126,6 @@ def remap_precompile_replay_senders(source, region=None, pins=None):
 
     source = _REPLAY_PRANK_ORIGIN_RE.sub(lambda m: swap(m, origins), source)
     source = _REPLAY_PRANK_SENDER_RE.sub(lambda m: swap(m, senders), source)
-
-
     source = _REPLAY_DEAL_TARGET_RE.sub(lambda m: swap(m, senders), source)
     if not counter["n"]:
         return source, 0, None
@@ -19364,11 +18155,11 @@ def assemble_concrete_source(emitted,
                              region=None,
                              pins=None,
                              state_store_names=None,
+                             certified_value_gate_basis=False,
                              certified_ce=None,
                              certified_env_basis=False,
                              maps=None,
                              deployment_established=()):
-    pass
     cname, _cstart, _cend = emitted.blocks[case[0]]
     lines = list(emitted.lines)
     keep_start, keep_end = case[3]
@@ -19394,56 +18185,65 @@ def assemble_concrete_source(emitted,
     if contract is not None and unit is not None:
         constructor_param_nonzero_mocks = constructor_param_nonzero_specs(
             flat_source or "", contract)
-        lines, _constructor_param_nonzero_repairs =\
+        lines, _constructor_param_nonzero_repairs = \
             apply_constructor_param_nonzero_args(
                 lines, contract, constructor_param_nonzero_mocks)
         constructor_param_order_mocks = constructor_param_strict_order_specs(
             flat_source or "", contract, unit)
-        lines, _constructor_param_order_repairs =\
+        lines, _constructor_param_order_repairs = \
             apply_constructor_param_strict_orders(
                 lines, contract, constructor_param_order_mocks)
-        lines, _constructor_sender_repairs =\
+        lines, _constructor_sender_repairs = \
             repair_zero_sender_constructor_pranks(
                 lines, contract, True)
         constructor_param_nonempty_mocks = constructor_param_nonempty_specs(
             flat_source or "", contract)
-        lines, _constructor_param_nonempty_repairs =\
+        lines, _constructor_param_nonempty_repairs = \
             apply_constructor_param_nonempty_args(
                 lines, contract, constructor_param_nonempty_mocks)
-        constructor_param_dynarray_mocks =\
+        constructor_param_dynarray_mocks = \
             constructor_param_dynarray_min_lengths(flat_source or "", contract)
-        lines, _constructor_param_dynarray_repairs =\
+        lines, _constructor_param_dynarray_repairs = \
             apply_constructor_param_dynarray_lengths(
                 lines, contract, constructor_param_dynarray_mocks)
         lines = apply_constructor_staticcall_mocks(lines, emitted, case, unit, contract,
                                                    constructor_mocks or [])
         lines = apply_runtime_interface_mocks(lines, emitted, case, unit, contract, runtime_mocks
                                               or [], flat_source or "")
-        lines, _constructor_param_repairs =\
+        lines, _constructor_param_repairs = \
             apply_constructor_param_interface_mocks(
                 lines, contract, constructor_param_mocks or [],
                 flat_source or "")
-        lines, _constructor_param_struct_field_repairs =\
+        lines, _constructor_param_struct_field_repairs = \
             apply_constructor_param_struct_field_interface_mocks(
                 lines, contract, constructor_param_struct_field_mocks or [],
                 flat_source or "")
-        lines, _constructor_param_runtime_repairs =\
+        lines, _constructor_param_runtime_repairs = \
             apply_constructor_param_runtime_interface_mocks(
                 lines, contract, constructor_param_runtime_mocks or [],
                 flat_source or "")
-        lines, _constructor_param_hascode_repairs =\
+        lines, _constructor_param_hascode_repairs = \
             apply_constructor_param_hascode_mocks(
                 lines, contract, constructor_param_hascode_mocks or [])
         lines = repair_flat_source_imports(lines, flat_source or "")
         if params is not None:
             lines, _payable_replay_repairs = repair_payable_replay_call_args(
                 lines, unit, named_params(params), flat_source or "")
+            if certified_value_gate_basis:
+                lines, _value_gate_basis_repairs, value_gate_basis_error = \
+                    materialize_concrete_nonpayable_value_gate(
+                        lines, unit, params, region or {}, pins or {}, certified_ce)
+                if value_gate_basis_error is not None:
+                    raise ValueError(value_gate_basis_error)
+            if certified_value_gate_basis:
+                lines, _certified_sender_repairs = materialize_concrete_certified_sender_point(
+                    lines, region or {}, pins or {})
         lines = repair_pranked_constructor_origins(lines, contract)
         lines, _constructor_payable_repairs = repair_payable_constructor_args(
             lines, contract, constructor_params or [])
         lines, _unused_setup_deployments = tolerate_unused_setup_deployments(
             lines, target_contract=contract)
-        lines, _abstract_helper_unsupported =\
+        lines, _abstract_helper_unsupported = \
             drop_abstract_helper_unsupported_markers(lines)
     source = "\n".join(lines) + "\n"
     mock_return_symbols = set()
@@ -19452,17 +18252,6 @@ def assemble_concrete_source(emitted,
         for mock_spec in mock_spec_group:
             for mock_type in (mock_spec.get("returns", []) +
                               mock_spec.get("runtime_return_types", [])):
-
-
-
-
-
-
-
-
-
-
-
                 symbol = (_source_custom_type_import_symbol(mock_type, flat_source or "")
                           or _source_custom_type_symbol(mock_type))
                 if symbol:
@@ -19493,7 +18282,7 @@ def assemble_concrete_source(emitted,
     for mock in sorted(set(re.findall(r"ESBMCMock_(\w+)", source)), key=len, reverse=True):
         source = re.sub(r"ESBMCMock_" + re.escape(mock) + r"\b", f"ESBMCMock_{mock}_{new_contract}",
                         source)
-    source, _precompile_sender_repairs, _precompile_sender_note =\
+    source, _precompile_sender_repairs, _precompile_sender_note = \
         remap_precompile_replay_senders(source, region, pins)
     reason = concrete_replay_refusal_reason(source, case[1], unit)
     if reason is not None:
@@ -19502,7 +18291,6 @@ def assemble_concrete_source(emitted,
 
 
 def materialize_concrete_certified_call_point(source, test_name, unit, params, certified_ce):
-    pass
     expected = normalized_concrete_ce(certified_ce)
     selected = _fixed_oracle_function(source, test_name)
     declared = named_params(params or [])
@@ -19515,12 +18303,6 @@ def materialize_concrete_certified_call_point(source, test_name, unit, params, c
         return source, 0, "certified CE target call is absent"
     replacements = {}
     for index, (name, sol_type) in enumerate(declared):
-
-
-
-
-
-
         alias = f"omitted_param_{index}"
         if (name not in expected
                 and not any(k.startswith((name + ".", name + "[")) for k in expected)
@@ -19541,16 +18323,6 @@ def materialize_concrete_certified_call_point(source, test_name, unit, params, c
               and int(expected.get(name + ".length")) >= 0
               and not any(key == name or key.startswith(name + "[")
                           for key in expected)):
-
-
-
-
-
-
-
-
-
-
             literal = dynamic_fixed_length_call_arg(
                 sol_type, int(expected.get(name + ".length")))
         elif ((str(sol_type).strip() in ("bytes", "bytes memory", "bytes calldata", "string",
@@ -19559,17 +18331,6 @@ def materialize_concrete_certified_call_point(source, test_name, unit, params, c
               and name + ".length" not in expected
               and not any(key == name or key.startswith(name + "[") or
                           key.startswith(name + ".") for key in expected)):
-
-
-
-
-
-
-
-
-
-
-
             continue
         else:
             literal = None
@@ -19586,7 +18347,6 @@ def materialize_concrete_certified_call_point(source, test_name, unit, params, c
 
 
 def function_body_lines(source, name):
-    pass
     lines = source.splitlines()
     rx = re.compile(r"^\s*function\s+" + re.escape(name) + r"\s*\(")
     for i, line in enumerate(lines):
@@ -19607,7 +18367,6 @@ def function_body_lines(source, name):
 
 
 def function_body_lines_in_contract_of(source, anchor_test, name):
-    pass
     lines = source.splitlines()
     anchor_rx = re.compile(r"^\s*function\s+" + re.escape(anchor_test) + r"\s*\(")
     anchor = next((i for i, line in enumerate(lines) if anchor_rx.search(line)), None)
@@ -19623,7 +18382,6 @@ def function_body_lines_in_contract_of(source, anchor_test, name):
 def certified_setup_render_error(certified_setup_body,
                                  rendered_setup_body,
                                  certified_projection_basis=False):
-    pass
     if rendered_setup_body is None:
         return "certified CE setup state is absent after rendering the Foundry replay"
     if (not certified_projection_basis
@@ -19633,7 +18391,6 @@ def certified_setup_render_error(certified_setup_body,
 
 
 def concrete_replay_refusal_reason(source, test_name, unit):
-    pass
     if unit is None:
         return None
     body = function_body_lines(source, test_name)
@@ -19650,7 +18407,6 @@ def concrete_replay_refusal_reason(source, test_name, unit):
 
 
 def _matching_solidity_delimiter(text, start, opening, closing):
-    pass
     if start >= len(text) or text[start] != opening:
         return None
     depth = 0
@@ -19688,17 +18444,12 @@ def _matching_solidity_delimiter(text, start, opening, closing):
 
 
 def _try_target_statement_span(body_text, unit):
-    pass
     calls = list(
         re.finditer(
             r"\b[A-Za-z_$][A-Za-z0-9_$]*\s*\.\s*" + re.escape(unit) + r"\s*(?:\{[^{}]*\}\s*)?\(",
             body_text))
     if not calls:
         return None
-
-
-
-
     call = calls[-1]
     tries = list(re.finditer(r"\btry\b", body_text[:call.start()]))
     if not tries:
@@ -19765,7 +18516,6 @@ def _target_has_try_prefix(body_text, unit):
 
 
 def add_concrete_normal_exit_oracle(source, test_name, unit, expected_exit="normal"):
-    pass
     if expected_exit not in ("normal", "revert"):
         return source, []
     lines = source.splitlines()
@@ -19849,27 +18599,6 @@ def add_concrete_normal_exit_oracle(source, test_name, unit, expected_exit="norm
             "target_receiver": receiver,
             "assertion": assertion,
         }]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     if expected_exit == "revert":
         _foreign_tail = [line for line in body[statement_end + 1:]
                          if "_veriput_fixed_" not in line]
@@ -19877,10 +18606,6 @@ def add_concrete_normal_exit_oracle(source, test_name, unit, expected_exit="norm
         _foreign_tail = body[statement_end + 1:]
     semantic_body = _concrete_oracle_code_mask("\n".join(_foreign_tail))
     if re.search(r"\b(?:assert|assertEq|assertTrue|assertFalse)\s*\(", semantic_body):
-
-
-
-
         return source, []
     body_text = "\n".join(body)
     try_span = _try_target_statement_span(body_text, unit)
@@ -19953,7 +18678,6 @@ CONCRETE_ORACLE_KINDS = CONCRETE_STRUCTURED_ORACLE_KINDS | {"normal-exit"}
 
 
 def _concrete_oracle_code_mask(source):
-    pass
     chars = list(source)
     index = 0
     state = "code"
@@ -20025,7 +18749,6 @@ def _concrete_executable_statement(source, statement):
 
 
 def authenticated_concrete_oracle_error(oracles):
-    pass
     errors = _structured_oracle_errors(oracles)
     if errors:
         return "; ".join(errors)
@@ -20045,7 +18768,6 @@ def authenticated_concrete_oracle_error(oracles):
 
 
 def reuse_authenticated_concrete_oracles(source, test_name, unit, oracles):
-    pass
     binding_oracles = oracles
     if (isinstance(oracles, list) and len(oracles) == 1 and isinstance(oracles[0], dict)
             and oracles[0].get("kind") == "revert"
@@ -20104,8 +18826,6 @@ def _canonical_event_abi_type(type_string):
     elif text == "address payable" or text.startswith("contract "):
         text = "address"
     elif text.startswith("enum "):
-
-
         return None
     elif text.startswith(("struct ", "tuple")) or not re.fullmatch(
             r"(?:u?int(?:[0-9]+)?|address|bool|string|bytes(?:[0-9]+)?|function)", text):
@@ -20114,7 +18834,6 @@ def _canonical_event_abi_type(type_string):
 
 
 def event_signatures_from_ast(ast_document):
-    pass
     signatures = {}
 
     def walk(node):
@@ -20150,7 +18869,6 @@ def event_signatures_from_ast_file(path):
 
 
 def _oracle_claim_coverage_error(claim, oracles, event_signatures=None, unreadable_state=()):
-    pass
     if not isinstance(claim, dict):
         return "authenticated concrete replay has no retained report claim"
     kinds = [oracle.get("kind") for oracle in oracles if isinstance(oracle, dict)]
@@ -20172,18 +18890,6 @@ def _oracle_claim_coverage_error(claim, oracles, event_signatures=None, unreadab
             return False, None
 
     report_return = claim.get("return_value")
-
-
-
-
-
-
-
-
-
-
-
-
     if (report_return is not None
             and normalize_exit_kind(claim.get("exit_kind")) == "revert"
             and any(oracle.get("kind") == "call-status" and oracle.get("expected") is False
@@ -20238,20 +18944,8 @@ def _oracle_claim_coverage_error(claim, oracles, event_signatures=None, unreadab
         return left_ok and right_ok and left_value == right_value
 
     def same_value(left, right):
-
-
-
-
-
         if same_scalar(left, right):
             return True
-
-
-
-
-
-
-
         if (isinstance(left, str) and isinstance(right, str)
                 and left.strip() == right.strip()):
             return True
@@ -20259,15 +18953,6 @@ def _oracle_claim_coverage_error(claim, oracles, event_signatures=None, unreadab
         right_members = _struct_literal_members(right)
         return (left_members is not None and right_members is not None
                 and left_members == right_members)
-
-
-
-
-
-
-
-
-
 
     unreadable = {str(name) for name in (unreadable_state or ())}
     changed_state = {
@@ -20280,7 +18965,6 @@ def _oracle_claim_coverage_error(claim, oracles, event_signatures=None, unreadab
             oracle for oracle in oracles if oracle.get("kind") == "storage-slot-post-state"
         ]
         covered = {str(oracle.get("storage_variable") or "") for oracle in state_oracles}
-
         required = set()
         for name, value in changed_state.items():
             members = _struct_literal_members(value)
@@ -20378,7 +19062,6 @@ def _oracle_claim_coverage_error(claim, oracles, event_signatures=None, unreadab
 
 
 def _concrete_return_literal(sol_type, value):
-    pass
     typ = _norm_ty(sol_type)
     raw = str(value).strip()
     if raw.startswith("(") and raw.endswith(")") and "," not in raw:
@@ -20400,24 +19083,6 @@ def _concrete_return_literal(sol_type, value):
         match = re.fullmatch(r"bytes([1-9]|[12][0-9]|3[0-2])", typ)
         if match:
             return f"{typ}(uint{int(match.group(1)) * 8}({int(raw, 0)}))"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         identity = _source_identity_type_name(sol_type)
         if identity is not None:
             return f"{identity}(address(uint160({int(raw, 0)})))"
@@ -20434,7 +19099,6 @@ def _concrete_return_literal(sol_type, value):
 
 
 def _fixed_return_observable(rettypes):
-    pass
     if not rettypes or len(rettypes) != 1:
         return False
     entry = rettypes[0]
@@ -20443,7 +19107,6 @@ def _fixed_return_observable(rettypes):
 
 
 def _return_witness_expressible(rettypes):
-    pass
     if not rettypes:
         return False
     for entry in rettypes:
@@ -20456,7 +19119,6 @@ def _return_witness_expressible(rettypes):
 
 def add_concrete_fixed_return_oracle(source, test_name, unit, rettypes, witness_value,
                                      normal_exit=False):
-    pass
     if witness_value is None or rettypes is None or len(rettypes) != 1:
         return source, []
     return_type = rettypes[0][1]
@@ -20509,7 +19171,6 @@ def add_concrete_fixed_return_oracle(source, test_name, unit, rettypes, witness_
 
 def add_concrete_fixed_return_oracles(source, test_name, unit, rettypes, witness_value,
                                       normal_exit=False):
-    pass
     if not rettypes or len(rettypes) == 1:
         return add_concrete_fixed_return_oracle(source, test_name, unit, rettypes, witness_value,
                                                 normal_exit=normal_exit)
@@ -20580,7 +19241,6 @@ def _concrete_scalar(value):
 
 
 def _fixed_oracle_function(source, test_name):
-    pass
     lines = source.splitlines()
     matcher = re.compile(r"^\s*function\s+" + re.escape(test_name) + r"\s*\(")
     start = next((index for index, line in enumerate(lines) if matcher.search(line)), None)
@@ -20665,7 +19325,6 @@ def add_concrete_fixed_state_oracles(source,
                                      layout,
                                      maps,
                                      state_store_names=None):
-    pass
     final_state = claim.get("final_state") if isinstance(claim, dict) else None
     if not isinstance(final_state, dict) or not final_state:
         return source, [], []
@@ -20710,7 +19369,6 @@ def add_concrete_fixed_state_oracles(source,
 
 
 def add_concrete_fixed_event_oracles(source, test_name, unit, claim, ast_path):
-    pass
     events = claim.get("events") if isinstance(claim, dict) else None
     if not isinstance(events, list) or not events:
         return source, [], None
@@ -20736,19 +19394,13 @@ def add_concrete_fixed_event_oracles(source, test_name, unit, claim, ast_path):
 
 
 def concrete_return_mode_allowed(concrete_only, stage2_source, witness_check):
-    pass
     return (concrete_only and stage2_source == "certified-region-concrete-fallback"
             and witness_check == "CERTIFIED-BASIS-REPLAY")
 
 
 def concrete_state_materialization_allowed(concrete_only, stage2_source, witness_check):
-    pass
     if concrete_return_mode_allowed(concrete_only, stage2_source, witness_check):
         return True
-
-
-
-
     return (concrete_only and bool(witness_check)
             and stage2_source in ("cleared-concrete-fallback",
                                   "cleared_not_certified_fallback",
@@ -20757,6 +19409,20 @@ def concrete_state_materialization_allowed(concrete_only, stage2_source, witness
                                   "partial-journal-concrete-fallback",
                                   "partial_journal_concrete_fallback",
                                   "no-coordinate-concrete-fallback"))
+
+
+def certified_nonpayable_value_gate_basis(concrete_only,
+                                          stage2_source,
+                                          witness_check,
+                                          region=None,
+                                          pins=None,
+                                          stage4_kind=None):
+    if not concrete_return_mode_allowed(concrete_only, stage2_source, witness_check):
+        return False
+    if stage4_kind in ("abi-value-gate", "getter-value-gate"):
+        return True
+    bounds = _env_value_bounds(region or {}, pins or {})
+    return bool(bounds) and int(bounds[0]) > 0
 
 
 def certified_basis_missing_return_witness(concrete_only,
@@ -20768,17 +19434,16 @@ def certified_basis_missing_return_witness(concrete_only,
                                            region=None,
                                            pins=None,
                                            concrete_oracles=None):
-    pass
+    if certified_nonpayable_value_gate_basis(concrete_only,
+                                             stage2_source,
+                                             witness_check,
+                                             region=region,
+                                             pins=pins,
+                                             stage4_kind=stage4_kind):
+        return False
     has_exact_observable = any(
         isinstance(oracle, dict) and oracle.get("kind") in CONCRETE_STRUCTURED_ORACLE_KINDS
         for oracle in (concrete_oracles or []))
-
-
-
-
-
-
-
     if not _return_witness_expressible(rettypes) or not _fixed_return_observable(rettypes):
         return False
     return (concrete_return_mode_allowed(concrete_only, stage2_source, witness_check)
@@ -20788,6 +19453,114 @@ def certified_basis_missing_return_witness(concrete_only,
 
 def r2_probe_has_rendered_assertion(stats):
     return bool(stats) and int(stats.get("asserts") or 0) > 0
+
+
+CANDIDATE_AUDIT_ENV = "VERIPUT_CANDIDATE_AUDIT"
+
+
+def write_candidate_audit(project, workdir, emitted, case, contract, unit, enc, depth_,
+                          path_function, parts, root, pins, params, layout, maps,
+                          r2_fuzz_prefilter, r2_terms, cell, derived_by, assemble_args,
+                          deadline, establish=None, unit_payable=False,
+                          state_store_names=None, flat_source=None,
+                          extcall_length_coordinates=None, final_kwargs=None):
+    started = time.monotonic()
+    record = {"enabled": True, "file": None, "contract": None, "candidates": []}
+
+    def is_live(row):
+        return row[0] == RETURN_VAR and str(row[1]).startswith(RETLIVE_PREFIX)
+
+    def is_return(var):
+        return var == RETURN_VAR or str(var).startswith(RETURN_VAR + ".")
+
+    try:
+        todo = []
+        structural = 0
+        for part_label, region, holes, rows in parts:
+            seen = set()
+            live = [r for r in rows or [] if is_live(r)]
+            for var, text, verdict in rows or []:
+                if is_live((var, text, verdict)):
+                    structural += 1
+                    continue
+                if (var, text) in seen:
+                    continue
+                seen.add((var, text))
+                todo.append((var, text, str(verdict), "ladder", part_label, region, holes,
+                             live))
+        root_region, root_holes, root_rows = root
+        root_live = [r for r in root_rows or [] if is_live(r)]
+        root_seen = {(v, t) for v, t, _ in root_rows or []}
+        for cand in (r2_fuzz_prefilter or {}).get("candidates") or []:
+            key = (cand.get("var"), cand.get("text"))
+            if key in root_seen or cand.get("verdict") != "REFUTED":
+                continue
+            root_seen.add(key)
+            todo.append((key[0], key[1], "FUZZ-REFUTED (R2 prefilter, never sent to ESBMC)",
+                         "r2-prefilter", None, root_region, root_holes, root_live))
+        record["structural_rows_skipped"] = structural
+        kwargs = dict(final_kwargs or {})
+        kwargs.setdefault("rollback_exit", False)
+        namespace = hashlib.sha256(
+            f"{contract}|{unit}|{enc}|{path_function}|{case[1]}".encode()).hexdigest()[:16]
+        puts = []
+        for index, (var, text, verdict, source, part_label, region, holes,
+                    live) in enumerate(todo):
+            marker = f"VERIPUT_AUDIT_{namespace}_{index}"
+            piece = f"au{index}"
+            test = f"test_put_{contract}_{unit}_path{enc}{piece}"
+            entry = {"index": index, "var": var, "text": text, "verifier_verdict": verdict,
+                     "source": source, "part": part_label, "test": test, "marker": marker,
+                     "rendered": False}
+            record["candidates"].append(entry)
+            if time.monotonic() >= deadline:
+                entry["reason"] = "not rendered: the PUT deadline was reached"
+                continue
+            build_rows = (list(live) if is_return(var) else []) + [(var, text, "HOLDS")]
+            try:
+                probe, stats = build_put(contract, unit, enc, depth_, path_function, region,
+                                         holes, pins, params, emitted, case, layout,
+                                         build_rows, [],
+                                         cell=cell, maps=maps,
+                                         piece_label=piece, derived_by=derived_by,
+                                         r2_terms=r2_terms,
+                                         oracle_label_prefix=marker + " ",
+                                         label_return_oracles=True,
+                                         **kwargs,
+                                         establish=establish, unit_payable=unit_payable,
+                                         state_store_names=state_store_names,
+                                         flat_source=flat_source,
+                                         extcall_length_coordinates=extcall_length_coordinates)
+            except ConcreteFallback as exc:
+                entry["reason"] = "not parameterizable: " + exc.reason
+                continue
+            except Exception as exc:
+                entry["reason"] = f"render error: {type(exc).__name__}: {exc}"
+                continue
+            dropped = "; ".join(str(x) for x in ((stats or {}).get("oracle_skipped") or [])
+                                + ((stats or {}).get("state_skipped") or []))[:600]
+            if probe is None or not r2_probe_has_rendered_assertion(stats):
+                entry["reason"] = "no assertion rendered" + (f": {dropped}" if dropped else "")
+            elif marker not in "\n".join(probe):
+                entry["reason"] = ("dropped by build_put" + (f": {dropped}" if dropped
+                                                              else " (no reason recorded)"))
+            else:
+                entry["rendered"] = True
+                puts.append(probe)
+        if puts:
+            base_contract = emitted.blocks[case[0]][0]
+            audit_contract = f"{base_contract}_{contract}_{unit}_put{enc}_Audit"
+            source = assemble_put_source(emitted, case, puts, audit_contract, *assemble_args)
+            path = os.path.join(workdir, "candidate-audit.t.sol")
+            with open(path, "w") as stream:
+                stream.write(source)
+            record["file"] = path
+            record["contract"] = audit_contract
+    except Exception as exc:
+        record["error"] = f"{type(exc).__name__}: {exc}"
+    record["rendered"] = sum(1 for c in record["candidates"] if c.get("rendered"))
+    record["render_wall_s"] = round(time.monotonic() - started, 3)
+    return record
 
 
 def run_forge_r2_prefilter(project,
@@ -20821,7 +19594,6 @@ def run_forge_r2_prefilter(project,
                            flat_source=None,
                            extcall_length_coordinates=None,
                            log=print):
-    pass
     candidates = r2_candidates(specs)
     verdicts = {candidate["key"]: "NOT-RUN" for candidate in candidates}
     evidence = {
@@ -20935,12 +19707,6 @@ def run_forge_r2_prefilter(project,
         str(fuzz_runs),
     ]
     stdout, stderr, timed_out, returncode = "", "", False, None
-
-
-
-
-
-
     prefilter_started = time.monotonic()
     try:
         proc = subprocess.Popen(command,
@@ -21050,7 +19816,6 @@ def run_forge_boundary_observations(project,
                                     exit_kind=None,
                                     lift_unconstrained_sender=False,
                                     log=print):
-    pass
     puts, expected = [], {}
     namespace = secrets.token_hex(12)
     for point_index, point in enumerate(points or []):
@@ -21083,29 +19848,7 @@ def run_forge_boundary_observations(project,
                                          piece_label=piece,
                                          derived_by=derived_by,
                                          rollback_exit=False,
-
-
-
-
-
-
-
-
-
-
-
                                          exit_kind=exit_kind,
-
-
-
-
-
-
-
-
-
-
-
                                          lift_unconstrained_sender=lift_unconstrained_sender,
                                          r2_terms={"0": {
                                              "kind": "literal",
@@ -21118,10 +19861,6 @@ def run_forge_boundary_observations(project,
                                          flat_source=flat_source,
                                          extcall_length_coordinates=extcall_length_coordinates)
             except ConcreteFallback as exc:
-
-
-
-
                 log(f"[put]   boundary probe NOT BUILT for {var} at point "
                     f"{point_index}: concrete fallback ({exc})")
                 continue
@@ -21250,11 +19989,7 @@ def run_forge_boundary_observations(project,
 
 
 
-
-
-
 def binary_identity(esbmc_path):
-    pass
 
     def _sh(args):
         try:
@@ -21269,12 +20004,11 @@ def binary_identity(esbmc_path):
     return {
         "head": _sh(["git", "rev-parse", "--short", "HEAD"]),
         "srcDirty": bool(_sh(["git", "status", "--porcelain", "--", "src/"])),
-        "binaryMtime": (int(os.stat(esbmc_path).st_mtime) if os.path.exists(esbmc_path) else 0),
     }
 
 
 def main():
-    ap = argparse.ArgumentParser(description="VeriPUT command-line interface",
+    ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--esbmc", default="esbmc")
     ap.add_argument("--sol", required=True)
@@ -21370,7 +20104,7 @@ def main():
                     "synthesizes the preamble itself, spell a target parameter "
                     "the region and the pins do NOT fix from the authenticated "
                     "CE instead of from the type's default. Default OFF. "
-                    "MEASURED (the development campaign): 40 emitted rows over 29 "
+                    "MEASURED (full-v40): 40 emitted rows over 29 "
                     "subjects carry a `stage2-witness` return oracle that was "
                     "NOT observed by Foundry, i.e. a witness return asserted "
                     "beside a default-valued argument; 7 of those subjects have "
@@ -21420,14 +20154,18 @@ def main():
                     default="cleared_not_certified_fallback",
                     choices=("cleared_not_certified_fallback", "timeout_concrete_fallback",
                              "partial_journal_concrete_fallback", "no-coordinate-concrete-fallback",
-                             "certified-region-concrete-fallback"),
+                             "certified-region-concrete-fallback", "structural_deploy_only",
+                             "structural-deploy-only", "structural_getter_only",
+                             "structural-getter-only"),
                     help="Stage-2 source for --concrete-only accounting. "
                     "Recorded only; it does not turn a replay into a "
                     "proof.")
     ap.add_argument("--stage4-kind",
                     default=None,
-                    choices=("certified-region",),
-                    help="Stage-2 kind for certified-region emission")
+                    choices=("certified-region", "getter-only", "getter-value-gate",
+                             "abi-value-gate", "deploy-only"),
+                    help="structural Stage-2 kind for certified rows that need "
+                    "source-synthesized emission")
     ap.add_argument("--piece",
                     default=None,
                     metavar="K",
@@ -21487,6 +20225,10 @@ def main():
                     "R2 ESBMC proof after the refutation-only Forge "
                     "prefilter. If the remaining PUT budget cannot cover "
                     "both, the Forge prefilter is shortened or skipped")
+    ap.add_argument("--oracle-max-parts", type=int, default=4,
+                    help="maximum certified input parts retained for R1/R2.1/R2.3")
+    ap.add_argument("--oracle-max-split-depth", type=int, default=2,
+                    help="maximum counterexample-guided input splits per oracle part")
     ap.add_argument("--derived-by",
                     default="{}",
                     metavar="JSON",
@@ -21655,17 +20397,6 @@ def main():
 
     os.makedirs(a.workdir, exist_ok=True)
     emit_dir = os.path.join(a.workdir, "emit")
-
-
-
-
-
-
-
-
-
-
-
     a.workdir = os.path.abspath(a.workdir)
     assert_dir = os.path.join(a.workdir, "assert")
     os.makedirs(emit_dir, exist_ok=True)
@@ -21675,7 +20406,6 @@ def main():
     postprocess_reserve_s = min(60.0, max(5.0, float(a.timeout) * 0.10))
 
     def esbmc_budget(label):
-        pass
         remaining = put_deadline - time.monotonic()
         budget = max(1, int(remaining - postprocess_reserve_s))
         if budget < int(a.timeout):
@@ -21685,50 +20415,129 @@ def main():
 
     notes = []
 
-
     cell_name, cell_rule = cell_of(a.scope, a.max_tx)
+    query_scope = a.scope
+    if os.environ.get("VERIPUT_QUERY_SCOPE") == "focus" and a.max_tx > 1 and a.scope != "whole":
+        query_scope = "focus"
+        print(f"[query] VERIPUT_QUERY_SCOPE=focus: 1-transaction queries use scope=focus; "
+              f"emission keeps scope={a.scope}")
     print(f"[put] {a.contract}.{a.unit} enc={a.enc} depth={a.depth}")
     print(f"[put] CELL {cell_name}: {cell_rule}")
     print("[put] step 1: emit the concrete suite (preamble source of truth)")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     stage4_kind = (a.stage4_kind or (stage4_kind_from_stage2_source(
         a.concrete_stage2_source, concrete_only=True) if a.concrete_only else "certified-region"))
-
-    synthetic_possible = can_synthesize_missing_emitter_output(a.path_function, a.ast)
+    deploy_only = stage4_kind == "deploy-only"
+    getter_only = stage4_kind in ("getter-only", "getter-value-gate")
+    source_synthesized_call = stage4_kind in ("getter-only", "getter-value-gate",
+                                               "abi-value-gate")
+    if a.concrete_only and deploy_only:
+        constructor_params = source_constructor_param_types(a.forge_project, a.contract)
+        try:
+            txt, newc = assemble_deploy_only_source(a.contract, a.unit, a.enc, constructor_params,
+                                                    _flat_source_for_project(a.forge_project))
+        except ValueError as exc:
+            reason = str(exc)
+            print(f"[put] REFUSED: {reason}")
+            with open(os.path.join(a.workdir, "put.json"), "w") as f:
+                json.dump(
+                    {
+                        "kind":
+                        "concrete",
+                        **concrete_stage2_source_record(a.concrete_stage2_source, a.concrete_stage2_witness_check), "contract":
+                        a.contract,
+                        "unit":
+                        a.unit,
+                        "enc":
+                        a.enc,
+                        "depth":
+                        a.depth,
+                        "path_function":
+                        a.path_function,
+                        "piece":
+                        a.piece,
+                        "refused":
+                        "deploy-only-unrenderable",
+                        "refusal_reason":
+                        reason,
+                        "concrete_reason":
+                        reason,
+                        "timing":
+                        stage4_timing_record(put_start, a.timeout),
+                        "binary":
+                        binary_identity(a.esbmc),
+                        "notes":
+                        notes + [reason]
+                    },
+                    f,
+                    indent=2)
+            return 1
+        os.makedirs(os.path.join(a.forge_project, "test"), exist_ok=True)
+        dest = os.path.join(a.forge_project, "test", f"{newc}.t.sol")
+        with open(dest, "w") as f:
+            f.write(txt)
+        fixed_stats = concrete_oracle_stats([])
+        print(f"[put] WROTE deploy-only concrete replay {dest}")
+        with open(os.path.join(a.workdir, "put.json"), "w") as f:
+            json.dump(
+                {
+                    "kind":
+                    "concrete",
+                    **concrete_stage2_source_record(a.concrete_stage2_source, a.concrete_stage2_witness_check), "contract":
+                    a.contract,
+                    "unit":
+                    a.unit,
+                    "enc":
+                    a.enc,
+                    "depth":
+                    a.depth,
+                    "path_function":
+                    a.path_function,
+                    "file":
+                    dest,
+                    "test":
+                    f"test_deploy_only_{a.enc}",
+                    "piece":
+                    a.piece,
+                    "region": {
+                        k: [str(v[0]), str(v[1])]
+                        for k, v in region.items()
+                    },
+                    "holes": {
+                        k: [str(x) for x in v]
+                        for k, v in holes.items()
+                    },
+                    "establish":
+                    json.loads(a.establish or "[]"),
+                    "pins": {
+                        k: str(v)
+                        for k, v in pins.items()
+                    },
+                    "stats": {
+                        "fuzz_params": 0,
+                        "asserts": 0,
+                        "guarded_asserts": 0,
+                        "rendered_width": {},
+                        **empty_oracle_stats()
+                    },
+                    "materialization":
+                    stage4_materialization_metadata(
+                        "concrete",
+                        empty_oracle_stats(),
+                        reason="deploy-only subject has no target unit call"),
+                    "timing":
+                    stage4_timing_record(put_start, a.timeout),
+                    "binary":
+                    binary_identity(a.esbmc),
+                    "notes":
+                    notes +
+                    ["deploy-only concrete replay; no target unit "
+                     "call exists for this subject"]
+                },
+                f,
+                indent=2)
+        return 0
+    synthetic_possible = can_synthesize_missing_emitter_output(a.path_function, a.ast,
+                                                                stage4_kind)
     emit_budget = esbmc_budget("emit")
     capped_emit_budget = synthetic_emitter_probe_budget(emit_budget, a.timeout, synthetic_possible)
     if capped_emit_budget < emit_budget:
@@ -21754,6 +20563,14 @@ def main():
         out1, rc1, w1 = "", 0 if copied else 1, 0.0
         notes.append("reused retained concrete emission from the PUT's original "
                      f"Stage-2 workdir: {', '.join(sorted(copied)) or 'none'}")
+    elif source_synthesized_call:
+        out1, rc1, w1 = "", 0, 0.0
+        if getter_only:
+            notes.append("public state getter Stage-2 row: skipped ESBMC concrete "
+                         "emitter and synthesized a source-level getter call")
+        else:
+            notes.append("ABI value-gate Stage-2 row: skipped ESBMC concrete "
+                         "emitter and synthesized a source-level target call")
     else:
         out1, rc1, w1 = run_esbmc(a.esbmc, a.sol, a.ast, a.contract, a.unit, [
             "--generate-foundry-testcase", "--cov-report-json", "--overflow-check",
@@ -21761,21 +20578,6 @@ def main():
         ] + a.esbmc_arg, emit_dir, a.max_tx, capped_emit_budget, a.memlimit, a.scope)
     produced = sorted(f for f in os.listdir(emit_dir) if f.endswith(".cov.t.sol"))
     print(f"[put]   exit={rc1} {w1:.1f}s  emitted={produced}")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     if produced and a.path_function:
         shell_files = []
         for name in produced:
@@ -21806,14 +20608,15 @@ def main():
     synthetic_claim = None
     if not produced:
         if synthetic_possible:
-            pf = a.path_function
+            pf = a.path_function or getter_only_path_function(a.contract, a.unit)
             declaration_id = path_function_declaration_id(pf)
             if declaration_id is None:
                 notes.append("synthetic emitter fallback unavailable: "
                              f"malformed path_function {pf!r}")
             else:
+                synthetic_decl_id = None if getter_only else declaration_id
                 synthetic_params = function_params(a.ast, a.contract, a.unit, None,
-                                                   declaration_id)
+                                                   synthetic_decl_id)
                 synthetic_constructor_params = source_constructor_params(
                     a.forge_project, a.contract)
                 synthetic_flat_source = _flat_source_for_project(a.forge_project)
@@ -21882,9 +20685,6 @@ def main():
         emitted = EmittedFile(os.path.join(emit_dir, produced[0]))
     flat_source = _flat_source_for_project(a.forge_project) or ""
 
-
-
-
     force_concrete_reason = None
     force_concrete_fallback_reason = None
     if synthetic_claim is not None:
@@ -21930,6 +20730,8 @@ def main():
                 "veriput_claim_from_emitted_case": True,
             }
     pf = claim.get("path_function")
+    getter_only = getter_only or (stage4_kind == "getter-only"
+                                  and pf == getter_only_path_function(a.contract, a.unit))
     rd = claim.get("path_depth")
     if a.depth is None:
         if rd is None:
@@ -21946,7 +20748,7 @@ def main():
     elif rd is not None and str(rd) != str(a.depth):
         notes.append(f"depth mismatch: report says {rd}, spec says {a.depth}")
     declaration_id = path_function_declaration_id(pf)
-    if declaration_id is None:
+    if declaration_id is None and not getter_only:
         reason = (f"malformed path_function {pf!r}; expected a trailing "
                   "#<solc-node-id>. Declaration facts cannot be selected "
                   "without guessing")
@@ -21969,7 +20771,7 @@ def main():
                                  timing_start=put_start,
                                  timeout_s=a.timeout)
         return 1
-    ast_declaration_id = declaration_id
+    ast_declaration_id = None if getter_only else declaration_id
     certified_ce_binding = None
     deployment_established = []
     if concrete_return_mode_allowed(a.concrete_only, a.concrete_stage2_source,
@@ -21991,21 +20793,7 @@ def main():
                     print("[put] REFUSED: certified-basis observation claim is not bound "
                           "to its CE: " + str(supplied_error))
                     return 1
-
-
-
                 claim = dict(supplied_concrete_claim)
-
-
-
-
-
-
-
-
-
-
-
                 _cli_exit = normalize_exit_kind(a.exit_kind)
                 _claim_exit = normalize_exit_kind(claim.get("exit_kind"))
                 if _cli_exit in ("normal", "revert") and _claim_exit not in (None, _cli_exit):
@@ -22016,14 +20804,6 @@ def main():
                                  f"overridden by the path's exit {_cli_exit!r}")
                     claim["exit_kind"] = _cli_exit
                     claim["representative_claim_exit_kind"] = _claim_exit
-
-
-
-
-
-
-
-
                     if _cli_exit == "revert":
                         entry_state = claim.get("entry_storage")
                         if isinstance(entry_state, dict):
@@ -22031,19 +20811,8 @@ def main():
                         elif isinstance(claim.get("final_state"), dict):
                             claim["final_state"] = {}
                         claim["rolled_back_final_state"] = True
-
-
-
-
-
-
-
-
-
-
-
             _ce_map = normalized_concrete_ce(certified_ce) or {}
-            _entry = dict(claim.get("entry_storage") or {})\
+            _entry = dict(claim.get("entry_storage") or {}) \
                 if isinstance(claim.get("entry_storage"), dict) else {}
             _filled = []
             for _name, _value in _ce_map.items():
@@ -22052,14 +20821,6 @@ def main():
                 _bare = _name[len("state."):]
                 if _bare in _entry or _name in _entry:
                     continue
-
-
-
-
-
-
-
-
                 _mname, _keys, _tail = parse_slot_name(_bare)
                 if _mname is not None:
                     _lits = []
@@ -22083,14 +20844,6 @@ def main():
                                 _present = True
                                 break
                         if not _present:
-
-
-
-
-
-
-
-
                             _mkre = re.compile(
                                 r"\[\(&[A-Za-z0-9_]+\)->([A-Za-z_$][A-Za-z0-9_$]*)\]")
 
@@ -22118,10 +20871,6 @@ def main():
                 claim["entry_storage"] = _entry
                 print("[put]   certified-basis: entry state pinned from the certified CE "
                       "(not in the fresh witness): " + ", ".join(sorted(_filled)))
-
-
-
-
             deployment_established = []
             for _name, _value in _ce_map.items():
                 if not _name.startswith("state."):
@@ -22185,20 +20934,6 @@ def main():
             "piece": a.piece,
         })
     case = emitted.case_for(pf, a.enc)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     if case is not None:
         _shell_body, _shell_call_i = emitted_case_body_and_call(emitted, case, a.unit)
         if _shell_call_i is None:
@@ -22209,7 +20944,7 @@ def main():
                   "no unit call; falling back to the synthetic preamble")
             case = None
     if case is None:
-        if (synthetic_possible and not a.concrete_only
+        if (synthetic_possible and not getter_only and not a.concrete_only
                 and stage4_kind == "certified-region"):
             synth, synth_case = synthesize_missing_emitted_case_for_claim(
                 emit_dir, a.contract, a.unit, pf, a.enc, a.ast, ast_declaration_id, a.forge_project,
@@ -22248,11 +20983,6 @@ def main():
     print(f"[put]   concrete case: {case[1]} in contract {emitted.blocks[case[0]][0]}")
     if certified_ce_binding is not None:
         if claim.get("veriput_synthetic_emitter") is True:
-
-
-
-
-
             synthetic_fingerprint = certified_ce_binding["ce_sha256"]
             case_start = case[3][0]
             emitted.lines.insert(case_start,
@@ -22265,37 +20995,10 @@ def main():
         report_fingerprint = str(claim.get("foundry_testcase_fingerprint_sha256") or "")
         emitted_fingerprint = str(emitted.fingerprint_for(case) or "")
         if not report_fingerprint and emitted_fingerprint:
-
-
-
-
-
             report_fingerprint = emitted_fingerprint
             claim["foundry_testcase_fingerprint_sha256"] = emitted_fingerprint
             certified_ce_binding["fingerprint_recovered_from_exact_report_ce"] = True
         if report_fingerprint != emitted_fingerprint or not report_fingerprint:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             resolved = certified_ce_binding["ce_sha256"]
             case_start = case[3][0]
             emitted.lines.insert(case_start,
@@ -22314,9 +21017,6 @@ def main():
                   "different witnesses of the same path (exact-CE binding "
                   "authenticated)")
         if not report_fingerprint or not emitted_fingerprint:
-
-
-
             reason = ("certified CE report and emitted Foundry case lack the same "
                       "solver-witness fingerprint")
             print(f"[put] REFUSED: {reason}")
@@ -22344,10 +21044,10 @@ def main():
     constructor_external_mocks = constructor_external_interface_mock_lines(a.forge_project, "    ")
     constructor_mocks = constructor_staticcall_mocks + constructor_external_mocks
     constructor_param_mocks = constructor_param_interface_mock_specs(a.forge_project, a.contract)
-    constructor_param_struct_field_mocks =\
+    constructor_param_struct_field_mocks = \
         constructor_param_struct_field_interface_mock_specs(
             a.forge_project, a.contract, a.unit)
-    constructor_param_runtime_mocks =\
+    constructor_param_runtime_mocks = \
         constructor_param_runtime_interface_mock_specs(
             a.forge_project, a.contract, a.unit)
     constructor_param_hascode_mocks = constructor_param_hascode_specs(a.forge_project, a.contract)
@@ -22452,10 +21152,28 @@ def main():
     if concrete_rettypes is None:
         concrete_rettypes = source_inherited_function_returns(flat_source, a.contract, a.unit,
                                                               concrete_arity)
+    getter_signature = (public_state_getter_signature(a.ast, a.contract, a.unit)
+                        if getter_only and a.ast else None)
+    if getter_signature is not None:
+        notes.append("getter-only public state getter ABI: "
+                     f"{len(getter_signature[0])} parameter(s), "
+                     f"{len(getter_signature[1])} return value(s)")
+
+    certified_value_gate_basis = (stage4_kind in ("abi-value-gate", "getter-value-gate")
+                                  and certified_nonpayable_value_gate_basis(
+                                      a.concrete_only,
+                                      a.concrete_stage2_source,
+                                      a.concrete_stage2_witness_check,
+                                      region=region,
+                                      pins=pins,
+                                      stage4_kind=stage4_kind))
+    value_gate_projection = (abi_value_gate_ce_projection(
+        certified_ce, concrete_params, stage4_kind=stage4_kind)
+                             if certified_value_gate_basis else None)
     extcall_fixture_projection = (extcall_fixture_ce_projection(
         flat_source, a.contract, a.unit, certified_ce, concrete_params, region, extcall_pins) if
-                                  (certified_ce_binding is not None and runtime_extcall_mocks)
-                                  else None)
+                                  (certified_ce_binding is not None and runtime_extcall_mocks
+                                   and not certified_value_gate_basis) else None)
     calldata_projection = (target_call_calldata_ce_projection(certified_ce)
                            if certified_ce_binding is not None else None)
     aux_env_projection = (unobserved_auxiliary_env_ce_projection(
@@ -22463,12 +21181,6 @@ def main():
                           if certified_ce_binding is not None else None)
     difficulty_projection = (prevrandao_difficulty_ce_projection(certified_ce)
                              if certified_ce_binding is not None else None)
-
-
-
-
-
-
     fallback_witness_ce_mode = (certified_ce is not None
                                 and not concrete_return_mode_allowed(
                                     a.concrete_only, a.concrete_stage2_source,
@@ -22488,10 +21200,10 @@ def main():
         certified_state_basis = bool(
             isinstance(exact_ce_for_state, dict) and
             any(name.startswith("state.") for name in exact_ce_for_state))
-    certified_projection_basis = bool(extcall_fixture_projection
+    certified_projection_basis = bool(value_gate_projection or extcall_fixture_projection
                                       or certified_env_basis or certified_state_basis)
     source_projection_evidence = {}
-    for projection in (extcall_fixture_projection,
+    for projection in (value_gate_projection, extcall_fixture_projection,
                        calldata_projection if certified_env_basis else None, aux_env_projection,
                        difficulty_projection):
         if projection:
@@ -22501,7 +21213,7 @@ def main():
         rendered_ce_sha, rendered_ce_error = bind_emitted_source_to_certified_ce(
             case_body, case_call_i, a.unit, concrete_params, certified_ce)
         if rendered_ce_sha is None:
-            reason = "certified CE is not exactly rendered by the Foundry source: " +\
+            reason = "certified CE is not exactly rendered by the Foundry source: " + \
                 rendered_ce_error
             print(f"[put] REFUSED: {reason}")
             write_put_refusal_record(a.workdir,
@@ -22562,7 +21274,110 @@ def main():
                                      timing_start=put_start,
                                      timeout_s=a.timeout)
             return 1
-
+        if a.concrete_stage2_source in ("structural_deploy_only", "structural-deploy-only"):
+            try:
+                txt, newc = assemble_deploy_only_source(a.contract, a.unit, a.enc,
+                                                        constructor_params, flat_source)
+            except ValueError as exc:
+                reason = str(exc)
+                print(f"[put] REFUSED: {reason}")
+                with open(os.path.join(a.workdir, "put.json"), "w") as f:
+                    json.dump(
+                        {
+                            "kind":
+                            "concrete",
+                            **concrete_stage2_source_record(a.concrete_stage2_source, a.concrete_stage2_witness_check), "contract":
+                            a.contract,
+                            "unit":
+                            a.unit,
+                            "enc":
+                            a.enc,
+                            "depth":
+                            a.depth,
+                            "path_function":
+                            pf,
+                            "piece":
+                            a.piece,
+                            "refused":
+                            "deploy-only-unrenderable",
+                            "refusal_reason":
+                            reason,
+                            "concrete_reason":
+                            reason,
+                            "timing":
+                            stage4_timing_record(put_start, a.timeout),
+                            "binary":
+                            binary_identity(a.esbmc),
+                            "notes":
+                            notes + [reason]
+                        },
+                        f,
+                        indent=2)
+                return 1
+            dest = os.path.join(a.forge_project, "test", f"{newc}.t.sol")
+            with open(dest, "w") as f:
+                f.write(txt)
+            print(f"[put] WROTE deploy-only concrete replay {dest}")
+            with open(os.path.join(a.workdir, "put.json"), "w") as f:
+                json.dump(
+                    {
+                        "kind":
+                        "concrete",
+                        **concrete_stage2_source_record(a.concrete_stage2_source, a.concrete_stage2_witness_check), "contract":
+                        a.contract,
+                        "unit":
+                        a.unit,
+                        "enc":
+                        a.enc,
+                        "depth":
+                        a.depth,
+                        "path_function":
+                        pf,
+                        "file":
+                        dest,
+                        "test":
+                        f"test_deploy_only_{a.enc}",
+                        "piece":
+                        a.piece,
+                        "region": {
+                            k: [str(v[0]), str(v[1])]
+                            for k, v in region.items()
+                        },
+                        "holes": {
+                            k: [str(x) for x in v]
+                            for k, v in holes.items()
+                        },
+                        "establish":
+                        json.loads(a.establish or "[]"),
+                        "pins": {
+                            k: str(v)
+                            for k, v in pins.items()
+                        },
+                        "timing":
+                        stage4_timing_record(put_start, a.timeout),
+                        "stats": {
+                            "fuzz_params": 0,
+                            "asserts": 0,
+                            "guarded_asserts": 0,
+                            "rendered_width": {},
+                            **empty_oracle_stats()
+                        },
+                        "materialization":
+                        stage4_materialization_metadata("concrete",
+                                                        empty_oracle_stats(),
+                                                        reason=("deploy-only subject has no target "
+                                                                "unit call")),
+                        "binary":
+                        binary_identity(a.esbmc),
+                        "notes":
+                        notes + [
+                            "deploy-only concrete replay; no target unit "
+                            "call exists for this subject"
+                        ]
+                    },
+                    f,
+                    indent=2)
+            return 0
         emitted, case, repaired_unsupported_skeleton = (synthesize_unsupported_case_replay(
             emitted, case, a.contract, a.unit, concrete_params, constructor_params, notes,
             flat_source, pf, a.enc))
@@ -22613,7 +21428,7 @@ def main():
             layout, maps = {}, {}
         state_store_names = {}
         if a.ast:
-            state_store_names, _state_store_evidence =\
+            state_store_names, _state_store_evidence = \
                 contract_state_esbmc_store_names(a.ast, a.contract)
         maps = add_esbmc_mapping_aliases(maps or {}, state_store_names)
         overload_label = overload_artifact_label(a.ast, a.contract, a.unit, declaration_id)
@@ -22632,7 +21447,7 @@ def main():
                 runtime_mocks, constructor_params, concrete_params, constructor_param_mocks,
                 constructor_param_struct_field_mocks, constructor_param_runtime_mocks,
                 constructor_param_hascode_mocks, flat_source, region, pins,
-                state_store_names, certified_ce,
+                state_store_names, certified_value_gate_basis, certified_ce,
                 certified_env_basis=certified_env_basis, maps=maps,
                 deployment_established=deployment_established)
             if certified_ce_binding is not None:
@@ -22698,13 +21513,6 @@ def main():
                             and len(concrete_rettypes) > 1
                             and _return_witness_expressible(concrete_rettypes)
                             and _claim_tuple.startswith("(") and _claim_tuple.endswith(")")):
-
-
-
-
-
-
-
                         witness_return = claim.get("return_value")
                         notes.append("fixed replay tuple return taken from the retained "
                                      "report claim (Foundry observes one scalar only); "
@@ -22712,15 +21520,6 @@ def main():
                     elif (path_exit_kind == "normal" and concrete_rettypes
                             and (not _return_witness_expressible(concrete_rettypes)
                                  or not _fixed_return_observable(concrete_rettypes))):
-
-
-
-
-
-
-
-
-
                         notes.append("fixed replay return observation skipped: return type "
                                      "cannot be spelled as a scalar witness; no return oracle")
                     elif path_exit_kind == "normal" and concrete_rettypes:
@@ -22731,9 +21530,6 @@ def main():
                             newc, remaining, normal_exit=True)
                         if witness_return is None:
                             if fallback_witness_ce_mode:
-
-
-
                                 notes.append("fixed replay return observation "
                                              "unavailable; no return oracle: " +
                                              str(return_error))
@@ -22851,15 +21647,6 @@ def main():
                     indent=2)
             return 1
         fixed_stats = concrete_oracle_stats(concrete_oracles)
-
-
-
-
-
-
-
-
-
         txt = fund_pranked_value_calls_for_case(txt, case[1])
         dest = os.path.join(a.forge_project, "test", f"{newc}.t.sol")
         with open(dest, "w") as f:
@@ -22991,15 +21778,6 @@ def main():
                 indent=2)
         return 0
 
-
-
-
-
-
-
-
-
-
     layout_unavailable_reason = None
     layout, maps, err = storage_layout(a.forge_project, a.contract)
     if layout is None:
@@ -23034,7 +21812,7 @@ def main():
         layout, maps = {}, {}
     state_store_names, state_store_evidence = ({}, [])
     if a.ast:
-        state_store_names, state_store_evidence =\
+        state_store_names, state_store_evidence = \
             contract_state_esbmc_store_names(a.ast, a.contract)
     for evidence in state_store_evidence:
         print(f"[put]   {evidence}")
@@ -23066,8 +21844,6 @@ def main():
         "storage_layout_available": layout_unavailable_reason is None,
         "storage_layout_error": layout_unavailable_reason,
     }
-
-
 
     params, rettypes, arity, state_types = None, None, None, {}
     unit_mutability = None
@@ -23106,12 +21882,6 @@ def main():
         print("[put]   repaired unsupported concrete skeleton with a "
               "source-synthesized deployment and target call")
     establish_spec = json.loads(a.establish or "[]")
-
-
-
-
-
-
     _kept_est = []
     for _e in establish_spec:
         _t = str((_e or {}).get("target") or "")
@@ -23141,7 +21911,9 @@ def main():
                 runtime_mocks, constructor_params, params, constructor_param_mocks,
                 constructor_param_struct_field_mocks, constructor_param_runtime_mocks,
                 constructor_param_hascode_mocks, flat_source, region, pins,
-                state_store_names)
+                state_store_names,
+                (a.concrete_stage2_source == "certified-region-concrete-fallback"
+                 and a.concrete_stage2_witness_check == "CERTIFIED-BASIS-REPLAY"))
             txt, concrete_oracles = add_concrete_normal_exit_oracle(txt, case[1], a.unit)
         except ValueError as exc:
             reason = str(exc)
@@ -23312,19 +22084,6 @@ def main():
             notes.append(note)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
     slot_vars = []
     slot_dependencies, slot_dependency_evidence = unit_state_dependencies(
         a.ast, a.contract, a.unit, arity=arity, declaration_id=ast_declaration_id)
@@ -23352,7 +22111,7 @@ def main():
                 query_key = mapping_query_key(query_maps, source_key)
                 if query_key is not None:
                     direct_mkeys.add(query_key)
-        source_slot_vars, source_mkeys, source_slot_skipped =\
+        source_slot_vars, source_mkeys, source_slot_skipped = \
             source_access_slot_vars(
                 [] if slot_accesses is None else slot_accesses,
                 {name: spec for name, spec in (query_maps or {}).items()
@@ -23405,7 +22164,6 @@ def main():
         print(f"[put]   mapping slots proposed to the ladder: "
               f"{', '.join(slot_vars)}")
 
-
     region, holes, pins, establish_spec, promotion_note = (promote_zero_sender_owner_slice(
         region, holes, pins, establish_spec, state_types, state_store_names, scalar_vars))
     if promotion_note:
@@ -23436,10 +22194,6 @@ def main():
     }
     if establish_spec:
         spec["establish"] = establish_spec
-
-
-
-
     spec["vars_policy"] = "state-exact"
     spec["vars"] = [{
         "name": assert_query_var_name(name, layout, state_store_names)
@@ -23463,17 +22217,12 @@ def main():
         print("[put]   ESBMC ladder probe capped at "
               f"{capped_ladder_budget}s to reserve "
               f"{a.min_r2_esbmc_budget}s for verifier-backed R2 proof")
-
-
-
-
-
     proof_esbmc_args = k_induction_proof_args(a.esbmc_arg) + [str(x) for x in a.proof_esbmc_arg]
     out2, rc2, w2 = run_esbmc(
         a.esbmc, a.sol, a.ast, a.contract, a.unit,
         ["--path-cov-assert",
          os.path.join(assert_dir, "spec.json"), "--cov-report-json"] + proof_esbmc_args, assert_dir,
-        1, capped_ladder_budget, a.memlimit, a.scope)
+        1, capped_ladder_budget, a.memlimit, query_scope)
     rows, summary, refusal, blocker = parse_ladder(out2)
     rows = restore_ladder_row_names(rows, state_store_names)
     oracle_coordinate_names = [entry.get("name") for entry in query_region
@@ -23485,13 +22234,7 @@ def main():
         for candidate_row in rows:
             key = (str(candidate_row[0]), canonical_oracle_rung_text(candidate_row[1]))
             oracle_candidate_cache[key] = (candidate_row[2], oracle_refutations.get(key))
-
-
-
-
     rollback_here = any(e == int(a.enc) for _u, e in rollback_exit_paths(out2))
-
-
 
     unwind_attempts, unwind_applied = [], []
     if refusal:
@@ -23507,11 +22250,6 @@ def main():
         print(f"[put]   ladder REFUSED: {refusal}")
         notes.append(f"ladder refused: {refusal}")
     print(f"[put]   exit={rc2} {w2:.1f}s  rows={len(rows)} summary={summary}")
-
-
-
-
-
 
     unanswered, unasked = ladder_answer_gap(ladder_slot_vars, rows)
     if ladder_slot_vars:
@@ -23533,13 +22271,6 @@ def main():
             print(f"[put]     unanswered: {', '.join(unanswered)}")
     notes.append(f"slot candidates asked={len(ladder_slot_vars)} "
                  f"unanswered={len(unanswered)}")
-
-
-
-
-
-
-
 
     r2_term_lookup = {}
     r2_subfamilies = {}
@@ -23598,13 +22329,6 @@ def main():
             notes.append("R2 ESBMC skipped: partial R1 ladder already rendered "
                          "a strict fuzz PUT oracle")
         else:
-
-
-
-
-
-
-
             _var_bytes = {}
             for _v, (_slot, _off, _nb) in (layout or {}).items():
                 _var_bytes[_v] = _nb
@@ -23685,19 +22409,10 @@ def main():
                                          term_budget=a.r2_term_budget,
                                          candidate_budget=a.r2_candidate_budget,
                                          log=print)
-
-
-
-
             _boundary_specs = []
             _base_ce = claim_concrete_ce(claim, params=params)
             _boundary_points = boundary_observation_points(region, params, _base_ce, max_points=5)
             _boundary_observables = []
-
-
-
-
-
             _unchanged = {v for v, t, d in rows if t == "post == pre" and d == "HOLDS"}
             for _spec in _typed_r2:
                 for _entry in _spec.get("vars", []):
@@ -23746,7 +22461,9 @@ def main():
                     lift_unconstrained_sender=a.lift_unconstrained_sender)
                 _directions = _r2_direction(rows, print)[1]
                 _boundary_specs = boundary_observation_r2_spec(
-                    _observations, _directions)
+                    _observations,
+                    _directions,
+                    refinement_rounds=BOUNDARY_OBSERVATION_REFINEMENT_ROUNDS)
                 if _boundary_specs:
                     print("[put]   boundary observations proposed "
                           f"{len(r2_candidates(_boundary_specs))} R2 candidate(s); "
@@ -23883,7 +22600,7 @@ def main():
                 ]
                 extra = (["--path-cov-assert", spec_path, "--cov-report-json"] + proof_esbmc_args)
                 o, _rc, _w = run_esbmc(a.esbmc, a.sol, a.ast, a.contract, a.unit, extra, assert_dir,
-                                       1, esbmc_budget("R2"), a.memlimit, a.scope)
+                                       1, esbmc_budget("R2"), a.memlimit, query_scope)
                 report_path = os.path.join(assert_dir, "cov-report.json")
                 refutations = r2_refutation_observations(o, report_path, coordinate_names)
                 oracle_refutations.update(refutations)
@@ -23902,7 +22619,7 @@ def main():
                     cvc5_budget = min(esbmc_budget("R2-cvc5"), 240)
                     o2, _rc2, _w2 = run_esbmc(a.esbmc, a.sol, a.ast, a.contract, a.unit,
                                               extra + ["--cvc5"], assert_dir, 1, cvc5_budget,
-                                              a.memlimit, a.scope)
+                                              a.memlimit, query_scope)
                     rows_2, _summary_2, _refusal_2, blocker_2 = parse_ladder(o2)
                     if attempt_is_usable(rows_2, blocker_2):
                         retry_refutations = r2_refutation_observations(
@@ -23943,75 +22660,118 @@ def main():
                   f"{r2_ladder['survivors_sent_to_esbmc']} sent to ESBMC, "
                   f"{r2_ladder['esbmc_proved']} proved")
     else:
-
-
-
-
-
-
-
-
-
-
-
-
-
         r2_requested = False
         print("[put]   R2 NOT REQUESTED (`--propose-r2` is off). The absolute "
               "and delta bounds were not asked for on this run, so their "
               "absence below is a fact about this INVOCATION and says nothing "
               "about whether they hold. Do not read it as a measurement.")
 
+    oracle_parts = []
+    oracle_part_queries = []
+    part_region = {
+        str(entry["name"]): (int(str(entry["lo"]), 0), int(str(entry["hi"]), 0))
+        for entry in query_region
+        if isinstance(entry, dict) and entry.get("name") is not None
+    }
+    part_holes = {
+        name: tuple(region_holes)
+        for name, region_holes in holes.items() if name in part_region
+    }
+    part_witness = claim_oracle_coordinate_values(claim, sorted(part_region))
+    candidate_families = []
+    if part_region and part_witness is not None:
+        for var, text, verdict in rows:
+            key = (str(var), canonical_oracle_rung_text(text))
+            classes = set(oracle_classes_for_rung(text))
+            family = None
+            if "R1" in classes:
+                family = "R1"
+            elif "R2" in classes:
+                family = r2_subfamily_for_rung(key[1], r2_subfamilies.get(key))
+            if family not in ("R1", "R2.1", "R2.3"):
+                continue
+            if verdict in ("HOLDS", "REFUTED") and (key, family) not in candidate_families:
+                candidate_families.append((key, family))
+
+        exact_vars = {}
+        for r2_spec in _r2:
+            for r2_candidate in r2_candidates([r2_spec]):
+                key = (str(r2_candidate["var"]),
+                       canonical_oracle_rung_text(r2_candidate["text"]))
+                exact_vars[key] = r2_spec.get("vars") or []
+        root_assertions = tuple(candidate for candidate, _family in candidate_families
+                                if oracle_candidate_cache.get(candidate, (None, None))[0] ==
+                                "HOLDS")
+        root_part = make_oracle_input_part(
+            "part0", part_region, part_holes, part_witness,
+            representative_ce=claim_oracle_ce_values(claim),
+            representative_claim=claim,
+            assertions=root_assertions)
+        root_cache = {
+            (root_part.part_id, candidate): oracle_candidate_cache.get(
+                candidate, ("UNDECIDED", None))
+            for candidate, _family in candidate_families
+        }
+        part_query_serial = [0]
+        asked_part_queries = set()
+        budget_floor_noted = [False]
+
+        def verify_oracle_part(part, candidate):
+            cached = root_cache.get((part.part_id, candidate))
+            if cached is not None:
+                return cached
+            signature, spec_kwargs = oracle_part_query_plan(
+                candidate, candidate_families, exact_vars,
+                lambda name: assert_query_var_name(name, layout, state_store_names))
+            asked_key = (part.part_id, signature)
+            if asked_key in asked_part_queries:
+                return ("UNDECIDED", None)
+            budget = esbmc_budget("oracle-part")
+            if budget < ORACLE_PART_MIN_BUDGET_S:
+                if not budget_floor_noted[0]:
+                    budget_floor_noted[0] = True
+                    print(f"[put]   oracle-part queries STOPPED: {budget}s left is "
+                          f"under the {ORACLE_PART_MIN_BUDGET_S}s floor; the remaining "
+                          f"candidates stay UNDECIDED on their parts (no process launched)")
+                asked_part_queries.add(asked_key)
+                return ("UNDECIDED", None)
+            asked_part_queries.add(asked_key)
+            part_query_serial[0] += 1
+            part_spec = oracle_part_assert_spec(spec, part, **spec_kwargs)
+            part_spec_path = os.path.join(
+                assert_dir, f"spec.oracle_part_{part_query_serial[0]}.json")
+            with open(part_spec_path, "w") as stream:
+                json.dump(part_spec, stream)
+            part_output, _part_rc, _part_wall = run_esbmc(
+                a.esbmc, a.sol, a.ast, a.contract, a.unit,
+                ["--path-cov-assert", part_spec_path, "--cov-report-json"] +
+                proof_esbmc_args, assert_dir, 1, budget,
+                a.memlimit, query_scope)
+            part_rows, part_summary, _part_refusal, _part_blocker = parse_ladder(part_output)
+            part_rows = restore_ladder_row_names(part_rows, state_store_names)
+            part_refutations = r2_refutation_observations(
+                part_output, os.path.join(assert_dir, "cov-report.json"),
+                sorted(part.region))
+            verdict = oracle_part_candidate_verdict(
+                part_rows, part_summary, candidate, part_refutations)
+            for proved_candidate, proved_verdict in oracle_part_verdict_cache(
+                    part_rows, part_summary, part_refutations).items():
+                root_cache[(part.part_id, proved_candidate)] = proved_verdict
+            if part_summary is None:
+                print(f"[put]   oracle-part query {part_query_serial[0]} on "
+                      f"{part.part_id} ended without a ladder summary; its "
+                      f"candidates stay UNDECIDED on this part and the query is "
+                      f"not relaunched")
+            return root_cache.get((part.part_id, candidate), verdict)
+
+        oracle_parts, oracle_part_queries = refine_oracle_parts(
+            [root_part], candidate_families, verify_oracle_part,
+            sorted(part_region), max_parts=a.oracle_max_parts,
+            max_depth=a.oracle_max_split_depth)
+        print(f"[put]   oracle input parts: {len(oracle_parts)} retained after "
+              f"{len(oracle_part_queries)} candidate query record(s)")
     for v, t, verdict in rows:
         print(f"[put]     {v}: {t}  {verdict}")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     if blocker == "truncated":
         print("[put] REFUSED: the assertion ladder returned "
@@ -24054,9 +22814,6 @@ def main():
                     "timing":
                     stage4_timing_record(put_start, a.timeout),
                     **storage_layout_status,
-
-
-
                     "unwind_attempts":
                     unwind_attempts,
                     "constructor_staticcall_mocks":
@@ -24126,15 +22883,6 @@ def main():
                 indent=2)
         return 2
 
-
-
-
-
-
-
-
-
-
     overload_label = overload_artifact_label(a.ast, a.contract, a.unit, ast_declaration_id)
     plabel = overload_label + (f"p{a.piece}" if a.piece else "")
     try:
@@ -24181,7 +22929,9 @@ def main():
                 runtime_mocks, constructor_params, params, constructor_param_mocks,
                 constructor_param_struct_field_mocks, constructor_param_runtime_mocks,
                 constructor_param_hascode_mocks, flat_source, region, pins,
-                state_store_names)
+                state_store_names,
+                (a.concrete_stage2_source == "certified-region-concrete-fallback"
+                 and a.concrete_stage2_witness_check == "CERTIFIED-BASIS-REPLAY"))
             txt, concrete_oracles = add_concrete_normal_exit_oracle(txt, case[1], a.unit)
         except ValueError as exc:
             reason = str(exc)
@@ -24435,6 +23185,91 @@ def main():
     stats["r2_ladder"] = r2_ladder
 
     physical_puts = [(put, stats, plabel, None, rows, region, holes)]
+    if len(oracle_parts) > 1:
+        physical_puts = []
+        refined_candidates = [candidate for candidate, _family in candidate_families]
+        for part in oracle_parts:
+            part_label = f"{plabel}_{oracle_input_part_suffix(part)}"
+            part_notes = list(notes)
+            part_rows = oracle_input_part_build_rows(rows, part, refined_candidates)
+            try:
+                part_put, part_stats = build_put(
+                    a.contract,
+                    a.unit,
+                    a.enc,
+                    a.depth,
+                    pf,
+                    part.region,
+                    part.holes,
+                    pins,
+                    params,
+                    emitted,
+                    case,
+                    layout,
+                    part_rows,
+                    part_notes,
+                    cell=(cell_name, cell_rule),
+                    unwind=unwind_applied,
+                    rettypes=rettypes,
+                    maps=maps,
+                    piece_label=part_label,
+                    derived_by=json.loads(a.derived_by or "{}"),
+                    rollback_exit=rollback_here,
+                    r2_terms=r2_term_lookup,
+                    r2_subfamilies=r2_subfamilies,
+                    exit_kind=path_exit_kind,
+                    state_types=state_types,
+                    lift_unconstrained_calldata=(a.lift_unconstrained_calldata),
+                    lift_unconstrained_sender=(a.lift_unconstrained_sender),
+                    path_decisions=claim.get("decisions") or [],
+                    establish=establish_spec,
+                    unit_payable=(unit_mutability == "payable"),
+                    state_store_names=state_store_names,
+                    flat_source=flat_source,
+                    extcall_length_coordinates=(extcall_length_coordinates))
+            except ConcreteFallback as fallback:
+                part_put, part_stats = None, None
+                part_notes.append(fallback.reason)
+            if part_put is None:
+                reason = "; ".join(part_notes) or "oracle input part did not render a PUT"
+                print(f"[put] REFUSED: oracle input part {part.part_id}: {reason}")
+                write_put_refusal_record(
+                    a.workdir,
+                    "oracle-part-build-put-refused",
+                    a.contract,
+                    a.unit,
+                    a.enc,
+                    a.depth,
+                    path_function=pf,
+                    region=part.region,
+                    holes=part.holes,
+                    pins=pins,
+                    establish=establish_spec,
+                    ladder_rows=part_rows,
+                    ladder_summary=summary,
+                    ladder_refusal=refusal,
+                    piece=a.piece,
+                    artifact_identity=overload_label,
+                    notes=part_notes,
+                    extra={
+                        **storage_layout_status,
+                        "oracle_input_part": oracle_input_part_record(part),
+                        "oracle_input_parts": [oracle_input_part_record(p)
+                                               for p in oracle_parts],
+                        "oracle_input_part_queries": oracle_part_queries,
+                        "r2_ladder": r2_ladder,
+                        "r1_oracle_ladder": r1_oracle_ladder,
+                        "binary": binary_identity(a.esbmc),
+                    },
+                    timing_start=put_start,
+                    timeout_s=a.timeout)
+                return 2
+            part_stats["repaired_unsupported_skeleton"] = repaired_unsupported_skeleton
+            part_stats["r1_oracle_ladder"] = r1_oracle_ladder
+            part_stats["r2_ladder"] = r2_ladder
+            physical_puts.append((part_put, part_stats, part_label, part, part_rows,
+                                  dict(part.region), dict(part.holes)))
+
     cname, _cstart, _cend = emitted.blocks[case[0]]
     newc = f"{cname}_{a.contract}_{a.unit}_put{a.enc}{plabel}{a.test_suffix}"
     physical_files = []
@@ -24506,13 +23341,23 @@ def main():
             "derived_by":
             json.loads(a.derived_by or "{}"),
         }
+        if part is not None:
+            test_unit["oracle_input_part"] = oracle_input_part_record(part)
+            test_unit["requires_fixed_replay_fusion"] = True
+            test_unit["fixed_replay_fusion_error"] = "part representative replay missing"
         test_units.append(test_unit)
+
+    audit_mode = os.environ.get(CANDIDATE_AUDIT_ENV, "")
+    candidate_audit = ({"enabled": True, "pending": True}
+                       if audit_mode in ("1", "defer", "both") else {"enabled": False})
 
     with open(os.path.join(a.workdir, "put.json"), "w") as f:
         json.dump(
             {
                 "kind":
                 "put",
+                "candidate_audit":
+                candidate_audit,
                 "contract":
                 a.contract,
                 "unit":
@@ -24530,9 +23375,6 @@ def main():
                 getter_signature,
                 "file":
                 physical_files[0],
-
-
-
                 "test":
                 f"test_put_{a.contract}_{a.unit}"
                 f"_path{a.enc}{plabel}",
@@ -24565,13 +23407,6 @@ def main():
                 summary,
                 "ladder_refusal":
                 refusal,
-
-
-
-
-
-
-
                 "r2_requested":
                 r2_requested,
                 "r2_depth":
@@ -24584,25 +23419,20 @@ def main():
                 r2_ladder,
                 "r1_oracle_ladder":
                 r1_oracle_ladder,
+                "oracle_input_parts": [oracle_input_part_record(part)
+                                       for part in oracle_parts],
+                "oracle_input_part_queries": oracle_part_queries,
                 "oracle_dependency_policy":
                 SLOT_DEPENDENCY_POLICY,
                 "oracle_dependency_state":
                 list(slot_dependencies or ()),
                 "oracle_vars":
                 list(oracle_vars),
-
-
-
-
-
                 "slot_candidates": {
                     "asked": list(ladder_slot_vars),
                     "unanswered": unanswered,
                     "rows_for_unasked_names": unasked
                 },
-
-
-
                 "esbmc_extra_args":
                 a.esbmc_arg,
                 "proof_strategy": {
@@ -24611,7 +23441,6 @@ def main():
                     "solidity_max_tx": 1,
                     "esbmc_args": proof_esbmc_args,
                 },
-
                 "unwind_applied_to_ladder_only":
                 unwind_applied,
                 "unwind_attempts":
@@ -24645,11 +23474,6 @@ def main():
                 "materialization":
                 stage4_materialization_metadata(
                     "put", stats, r2_requested=r2_requested, r2_fuzz_prefilter=r2_fuzz_prefilter),
-
-
-
-
-
                 "binary":
                 binary_identity(a.esbmc),
                 "stats":
@@ -24659,6 +23483,57 @@ def main():
             },
             f,
             indent=2)
+    if candidate_audit.get("enabled"):
+        audit_args = (
+            a.forge_project, a.workdir, emitted, case, a.contract, a.unit, a.enc, a.depth, pf,
+            [(entry[2], entry[5], entry[6], entry[4]) for entry in physical_puts],
+            (region, holes, rows), pins, params, layout, maps, r2_fuzz_prefilter,
+            r2_term_lookup, (cell_name, cell_rule), json.loads(a.derived_by or "{}"),
+            (foundry_fixture, layout, a.contract, a.unit, constructor_mocks, runtime_mocks,
+             constructor_params, constructor_param_mocks,
+             constructor_param_struct_field_mocks, constructor_param_runtime_mocks,
+             constructor_param_hascode_mocks, flat_source),
+            put_deadline)
+        audit_kwargs = dict(
+            establish=establish_spec,
+            unit_payable=(unit_mutability == "payable"), state_store_names=state_store_names,
+            flat_source=flat_source, extcall_length_coordinates=extcall_length_coordinates,
+            final_kwargs=dict(unwind=unwind_applied, rettypes=rettypes,
+                              rollback_exit=rollback_here, r2_subfamilies=r2_subfamilies,
+                              exit_kind=path_exit_kind, state_types=state_types,
+                              lift_unconstrained_calldata=a.lift_unconstrained_calldata,
+                              lift_unconstrained_sender=a.lift_unconstrained_sender,
+                              path_decisions=claim.get("decisions") or []))
+        candidate_audit = {"enabled": True}
+        if audit_mode in ("defer", "both"):
+            dump_start = time.monotonic()
+            try:
+                import pickle
+                inputs = os.path.join(a.workdir, "candidate-audit.inputs.pkl")
+                with open(inputs + ".tmp", "wb") as f:
+                    pickle.dump({"args": audit_args, "kwargs": audit_kwargs}, f,
+                                protocol=pickle.HIGHEST_PROTOCOL)
+                os.replace(inputs + ".tmp", inputs)
+                candidate_audit.update({"deferred": True, "inputs": inputs})
+            except Exception as exc:
+                candidate_audit["error"] = f"inputs not stored: {type(exc).__name__}: {exc}"
+            candidate_audit["dump_wall_s"] = round(time.monotonic() - dump_start, 3)
+        if audit_mode in ("1", "both"):
+            inline = write_candidate_audit(*audit_args, **audit_kwargs)
+            if audit_mode == "both":
+                candidate_audit["inline"] = inline
+            else:
+                candidate_audit = inline
+        try:
+            put_json = os.path.join(a.workdir, "put.json")
+            with open(put_json) as f:
+                record = json.load(f)
+            record["candidate_audit"] = candidate_audit
+            with open(put_json + ".tmp", "w") as f:
+                json.dump(record, f, indent=2)
+            os.replace(put_json + ".tmp", put_json)
+        except Exception as exc:
+            print(f"[put]   candidate audit not recorded: {type(exc).__name__}: {exc}")
     return 0
 
 

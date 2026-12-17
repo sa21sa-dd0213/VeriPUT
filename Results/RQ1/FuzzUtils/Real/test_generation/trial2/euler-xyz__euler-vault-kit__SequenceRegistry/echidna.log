@@ -1,14 +1,14 @@
 Compiling `src/flat.sol`... Done! (0.562687224s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/euler-xyz__euler-vault-kit__SequenceRegistry/src/flat.sol:SequenceRegistry
 Running slither on `src/flat.sol`... Done! (0.492685016s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 461 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/806235963850199101.txt
+ Saved reproducer to corpus/coverage/806235963850199101.txt
 [Worker 0] New coverage: 464 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/1509298803882477685.txt
+ Saved reproducer to corpus/coverage/1509298803882477685.txt
 [Worker 0] New coverage: 729 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/2272902271771059827.txt
+ Saved reproducer to corpus/coverage/2272902271771059827.txt
 [status] tests: 0/3, fuzzing: 6576/100000000, values: [], cov: 729, corpus: 3, gas/s: 87303166
 [status] tests: 0/3, fuzzing: 17932/100000000, values: [], cov: 729, corpus: 3, gas/s: 148432088
 [status] tests: 0/3, fuzzing: 28884/100000000, values: [], cov: 729, corpus: 3, gas/s: 143139497
@@ -224,3 +224,4 @@ Saving test reproducers... Done! (0.000002105s)
 Saving corpus... Done! (0.000407801s)
 Saving foundry reproducers... Done! (0.000601539s)
 Saving coverage... Done! (0.005750916s)
+

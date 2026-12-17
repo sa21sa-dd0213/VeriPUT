@@ -11,14 +11,14 @@ contract CCSolBMCDerived is Test {
     receive() external payable {}
 
     function setUp() public {
-
-
-
+        // ⛔ HARNESS CONVENTION, not tool output: constructor arguments are zero-valued.
+        // A counterexample never carries them; the same convention applies to every tool
+        // so the comparison does not turn on CE format.
         target = new SimpleSuicide();
     }
 
     function test_ce_0_sudicideAnyone() public {
-
+        // counterexample #0, violated assertion at line 8
 
         target.sudicideAnyone();
     }

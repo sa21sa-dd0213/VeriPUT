@@ -1,0 +1,17 @@
+$ (cd work/B_L4__FeeVault && forge test -vv --threads 1 --fuzz-runs 10000 --fuzz-seed 0x56657269505554 --match-contract ^DiscountTest$ --match-test ^test_discountLowersFee\()
+# forge build rc=0
+Compiling 22 files with Solc 0.8.34
+Solc 0.8.34 finished in 800.15ms
+Compiler run successful with warnings:
+Warning (3420): Source file does not specify required compiler version! Consider adding "pragma solidity ^0.8.34;"
+--> test/L4.t.sol
+
+
+# forge test rc=0 wall=0.973s
+No files changed, compilation skipped
+
+Ran 1 test for test/L4.t.sol:DiscountTest
+[PASS] test_discountLowersFee(uint256,uint256,uint16) (runs: 10000, μ: 132484, ~: 132349)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 693.25ms (692.93ms CPU time)
+
+Ran 1 test suite in 694.09ms (693.25ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.0;
+import {Test} from "forge-std/Test.sol";
+import {Morpho} from "../src/flat.sol";
+import {MarketParams} from "../src/flat.sol";
+
+contract MorphoCovTest is Test {
+  Morpho c0;
+  function setUp() public {
+    c0 = new Morpho(address(uint160(1)));
+  }
+  function test_cov_0() public {
+    _veriput_test = "test_cov_0";
+  }
+  function _veriput_expected_test_cov_0(uint256 n) internal pure returns (bool) {
+    revert("veriput oracle: unknown call index");
+  }
+  function _veriput_oracle_r0(uint256 n, bool ok) internal {
+  }
+  string internal _veriput_test;
+  function _veriput_expected(uint256 n) internal view returns (bool) {
+    if (keccak256(bytes(_veriput_test)) == keccak256(bytes("test_cov_0"))) return _veriput_expected_test_cov_0(n);
+    revert("veriput oracle: unknown test");
+  }
+}

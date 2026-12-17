@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (2.659013346s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/balancer__balancer-v3-monorepo__TimelockAuthorizer/src/flat.sol:TimelockAuthorizer
 Running slither on `src/flat.sol`... Done! (2.360727341s)
 
 echidna: Constructor arguments are required: [("initialRoot",address),("nextRoot",address),("vault",address),("rootTransferDelay",uint256)]

@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.792743845s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_solar__Prover/src/flat.sol:Prover
 Running slither on `src/flat.sol`... Done! (0.810728168s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
@@ -7,60 +7,60 @@ Loaded 0 transaction sequences from corpus/coverage
   Call sequence:
 Prover.deleteEntry("lQ\222yw\ETXS\130\158n\fU$b\192\EM\204`xy\168\145\234\EOT2\US!f4'\DC3\FS") Time delay: 33605 seconds Block delay: 38350
 
-Saved reproducer to corpus/reproducers-unshrunk/5925166572509254914.txt
+ Saved reproducer to corpus/reproducers-unshrunk/5925166572509254914.txt
 [Worker 0] New coverage: 743 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/8771460051027916080.txt
+ Saved reproducer to corpus/coverage/8771460051027916080.txt
 [Worker 0] Test addEntry(bytes32) falsified!
   Call sequence:
-Prover.selfDestruct() from: anonymous_hex_00008 Time delay: 4177 seconds Block delay: 38100
-Prover.selfDestruct() from: anonymous_hex_00009 Time delay: 434894 seconds Block delay: 4
-Prover.addEntry("C\194\190\162\164\255\204xS \201\146\236\225\CAN\239\SOH\177t\SI\147~zQ\DC1\164E\DC3\ACK\212$$") from: anonymous_hex_00009 Value: 0xfd Time delay: 574907 seconds Block delay: 30902
-Prover.selfDestruct() from: anonymous_hex_00009 Time delay: 415353 seconds Block delay: 13869
-Prover.addEntry("\189\SOYt\129\&1@o\"&\221\251\188\v\SYN\174\165\NUL)j\138\215}\146\157A\212&\194\SO# ") from: anonymous_hex_00010 Value: 0x3ccb0c92262b678e4 Time delay: 415353 seconds Block delay: 54155
-Prover.selfDestruct() from: anonymous_hex_00009 Time delay: 434894 seconds Block delay: 254
-Prover.selfDestruct() from: anonymous_hex_00010 Time delay: 405856 seconds Block delay: 46422
-Prover.selfDestruct() from: anonymous_hex_00010 Time delay: 63133 seconds Block delay: 5021
-Prover.addEntry("\196\128\170\\\186\251U'\242\252\to}\ACK\189\177e\217\DC4\226\137\GS\142\148\182\225\t\147\SO\SUB_v") from: anonymous_hex_00008 Value: 0x424d01fb20a3d4798 Time delay: 414579 seconds Block delay: 32737
-Prover.addEntry("\135\128i\218\&8h\192\142\&3\142\SIt\181\229F(\b\SO\167\209\v/\236\186g_\167\SI\144n\196\227") from: anonymous_hex_00010 Value: 0x1710b8a2ed566358c Time delay: 322122 seconds Block delay: 4223
-Prover.addEntry("\205E\241\146NH\195\180H\FS\174\145\150\180w\177\NAK\249\236\254\133/\175\NUL\191u\159\168j\ETX3\NAK") from: anonymous_hex_00009 Value: 0x43ded86ea6b4fd0c5 Time delay: 207289 seconds Block delay: 59982
-Prover.addEntry("\195Q)\166\213\220\209U\155\DC2\222\224\DC4\172G\207\154\188\153\151]kQn\128\178;\DELCPs\ETX") from: anonymous_hex_00008 Value: 0x34046939681dbb945 Time delay: 370876 seconds Block delay: 32737
-Prover.selfDestruct() from: anonymous_hex_00008 Time delay: 112444 seconds Block delay: 5053
-Prover.deleteEntry("Z\\\161\199\203\186R[a`\rd\240\140\227\230\161U\149E\149\230\155Q\176\230n_;\253\145\242") from: anonymous_hex_00010 Time delay: 437838 seconds Block delay: 15369
-Prover.addEntry(" \238\189\227\r\DC1o\130Q\DC4l\180\163\217;\178l\187F\232q\241g/y<\232#\165\205\209\147") from: anonymous_hex_00009 Value: 0x962ab7b7ebd56678 Time delay: 436727 seconds Block delay: 20243
-Prover.deleteEntry("lQ\222yw\ETXS\130\158n\fU$b\192\EM\204`xy\168\145\234\EOT2'!f4\US\DC3\FS") from: anonymous_hex_00009 Time delay: 303345 seconds Block delay: 60364
-Prover.addEntry(" \238\189\227\r\DC1o\130Q\DC4l\180\163\217;\178l\187F\232q\241g/y<\232\136#\165\205\209") from: anonymous_hex_00008 Value: 0x3690c8871323fe863 Time delay: 379552 seconds Block delay: 4768
-Prover.deleteEntry("9\196b?\143E\128\242<d\170\223B5\170\170\249\177\RS\EOT`\176\231\ETB\NULA\250z\250A\164V") from: anonymous_hex_00009 Time delay: 512439 seconds Block delay: 53451
-Prover.deleteEntry("lQ\222yw\ETXS\130\158n\fU$b\192\EM\204`xy\168\145\234\EOT2\US!f4'\DC3\FS") from: anonymous_hex_00008 Time delay: 127 seconds Block delay: 19933
-Prover.selfDestruct() from: anonymous_hex_00008 Time delay: 289607 seconds Block delay: 14796
-Prover.deleteEntry("lQ\222yw\ETXS\130\158n\fU$b\192\EM!`xy\168\145\234\EOT2\US\204f4'\DC3\FS") from: anonymous_hex_00010
-Prover.selfDestruct() from: anonymous_hex_00010 Time delay: 521319 seconds Block delay: 5020
-Prover.selfDestruct() from: anonymous_hex_00010 Time delay: 156190 seconds Block delay: 6234
-Prover.deleteEntry("\FSf>\192~\220\r\243=\248E<|\236\214\197S\203\159\146\143c\195F\155\169\ENQj\202\RS\241\DLE") from: anonymous_hex_00010 Time delay: 135921 seconds Block delay: 59552
-Prover.addEntry(" \238\189\227\r\DC1o\130Q\DC4l\180\163\217;\178l\187F\232q\241g/y<\232\136#\165\205\209") from: anonymous_hex_00008 Value: 0x3e7a9cdb7a32865ad Time delay: 322120 seconds Block delay: 42229
+Prover.selfDestruct() from: 0x0000000000000000000000000000000000010000 Time delay: 4177 seconds Block delay: 38100
+Prover.selfDestruct() from: 0x0000000000000000000000000000000000020000 Time delay: 434894 seconds Block delay: 4
+Prover.addEntry("C\194\190\162\164\255\204xS \201\146\236\225\CAN\239\SOH\177t\SI\147~zQ\DC1\164E\DC3\ACK\212$$") from: 0x0000000000000000000000000000000000020000 Value: 0xfd Time delay: 574907 seconds Block delay: 30902
+Prover.selfDestruct() from: 0x0000000000000000000000000000000000020000 Time delay: 415353 seconds Block delay: 13869
+Prover.addEntry("\189\SOYt\129\&1@o\"&\221\251\188\v\SYN\174\165\NUL)j\138\215}\146\157A\212&\194\SO# ") from: 0x0000000000000000000000000000000000030000 Value: 0x3ccb0c92262b678e4 Time delay: 415353 seconds Block delay: 54155
+Prover.selfDestruct() from: 0x0000000000000000000000000000000000020000 Time delay: 434894 seconds Block delay: 254
+Prover.selfDestruct() from: 0x0000000000000000000000000000000000030000 Time delay: 405856 seconds Block delay: 46422
+Prover.selfDestruct() from: 0x0000000000000000000000000000000000030000 Time delay: 63133 seconds Block delay: 5021
+Prover.addEntry("\196\128\170\\\186\251U'\242\252\to}\ACK\189\177e\217\DC4\226\137\GS\142\148\182\225\t\147\SO\SUB_v") from: 0x0000000000000000000000000000000000010000 Value: 0x424d01fb20a3d4798 Time delay: 414579 seconds Block delay: 32737
+Prover.addEntry("\135\128i\218\&8h\192\142\&3\142\SIt\181\229F(\b\SO\167\209\v/\236\186g_\167\SI\144n\196\227") from: 0x0000000000000000000000000000000000030000 Value: 0x1710b8a2ed566358c Time delay: 322122 seconds Block delay: 4223
+Prover.addEntry("\205E\241\146NH\195\180H\FS\174\145\150\180w\177\NAK\249\236\254\133/\175\NUL\191u\159\168j\ETX3\NAK") from: 0x0000000000000000000000000000000000020000 Value: 0x43ded86ea6b4fd0c5 Time delay: 207289 seconds Block delay: 59982
+Prover.addEntry("\195Q)\166\213\220\209U\155\DC2\222\224\DC4\172G\207\154\188\153\151]kQn\128\178;\DELCPs\ETX") from: 0x0000000000000000000000000000000000010000 Value: 0x34046939681dbb945 Time delay: 370876 seconds Block delay: 32737
+Prover.selfDestruct() from: 0x0000000000000000000000000000000000010000 Time delay: 112444 seconds Block delay: 5053
+Prover.deleteEntry("Z\\\161\199\203\186R[a`\rd\240\140\227\230\161U\149E\149\230\155Q\176\230n_;\253\145\242") from: 0x0000000000000000000000000000000000030000 Time delay: 437838 seconds Block delay: 15369
+Prover.addEntry(" \238\189\227\r\DC1o\130Q\DC4l\180\163\217;\178l\187F\232q\241g/y<\232#\165\205\209\147") from: 0x0000000000000000000000000000000000020000 Value: 0x962ab7b7ebd56678 Time delay: 436727 seconds Block delay: 20243
+Prover.deleteEntry("lQ\222yw\ETXS\130\158n\fU$b\192\EM\204`xy\168\145\234\EOT2'!f4\US\DC3\FS") from: 0x0000000000000000000000000000000000020000 Time delay: 303345 seconds Block delay: 60364
+Prover.addEntry(" \238\189\227\r\DC1o\130Q\DC4l\180\163\217;\178l\187F\232q\241g/y<\232\136#\165\205\209") from: 0x0000000000000000000000000000000000010000 Value: 0x3690c8871323fe863 Time delay: 379552 seconds Block delay: 4768
+Prover.deleteEntry("9\196b?\143E\128\242<d\170\223B5\170\170\249\177\RS\EOT`\176\231\ETB\NULA\250z\250A\164V") from: 0x0000000000000000000000000000000000020000 Time delay: 512439 seconds Block delay: 53451
+Prover.deleteEntry("lQ\222yw\ETXS\130\158n\fU$b\192\EM\204`xy\168\145\234\EOT2\US!f4'\DC3\FS") from: 0x0000000000000000000000000000000000010000 Time delay: 127 seconds Block delay: 19933
+Prover.selfDestruct() from: 0x0000000000000000000000000000000000010000 Time delay: 289607 seconds Block delay: 14796
+Prover.deleteEntry("lQ\222yw\ETXS\130\158n\fU$b\192\EM!`xy\168\145\234\EOT2\US\204f4'\DC3\FS") from: 0x0000000000000000000000000000000000030000
+Prover.selfDestruct() from: 0x0000000000000000000000000000000000030000 Time delay: 521319 seconds Block delay: 5020
+Prover.selfDestruct() from: 0x0000000000000000000000000000000000030000 Time delay: 156190 seconds Block delay: 6234
+Prover.deleteEntry("\FSf>\192~\220\r\243=\248E<|\236\214\197S\203\159\146\143c\195F\155\169\ENQj\202\RS\241\DLE") from: 0x0000000000000000000000000000000000030000 Time delay: 135921 seconds Block delay: 59552
+Prover.addEntry(" \238\189\227\r\DC1o\130Q\DC4l\180\163\217;\178l\187F\232q\241g/y<\232\136#\165\205\209") from: 0x0000000000000000000000000000000000010000 Value: 0x3e7a9cdb7a32865ad Time delay: 322120 seconds Block delay: 42229
 
-Saved reproducer to corpus/reproducers-unshrunk/8561466038850911600.txt
+ Saved reproducer to corpus/reproducers-unshrunk/8561466038850911600.txt
 [Worker 0] New coverage: 1041 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/3137494011396870989.txt
+ Saved reproducer to corpus/coverage/3137494011396870989.txt
 [status] tests: 2/7, fuzzing: 202/100000000, values: [], cov: 1041, corpus: 2, shrinking: W0:3833/5000(2), gas/s: 3147828
 [Worker 0] New coverage: 1044 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/1152149232244273015.txt
+ Saved reproducer to corpus/coverage/1152149232244273015.txt
 [Worker 0] New coverage: 1047 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/1353099004323082861.txt
+ Saved reproducer to corpus/coverage/1353099004323082861.txt
 [Worker 0] New coverage: 1331 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/7143471945210683073.txt
+ Saved reproducer to corpus/coverage/7143471945210683073.txt
 [Worker 0] New coverage: 1613 instr, 1 contracts, 6 seqs in corpus
-Saved reproducer to corpus/coverage/2732623865720280967.txt
+ Saved reproducer to corpus/coverage/2732623865720280967.txt
 [status] tests: 2/7, fuzzing: 13800/100000000, values: [], cov: 1613, corpus: 6, gas/s: 240832269
 [status] tests: 2/7, fuzzing: 27647/100000000, values: [], cov: 1613, corpus: 6, gas/s: 246101045
 [Worker 0] New coverage: 1619 instr, 1 contracts, 7 seqs in corpus
-Saved reproducer to corpus/coverage/4093039158208370685.txt
+ Saved reproducer to corpus/coverage/4093039158208370685.txt
 [status] tests: 2/7, fuzzing: 40980/100000000, values: [], cov: 1619, corpus: 7, gas/s: 229396991
 [status] tests: 2/7, fuzzing: 52776/100000000, values: [], cov: 1619, corpus: 7, gas/s: 199715356
 [status] tests: 2/7, fuzzing: 64793/100000000, values: [], cov: 1619, corpus: 7, gas/s: 205258390
 [status] tests: 2/7, fuzzing: 75852/100000000, values: [], cov: 1619, corpus: 7, gas/s: 189021119
 [status] tests: 2/7, fuzzing: 87767/100000000, values: [], cov: 1619, corpus: 7, gas/s: 203493386
 [Worker 0] New coverage: 1712 instr, 1 contracts, 8 seqs in corpus
-Saved reproducer to corpus/coverage/4108992543726228310.txt
+ Saved reproducer to corpus/coverage/4108992543726228310.txt
 [status] tests: 2/7, fuzzing: 98948/100000000, values: [], cov: 1712, corpus: 8, gas/s: 287589461
 [status] tests: 2/7, fuzzing: 110171/100000000, values: [], cov: 1712, corpus: 8, gas/s: 191263306
 [status] tests: 2/7, fuzzing: 121466/100000000, values: [], cov: 1712, corpus: 8, gas/s: 195196432
@@ -74,7 +74,7 @@ Saved reproducer to corpus/coverage/4108992543726228310.txt
 [status] tests: 2/7, fuzzing: 209372/100000000, values: [], cov: 1712, corpus: 8, gas/s: 185478579
 [status] tests: 2/7, fuzzing: 220259/100000000, values: [], cov: 1712, corpus: 8, gas/s: 279150068
 [Worker 0] New coverage: 1715 instr, 1 contracts, 9 seqs in corpus
-Saved reproducer to corpus/coverage/2307814651929654052.txt
+ Saved reproducer to corpus/coverage/2307814651929654052.txt
 [status] tests: 2/7, fuzzing: 230483/100000000, values: [], cov: 1715, corpus: 9, gas/s: 179892960
 [status] tests: 2/7, fuzzing: 240711/100000000, values: [], cov: 1715, corpus: 9, gas/s: 182204087
 [status] tests: 2/7, fuzzing: 251404/100000000, values: [], cov: 1715, corpus: 9, gas/s: 188880857
@@ -257,21 +257,21 @@ Saved reproducer to corpus/coverage/2307814651929654052.txt
 [Worker 0] Time limit reached. Stopping.
 [status] tests: 2/7, fuzzing: 2078312/100000000, values: [], cov: 1715, corpus: 9, gas/s: 147637367
 entryInformation(address,bytes32): passing
-addEntry(bytes32): failed!💥
+addEntry(bytes32): failed!💥  
   Call sequence:
     Prover.addEntry("\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL")
     Prover.addEntry("\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL")
 
-Traces:
+Traces: 
 
 registeredUsers(): passing
 selfDestruct(): passing
 userEntries(address): passing
-deleteEntry(bytes32): failed!💥
+deleteEntry(bytes32): failed!💥  
   Call sequence:
     Prover.deleteEntry("\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL\NUL")
 
-Traces:
+Traces: 
 
 AssertionFailed(..): passing
 
@@ -285,3 +285,4 @@ Saving test reproducers... Done! (0.001123838s)
 Saving corpus... Done! (0.001207465s)
 Saving foundry reproducers... Done! (0.002205021s)
 Saving coverage... Done! (0.048425227s)
+

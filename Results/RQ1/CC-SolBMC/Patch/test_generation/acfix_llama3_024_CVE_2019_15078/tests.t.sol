@@ -11,109 +11,109 @@ contract CCSolBMCDerived is Test {
     receive() external payable {}
 
     function setUp() public {
-
-
-
+        // ⛔ HARNESS CONVENTION, not tool output: constructor arguments are zero-valued.
+        // A counterexample never carries them; the same convention applies to every tool
+        // so the comparison does not turn on CE format.
         target = new XBORNID();
     }
 
     function test_ce_0_XBornID() public {
-
+        // counterexample #0, violated assertion at line 79
 
         target.XBornID();
     }
     function test_ce_1_finishDistribution() public {
-
+        // counterexample #2, violated assertion at line 67
 
         target.finishDistribution();
     }
     function test_ce_2_transferOwnership() public {
-
+        // counterexample #4, violated assertion at line 85
 
         target.transferOwnership(address(uint160(1)));
     }
     function test_ce_3_transferOwnership() public {
-
+        // counterexample #5, violated assertion at line 86
 
         target.transferOwnership(address(uint160(0)));
     }
     function test_ce_4_getTokens() public {
-
+        // counterexample #8, violated assertion at line 73
 
         target.getTokens();
     }
     function test_ce_5_transfer() public {
-
+        // counterexample #17, violated assertion at line 144
 
         target.transfer(address(uint160(1)), 0);
     }
     function test_ce_6_transfer() public {
-
+        // counterexample #18, violated assertion at line 145
 
         target.transfer(address(uint160(0)), 0);
     }
     function test_ce_7_transfer() public {
-
+        // counterexample #20, violated assertion at line 148
 
         target.transfer(address(uint160(1)), 39);
     }
     function test_ce_8_transferFrom() public {
-
+        // counterexample #21, violated assertion at line 156
 
         target.transferFrom(address(uint160(0)), address(uint160(1)), 0);
     }
     function test_ce_9_transferFrom() public {
-
+        // counterexample #22, violated assertion at line 157
 
         target.transferFrom(address(uint160(0)), address(uint160(0)), 0);
     }
     function test_ce_10_transferFrom() public {
-
+        // counterexample #23, violated assertion at line 159
 
         target.transferFrom(address(uint160(7719)), address(uint160(1)), 0);
     }
     function test_ce_11_transferFrom() public {
-
+        // counterexample #24, violated assertion at line 160
 
         target.transferFrom(address(uint160(7719)), address(uint160(1)), 39);
     }
     function test_ce_12_transferFrom() public {
-
+        // counterexample #25, violated assertion at line 162
 
         target.transferFrom(address(uint160(2437)), address(uint160(1)), 0);
     }
     function test_ce_13_transferFrom() public {
-
+        // counterexample #26, violated assertion at line 163
 
         target.transferFrom(address(uint160(2437)), address(uint160(1)), 39);
     }
     function test_ce_14_approve() public {
-
+        // counterexample #27, violated assertion at line 172
 
         target.approve(address(uint160(0)), 1);
     }
     function test_ce_15_approve() public {
-
+        // counterexample #28, violated assertion at line 173
 
         target.approve(address(uint160(0)), 0);
     }
     function test_ce_16_approve() public {
-
+        // counterexample #29, violated assertion at line 174
 
         target.approve(address(uint160(7719)), 0);
     }
     function test_ce_17_approve() public {
-
+        // counterexample #30, violated assertion at line 175
 
         target.approve(address(uint160(38)), 0);
     }
     function test_ce_18_burn() public {
-
+        // counterexample #31, violated assertion at line 194
 
         target.burn(0);
     }
     function test_ce_19_burn() public {
-
+        // counterexample #32, violated assertion at line 195
 
         target.burn(39);
     }

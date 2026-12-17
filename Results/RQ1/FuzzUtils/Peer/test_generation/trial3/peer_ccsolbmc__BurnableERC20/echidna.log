@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.592130067s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_ccsolbmc__BurnableERC20/src/flat.sol:BurnableERC20
 Running slither on `src/flat.sol`... Done! (0.892869384s)
 
 echidna: Constructor arguments are required: [("name_",string),("symbol_",string),("decimals_",uint8),("initialBalance_",uint256),("feeReceiver_",address)]

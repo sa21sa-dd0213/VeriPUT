@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.736154599s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_syntest__TetherToken/src/flat.sol:TetherToken
 Running slither on `src/flat.sol`... Done! (1.044329153s)
 
 echidna: Constructor arguments are required: [("_initialSupply",uint256),("_name",string),("_symbol",string),("_decimals",uint256)]

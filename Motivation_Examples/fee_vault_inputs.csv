@@ -1,0 +1,38 @@
+inputs,assertions,contract,outcome,count
+hand-written range,fee bounds,reference,pass,10000
+hand-written range,fee bounds,M1,call reverts,10000
+hand-written range,fee bounds,M2,assertion fails,9719
+hand-written range,fee bounds,M2,pass,281
+certified region,exit behavior,reference,input rejected,112
+certified region,exit behavior,reference,pass,9888
+certified region,exit behavior,M1,call reverts,5310
+certified region,exit behavior,M1,input rejected,117
+certified region,exit behavior,M1,pass,4573
+certified region,exit behavior,M2,call reverts,8235
+certified region,exit behavior,M2,input rejected,110
+certified region,exit behavior,M2,pass,1655
+certified region,"exit behavior, R1, and R2",reference,input rejected,131
+certified region,"exit behavior, R1, and R2",reference,pass,9869
+certified region,"exit behavior, R1, and R2",M1,assertion fails,2447
+certified region,"exit behavior, R1, and R2",M1,call reverts,5152
+certified region,"exit behavior, R1, and R2",M1,input rejected,126
+certified region,"exit behavior, R1, and R2",M1,pass,2275
+certified region,"exit behavior, R1, and R2",M2,assertion fails,59
+certified region,"exit behavior, R1, and R2",M2,call reverts,8236
+certified region,"exit behavior, R1, and R2",M2,input rejected,131
+certified region,"exit behavior, R1, and R2",M2,pass,1574
+unconstrained,exit behavior,reference,call reverts,5271
+unconstrained,exit behavior,reference,pass,4729
+unconstrained,exit behavior,M1,call reverts,7542
+unconstrained,exit behavior,M1,pass,2458
+unconstrained,exit behavior,M2,call reverts,7678
+unconstrained,exit behavior,M2,pass,2322
+unconstrained,"exit behavior, R1, and R2",reference,assertion fails,3818
+unconstrained,"exit behavior, R1, and R2",reference,call reverts,5262
+unconstrained,"exit behavior, R1, and R2",reference,pass,920
+unconstrained,"exit behavior, R1, and R2",M1,assertion fails,2336
+unconstrained,"exit behavior, R1, and R2",M1,call reverts,7435
+unconstrained,"exit behavior, R1, and R2",M1,pass,229
+unconstrained,"exit behavior, R1, and R2",M2,assertion fails,2114
+unconstrained,"exit behavior, R1, and R2",M2,call reverts,7689
+unconstrained,"exit behavior, R1, and R2",M2,pass,197

@@ -1,0 +1,172 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 0,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "RiskManager",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 10,
+  "path_reachable_branch_items": 0,
+  "runtime_anchor_pcs": 0,
+  "runtime_instructions": 7087,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "f85c0349d2c5c0dfda18ef2732d9d8dbe67f467e657e4c5000f49032b78c03e8",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "euler-xyz__euler-vault-kit__RiskManager",
+  "unanchored_branch_items": 0,
+  "units": {
+    "0x4b3d1223": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        277
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 4512,
+      "path_count": 2,
+      "source_range": [
+        31754,
+        33096
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x869e50c7": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1172
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 590,
+      "path_count": 2,
+      "source_range": [
+        31129,
+        31373
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xa824bf67": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1479
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 5519,
+      "path_count": 2,
+      "source_range": [
+        29889,
+        30333
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xb168c58f": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1824
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 2517,
+      "path_count": 2,
+      "source_range": [
+        31409,
+        31738
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xc7b0e3a3": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2208
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 5846,
+      "path_count": 2,
+      "source_range": [
+        30344,
+        31118
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

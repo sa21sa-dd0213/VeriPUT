@@ -1,19 +1,19 @@
 Compiling `src/flat.sol`... Done! (0.594857144s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ensdomains__ens-contracts__Owned/src/flat.sol:Owned
 Running slither on `src/flat.sol`... Done! (0.417523074s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 279 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/5687778086281087251.txt
+ Saved reproducer to corpus/coverage/5687778086281087251.txt
 [Worker 0] New coverage: 282 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/323150592179867248.txt
+ Saved reproducer to corpus/coverage/323150592179867248.txt
 [status] tests: 0/3, fuzzing: 22884/100000000, values: [], cov: 282, corpus: 2, gas/s: 269868002
 [status] tests: 0/3, fuzzing: 51567/100000000, values: [], cov: 282, corpus: 2, gas/s: 225483259
 [status] tests: 0/3, fuzzing: 76158/100000000, values: [], cov: 282, corpus: 2, gas/s: 193349845
 [status] tests: 0/3, fuzzing: 99901/100000000, values: [], cov: 282, corpus: 2, gas/s: 186652306
 [status] tests: 0/3, fuzzing: 122341/100000000, values: [], cov: 282, corpus: 2, gas/s: 176422563
 [Worker 0] New coverage: 282 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/5686059829751691491.txt
+ Saved reproducer to corpus/coverage/5686059829751691491.txt
 [status] tests: 0/3, fuzzing: 143571/100000000, values: [], cov: 282, corpus: 3, gas/s: 166976163
 [status] tests: 0/3, fuzzing: 164119/100000000, values: [], cov: 282, corpus: 3, gas/s: 161585433
 [status] tests: 0/3, fuzzing: 183424/100000000, values: [], cov: 282, corpus: 3, gas/s: 151825721
@@ -224,3 +224,4 @@ Saving test reproducers... Done! (0.000001757s)
 Saving corpus... Done! (0.00025083s)
 Saving foundry reproducers... Done! (0.001125708s)
 Saving coverage... Done! (0.006821665s)
+

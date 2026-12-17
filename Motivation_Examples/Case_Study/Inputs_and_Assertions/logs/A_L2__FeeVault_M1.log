@@ -1,0 +1,25 @@
+$ (cd work/A_L2__FeeVault_M1 && forge test -vv --threads 1 --fuzz-runs 10000 --fuzz-seed 0x56657269505554 --match-contract ^CoverageTest$ --match-test ^test_discountedWithdrawal\()
+# forge build rc=0
+Compiling 22 files with Solc 0.8.34
+Solc 0.8.34 finished in 1.12s
+Compiler run successful with warnings:
+Warning (3420): Source file does not specify required compiler version! Consider adding "pragma solidity ^0.8.34;"
+--> test/L2.t.sol
+
+
+# forge test rc=1 wall=0.545s
+No files changed, compilation skipped
+
+Ran 1 test for test/L2.t.sol:CoverageTest
+[FAIL: panic: arithmetic underflow or overflow (0x11)] test_discountedWithdrawal() (gas: 78138)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 454.37µs (116.66µs CPU time)
+
+Ran 1 test suite in 10.35ms (454.37µs CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/L2.t.sol:CoverageTest
+[FAIL: panic: arithmetic underflow or overflow (0x11)] test_discountedWithdrawal() (gas: 78138)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test

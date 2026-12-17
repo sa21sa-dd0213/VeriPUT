@@ -1,0 +1,167 @@
+[
+ {
+  "id": "A_L2",
+  "group": "a",
+  "label": "Listing 2 (paper concrete replay, verbatim)",
+  "files": {
+   "L2.t.sol": "L2.t.sol"
+  },
+  "vac_files": {
+   "L2.t.sol": "L2_vac.t.sol"
+  },
+  "contract": "CoverageTest",
+  "test": "test_discountedWithdrawal",
+  "kind": "unit",
+  "census": null
+ },
+ {
+  "id": "B_L4",
+  "group": "b",
+  "label": "Listing 4 (paper hand-widened PUT, verbatim)",
+  "files": {
+   "L4.t.sol": "L4.t.sol"
+  },
+  "vac_files": {
+   "L4.t.sol": "L4_vac.t.sol"
+  },
+  "census": {
+   "L4.t.sol": "L4.t.sol",
+   "Census.t.sol": "L4_census.t.sol"
+  },
+  "contract": "DiscountTest",
+  "test": "test_discountLowersFee",
+  "kind": "fuzz",
+  "sig": "uint256,uint256,uint16"
+ },
+ {
+  "id": "X_witness_exit",
+  "group": "2x2",
+  "label": "emitted PUT, R0 only (R1/R2 removed), at witness x_pi",
+  "files": {
+   "Put.t.sol": "E_exit.t.sol",
+   "Point.t.sol": "E_point_witness.t.sol"
+  },
+  "vac_files": {
+   "Put.t.sol": "E_exit.t.sol",
+   "Point.t.sol": "E_point_witness_vac.t.sol"
+  },
+  "contract": "Point_witness",
+  "test": "test_point_witness",
+  "kind": "unit",
+  "census": null
+ },
+ {
+  "id": "X_region_exit",
+  "group": "2x2",
+  "label": "emitted PUT, R0 only (R1/R2 removed), fuzzed over certified region",
+  "files": {
+   "Put.t.sol": "E_exit.t.sol"
+  },
+  "vac_files": {
+   "Put.t.sol": "E_exit_vac.t.sol"
+  },
+  "census": {
+   "Put.t.sol": "E_exit.t.sol",
+   "Census.t.sol": "E_census.t.sol"
+  },
+  "contract": "FeeVaultCovTest_0_FeeVault_withdraw_put119p1",
+  "test": "test_put_FeeVault_withdraw_path119p1",
+  "kind": "fuzz",
+  "sig": "address,uint256,uint256,uint256,uint256,uint16",
+  "traced_census": true
+ },
+ {
+  "id": "X_witness_full",
+  "group": "2x2",
+  "label": "emitted PUT, R0+R1+R2 (unchanged), at witness x_pi",
+  "files": {
+   "Put.t.sol": "E_full.t.sol",
+   "Point.t.sol": "E_point_witness.t.sol"
+  },
+  "vac_files": {
+   "Put.t.sol": "E_full.t.sol",
+   "Point.t.sol": "E_point_witness_vac.t.sol"
+  },
+  "contract": "Point_witness",
+  "test": "test_point_witness",
+  "kind": "unit",
+  "census": null
+ },
+ {
+  "id": "X_p100_full",
+  "group": "2x2",
+  "label": "emitted PUT, R0+R1+R2 (unchanged), at point dep=100,disc=100",
+  "files": {
+   "Put.t.sol": "E_full.t.sol",
+   "Point.t.sol": "E_point_p100.t.sol"
+  },
+  "vac_files": {
+   "Put.t.sol": "E_full.t.sol",
+   "Point.t.sol": "E_point_p100_vac.t.sol"
+  },
+  "contract": "Point_p100",
+  "test": "test_point_p100",
+  "kind": "unit",
+  "census": null
+ },
+ {
+  "id": "X_region_full",
+  "group": "c",
+  "label": "emitted PUT, R0+R1+R2 (unchanged), fuzzed over certified region",
+  "files": {
+   "Put.t.sol": "E_full.t.sol"
+  },
+  "vac_files": {
+   "Put.t.sol": "E_full_vac.t.sol"
+  },
+  "census": {
+   "Put.t.sol": "E_full.t.sol",
+   "Census.t.sol": "E_census.t.sol"
+  },
+  "contract": "FeeVaultCovTest_0_FeeVault_withdraw_put119p1",
+  "test": "test_put_FeeVault_withdraw_path119p1",
+  "kind": "fuzz",
+  "sig": "address,uint256,uint256,uint256,uint256,uint16",
+  "traced_census": true
+ },
+ {
+  "id": "S_exit",
+  "group": "simple",
+  "label": "simple fuzz test: same setup+call, inputs unconstrained (disc mapped to [0,250] for setup), exit behaviour only (no expectation; R1/R2 removed)",
+  "files": {
+   "Put.t.sol": "S_exit.t.sol"
+  },
+  "vac_files": {
+   "Put.t.sol": "S_exit_vac.t.sol"
+  },
+  "census": {
+   "Put.t.sol": "S_exit.t.sol",
+   "Census.t.sol": "E_census.t.sol"
+  },
+  "traced_census": true,
+  "contract": "FeeVaultCovTest_0_FeeVault_withdraw_put119p1",
+  "test": "test_put_FeeVault_withdraw_path119p1",
+  "kind": "fuzz",
+  "sig": "address,uint256,uint256,uint256,uint256,uint16"
+ },
+ {
+  "id": "S_full",
+  "group": "simple",
+  "label": "simple fuzz test: same setup+call, inputs unconstrained (disc mapped to [0,250] for setup), VeriPUT's R1/R2 assertions attached unchanged",
+  "files": {
+   "Put.t.sol": "S_full.t.sol"
+  },
+  "vac_files": {
+   "Put.t.sol": "S_full_vac.t.sol"
+  },
+  "census": {
+   "Put.t.sol": "S_full.t.sol",
+   "Census.t.sol": "E_census.t.sol"
+  },
+  "traced_census": true,
+  "contract": "FeeVaultCovTest_0_FeeVault_withdraw_put119p1",
+  "test": "test_put_FeeVault_withdraw_path119p1",
+  "kind": "fuzz",
+  "sig": "address,uint256,uint256,uint256,uint256,uint16"
+ }
+]

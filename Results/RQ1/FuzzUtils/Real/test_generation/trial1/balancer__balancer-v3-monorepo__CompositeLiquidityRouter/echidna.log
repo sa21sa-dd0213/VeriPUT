@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (7.766150982s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/balancer__balancer-v3-monorepo__CompositeLiquidityRouter/src/flat.sol:CompositeLiquidityRouter
 Running slither on `src/flat.sol`... Done! (6.674833325s)
 
 echidna: Constructor arguments are required: [("vault",address),("weth",address),("permit2",address),("routerVersion",string)]

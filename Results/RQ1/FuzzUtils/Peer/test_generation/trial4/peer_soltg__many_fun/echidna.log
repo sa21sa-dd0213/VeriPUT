@@ -1,26 +1,26 @@
 Compiling `src/flat.sol`... Done! (0.644431431s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_soltg__many_fun/src/flat.sol:Cfc3
 Running slither on `src/flat.sol`... Done! (0.572176522s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 364 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/8311453782384113432.txt
+ Saved reproducer to corpus/coverage/8311453782384113432.txt
 [Worker 0] New coverage: 373 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/8297857624156777804.txt
+ Saved reproducer to corpus/coverage/8297857624156777804.txt
 [Worker 0] New coverage: 427 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/345595145452772940.txt
+ Saved reproducer to corpus/coverage/345595145452772940.txt
 [Worker 0] New coverage: 430 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/7981035760396848271.txt
+ Saved reproducer to corpus/coverage/7981035760396848271.txt
 [Worker 0] New coverage: 484 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/6653561991936051845.txt
+ Saved reproducer to corpus/coverage/6653561991936051845.txt
 [status] tests: 0/6, fuzzing: 17059/100000000, values: [], cov: 484, corpus: 5, gas/s: 124324712
 [status] tests: 0/6, fuzzing: 34442/100000000, values: [], cov: 484, corpus: 5, gas/s: 126685515
 [Worker 0] New coverage: 489 instr, 1 contracts, 6 seqs in corpus
-Saved reproducer to corpus/coverage/543462052086578191.txt
+ Saved reproducer to corpus/coverage/543462052086578191.txt
 [status] tests: 0/6, fuzzing: 49431/100000000, values: [], cov: 489, corpus: 6, gas/s: 109264942
 [status] tests: 0/6, fuzzing: 62666/100000000, values: [], cov: 489, corpus: 6, gas/s: 96505827
 [Worker 0] New coverage: 494 instr, 1 contracts, 7 seqs in corpus
-Saved reproducer to corpus/coverage/2792638702476998497.txt
+ Saved reproducer to corpus/coverage/2792638702476998497.txt
 [status] tests: 0/6, fuzzing: 74419/100000000, values: [], cov: 494, corpus: 7, gas/s: 85674400
 [status] tests: 0/6, fuzzing: 86002/100000000, values: [], cov: 494, corpus: 7, gas/s: 84400179
 [status] tests: 0/6, fuzzing: 96474/100000000, values: [], cov: 494, corpus: 7, gas/s: 76285458
@@ -235,3 +235,4 @@ Saving test reproducers... Done! (0.000003003s)
 Saving corpus... Done! (0.000694645s)
 Saving foundry reproducers... Done! (0.001278109s)
 Saving coverage... Done! (0.010960792s)
+

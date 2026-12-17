@@ -1,33 +1,33 @@
 Compiling `src/flat.sol`... Done! (0.67269844s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_ccsolbmc__KOALA/src/flat.sol:KOALA
 Running slither on `src/flat.sol`... Done! (0.661659977s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 1746 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/4500637593399484576.txt
+ Saved reproducer to corpus/coverage/4500637593399484576.txt
 [Worker 0] New coverage: 1759 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/1037947499941698158.txt
+ Saved reproducer to corpus/coverage/1037947499941698158.txt
 [Worker 0] New coverage: 1762 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/8904675412320989671.txt
+ Saved reproducer to corpus/coverage/8904675412320989671.txt
 [Worker 0] New coverage: 1765 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/8045502983724955332.txt
+ Saved reproducer to corpus/coverage/8045502983724955332.txt
 [status] tests: 0/22, fuzzing: 1696/100000000, values: [], cov: 1765, corpus: 4, gas/s: 25153128
 [Worker 0] New coverage: 1844 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/4376085537711041336.txt
+ Saved reproducer to corpus/coverage/4376085537711041336.txt
 [status] tests: 0/22, fuzzing: 3389/100000000, values: [], cov: 1844, corpus: 5, gas/s: 16858475
 [Worker 0] New coverage: 2092 instr, 1 contracts, 6 seqs in corpus
-Saved reproducer to corpus/coverage/4653187297798053034.txt
+ Saved reproducer to corpus/coverage/4653187297798053034.txt
 [status] tests: 0/22, fuzzing: 5138/100000000, values: [], cov: 2092, corpus: 6, gas/s: 17340979
 [Worker 0] New coverage: 2212 instr, 1 contracts, 7 seqs in corpus
-Saved reproducer to corpus/coverage/2590283948707313653.txt
+ Saved reproducer to corpus/coverage/2590283948707313653.txt
 [status] tests: 0/22, fuzzing: 6823/100000000, values: [], cov: 2212, corpus: 7, gas/s: 16617189
 [status] tests: 0/22, fuzzing: 8466/100000000, values: [], cov: 2212, corpus: 7, gas/s: 16333108
 [status] tests: 0/22, fuzzing: 10048/100000000, values: [], cov: 2212, corpus: 7, gas/s: 15661811
 [Worker 0] New coverage: 2281 instr, 1 contracts, 8 seqs in corpus
-Saved reproducer to corpus/coverage/7749975225010405775.txt
+ Saved reproducer to corpus/coverage/7749975225010405775.txt
 [status] tests: 0/22, fuzzing: 11664/100000000, values: [], cov: 2281, corpus: 8, gas/s: 15961679
 [Worker 0] New coverage: 2349 instr, 1 contracts, 9 seqs in corpus
-Saved reproducer to corpus/coverage/2634303196758430653.txt
+ Saved reproducer to corpus/coverage/2634303196758430653.txt
 [status] tests: 0/22, fuzzing: 13249/100000000, values: [], cov: 2349, corpus: 9, gas/s: 15622440
 [status] tests: 0/22, fuzzing: 14784/100000000, values: [], cov: 2349, corpus: 9, gas/s: 15273676
 [status] tests: 0/22, fuzzing: 16265/100000000, values: [], cov: 2349, corpus: 9, gas/s: 14659518
@@ -36,10 +36,10 @@ Saved reproducer to corpus/coverage/2634303196758430653.txt
 [status] tests: 0/22, fuzzing: 20951/100000000, values: [], cov: 2349, corpus: 9, gas/s: 14868493
 [status] tests: 0/22, fuzzing: 22475/100000000, values: [], cov: 2349, corpus: 9, gas/s: 15007032
 [Worker 0] New coverage: 2446 instr, 1 contracts, 10 seqs in corpus
-Saved reproducer to corpus/coverage/7882778721570691499.txt
+ Saved reproducer to corpus/coverage/7882778721570691499.txt
 [status] tests: 0/22, fuzzing: 24040/100000000, values: [], cov: 2446, corpus: 10, gas/s: 15442036
 [Worker 0] New coverage: 2479 instr, 1 contracts, 11 seqs in corpus
-Saved reproducer to corpus/coverage/3105152283648475073.txt
+ Saved reproducer to corpus/coverage/3105152283648475073.txt
 [status] tests: 0/22, fuzzing: 25542/100000000, values: [], cov: 2479, corpus: 11, gas/s: 14933376
 [status] tests: 0/22, fuzzing: 26950/100000000, values: [], cov: 2479, corpus: 11, gas/s: 14001735
 [status] tests: 0/22, fuzzing: 28617/100000000, values: [], cov: 2479, corpus: 11, gas/s: 16430911
@@ -49,11 +49,11 @@ Saved reproducer to corpus/coverage/3105152283648475073.txt
 [status] tests: 0/22, fuzzing: 34643/100000000, values: [], cov: 2479, corpus: 11, gas/s: 22016799
 [status] tests: 0/22, fuzzing: 36175/100000000, values: [], cov: 2479, corpus: 11, gas/s: 15222352
 [Worker 0] New coverage: 2511 instr, 1 contracts, 12 seqs in corpus
-Saved reproducer to corpus/coverage/2580600453295551636.txt
+ Saved reproducer to corpus/coverage/2580600453295551636.txt
 [status] tests: 0/22, fuzzing: 37674/100000000, values: [], cov: 2511, corpus: 12, gas/s: 15023997
 [status] tests: 0/22, fuzzing: 39202/100000000, values: [], cov: 2511, corpus: 12, gas/s: 15049129
 [Worker 0] New coverage: 2615 instr, 1 contracts, 13 seqs in corpus
-Saved reproducer to corpus/coverage/2501973328445759958.txt
+ Saved reproducer to corpus/coverage/2501973328445759958.txt
 [status] tests: 0/22, fuzzing: 40712/100000000, values: [], cov: 2615, corpus: 13, gas/s: 14982046
 [status] tests: 0/22, fuzzing: 42176/100000000, values: [], cov: 2615, corpus: 13, gas/s: 14603779
 [status] tests: 0/22, fuzzing: 43670/100000000, values: [], cov: 2615, corpus: 13, gas/s: 14878741
@@ -63,7 +63,7 @@ Saved reproducer to corpus/coverage/2501973328445759958.txt
 [status] tests: 0/22, fuzzing: 49792/100000000, values: [], cov: 2615, corpus: 13, gas/s: 15469900
 [status] tests: 0/22, fuzzing: 51358/100000000, values: [], cov: 2723, corpus: 13, gas/s: 23278127
 [Worker 0] New coverage: 2723 instr, 1 contracts, 14 seqs in corpus
-Saved reproducer to corpus/coverage/2398179712527018554.txt
+ Saved reproducer to corpus/coverage/2398179712527018554.txt
 [status] tests: 0/22, fuzzing: 52858/100000000, values: [], cov: 2723, corpus: 14, gas/s: 14725912
 [status] tests: 0/22, fuzzing: 54373/100000000, values: [], cov: 2723, corpus: 14, gas/s: 15016520
 [status] tests: 0/22, fuzzing: 55995/100000000, values: [], cov: 2723, corpus: 14, gas/s: 16042847
@@ -92,7 +92,7 @@ Saved reproducer to corpus/coverage/2398179712527018554.txt
 [status] tests: 0/22, fuzzing: 90697/100000000, values: [], cov: 2723, corpus: 14, gas/s: 15044042
 [status] tests: 0/22, fuzzing: 92241/100000000, values: [], cov: 2723, corpus: 14, gas/s: 15365351
 [Worker 0] New coverage: 2740 instr, 1 contracts, 15 seqs in corpus
-Saved reproducer to corpus/coverage/522329615256597064.txt
+ Saved reproducer to corpus/coverage/522329615256597064.txt
 [status] tests: 0/22, fuzzing: 93715/100000000, values: [], cov: 2740, corpus: 15, gas/s: 14700977
 [status] tests: 0/22, fuzzing: 95223/100000000, values: [], cov: 2740, corpus: 15, gas/s: 14934582
 [status] tests: 0/22, fuzzing: 96729/100000000, values: [], cov: 2740, corpus: 15, gas/s: 14800432
@@ -267,3 +267,4 @@ Saving test reproducers... Done! (0.000001905s)
 Saving corpus... Done! (0.001131172s)
 Saving foundry reproducers... Done! (0.000754916s)
 Saving coverage... Done! (0.07385886s)
+

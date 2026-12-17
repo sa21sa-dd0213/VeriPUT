@@ -1,0 +1,95 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 3,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "GuessTheNumberChallenge",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 5,
+  "path_reachable_branch_items": 3,
+  "runtime_anchor_pcs": 3,
+  "runtime_instructions": 279,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "c30dccd336dd6d3cb677a30f0e3ecbdfc1fc69b588e1f3bec244d4de003647f4",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "peer_solar__GuessTheNumberChallenge",
+  "unanchored_branch_items": 2,
+  "units": {
+    "0x4ba4c16b": {
+      "dfa": {
+        "accepting": [
+          3
+        ],
+        "edges": [
+          {
+            "23:1:0": 1,
+            "23:1:1": 2
+          },
+          {
+            "-1:-1:1": 3
+          },
+          {
+            "-1:-1:0": 3,
+            "25:2:0": 4
+          },
+          {},
+          {
+            "-1:-1:0": 3,
+            "-1:-1:1": 3
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        115
+      ],
+      "entry_states": 1,
+      "language_states": 5,
+      "machine_states": 75,
+      "path_count": 4,
+      "source_range": [
+        419,
+        593
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xb2fa1c9e": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        240
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 66,
+      "path_count": 1,
+      "source_range": [
+        314,
+        413
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

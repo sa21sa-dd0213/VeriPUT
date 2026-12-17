@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (0.562084557s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/safe-fndn__safe-smart-account__TokenCallbackHandler/src/flat.sol:TokenCallbackHandler
 Running slither on `src/flat.sol`... Done! (0.539896376s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 1140 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/7589787996946698018.txt
+ Saved reproducer to corpus/coverage/7589787996946698018.txt
 [Worker 0] New coverage: 1143 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/3418563172205019139.txt
+ Saved reproducer to corpus/coverage/3418563172205019139.txt
 [status] tests: 0/6, fuzzing: 10026/100000000, values: [], cov: 1143, corpus: 2, gas/s: 91221614
 [status] tests: 0/6, fuzzing: 21299/100000000, values: [], cov: 1143, corpus: 2, gas/s: 102267350
 [status] tests: 0/6, fuzzing: 32285/100000000, values: [], cov: 1143, corpus: 2, gas/s: 99575160
@@ -225,3 +225,4 @@ Saving test reproducers... Done! (0.000001303s)
 Saving corpus... Done! (0.000271425s)
 Saving foundry reproducers... Done! (0.00052155s)
 Saving coverage... Done! (0.011469963s)
+

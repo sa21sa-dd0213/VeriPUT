@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.13;
 
-
-
-
+/// --------------------------------------------------------------------
+/// @notice This file was automatically generated using fuzz-utils 
+/// --------------------------------------------------------------------
 
 import "forge-std/Test.sol";
 import "forge-std/console2.sol";
@@ -15,8 +15,8 @@ contract ReferenceConduit_Echidna_Test is Test {
     function setUp() public {
         target = new ReferenceConduit();
     }
-
-    function test_auto_executeWithBatch1155_0() public {
+    // Reproduced from: corpus/coverage/9195209160818298715.txt
+    function test_auto_executeWithBatch1155_0() public { 
         uint256[] memory dynuint256Arr_0 = new uint256[](19);
 		dynuint256Arr_0[0] = uint256(115792089237316195423570985008687907853269984665640564039457584007913129639901);
 		dynuint256Arr_0[1] = uint256(83266532734370425704283859722229300395729742977245086713800751396343678211184);
@@ -327,7 +327,7 @@ ConduitBatch1155Transfer[] memory dynConduitBatch1155TransferArr_0 = new Conduit
         vm.roll(block.number + 16089);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 338920);
         vm.roll(block.number + 2512);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -1991,7 +1991,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](46);
         vm.roll(block.number + 11349);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 45142);
         vm.roll(block.number + 15367);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -5043,7 +5043,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](26);
         vm.roll(block.number + 34720);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 390247);
         vm.roll(block.number + 60364);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -6471,12 +6471,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 60248);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 271957);
         vm.roll(block.number + 16089);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x00000000000000000000000000000000FFFFfFFF, false);
-
+        
         vm.warp(block.timestamp + 322371);
         vm.roll(block.number + 60248);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -8129,7 +8129,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](25);
         vm.roll(block.number + 30042);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 401699);
         vm.roll(block.number + 23275);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -10037,7 +10037,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](9);
         vm.roll(block.number + 34);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 511822);
         vm.roll(block.number + 5023);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -10390,7 +10390,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](9);
         vm.roll(block.number + 60054);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 414579);
         vm.roll(block.number + 27404);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -10427,7 +10427,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](9);
         vm.roll(block.number + 59982);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 82671);
         vm.roll(block.number + 5053);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -11886,12 +11886,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](10);
 
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 50417);
         vm.roll(block.number + 5952);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 478623);
         vm.roll(block.number + 35);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -12783,7 +12783,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](22);
         vm.roll(block.number + 32147);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 448552);
         vm.roll(block.number + 19987);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -13740,7 +13740,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](14);
         vm.roll(block.number + 59983);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 384690);
         vm.roll(block.number + 59981);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -14778,7 +14778,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](27);
         vm.roll(block.number + 53451);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 117472);
         vm.roll(block.number + 4896);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -16114,7 +16114,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](9);
         vm.roll(block.number + 53349);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 292304);
         vm.roll(block.number + 42595);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -17542,7 +17542,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](9);
         vm.roll(block.number + 54809);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 511822);
         vm.roll(block.number + 34720);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -19573,27 +19573,27 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](22);
         vm.roll(block.number + 54809);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 447588);
         vm.roll(block.number + 23885);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x0000000000000000000000000000000000010000, true);
-
+        
         vm.warp(block.timestamp + 478623);
         vm.roll(block.number + 28118);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 322374);
         vm.roll(block.number + 1362);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 115085);
         vm.roll(block.number + 30011);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 3);
         vm.roll(block.number + 59983);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -19935,7 +19935,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 32767);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 31);
         vm.roll(block.number + 27404);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -21427,17 +21427,17 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](29);
         vm.roll(block.number + 33);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 361136);
         vm.roll(block.number + 1123);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 305572);
         vm.roll(block.number + 18429);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x0000000000000000000000000000000000010000, false);
-
+        
         vm.warp(block.timestamp + 35);
         vm.roll(block.number + 23810);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -21488,12 +21488,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](29);
         vm.roll(block.number + 54155);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 478623);
         vm.roll(block.number + 5237);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 569114);
         vm.roll(block.number + 30042);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -21687,7 +21687,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 53349);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 526194);
         vm.roll(block.number + 22909);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -21730,17 +21730,17 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 18429);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 400981);
         vm.roll(block.number + 2497);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 569114);
         vm.roll(block.number + 11349);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x0000000000000000000000000000000000020000, false);
-
+        
         vm.warp(block.timestamp + 209930);
         vm.roll(block.number + 12493);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -22415,7 +22415,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](16);
         vm.roll(block.number + 55538);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 521319);
         vm.roll(block.number + 4995);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -24304,7 +24304,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](26);
         vm.roll(block.number + 54155);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 322343);
         vm.roll(block.number + 34720);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -25882,9 +25882,9 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](31);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
     }
-
-
-    function test_auto_updateChannel_1() public {
+    
+    // Reproduced from: corpus/coverage/8823831945675748754.txt
+    function test_auto_updateChannel_1() public { 
         ConduitTransfer[] memory dynConduitTransferArr_0 = new ConduitTransfer[](30);
 		dynConduitTransferArr_0[0] = ConduitTransfer(ConduitItemType(145),0x0000000000000000000000000000000000020000,0x00000000000000000000000000000001fffffffE,0x00a329c0648769A73afAc7F9381E08FB43dBEA72,uint256(1524785993),uint256(957));
 		dynConduitTransferArr_0[1] = ConduitTransfer(ConduitItemType(33),0x00000000000000000000000000000002fFffFffD,0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint256(49709667346450880560443666109903631736259316009228401719824979855829012839044),uint256(42303445727360119034306842852167491442100973073919455405389387008100851790112));
@@ -26637,22 +26637,22 @@ ConduitBatch1155Transfer[] memory dynConduitBatch1155TransferArr_0 = new Conduit
         vm.roll(block.number + 19933);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 209930);
         vm.roll(block.number + 42595);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 521319);
         vm.roll(block.number + 5140);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 82671);
         vm.roll(block.number + 45504);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00a329c0648769A73afAc7F9381E08FB43dBEA72, false);
-
+        
         vm.warp(block.timestamp + 1);
         vm.roll(block.number + 27404);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -27965,7 +27965,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 15367);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 376096);
         vm.roll(block.number + 60248);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -29290,12 +29290,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 34);
         vm.roll(block.number + 1123);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 436727);
         vm.roll(block.number + 5053);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -29649,7 +29649,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 32);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 136393);
         vm.roll(block.number + 30011);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -31135,12 +31135,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](17);
         vm.roll(block.number + 55538);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 115085);
         vm.roll(block.number + 4990);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x0000000000000000000000000000000000010000, true);
-
+        
         vm.warp(block.timestamp + 344203);
         vm.roll(block.number + 53451);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -31549,12 +31549,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 4);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 38059);
         vm.roll(block.number + 30784);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x0000000000000000000000000000000000010000, false);
-
+        
         vm.warp(block.timestamp + 33);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -32195,17 +32195,17 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 2511);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 65535);
         vm.roll(block.number + 23653);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000000FFFFfFFF, false);
-
+        
         vm.warp(block.timestamp + 136394);
         vm.roll(block.number + 31);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000002fFffFffD, true);
-
+        
         vm.warp(block.timestamp + 204671);
         vm.roll(block.number + 34720);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -35950,7 +35950,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](32);
         vm.roll(block.number + 55538);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 136394);
         vm.roll(block.number + 59981);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -40106,7 +40106,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](9);
         vm.roll(block.number + 127);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 405856);
         vm.roll(block.number + 32147);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -42023,7 +42023,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](2);
         vm.roll(block.number + 24285);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 436727);
         vm.roll(block.number + 5053);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -42109,7 +42109,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](2);
         vm.roll(block.number + 12053);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 3);
         vm.roll(block.number + 59982);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -46975,7 +46975,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](15);
 
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 569114);
         vm.roll(block.number + 12155);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -50894,7 +50894,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](26);
         vm.roll(block.number + 6);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 322343);
         vm.roll(block.number + 23403);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -54678,7 +54678,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](14);
         vm.roll(block.number + 12338);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 322374);
         vm.roll(block.number + 33);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -54859,30 +54859,30 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](5);
         vm.roll(block.number + 60054);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 404997);
         vm.roll(block.number + 35248);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x0000000000000000000000000000000000020000, false);
-
+        
         vm.warp(block.timestamp + 297507);
         vm.roll(block.number + 11349);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 338920);
         vm.roll(block.number + 53678);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 429703);
         vm.roll(block.number + 5023);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000000FFFFfFFF, true);
     }
-
-
-    function test_auto_executeBatch1155_2() public {
+    
+    // Reproduced from: corpus/coverage/3940132942077236038.txt
+    function test_auto_executeBatch1155_2() public { 
         uint256[] memory dynuint256Arr_0 = new uint256[](19);
 		dynuint256Arr_0[0] = uint256(115792089237316195423570985008687907853269984665640564039457584007913129639901);
 		dynuint256Arr_0[1] = uint256(83266532734370425704283859722229300395729742977245086713800751396343678211184);
@@ -55193,7 +55193,7 @@ ConduitBatch1155Transfer[] memory dynConduitBatch1155TransferArr_0 = new Conduit
         vm.roll(block.number + 16089);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 338920);
         vm.roll(block.number + 2512);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -57146,7 +57146,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 32);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 115085);
         vm.roll(block.number + 42229);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -57975,7 +57975,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](9);
         vm.roll(block.number + 23275);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 225906);
         vm.roll(block.number + 4989);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -59119,7 +59119,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](39);
         vm.roll(block.number + 9515);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 4177);
         vm.roll(block.number + 3661);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -59401,7 +59401,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 4462);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 156190);
         vm.roll(block.number + 1984);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -62451,7 +62451,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 42101);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 32);
         vm.roll(block.number + 4462);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -64562,7 +64562,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 5018);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 361136);
         vm.roll(block.number + 8447);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -67411,12 +67411,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](53);
         vm.roll(block.number + 53166);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 3);
         vm.roll(block.number + 33357);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x00000000000000000000000000000002fFffFffD, false);
-
+        
         vm.warp(block.timestamp + 16802);
         vm.roll(block.number + 5);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -67829,7 +67829,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 47075);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 332369);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -67862,7 +67862,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 5952);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 24867);
         vm.roll(block.number + 2512);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -68330,7 +68330,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](9);
         vm.roll(block.number + 53166);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 906);
         vm.roll(block.number + 1088);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -68679,7 +68679,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](9);
         vm.roll(block.number + 800);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 559566);
         vm.roll(block.number + 38350);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -68982,12 +68982,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
 
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 5);
         vm.roll(block.number + 53011);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 35);
         vm.roll(block.number + 18429);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -69334,7 +69334,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 54809);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 206186);
         vm.roll(block.number + 4989);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -71106,7 +71106,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](14);
         vm.roll(block.number + 22909);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 376096);
         vm.roll(block.number + 35248);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -72471,7 +72471,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 11905);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 305572);
         vm.roll(block.number + 16066);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -73245,12 +73245,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](21);
         vm.roll(block.number + 46846);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 526194);
         vm.roll(block.number + 2950);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 322374);
         vm.roll(block.number + 45261);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -75771,7 +75771,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 53451);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 254414);
         vm.roll(block.number + 4994);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -79956,22 +79956,22 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](9);
         vm.roll(block.number + 19933);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 209930);
         vm.roll(block.number + 42595);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 521319);
         vm.roll(block.number + 5140);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 82671);
         vm.roll(block.number + 45504);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00a329c0648769A73afAc7F9381E08FB43dBEA72, false);
-
+        
         vm.warp(block.timestamp + 1);
         vm.roll(block.number + 27404);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -81284,7 +81284,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 15367);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 376096);
         vm.roll(block.number + 60248);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -82609,12 +82609,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 34);
         vm.roll(block.number + 1123);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 436727);
         vm.roll(block.number + 5053);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -82968,7 +82968,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 32);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 136393);
         vm.roll(block.number + 30011);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -84455,9 +84455,9 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](17);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
     }
-
-
-    function test_auto_executeBatch1155_3() public {
+    
+    // Reproduced from: corpus/coverage/2439653645060867766.txt
+    function test_auto_executeBatch1155_3() public { 
         ConduitTransfer[] memory dynConduitTransferArr_0 = new ConduitTransfer[](30);
 		dynConduitTransferArr_0[0] = ConduitTransfer(ConduitItemType(145),0x0000000000000000000000000000000000020000,0x00000000000000000000000000000001fffffffE,0x00a329c0648769A73afAc7F9381E08FB43dBEA72,uint256(1524785993),uint256(957));
 		dynConduitTransferArr_0[1] = ConduitTransfer(ConduitItemType(33),0x00000000000000000000000000000002fFffFffD,0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint256(49709667346450880560443666109903631736259316009228401719824979855829012839044),uint256(42303445727360119034306842852167491442100973073919455405389387008100851790112));
@@ -85210,22 +85210,22 @@ ConduitBatch1155Transfer[] memory dynConduitBatch1155TransferArr_0 = new Conduit
         vm.roll(block.number + 19933);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 209930);
         vm.roll(block.number + 42595);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 521319);
         vm.roll(block.number + 5140);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 82671);
         vm.roll(block.number + 45504);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00a329c0648769A73afAc7F9381E08FB43dBEA72, false);
-
+        
         vm.warp(block.timestamp + 1);
         vm.roll(block.number + 27404);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -86538,7 +86538,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 15367);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 376096);
         vm.roll(block.number + 60248);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -87863,12 +87863,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 34);
         vm.roll(block.number + 1123);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 436727);
         vm.roll(block.number + 5053);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -88222,7 +88222,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 32);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 136393);
         vm.roll(block.number + 30011);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -89708,12 +89708,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](17);
         vm.roll(block.number + 55538);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 115085);
         vm.roll(block.number + 4990);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x0000000000000000000000000000000000010000, true);
-
+        
         vm.warp(block.timestamp + 344203);
         vm.roll(block.number + 53451);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -90122,12 +90122,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 4);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 38059);
         vm.roll(block.number + 30784);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x0000000000000000000000000000000000010000, false);
-
+        
         vm.warp(block.timestamp + 33);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -90768,17 +90768,17 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 2511);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 65535);
         vm.roll(block.number + 23653);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000000FFFFfFFF, false);
-
+        
         vm.warp(block.timestamp + 136394);
         vm.roll(block.number + 31);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000002fFffFffD, true);
-
+        
         vm.warp(block.timestamp + 204671);
         vm.roll(block.number + 34720);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -99356,7 +99356,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](25);
         vm.roll(block.number + 4992);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 322370);
         vm.roll(block.number + 4991);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -102106,7 +102106,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](18);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 547623);
         vm.roll(block.number + 21543);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -102885,12 +102885,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](22);
         vm.roll(block.number + 4896);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 24867);
         vm.roll(block.number + 20243);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x0000000000000000000000000000000000030000, true);
-
+        
         vm.warp(block.timestamp + 82671);
         vm.roll(block.number + 53166);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -104533,7 +104533,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](20);
         vm.roll(block.number + 45196);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 73040);
         vm.roll(block.number + 4462);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -105274,7 +105274,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 561);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 292304);
         vm.roll(block.number + 30);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -107075,7 +107075,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 35248);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 322369);
         vm.roll(block.number + 28823);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -108719,7 +108719,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](30);
         vm.roll(block.number + 22909);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 16802);
         vm.roll(block.number + 5053);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -109146,7 +109146,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 2497);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 512439);
         vm.roll(block.number + 11942);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -112676,12 +112676,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](22);
         vm.roll(block.number + 11349);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 419861);
         vm.roll(block.number + 26980);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x0000000000000000000000000000000000020000, true);
-
+        
         vm.warp(block.timestamp + 227235);
         vm.roll(block.number + 4994);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -113469,9 +113469,9 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
     }
-
-
-    function test_auto_executeBatch1155_4() public {
+    
+    // Reproduced from: corpus/coverage/7541233354383086896.txt
+    function test_auto_executeBatch1155_4() public { 
         ConduitTransfer[] memory dynConduitTransferArr_0 = new ConduitTransfer[](30);
 		dynConduitTransferArr_0[0] = ConduitTransfer(ConduitItemType(145),0x0000000000000000000000000000000000020000,0x00000000000000000000000000000001fffffffE,0x00a329c0648769A73afAc7F9381E08FB43dBEA72,uint256(1524785993),uint256(957));
 		dynConduitTransferArr_0[1] = ConduitTransfer(ConduitItemType(33),0x00000000000000000000000000000002fFffFffD,0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint256(49709667346450880560443666109903631736259316009228401719824979855829012839044),uint256(42303445727360119034306842852167491442100973073919455405389387008100851790112));
@@ -114224,22 +114224,22 @@ ConduitBatch1155Transfer[] memory dynConduitBatch1155TransferArr_0 = new Conduit
         vm.roll(block.number + 19933);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 209930);
         vm.roll(block.number + 42595);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 521319);
         vm.roll(block.number + 5140);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 82671);
         vm.roll(block.number + 45504);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00a329c0648769A73afAc7F9381E08FB43dBEA72, false);
-
+        
         vm.warp(block.timestamp + 1);
         vm.roll(block.number + 27404);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -115552,7 +115552,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 15367);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 376096);
         vm.roll(block.number + 60248);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -116877,12 +116877,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 34);
         vm.roll(block.number + 1123);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 436727);
         vm.roll(block.number + 5053);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -117236,7 +117236,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 32);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 136393);
         vm.roll(block.number + 30011);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -118722,12 +118722,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](17);
         vm.roll(block.number + 55538);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 115085);
         vm.roll(block.number + 4990);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x0000000000000000000000000000000000010000, true);
-
+        
         vm.warp(block.timestamp + 344203);
         vm.roll(block.number + 53451);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -122047,17 +122047,17 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](19);
         vm.roll(block.number + 4989);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 5);
         vm.roll(block.number + 36662);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 420078);
         vm.roll(block.number + 60364);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x0000000000000000000000000000000000010000, true);
-
+        
         vm.warp(block.timestamp + 419861);
         vm.roll(block.number + 34);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -124333,7 +124333,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](3);
         vm.roll(block.number + 4462);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 16802);
         vm.roll(block.number + 45819);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -125434,12 +125434,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](12);
         vm.roll(block.number + 5205);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 67960);
         vm.roll(block.number + 30);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000002fFffFffD, false);
-
+        
         vm.warp(block.timestamp + 324712);
         vm.roll(block.number + 12493);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -125912,7 +125912,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](1);
         vm.roll(block.number + 5054);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 444463);
         vm.roll(block.number + 4993);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -126324,7 +126324,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 30784);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 322374);
         vm.roll(block.number + 5054);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -127420,7 +127420,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 5140);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 322346);
         vm.roll(block.number + 54155);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -128799,7 +128799,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 127);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 522178);
         vm.roll(block.number + 8447);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -130487,7 +130487,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](30);
         vm.roll(block.number + 46422);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 38059);
         vm.roll(block.number + 800);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -130851,22 +130851,22 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 5022);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 521319);
         vm.roll(block.number + 27404);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x0000000000000000000000000000000000000000, false);
-
+        
         vm.warp(block.timestamp + 487078);
         vm.roll(block.number + 30042);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000000FFFFfFFF, true);
-
+        
         vm.warp(block.timestamp + 115085);
         vm.roll(block.number + 11349);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 29213);
         vm.roll(block.number + 30256);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -131129,7 +131129,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 30042);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 115085);
         vm.roll(block.number + 4994);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -137156,7 +137156,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](31);
         vm.roll(block.number + 5020);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 49902);
         vm.roll(block.number + 4993);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -139803,7 +139803,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](9);
         vm.roll(block.number + 58783);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 135921);
         vm.roll(block.number + 1362);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -140694,9 +140694,9 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](22);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
     }
-
-
-    function test_auto_executeBatch1155_5() public {
+    
+    // Reproduced from: corpus/coverage/5451472820955258025.txt
+    function test_auto_executeBatch1155_5() public { 
         ConduitTransfer[] memory dynConduitTransferArr_0 = new ConduitTransfer[](30);
 		dynConduitTransferArr_0[0] = ConduitTransfer(ConduitItemType(145),0x0000000000000000000000000000000000020000,0x00000000000000000000000000000001fffffffE,0x00a329c0648769A73afAc7F9381E08FB43dBEA72,uint256(1524785993),uint256(957));
 		dynConduitTransferArr_0[1] = ConduitTransfer(ConduitItemType(33),0x00000000000000000000000000000002fFffFffD,0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint256(49709667346450880560443666109903631736259316009228401719824979855829012839044),uint256(42303445727360119034306842852167491442100973073919455405389387008100851790112));
@@ -141449,22 +141449,22 @@ ConduitBatch1155Transfer[] memory dynConduitBatch1155TransferArr_0 = new Conduit
         vm.roll(block.number + 19933);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 209930);
         vm.roll(block.number + 42595);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 521319);
         vm.roll(block.number + 5140);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 82671);
         vm.roll(block.number + 45504);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00a329c0648769A73afAc7F9381E08FB43dBEA72, false);
-
+        
         vm.warp(block.timestamp + 1);
         vm.roll(block.number + 27404);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -142777,7 +142777,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 15367);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 376096);
         vm.roll(block.number + 60248);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -144102,12 +144102,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 34);
         vm.roll(block.number + 1123);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 436727);
         vm.roll(block.number + 5053);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -144461,7 +144461,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 32);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 136393);
         vm.roll(block.number + 30011);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -145947,12 +145947,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](17);
         vm.roll(block.number + 55538);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 115085);
         vm.roll(block.number + 4990);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x0000000000000000000000000000000000010000, true);
-
+        
         vm.warp(block.timestamp + 344203);
         vm.roll(block.number + 53451);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -146361,12 +146361,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 4);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 38059);
         vm.roll(block.number + 30784);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x0000000000000000000000000000000000010000, false);
-
+        
         vm.warp(block.timestamp + 33);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -147007,17 +147007,17 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 2511);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 65535);
         vm.roll(block.number + 23653);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000000FFFFfFFF, false);
-
+        
         vm.warp(block.timestamp + 136394);
         vm.roll(block.number + 31);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000002fFffFffD, true);
-
+        
         vm.warp(block.timestamp + 255);
         vm.roll(block.number + 800);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -148766,7 +148766,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](28);
         vm.roll(block.number + 6234);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 305572);
         vm.roll(block.number + 60054);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -150378,12 +150378,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](23);
         vm.roll(block.number + 60267);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 308375);
         vm.roll(block.number + 22699);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000002fFffFffD, false);
         dynConduitTransferArr_0 = new ConduitTransfer[](29);
@@ -150470,12 +150470,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](23);
         vm.roll(block.number + 5053);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 414579);
         vm.roll(block.number + 800);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00a329c0648769A73afAc7F9381E08FB43dBEA72, true);
-
+        
         vm.warp(block.timestamp + 294083);
         vm.roll(block.number + 5022);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -151548,17 +151548,17 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](31);
         vm.roll(block.number + 1088);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 478623);
         vm.roll(block.number + 35200);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 444463);
         vm.roll(block.number + 1088);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 166184);
         vm.roll(block.number + 23275);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -152988,7 +152988,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 53451);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 4);
         vm.roll(block.number + 25824);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -154142,12 +154142,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](5);
         vm.roll(block.number + 6721);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 82671);
         vm.roll(block.number + 8447);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 209930);
         vm.roll(block.number + 4896);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -157511,17 +157511,17 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 50499);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 322345);
         vm.roll(block.number + 2512);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000002fFffFffD, false);
-
+        
         vm.warp(block.timestamp + 414736);
         vm.roll(block.number + 36859);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x00000000000000000000000000000002fFffFffD, false);
-
+        
         vm.warp(block.timestamp + 100835);
         vm.roll(block.number + 53451);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -157595,7 +157595,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](1);
         vm.roll(block.number + 8447);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 360624);
         vm.roll(block.number + 4989);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -158028,7 +158028,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 32767);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 412373);
         vm.roll(block.number + 2);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -158054,7 +158054,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 32737);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 566039);
         vm.roll(block.number + 561);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -158111,12 +158111,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 58783);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 289103);
         vm.roll(block.number + 49415);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 38059);
         vm.roll(block.number + 4);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -161985,9 +161985,9 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](9);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
     }
-
-
-    function test_auto_execute_6() public {
+    
+    // Reproduced from: corpus/coverage/7638727702652084776.txt
+    function test_auto_execute_6() public { 
         ConduitTransfer[] memory dynConduitTransferArr_0 = new ConduitTransfer[](30);
 		dynConduitTransferArr_0[0] = ConduitTransfer(ConduitItemType(145),0x0000000000000000000000000000000000020000,0x00000000000000000000000000000001fffffffE,0x00a329c0648769A73afAc7F9381E08FB43dBEA72,uint256(1524785993),uint256(957));
 		dynConduitTransferArr_0[1] = ConduitTransfer(ConduitItemType(33),0x00000000000000000000000000000002fFffFffD,0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint256(49709667346450880560443666109903631736259316009228401719824979855829012839044),uint256(42303445727360119034306842852167491442100973073919455405389387008100851790112));
@@ -162740,22 +162740,22 @@ ConduitBatch1155Transfer[] memory dynConduitBatch1155TransferArr_0 = new Conduit
         vm.roll(block.number + 19933);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 209930);
         vm.roll(block.number + 42595);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 521319);
         vm.roll(block.number + 5140);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 82671);
         vm.roll(block.number + 45504);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00a329c0648769A73afAc7F9381E08FB43dBEA72, false);
-
+        
         vm.warp(block.timestamp + 1);
         vm.roll(block.number + 27404);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -164068,7 +164068,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 15367);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 376096);
         vm.roll(block.number + 60248);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -165393,12 +165393,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 34);
         vm.roll(block.number + 1123);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 436727);
         vm.roll(block.number + 5053);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -165752,7 +165752,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 32);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 136393);
         vm.roll(block.number + 30011);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -167238,12 +167238,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](17);
         vm.roll(block.number + 55538);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 115085);
         vm.roll(block.number + 4990);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x0000000000000000000000000000000000010000, true);
-
+        
         vm.warp(block.timestamp + 344203);
         vm.roll(block.number + 53451);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -167652,12 +167652,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 4);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 38059);
         vm.roll(block.number + 30784);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x0000000000000000000000000000000000010000, false);
-
+        
         vm.warp(block.timestamp + 33);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -168298,17 +168298,17 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 2511);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 65535);
         vm.roll(block.number + 23653);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000000FFFFfFFF, false);
-
+        
         vm.warp(block.timestamp + 136394);
         vm.roll(block.number + 31);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000002fFffFffD, true);
-
+        
         vm.warp(block.timestamp + 204671);
         vm.roll(block.number + 34720);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -170841,7 +170841,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](30);
         vm.roll(block.number + 34);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 33271);
         vm.roll(block.number + 60054);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -171244,7 +171244,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 40266);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 67960);
         vm.roll(block.number + 4989);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -171270,12 +171270,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 32);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 322340);
         vm.roll(block.number + 4991);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x0000000000000000000000000000000000010000, true);
-
+        
         vm.warp(block.timestamp + 271957);
         vm.roll(block.number + 33);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -176824,17 +176824,17 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 5018);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 35);
         vm.roll(block.number + 15368);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00a329c0648769A73afAc7F9381E08FB43dBEA72, true);
-
+        
         vm.warp(block.timestamp + 66543);
         vm.roll(block.number + 54155);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 487078);
         vm.roll(block.number + 7323);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -177966,12 +177966,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](30);
         vm.roll(block.number + 4993);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 322369);
         vm.roll(block.number + 4462);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x0000000000000000000000000000000000030000, true);
-
+        
         vm.warp(block.timestamp + 31594);
         vm.roll(block.number + 54155);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -179174,7 +179174,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](29);
         vm.roll(block.number + 23722);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 66543);
         vm.roll(block.number + 60267);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -180395,7 +180395,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](9);
         vm.roll(block.number + 4994);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 275394);
         vm.roll(block.number + 1123);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -180441,7 +180441,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](1);
         vm.roll(block.number + 45852);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 447588);
         vm.roll(block.number + 5018);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -180853,7 +180853,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 3);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 305572);
         vm.roll(block.number + 32);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -184373,7 +184373,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](59);
         vm.roll(block.number + 42101);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 309882);
         vm.roll(block.number + 53349);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -188467,7 +188467,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 56583);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 137734);
         vm.roll(block.number + 53011);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -190875,7 +190875,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 45819);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 207289);
         vm.roll(block.number + 15368);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -191189,9 +191189,9 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
     }
-
-
-    function test_auto_executeBatch1155_7() public {
+    
+    // Reproduced from: corpus/coverage/1163193111948470639.txt
+    function test_auto_executeBatch1155_7() public { 
         ConduitTransfer[] memory dynConduitTransferArr_0 = new ConduitTransfer[](30);
 		dynConduitTransferArr_0[0] = ConduitTransfer(ConduitItemType(145),0x0000000000000000000000000000000000020000,0x00000000000000000000000000000001fffffffE,0x00a329c0648769A73afAc7F9381E08FB43dBEA72,uint256(1524785993),uint256(957));
 		dynConduitTransferArr_0[1] = ConduitTransfer(ConduitItemType(33),0x00000000000000000000000000000002fFffFffD,0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint256(49709667346450880560443666109903631736259316009228401719824979855829012839044),uint256(42303445727360119034306842852167491442100973073919455405389387008100851790112));
@@ -191944,22 +191944,22 @@ ConduitBatch1155Transfer[] memory dynConduitBatch1155TransferArr_0 = new Conduit
         vm.roll(block.number + 19933);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 209930);
         vm.roll(block.number + 42595);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 521319);
         vm.roll(block.number + 5140);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 82671);
         vm.roll(block.number + 45504);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00a329c0648769A73afAc7F9381E08FB43dBEA72, false);
-
+        
         vm.warp(block.timestamp + 1);
         vm.roll(block.number + 27404);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -193272,7 +193272,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 15367);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 376096);
         vm.roll(block.number + 60248);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -194597,12 +194597,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 34);
         vm.roll(block.number + 1123);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 436727);
         vm.roll(block.number + 5053);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -194956,7 +194956,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 32);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 136393);
         vm.roll(block.number + 30011);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -196442,12 +196442,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](17);
         vm.roll(block.number + 55538);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 115085);
         vm.roll(block.number + 4990);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x0000000000000000000000000000000000010000, true);
-
+        
         vm.warp(block.timestamp + 344203);
         vm.roll(block.number + 53451);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -196856,12 +196856,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 4);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 38059);
         vm.roll(block.number + 30784);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x0000000000000000000000000000000000010000, false);
-
+        
         vm.warp(block.timestamp + 33);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -197502,17 +197502,17 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 2511);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 65535);
         vm.roll(block.number + 23653);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000000FFFFfFFF, false);
-
+        
         vm.warp(block.timestamp + 136394);
         vm.roll(block.number + 31);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000002fFffFffD, true);
-
+        
         vm.warp(block.timestamp + 204671);
         vm.roll(block.number + 34720);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -204860,7 +204860,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 23722);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 2);
         vm.roll(block.number + 24311);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -204953,7 +204953,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 1141);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 322341);
         vm.roll(block.number + 2511);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -206664,7 +206664,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 45261);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 400981);
         vm.roll(block.number + 800);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -207729,12 +207729,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](16);
         vm.roll(block.number + 23275);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 522178);
         vm.roll(block.number + 1);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.updateChannel(0x00000000000000000000000000000002fFffFffD, true);
-
+        
         vm.warp(block.timestamp + 322372);
         vm.roll(block.number + 11349);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -210172,7 +210172,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](25);
         vm.roll(block.number + 4989);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 73776);
         vm.roll(block.number + 35);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -214422,7 +214422,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](9);
         vm.roll(block.number + 12338);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 32767);
         vm.roll(block.number + 32591);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -216294,7 +216294,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 5237);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 322370);
         vm.roll(block.number + 59230);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -218072,12 +218072,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](22);
         vm.roll(block.number + 5053);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 376096);
         vm.roll(block.number + 12155);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x0000000000000000000000000000000000030000, true);
-
+        
         vm.warp(block.timestamp + 32767);
         vm.roll(block.number + 33);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -219146,7 +219146,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](27);
         vm.roll(block.number + 23275);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 255);
         vm.roll(block.number + 45819);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -220819,7 +220819,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](17);
         vm.roll(block.number + 15367);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 360624);
         vm.roll(block.number + 4462);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -222041,12 +222041,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](15);
         vm.roll(block.number + 20243);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 29);
         vm.roll(block.number + 11905);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00a329c0648769A73afAc7F9381E08FB43dBEA72, false);
-
+        
         vm.warp(block.timestamp + 379552);
         vm.roll(block.number + 35);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -223165,9 +223165,9 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](32);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
     }
-
-
-    function test_auto_executeWithBatch1155_8() public {
+    
+    // Reproduced from: corpus/coverage/6135843466894664852.txt
+    function test_auto_executeWithBatch1155_8() public { 
         ConduitTransfer[] memory dynConduitTransferArr_0 = new ConduitTransfer[](30);
 		dynConduitTransferArr_0[0] = ConduitTransfer(ConduitItemType(145),0x0000000000000000000000000000000000020000,0x00000000000000000000000000000001fffffffE,0x00a329c0648769A73afAc7F9381E08FB43dBEA72,uint256(1524785993),uint256(957));
 		dynConduitTransferArr_0[1] = ConduitTransfer(ConduitItemType(33),0x00000000000000000000000000000002fFffFffD,0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint256(49709667346450880560443666109903631736259316009228401719824979855829012839044),uint256(42303445727360119034306842852167491442100973073919455405389387008100851790112));
@@ -223920,22 +223920,22 @@ ConduitBatch1155Transfer[] memory dynConduitBatch1155TransferArr_0 = new Conduit
         vm.roll(block.number + 19933);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 209930);
         vm.roll(block.number + 42595);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 521319);
         vm.roll(block.number + 5140);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, true);
-
+        
         vm.warp(block.timestamp + 82671);
         vm.roll(block.number + 45504);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00a329c0648769A73afAc7F9381E08FB43dBEA72, false);
-
+        
         vm.warp(block.timestamp + 1);
         vm.roll(block.number + 27404);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -225248,7 +225248,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](7);
         vm.roll(block.number + 15367);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 376096);
         vm.roll(block.number + 60248);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -226573,12 +226573,12 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 34);
         vm.roll(block.number + 1123);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000001fffffffE, false);
-
+        
         vm.warp(block.timestamp + 436727);
         vm.roll(block.number + 5053);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -226932,7 +226932,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 32);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 136393);
         vm.roll(block.number + 30011);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -228418,12 +228418,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](17);
         vm.roll(block.number + 55538);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 115085);
         vm.roll(block.number + 4990);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x0000000000000000000000000000000000010000, true);
-
+        
         vm.warp(block.timestamp + 344203);
         vm.roll(block.number + 53451);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -228832,12 +228832,12 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](10);
         vm.roll(block.number + 4);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 38059);
         vm.roll(block.number + 30784);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x0000000000000000000000000000000000010000, false);
-
+        
         vm.warp(block.timestamp + 33);
         vm.roll(block.number + 23978);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -229478,17 +229478,17 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 2511);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 65535);
         vm.roll(block.number + 23653);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x00000000000000000000000000000000FFFFfFFF, false);
-
+        
         vm.warp(block.timestamp + 136394);
         vm.roll(block.number + 31);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000002fFffFffD, true);
-
+        
         vm.warp(block.timestamp + 204671);
         vm.roll(block.number + 34720);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -233233,7 +233233,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](32);
         vm.roll(block.number + 55538);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 136394);
         vm.roll(block.number + 59981);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -234399,7 +234399,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](12);
         vm.roll(block.number + 4994);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 135921);
         vm.roll(block.number + 23722);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -234434,7 +234434,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](12);
         vm.roll(block.number + 2);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 322369);
         vm.roll(block.number + 15005);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -234827,7 +234827,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 19933);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 434894);
         vm.roll(block.number + 30011);
         vm.prank(0x0000000000000000000000000000000000020000);
@@ -236879,7 +236879,7 @@ dynConduitBatch1155TransferArr_0 = new ConduitBatch1155Transfer[](38);
         vm.roll(block.number + 38350);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeBatch1155(dynConduitBatch1155TransferArr_0);
-
+        
         vm.warp(block.timestamp + 522178);
         vm.roll(block.number + 4896);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -238876,7 +238876,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](3);
         vm.roll(block.number + 32147);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 405856);
         vm.roll(block.number + 30256);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -239379,7 +239379,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](14);
         vm.roll(block.number + 15368);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 322341);
         vm.roll(block.number + 19933);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -240688,17 +240688,17 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.roll(block.number + 15369);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 322371);
         vm.roll(block.number + 19933);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.updateChannel(0x00000000000000000000000000000002fFffFffD, false);
-
+        
         vm.warp(block.timestamp + 522178);
         vm.roll(block.number + 42101);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.updateChannel(0x0000000000000000000000000000000000000000, true);
-
+        
         vm.warp(block.timestamp + 207289);
         vm.roll(block.number + 5022);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -241377,7 +241377,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](16);
         vm.roll(block.number + 53451);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 1);
         vm.roll(block.number + 23275);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -242384,7 +242384,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](5);
         vm.roll(block.number + 5023);
         vm.prank(0x0000000000000000000000000000000000020000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
-
+        
         vm.warp(block.timestamp + 34);
         vm.roll(block.number + 11349);
         vm.prank(0x0000000000000000000000000000000000030000);
@@ -243477,7 +243477,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](8);
         vm.roll(block.number + 34109);
         vm.prank(0x0000000000000000000000000000000000030000);
         target.execute(dynConduitTransferArr_0);
-
+        
         vm.warp(block.timestamp + 31);
         vm.roll(block.number + 5018);
         vm.prank(0x0000000000000000000000000000000000010000);
@@ -244577,5 +244577,7 @@ dynConduitBatch1155TransferArr_1 = new ConduitBatch1155Transfer[](11);
         vm.prank(0x0000000000000000000000000000000000010000);
         target.executeWithBatch1155(dynConduitTransferArr_0, dynConduitBatch1155TransferArr_1);
     }
-
+    
 }
+
+    

@@ -11,19 +11,19 @@ contract CCSolBMCDerived is Test {
     receive() external payable {}
 
     function setUp() public {
-
-
-
+        // ⛔ HARNESS CONVENTION, not tool output: constructor arguments are zero-valued.
+        // A counterexample never carries them; the same convention applies to every tool
+        // so the comparison does not turn on CE format.
         target = new Controllable();
     }
 
     function test_ce_0_renounceOwnership() public {
-
+        // counterexample #0, violated assertion at line 25
 
         target.renounceOwnership();
     }
     function test_ce_1_transferOwnership() public {
-
+        // counterexample #2, violated assertion at line 33
 
         target.transferOwnership(address(uint160(0)));
     }

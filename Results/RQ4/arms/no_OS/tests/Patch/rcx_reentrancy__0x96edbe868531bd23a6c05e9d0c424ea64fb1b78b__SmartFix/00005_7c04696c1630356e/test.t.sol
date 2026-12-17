@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.0;
+
+import {Test} from "forge-std/Test.sol";
+import {PENNY_BY_PENNY} from "../src/flat.sol";
+
+contract PENNY_BY_PENNYCovTest_PENNY_BY_PENNY_SetLogFile_put7p1 is Test {
+  PENNY_BY_PENNY c0;
+  function setUp() public {
+    c0 = new PENNY_BY_PENNY();
+  }
+
+  function _veriput_parameterized(address p_msg_sender, address _log) internal {
+    p_msg_sender = address(uint160(bound(uint256(uint160(p_msg_sender)), 1, 1461501637330902918203684832716283019655932542975)));
+    _log = address(uint160(bound(uint256(uint160(_log)), 0, 1461501637330902918203684832716283019655932542975)));
+    {
+      uint256 _w = uint256(vm.load(address(c0), bytes32(uint256(2))));
+      _w = (_w & ~uint256(372682917519380244141939632342652170012262798458880)) | ((uint256(0) & 255) << 160);
+    }
+    uint256 _pre_intitalized = ((uint256(vm.load(address(c0), bytes32(uint256(2)))) >> 160) & 255);
+    vm.warp(115792089237316195423570985008687907853269984665640564039457584007913129639934);
+    vm.roll(115792089237316195423570985008687907853269984665640564039457584007913129639934);
+    vm.chainId(0);
+    vm.fee(0);
+    vm.blobBaseFee(0);
+    vm.prevrandao(uint256(0));
+    vm.txGasPrice(0);
+    vm.coinbase(address(uint160(0)));
+    vm.prank(p_msg_sender);
+    c0.SetLogFile(_log);
+    if (p_msg_sender == address(uint160(0)) && _log == address(uint160(0))) {
+    }
+    uint256 _post_intitalized = ((uint256(vm.load(address(c0), bytes32(uint256(2)))) >> 160) & 255);
+  }
+
+  function test_put_PENNY_BY_PENNY_SetLogFile_path7p1(address p_msg_sender, address _log) public {
+    _veriput_parameterized(p_msg_sender, _log);
+  }
+}

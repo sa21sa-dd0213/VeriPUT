@@ -1,0 +1,64 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 3,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "airdrop",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 4,
+  "path_reachable_branch_items": 3,
+  "runtime_anchor_pcs": 3,
+  "runtime_instructions": 877,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "36f5dc0b95ff5ae41b03027e03184144e17bdbcce0eef5fae02a37aa96f0693f",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "rc_unchecked_low_level_calls__0x4051334adc52057aca763453820cb0e045076ef3__TIPS__0x4051334adc52057aca763453820cb0e045076ef3U1",
+  "unanchored_branch_items": 0,
+  "units": {
+    "0x1561ae31": {
+      "dfa": {
+        "accepting": [
+          3
+        ],
+        "edges": [
+          {
+            "6:0:0": 1,
+            "6:0:1": 2
+          },
+          {
+            "-1:-1:1": 3
+          },
+          {
+            "-1:-1:0": 3,
+            "-1:-1:1": 3,
+            "9:1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        94
+      ],
+      "entry_states": 1,
+      "language_states": 4,
+      "machine_states": 2304,
+      "path_count": 4,
+      "source_range": [
+        46,
+        432
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

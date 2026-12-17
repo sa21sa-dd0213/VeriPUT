@@ -1,34 +1,15 @@
 #!/usr/bin/env python3
 
-
 import argparse
 import copy
 import json
 
-
-
-
-
 import time as _time_mod
 DRIVER_T0 = _time_mod.monotonic()
 DRIVER_REFINE_SHARE = 0.5
-
 DRIVER_CERTIFY_RESERVE = 0.25
-
-
 LAST_ROUND_PER_CLAIM_S = [None]
 DRIVER_PIECE_SHARE = 0.8
-
-
-
-
-
-
-
-
-
-
-
 CERTIFY_MIN_QUERY_S = 25
 
 
@@ -49,12 +30,6 @@ import subprocess
 import sys
 import tempfile
 import time
-
-
-
-
-
-
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from solidity_path_put import (
@@ -103,12 +78,10 @@ def _timeout_output(exc):
     def _txt(value):
         if value is None:
             return ""
-        return value.decode(errors="replace")\
+        return value.decode(errors="replace") \
             if isinstance(value, bytes) else value
 
     return _txt(exc.stdout) + _txt(exc.stderr)
-
-
 
 
 FOCUS_CLOSURE_PRUNE_MARKER = "no body for function __ESBMC_focus_closure_prune_violation"
@@ -128,7 +101,6 @@ def run(esbmc,
         esbmc_args=(),
         result_only=True,
         probe_claim_stop=None):
-    pass
     started = time.monotonic()
     out = _run_esbmc_once(esbmc, sol, contract, extra, max_tx, timeout, cwd,
                           ast=ast, focus=focus, memlimit=memlimit,
@@ -160,14 +132,6 @@ def _run_esbmc_once(esbmc,
         esbmc_args=(),
         result_only=True,
         probe_claim_stop=None):
-    pass
-
-
-
-
-
-
-
     cmd = [os.path.abspath(esbmc) if os.sep in esbmc else esbmc]
     if ast:
         cmd.append(os.path.abspath(ast))
@@ -177,84 +141,20 @@ def _run_esbmc_once(esbmc,
         "--solidity-max-tx",
         str(max_tx), "--memlimit", memlimit
     ]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     if result_only:
         cmd.append("--result-only")
     if focus:
         cmd += ["--focus-function", focus]
     cmd += extra
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     cmd += list(esbmc_args)
     cmd_line = " ".join(shlex.quote(part) for part in cmd)
     if probe_claim_stop is None:
         try:
             p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired as e:
-
-
-
-
-
-
-
-
-
-
-
-
-
             out = _timeout_output(e)
             return (out + f"\n[run] CMD {cmd_line}\n"
                     f"[run] TIMEOUT after {timeout}s: {cmd_line}\n")
-
-
-
-
-
-
-
-
-
-
-
-
         return (p.stdout + p.stderr + f"\n[run] CMD {cmd_line}\n[run] EXIT {p.returncode}\n")
 
     output = []
@@ -308,7 +208,6 @@ def _run_esbmc_once(esbmc,
 
 
 def save_failed_round(cwd, kind, spec, log, failure, wall_seconds):
-    pass
     fail_dir = os.path.join(cwd, "failed-rounds")
     os.makedirs(fail_dir, exist_ok=True)
     existing = [
@@ -347,7 +246,6 @@ def parse_int(s):
 
 
 def claim_unit(c):
-    pass
     cond = c.get("condition") or ""
     return cond.split(":", 1)[0] if ":" in cond else ""
 
@@ -363,14 +261,7 @@ def same_path_function(actual, expected):
 
 
 def path_function_instrument_args(path_function):
-    pass
     return (["--path-cov-instrument-only", path_function] if path_function else [])
-
-
-def probe_coverage_args(k_path_coverage):
-    pass
-    return (["--branch-function-coverage", "--k-path-coverage"] if k_path_coverage
-            else ["--branch-function-coverage"])
 
 
 def _journal_env_name(name):
@@ -381,7 +272,6 @@ def _journal_env_name(name):
 
 
 def named_value_items(values, *, env=False):
-    pass
     if isinstance(values, dict):
         items = values.items()
     else:
@@ -424,7 +314,6 @@ K_INDUCTION_PROOF_FLAGS = {
 
 
 def k_induction_proof_args(existing):
-    pass
     out = []
     skip_value = False
     for raw in existing or ():
@@ -452,12 +341,10 @@ ENV_PREFIXES = ("msg.", "tx.", "block.")
 
 
 def is_env(name):
-    pass
     return name.startswith(ENV_PREFIXES)
 
 
 def derive_env_coord_disagreed(paths, env_names, pins):
-    pass
     promoted, kept = [], []
     for n in list(env_names):
         if n in pins:
@@ -476,7 +363,6 @@ def derive_env_coord_disagreed(paths, env_names, pins):
 
 
 def derive_agreed_establishable_env_pins(paths, env_names, pins):
-    pass
 
     agreed, kept = {}, []
     for n in list(env_names):
@@ -507,7 +393,6 @@ def derive_agreed_establishable_env_pins(paths, env_names, pins):
 
 
 def decision_read_env_coords(paths, path_decisions, pins, env_names):
-    pass
 
     env_set = set(env_names or [])
     if not env_set:
@@ -528,7 +413,6 @@ def decision_read_env_coords(paths, path_decisions, pins, env_names):
 
 
 def decision_read_slot_coords(paths, path_decisions, slot_coords):
-    pass
     spellings = {}
     for coord in slot_coords or ():
         spelling = re.sub(r"\$\d+(?=\[)", "", coord)
@@ -544,7 +428,6 @@ def decision_read_slot_coords(paths, path_decisions, slot_coords):
 
 
 def decision_literal_slot_candidates(paths, path_decisions, slot_coords):
-    pass
     spellings = {}
     for coord in slot_coords or ():
         spelling = re.sub(r"\$\d+(?=\[)", "", coord)
@@ -579,7 +462,6 @@ def derive_agreed_unpinned_establishable_env_coords(paths,
                                                     env_names,
                                                     pins,
                                                     decision_env_names=None):
-    pass
 
     decision_env_names = (set(decision_env_names) if decision_env_names is not None else None)
     promoted = set()
@@ -597,7 +479,6 @@ def derive_agreed_unpinned_establishable_env_coords(paths,
 
 
 def live_witness_vectors(paths, members, pins):
-    pass
     live_by_enc = {}
     n_violate = n_missing = 0
     for enc, _depth, ce in paths:
@@ -617,7 +498,6 @@ def live_witness_vectors(paths, members, pins):
 
 
 def pinned_slice_exclusions(paths, pins, extras=None):
-    pass
     excluded = {}
     for enc, _depth, ce in paths:
         violations = []
@@ -634,7 +514,6 @@ def pinned_slice_exclusions(paths, pins, extras=None):
 
 
 def struct_fields(text, nested=False):
-    pass
     out = {}
     if not text.startswith("{"):
         return out
@@ -660,12 +539,6 @@ def struct_fields(text, nested=False):
                 except ValueError:
                     pass
             elif nested and name and val.startswith("{"):
-
-
-
-
-
-
                 b, d2 = j + 1, 0
                 while b < n and text[b] != "{":
                     b += 1
@@ -680,18 +553,6 @@ def struct_fields(text, nested=False):
                     e += 1
                 for sub, sv in struct_fields(text[b:e + 1], nested=True).items():
                     out[f"{name}.{sub}"] = sv
-
-
-
-
-
-
-
-
-
-
-
-
                 i = e + 1
                 continue
             i = j
@@ -704,7 +565,6 @@ def coord_values(c,
                  param_types=None,
                  state_types=None,
                  extcall_coord_specs=None):
-    pass
     ce, refused = {}, []
     param_types = dict(param_types or {})
     state_types = dict(state_types or {})
@@ -713,22 +573,6 @@ def coord_values(c,
         for spec in (extcall_coord_specs or []) if isinstance(spec, dict) and spec.get("coord")
     }
     for n, v in named_value_items(c.get("env"), env=True):
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         try:
             ce[n] = parse_int(v)
         except ValueError:
@@ -758,12 +602,6 @@ def coord_values(c,
                     refused.append(f"{n} ({bty}: dynamic bytes aggregate without a "
                                    "concrete length field)")
                 continue
-
-
-
-
-
-
             fields = struct_fields(v)
             for fn, fv in fields.items():
                 ce[f"{n}.{fn}"] = fv
@@ -786,26 +624,6 @@ def coord_values(c,
                 refused.append(f"state.{n} ({sty}: counterexample value is not a "
                                "concrete bytesN aggregate)")
                 continue
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             fields = struct_fields(v, nested=True) if state_structs else {}
             for fn, fv in fields.items():
                 ce[f"state.{n}.{fn}"] = fv
@@ -815,7 +633,7 @@ def coord_values(c,
             else:
                 refused.append("state." + n)
     for e in (c.get("extcall_returns") or []):
-        name = (e.get("symbol") or e.get("name")) if isinstance(e, dict)\
+        name = (e.get("symbol") or e.get("name")) if isinstance(e, dict) \
             else None
         if name not in extcall_coord_specs:
             continue
@@ -841,7 +659,6 @@ def bytes_dynamic_type(type_string):
 
 
 def elementary_type_range(type_string):
-    pass
     norm = (type_string or "").strip()
     if norm in ("address", "address payable"):
         return 0, ADDRESS_MAX
@@ -859,7 +676,6 @@ def elementary_type_range(type_string):
 
 
 def dynamic_parameter_length_ranges(params):
-    pass
     items = params.items() if isinstance(params, dict) else (params or ())
     return {
         f"{name}.length": (0, SIZE_T_MAX)
@@ -868,7 +684,6 @@ def dynamic_parameter_length_ranges(params):
 
 
 def unobserved_scalar_parameter_coords(params, observed, pins, env_names):
-    pass
     observed = set(observed or ())
     pins = set(pins or ())
     env_names = set(env_names or ())
@@ -881,7 +696,6 @@ def unobserved_scalar_parameter_coords(params, observed, pins, env_names):
 
 
 def bytes_static_value_from_ce(type_string, raw_value):
-    pass
     n = bytes_static_len(type_string)
     if n is None:
         return None
@@ -904,11 +718,6 @@ def bytes_static_value_from_ce(type_string, raw_value):
             if b < 0 or b > 255:
                 return None
             data.append(b)
-
-
-
-
-
         if len(data) > n:
             if any(data[n:]):
                 return None
@@ -923,7 +732,6 @@ def bytes_static_value_from_ce(type_string, raw_value):
 
 
 def bytes_static_mapping_key_from_ce(type_string, raw_value):
-    pass
     n = bytes_static_len(type_string)
     if n is None:
         return None
@@ -935,7 +743,6 @@ def bytes_static_mapping_key_from_ce(type_string, raw_value):
 
 
 def bytes_static_mapping_key_from_value(type_string, value):
-    pass
     n = bytes_static_len(type_string)
     if n is None:
         return None
@@ -1009,12 +816,6 @@ def path_cov_probe_enum_timeout(timeout, probe_witnesses):
     if not probe_witnesses:
         return timeout
     if timeout <= PATH_PROBE_ENUM_MIN_S + 30:
-
-
-
-
-
-
         return max(1, int(timeout * PATH_PROBE_ENUM_FRACTION))
     fractional = int(timeout * PATH_PROBE_ENUM_FRACTION)
     capped = min(PATH_PROBE_ENUM_CAP_S, fractional)
@@ -1042,7 +843,7 @@ def agreed_bytes_mapping_key_literals(raw_inputs, params, typed_paths=None):
             vals.add(key)
         if not seen:
             for item in typed_paths or []:
-                ce = item[2] if isinstance(item, tuple) and len(item) >= 3\
+                ce = item[2] if isinstance(item, tuple) and len(item) >= 3 \
                     else item
                 if not isinstance(ce, dict) or name not in ce:
                     continue
@@ -1088,7 +889,6 @@ def _journal_witness_count(entry):
 
 
 def report_from_ce_journal(journal):
-    pass
     if journal.get("kind") != "solidity-complete-path-ce-journal":
         return None
     witnessed = journal.get("witnesses") or {}
@@ -1239,12 +1039,10 @@ PROBE_JOURNAL_NAME = "cov-ce-journal.probe.json"
 
 
 def probe_journal_path(cwd):
-    pass
     return os.path.join(cwd, PROBE_JOURNAL_NAME)
 
 
 def preserve_probe_journal(cwd):
-    pass
     journal = os.path.join(cwd, "cov-ce-journal.json")
     kept = probe_journal_path(cwd)
     if os.path.exists(kept):
@@ -1264,7 +1062,6 @@ def _journal_report_at(path):
 
 
 def partial_journal_report(cwd):
-    pass
     candidates = [(name, _journal_report_at(os.path.join(cwd, name)))
                   for name in ("cov-ce-journal.json", PROBE_JOURNAL_NAME)]
     found = [(name, report) for name, report in candidates if report]
@@ -1286,14 +1083,11 @@ def enumeration_report_snapshot_path(cwd):
 
 
 def _claim_reads_keccak_local(decision, fallback_path=None):
-    pass
     claim = str(decision.get("branch_claim") or "")
     path = decision.get("file")
     if not claim:
         return False
     if not path or not os.path.isfile(path):
-
-
         path = fallback_path
     if not path:
         return False
@@ -1332,7 +1126,6 @@ def _ce_collection_value(value):
 
 
 def _journal_entries_for_paths(cwd, paths, path_function=None):
-    pass
     journal_path = os.path.join(cwd, "cov-ce-journal.json")
     try:
         with open(journal_path, encoding="utf-8") as stream:
@@ -1375,7 +1168,6 @@ def _journal_entries_for_paths(cwd, paths, path_function=None):
 
 
 def _journal_ce_artifact(journal, entry, path_ce, members, decisions, refused, caveats):
-    pass
     path_function, unit, path_id = _journal_claim_parts(entry)
     return {
         "schema": "veriput-ce-artifact/1",
@@ -1451,12 +1243,11 @@ def write_ce_collection(cwd,
                         *,
                         status,
                         reason=None):
-    pass
     journal = os.path.join(cwd, "cov-ce-journal.json")
     journal_copy = os.path.join(cwd, "ce-witness-journal.json")
     if os.path.exists(journal):
         shutil.copyfile(journal, journal_copy)
-    _journal_path, journal_data, journal_rows, journal_errors =\
+    _journal_path, journal_data, journal_rows, journal_errors = \
         _journal_entries_for_paths(cwd, paths, args.path_function)
     ce_artifacts = []
     if journal_data is not None:
@@ -1498,9 +1289,6 @@ def write_ce_collection(cwd,
             "members": _ce_collection_value(members.get(enc, [])),
             "decisions": _ce_collection_value(path_decisions.get(enc, [])),
         } for enc, depth, ce in paths],
-
-
-
         "ce_artifacts":
         ce_artifacts,
         "ce_artifact_schema":
@@ -1544,7 +1332,6 @@ def progress_jsonable(value):
 
 
 def write_generalise_progress(cwd, stage, **fields):
-    pass
     path = generalise_progress_path(cwd)
     try:
         with open(path, encoding="utf-8") as stream:
@@ -1557,7 +1344,6 @@ def write_generalise_progress(cwd, stage, **fields):
     history = data.setdefault("history", [])
     event = {
         "stage": stage,
-        "at_s": round(time.time(), 3),
     }
     for key, value in fields.items():
         event[key] = progress_jsonable(value)
@@ -1617,33 +1403,7 @@ def enumerate_paths(esbmc,
                     scope_label="whole",
                     param_types=None,
                     state_types=None,
-                    extcall_coord_specs=None,
-                    k_path_coverage=False):
-    pass
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+                    extcall_coord_specs=None):
     report = os.path.join(cwd, "cov-report.json")
     report_snapshot = enumeration_report_snapshot_path(cwd)
     salvage_sidecar = enumeration_salvage_path(cwd)
@@ -1654,7 +1414,7 @@ def enumerate_paths(esbmc,
     if enumeration_report:
         validate_enumeration_import(enumeration_index, enumeration_report, esbmc, sol, ast,
                                     contract, unit, scope_label, max_tx, memlimit, probe_witnesses,
-                                    esbmc_args, k_path_coverage)
+                                    esbmc_args)
         shutil.copyfile(enumeration_report, report)
         print(f"[enumerate] reused stage-1 report {enumeration_report}; "
               "no enumeration ESBMC process was started")
@@ -1668,15 +1428,9 @@ def enumerate_paths(esbmc,
         if os.path.exists(stale_probe_journal):
             os.remove(stale_probe_journal)
         enum_args = ["--cov-report-json"]
-
-
-
-
-
-
         enum_args += path_function_instrument_args(path_function)
         if probe_witnesses:
-            enum_args += probe_coverage_args(k_path_coverage) + [
+            enum_args += [
                 "--path-cov-probe", "--all-witnesses",
                 "--max-witnesses",
                 str(probe_witnesses)
@@ -1750,7 +1504,6 @@ def enumerate_paths(esbmc,
                       f"{meta.get('claims_total')} claims decided); regions "
                       "still require independent certification")
             else:
-
                 raise SystemExit("[enumerate] ESBMC produced no cov-report.json. "
                                  "Its output was:\n" + log)
     with open(report) as f:
@@ -1768,11 +1521,6 @@ def enumerate_paths(esbmc,
     if path_function:
         claims = [c for c in claims if same_path_function(c.get("path_function"), path_function)]
 
-
-
-
-
-
     pfs = sorted({c.get("path_function") for c in claims})
     if len(pfs) > 1:
         raise SystemExit(f"[enumerate] '{unit}' names {len(pfs)} overloads; their path-id "
@@ -1780,12 +1528,6 @@ def enumerate_paths(esbmc,
                          f"--path-function set to one of:\n  " + "\n  ".join(pfs))
 
     witnessed = [c for c in claims if c.get("status") == "F"]
-
-
-
-
-
-
 
     if not witnessed:
         any_f = [c for c in rep.get("claims", []) if c.get("status") == "F"]
@@ -1796,10 +1538,6 @@ def enumerate_paths(esbmc,
                              f"That is a wiring failure, not a result.")
 
     out, refused = [], set()
-
-
-
-
     path_extras = {}
     path_decisions = {}
     probe_members = {}
@@ -1823,25 +1561,9 @@ def enumerate_paths(esbmc,
                                state_types=state_types,
                                extcall_coord_specs=extcall_coord_specs)
         enc = int(c["path_id"])
-
-
-
         path_extras.setdefault(enc, payload_extras(c))
         path_decisions.setdefault(enc, [dict(d) for d in (c.get("decisions") or [])])
         refused.update(ref)
-
-
-
-
-
-
-
-
-
-
-
-
-
         vecs = [ce]
         for w in (c.get("witnesses") or []):
             wce, _ = coord_values(w,
@@ -1852,7 +1574,6 @@ def enumerate_paths(esbmc,
             vecs.append(wce)
         vecs.extend(probe_members.get((enc, int(c["path_depth"])), ()))
         out.append((enc, int(c["path_depth"]), ce, vecs))
-
     seen, uniq, members = set(), [], {}
     for enc, depth, ce, vecs in out:
         if enc in seen:
@@ -1867,24 +1588,20 @@ def enumerate_paths(esbmc,
 
 
 def abi_gate_class(decisions):
-    pass
     gates = [d for d in (decisions or []) if d.get("synthetic_abi_gate")]
     if not gates:
         return None
-
-
     return "body" if gates[0].get("arm") == "taken" else "reject"
 
 
 def compiler_abi_gate_candidate_mapping(path_decisions, pins=None):
-    pass
     if "msg.value" not in (pins or {}):
         return {}
     candidates = {}
     for enc, decisions in sorted((path_decisions or {}).items()):
         for decision in decisions or []:
             claim = str(decision.get("branch_claim") or "")
-            if not decision.get("synthetic_abi_gate") or\
+            if not decision.get("synthetic_abi_gate") or \
                     "msg.value" not in claim:
                 continue
             candidates.setdefault(enc, []).append({
@@ -1898,6 +1615,59 @@ def compiler_abi_gate_candidate_mapping(path_decisions, pins=None):
             })
     return candidates
 
+
+def structural_abi_gate_certificate(decisions, box, holes, ce):
+    decisions = decisions or []
+    if len(decisions) != 1 or not decisions[0].get("synthetic_abi_gate"):
+        return None
+    if "msg.value" not in box:
+        return None
+    lo, hi = box["msg.value"]
+    punched = set((holes or {}).get("msg.value", ()))
+    value = ce.get("msg.value")
+    kind = abi_gate_class(decisions)
+    if kind == "body":
+        if (lo, hi) != (0, 0) or 0 in punched or value != 0:
+            return None
+        return ("STRUCTURAL ABI value gate: this complete path has no source "
+                "decision beyond the compiler-inserted non-payable body gate, "
+                "and its measured region is msg.value == 0")
+    if kind == "reject":
+        if lo <= 0 <= hi or value is None or value < lo or value > hi \
+           or value in punched:
+            return None
+        return ("STRUCTURAL ABI value gate: this complete path has no source "
+                "decision beyond the compiler-inserted non-payable reject "
+                "gate, and its measured region excludes msg.value == 0")
+    return None
+
+
+def structural_no_coordinate_abi_reject_detail(enc, depth, decisions, ce):
+    box = {"msg.value": (1, UINT256_MAX)}
+    reason = structural_abi_gate_certificate(decisions, box, {}, ce)
+    if reason is None:
+        return None
+    return {
+        "enc": enc,
+        "piece": 1,
+        "depth": depth,
+        "verdict": "CERTIFIED",
+        "retreated": {},
+        "established": [],
+        "extcall_pins": {},
+        "certification_source": "structural-abi-gate-no-coordinate",
+        "box": [{
+            "name": "msg.value",
+            "lo": "1",
+            "hi": str(UINT256_MAX),
+            "holes": [],
+        }],
+        "ce": {
+            n: str(v)
+            for n, v in sorted(ce.items())
+        },
+        "reason": reason,
+    }
 
 
 SIMPLE_BRANCH_RE = re.compile(r"^(.+?)\s*(==|!=|<=|>=|<|>)\s*(.+)$")
@@ -1927,7 +1697,6 @@ def _unwrap_not(expr):
 
 
 def _boolean_decision_relation(inner, was_not, arm=None):
-    pass
     term = (inner or "").strip()
     if not term:
         return None
@@ -1939,9 +1708,6 @@ def _boolean_decision_relation(inner, was_not, arm=None):
         return None
     if SIMPLE_BRANCH_RE.match(term):
         return None
-
-
-
     want_true = negated if not was_not else not negated
     if arm == "fall-through":
         want_true = not want_true
@@ -1949,13 +1715,7 @@ def _boolean_decision_relation(inner, was_not, arm=None):
 
 
 def _decision_relation(branch_claim, arm=None):
-    pass
     inner, was_not = _unwrap_not(branch_claim)
-
-
-
-
-
     if "->" in (inner or ""):
         return None
     m = SIMPLE_BRANCH_RE.match(inner)
@@ -1988,7 +1748,6 @@ def _compare_values(lhs, op, rhs):
 
 
 def _decision_term(term, ce, pins, constants=None, coord_set=None):
-    pass
     term = term.strip()
     if term in ce:
         return "coord", term
@@ -1999,7 +1758,7 @@ def _decision_term(term, ce, pins, constants=None, coord_set=None):
         return "coord", state_term
     if state_term in pins:
         return "const", pins[state_term]
-    if term == "return_value$__msgSender$2" or\
+    if term == "return_value$__msgSender$2" or \
        re.match(r"^return_value\$__msgSender\$\d+$", term):
         return "coord", "msg.sender"
     if re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", term):
@@ -2100,13 +1859,10 @@ def _box_intersect_order(box, holes, name, op, value, coord_types=None, type_ran
 
 
 def _relation_retreat_coord(lhs, rhs, ce, coord_set):
-    pass
     if lhs not in coord_set or rhs not in coord_set:
         return None
     if lhs not in ce or rhs not in ce:
         return None
-
-
     if lhs.startswith("state.") and not rhs.startswith("state."):
         return lhs
     if rhs.startswith("state.") and not lhs.startswith("state."):
@@ -2115,7 +1871,6 @@ def _relation_retreat_coord(lhs, rhs, ce, coord_set):
 
 
 def _relation_establish_pair(lhs, rhs, coord_set):
-    pass
     if lhs not in coord_set or rhs not in coord_set:
         return None
     if lhs.startswith("state.") and not rhs.startswith("state."):
@@ -2150,7 +1905,279 @@ def _merge_established_target_into_source(box,
     return True
 
 
+def _structural_decision_region(decisions,
+                                ce,
+                                pins,
+                                coords,
+                                coord_types=None,
+                                type_ranges=None,
+                                constants=None,
+                                allow_relation_retreat=False,
+                                allow_relation_establish=False):
+    decisions = decisions or []
+    if not decisions:
+        return None
+    coord_set = set(coords or [])
+    box = {n: _coord_range(n, coord_types, type_ranges) for n in coord_set}
+    holes = {}
+    retreated = {}
+    established = {}
+    alias = {}
+    clauses = []
+    for d in decisions:
+        rel = _decision_relation(d.get("branch_claim"), d.get("arm"))
+        if rel is None:
+            return None
+        lhs, op, rhs = rel
+        lt = _decision_term(lhs, ce, pins, constants, coord_set=coord_set)
+        rt = _decision_term(rhs, ce, pins, constants, coord_set=coord_set)
+        if lt is None or rt is None:
+            return None
+        if lt[0] == "coord" and lt[1] in alias:
+            lt = ("coord", alias[lt[1]])
+        if rt[0] == "coord" and rt[1] in alias:
+            rt = ("coord", alias[rt[1]])
+        if lt[0] == "const" and rt[0] == "coord":
+            lt, rt = rt, lt
+            op = _flip_relation(op)
+        if lt[0] == "coord" and rt[0] == "const":
+            name, value = lt[1], rt[1]
+            if name not in coord_set:
+                if name not in pins:
+                    return None
+                ok = _compare_values(pins[name], op, value)
+                if not ok:
+                    return None
+                clauses.append(f"{name} {op} {value} (pinned)")
+                continue
+            if op == "==":
+                ok = _box_intersect_eq(box, holes, name, value, coord_types, type_ranges)
+            elif op == "!=":
+                ok = _box_intersect_neq(box, holes, name, value, coord_types, type_ranges)
+            else:
+                ok = _box_intersect_order(box, holes, name, op, value, coord_types, type_ranges)
+            if not ok:
+                return None
+            clauses.append(f"{name} {op} {value}")
+            continue
+        if lt[0] == "const" and rt[0] == "const":
+            ok = _compare_values(lt[1], op, rt[1])
+            if not ok:
+                return None
+            clauses.append(f"{lt[1]} {op} {rt[1]} (constant)")
+            continue
+        if (allow_relation_retreat and lt[0] == "coord" and rt[0] == "coord"
+                and op in ("==", "!=")):
+            if op == "==" and allow_relation_establish:
+                pair = _relation_establish_pair(lt[1], rt[1], coord_set)
+                if pair is not None:
+                    target, source = pair
+                    if established.get(target, source) != source:
+                        return None
+                    if not _merge_established_target_into_source(box, holes, target, source,
+                                                                 coord_types, type_ranges):
+                        return None
+                    established[target] = source
+                    alias[target] = source
+                    clauses.append(f"{target} := {source} at entry (establish relation)")
+                    continue
+            pin_name = _relation_retreat_coord(lt[1], rt[1], ce, coord_set)
+            if pin_name is None:
+                return None
+            other = rt[1] if pin_name == lt[1] else lt[1]
+            value = ce[pin_name]
+            if not _box_intersect_eq(box, holes, pin_name, value, coord_types, type_ranges):
+                return None
+            if op == "==":
+                ok = _box_intersect_eq(box, holes, other, value, coord_types, type_ranges)
+            else:
+                ok = _box_intersect_neq(box, holes, other, value, coord_types, type_ranges)
+            if not ok:
+                return None
+            retreated[pin_name] = value
+            clauses.append(f"{lt[1]} {op} {rt[1]} (retreat {pin_name}=={value})")
+            continue
+        return None
+    reason = ("STRUCTURAL simple decision region: every complete-path decision "
+              "is a comparison over a rendered coordinate and a constant, "
+              "literal Solidity constant, pinned state value, or a retreated "
+              "entry-state relation; equality relations over entry state may be "
+              "established explicitly before the unit call; clauses: " + "; ".join(clauses))
+    return box, holes, reason, retreated, established
 
+
+def structural_decision_region(decisions,
+                               ce,
+                               pins,
+                               coords,
+                               coord_types=None,
+                               type_ranges=None,
+                               constants=None):
+    got = _structural_decision_region(decisions,
+                                      ce,
+                                      pins,
+                                      coords,
+                                      coord_types=coord_types,
+                                      type_ranges=type_ranges,
+                                      constants=constants,
+                                      allow_relation_retreat=False)
+    if got is None:
+        return None
+    box, holes, reason, _retreated, _established = got
+    return box, holes, reason
+
+
+def structural_decision_regions(paths,
+                                path_decisions,
+                                pins,
+                                coords,
+                                coord_types=None,
+                                type_ranges=None,
+                                constants=None):
+    out, holes, reasons = {}, {}, {}
+    for enc, _depth, ce in paths:
+        got = structural_decision_region(path_decisions.get(enc),
+                                         ce,
+                                         pins,
+                                         coords,
+                                         coord_types=coord_types,
+                                         type_ranges=type_ranges,
+                                         constants=constants)
+        if got is None:
+            return None, None, None
+        box, h, reason = got
+        out[enc] = box
+        holes[enc] = h
+        reasons[enc] = reason
+    return out, holes, reasons
+
+
+def structural_decision_regions_with_retreat(paths,
+                                             path_decisions,
+                                             pins,
+                                             coords,
+                                             coord_types=None,
+                                             type_ranges=None,
+                                             constants=None):
+    out, holes, reasons, retreats = {}, {}, {}, {}
+    for enc, _depth, ce in paths:
+        got = _structural_decision_region(path_decisions.get(enc),
+                                          ce,
+                                          pins,
+                                          coords,
+                                          coord_types=coord_types,
+                                          type_ranges=type_ranges,
+                                          constants=constants,
+                                          allow_relation_retreat=True)
+        if got is None:
+            return None, None, None, None
+        box, h, reason, retreated, _established = got
+        out[enc] = box
+        holes[enc] = h
+        reasons[enc] = reason
+        retreats[enc] = retreated
+    return out, holes, reasons, retreats
+
+
+def structural_decision_regions_with_relations(paths,
+                                               path_decisions,
+                                               pins,
+                                               coords,
+                                               coord_types=None,
+                                               type_ranges=None,
+                                               constants=None):
+    out, holes, reasons, retreats, establishes = {}, {}, {}, {}, {}
+    for enc, _depth, ce in paths:
+        got = _structural_decision_region(path_decisions.get(enc),
+                                          ce,
+                                          pins,
+                                          coords,
+                                          coord_types=coord_types,
+                                          type_ranges=type_ranges,
+                                          constants=constants,
+                                          allow_relation_retreat=True,
+                                          allow_relation_establish=True)
+        if got is None:
+            return None, None, None, None, None
+        box, h, reason, retreated, established = got
+        out[enc] = box
+        holes[enc] = h
+        reasons[enc] = reason
+        retreats[enc] = retreated
+        establishes[enc] = established
+    return out, holes, reasons, retreats, establishes
+
+
+def relation_establishable_state_targets(paths, path_decisions, pins, coords, constants=None):
+    coord_set = set(coords or [])
+    out = set()
+    for enc, _depth, ce in paths:
+        for d in path_decisions.get(enc) or []:
+            rel = _decision_relation(d.get("branch_claim"), d.get("arm"))
+            if rel is None:
+                continue
+            lhs, op, rhs = rel
+            if op != "==":
+                continue
+            lt = _decision_term(lhs, ce, pins, constants, coord_set=coord_set)
+            rt = _decision_term(rhs, ce, pins, constants, coord_set=coord_set)
+            if lt is None or rt is None:
+                continue
+            if lt[0] != "coord" or rt[0] != "coord":
+                continue
+            pair = _relation_establish_pair(lt[1], rt[1], coord_set)
+            if pair is not None:
+                out.add(pair[0])
+    return out
+
+
+def relation_establishable_env_sources(paths,
+                                       path_decisions,
+                                       pins,
+                                       coords,
+                                       env_names,
+                                       constants=None):
+    coord_set = set(coords or [])
+    env_set = set(env_names or [])
+    out = set()
+    for enc, _depth, ce in paths:
+        for d in path_decisions.get(enc) or []:
+            rel = _decision_relation(d.get("branch_claim"), d.get("arm"))
+            if rel is None:
+                continue
+            lhs, op, rhs = rel
+            if op != "==":
+                continue
+            lt = _decision_term(lhs, ce, pins, constants, coord_set=coord_set)
+            rt = _decision_term(rhs, ce, pins, constants, coord_set=coord_set)
+            if lt is None or rt is None:
+                continue
+            if lt[0] != "coord" or rt[0] != "coord":
+                continue
+            pair = _relation_establish_pair(lt[1], rt[1], coord_set)
+            if pair is not None and pair[1] in env_set:
+                out.add(pair[1])
+    return out
+
+
+def enumeration_has_arith_conditions(cwd):
+    report = os.path.join(cwd, "cov-report.json")
+    try:
+        with open(report) as f:
+            rep = json.load(f)
+    except (OSError, ValueError):
+        return False
+    summary = rep.get("summary") if isinstance(rep, dict) else {}
+    ar = summary.get("arith_resolve") if isinstance(summary, dict) else {}
+    try:
+        if int((ar or {}).get("conditions_seen") or 0) > 0:
+            return True
+    except (TypeError, ValueError):
+        pass
+    try:
+        return int(summary.get("arith_revert_only_paths") or 0) > 0
+    except (TypeError, ValueError):
+        return False
 
 
 _MISSING = object()
@@ -2230,7 +2257,6 @@ def _decision_reads_free_coord(decision, ce, pins, coords, constants=None):
 
 
 def _decision_is_pinned_msg_value_gate(*decisions, pins=None):
-    pass
     if "msg.value" not in (pins or {}):
         return False
     for decision in decisions:
@@ -2242,10 +2268,6 @@ def _decision_is_pinned_msg_value_gate(*decisions, pins=None):
     return False
 
 
-
-
-
-
 CHEATCODE_SETTABLE_ENV = frozenset((
     "block.timestamp", "block.number", "block.chainid", "block.basefee",
     "block.blobbasefee", "block.difficulty", "block.prevrandao",
@@ -2255,7 +2277,6 @@ CHEATCODE_SETTABLE_ENV = frozenset((
 
 def _hash_split_is_env_forceable(dec_a, dec_b, ce_a, ce_b, extcall_context,
                                  by_key):
-    pass
     separating = []
     for d in dec_b or []:
         key = (d.get("index"), d.get("function"), d.get("line"))
@@ -2287,11 +2308,6 @@ def uncontrolled_decision_splits(paths,
                                  pins,
                                  constants=None,
                                  path_extras=None):
-    pass
-
-
-
-
     path_extras = path_extras or {}
     excluded = pinned_slice_exclusions(paths, pins, path_extras)
     paths = [path for path in paths if path[0] not in excluded]
@@ -2300,10 +2316,6 @@ def uncontrolled_decision_splits(paths,
     encs = sorted(by_enc)
     for i, enc_a in enumerate(encs):
         _depth_a, ce_a = by_enc[enc_a]
-
-
-
-
         dec_a = [
             d for d in (path_decisions.get(enc_a) or [])
             if not _decision_is_pinned_msg_value_gate(d, pins=pins)
@@ -2341,60 +2353,6 @@ def uncontrolled_decision_splits(paths,
                 evidence.append(f"decision#{d.get('index')} {claim}")
             if not evidence:
                 continue
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             if _hash_split_is_env_forceable(dec_a, dec_b, ce_a, ce_b,
                                             extcall_context, by_key):
                 continue
@@ -2413,7 +2371,6 @@ def uncontrolled_decision_splits(paths,
 
 
 def extcall_inseparable_failures(paths, path_extras, path_decisions=None):
-    pass
     failed = {}
     for i in range(len(paths)):
         enc_a, _depth_a, ce_a = paths[i]
@@ -2450,36 +2407,6 @@ def extcall_inseparable_failures(paths, path_extras, path_decisions=None):
     return failed
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 U_NEVER_FOUND_OUT = {
     "claim-budget-exceeded":
     "the per-claim solver budget ran out (--path-cov-claim-timeout, "
@@ -2507,7 +2434,6 @@ U_LOOKED_AND_FOUND_NONE = {
 
 
 def empty_enumeration_reason(cwd, unit):
-    pass
     report = os.path.join(cwd, "cov-report.json")
     try:
         with open(report) as f:
@@ -2530,7 +2456,7 @@ def empty_enumeration_reason(cwd, unit):
     if abandoned and all(r == "named-obstacle" for r in abandoned) and not unknown:
         n = tally["named-obstacle"]
         head = (f"⛔ and it is NOT a result: {n} of {len(mine)} claim(s) were "
-                f"named-obstacle paths. This is a model/chain "
+                f"named-obstacle paths. This is a structural model/chain "
                 f"mismatch for the unit, not a solver-budget miss and not a "
                 f"bounded no-path result; no certification query can use these "
                 f"paths until the obstacle is removed.")
@@ -2569,7 +2495,6 @@ def empty_enumeration_tally_lines(tally, total):
 
 
 def bounded_holds_retry_scope(ast_path, contract, unit):
-    pass
     try:
         from state_writer_scope import writer_scope_for_unit
     except ImportError:
@@ -2641,20 +2566,15 @@ def empty_enumeration_diagnostic(cwd, unit, ast_path=None, contract=None):
             "unwind": 8,
             "scope": retry_scope,
         }
-
-
-
         diag["retry_scope_evidence"] = list(scope_evidence)
     return diag
 
 
 def state_mutability(ast_path):
-    pass
     if not ast_path or not os.path.exists(ast_path):
         return {}
     try:
         txt = open(ast_path).read()
-
         i = txt.index("{")
         ast = json.loads(txt[i:])
     except (OSError, ValueError):
@@ -2666,10 +2586,6 @@ def state_mutability(ast_path):
             if (n.get("nodeType") == "VariableDeclaration" and n.get("stateVariable")):
                 nm, mu = n.get("name"), n.get("mutability")
                 if nm and mu:
-
-
-
-
                     if out.get(nm) in (None, mu) or mu == "mutable":
                         out[nm] = mu
             for v in n.values():
@@ -2683,7 +2599,6 @@ def state_mutability(ast_path):
 
 
 def function_mutability(ast_path, contract=None):
-    pass
     if not ast_path or not os.path.exists(ast_path):
         return {}
     try:
@@ -2707,10 +2622,6 @@ def function_mutability(ast_path, contract=None):
         return out
 
     if contract:
-
-
-
-
         by_id, target = {}, None
 
         def index(node):
@@ -2736,12 +2647,10 @@ def function_mutability(ast_path, contract=None):
                 if inherited is not None:
                     collect(inherited, out)
             return out
-
     return collect(ast, {})
 
 
 def declared_struct_fields(ast_path):
-    pass
     if not ast_path or not os.path.exists(ast_path):
         return set()
     try:
@@ -2768,7 +2677,6 @@ def declared_struct_fields(ast_path):
 
 
 def _ast_root(ast_path):
-    pass
     if not ast_path or not os.path.exists(ast_path):
         return None
     try:
@@ -2779,7 +2687,6 @@ def _ast_root(ast_path):
 
 
 def _walk_ast(n):
-    pass
     if isinstance(n, dict):
         yield n
         for v in n.values():
@@ -2790,7 +2697,6 @@ def _walk_ast(n):
 
 
 def _chain_nodes(ast, contract):
-    pass
     by_id, target = {}, None
 
     def index(n):
@@ -2847,8 +2753,6 @@ def _call_fallback_key_candidates(call):
     if expr.get("nodeType") == "MemberAccess":
         name = expr.get("memberName")
         if name:
-
-
             return [(name, nargs), (name, nargs + 1)]
     return []
 
@@ -2863,7 +2767,6 @@ def _body_call_refs(fn):
 
 
 def _is_direct_self_recursive_wrapper(fn):
-    pass
     key = _function_key(fn)
     if key is None:
         return False
@@ -2882,7 +2785,6 @@ def _is_direct_self_recursive_wrapper(fn):
 
 
 def direct_recursive_helpers_in_unit_closure(ast_path, contract, unit, declaration_id=None):
-    pass
     ast = _ast_root(ast_path)
     if ast is None:
         return []
@@ -2951,7 +2853,6 @@ def _type_string(n):
 
 
 def literal_state_constants(ast_path, contract=None):
-    pass
     ast = _ast_root(ast_path)
     if ast is None:
         return {}
@@ -2999,7 +2900,6 @@ def literal_state_constants(ast_path, contract=None):
 
 
 def literal_state_constant_types(ast_path, contract=None):
-    pass
     ast = _ast_root(ast_path)
     if ast is None:
         return {}
@@ -3033,7 +2933,6 @@ def literal_state_constant_types(ast_path, contract=None):
 
 
 def path_cov_fixture_state_pins(esbmc_args, contract=None):
-    pass
     paths = []
     i = 0
     while i < len(esbmc_args or []):
@@ -3074,7 +2973,6 @@ def path_cov_fixture_state_pins(esbmc_args, contract=None):
 
 
 def mapping_state_vars(ast_path, contract=None):
-    pass
     ast = _ast_root(ast_path)
     if ast is None:
         return {}, []
@@ -3082,11 +2980,6 @@ def mapping_state_vars(ast_path, contract=None):
     if nodes is None:
         nodes = [ast]
     out, refused = {}, []
-
-
-
-
-
     structs = _struct_scalar_fields(ast)
     struct_nodes = {}
 
@@ -3170,7 +3063,7 @@ def mapping_state_vars(ast_path, contract=None):
                                            f"{_type_string(tn) or 'non-scalar'}; it has no "
                                            "scalar mapping leaf this walk can resolve)")
                         pass
-                    elif len(leaves) == 1 and leaves[0][2] == ""\
+                    elif len(leaves) == 1 and leaves[0][2] == "" \
                             and len(leaves[0][0]) == 1:
                         out.setdefault(nm, (leaves[0][0][0], leaves[0][1]))
                     else:
@@ -3194,7 +3087,6 @@ def mapping_state_vars(ast_path, contract=None):
 
 
 def _user_type_name(tn):
-    pass
     if not isinstance(tn, dict):
         return None
     pn = tn.get("pathNode")
@@ -3206,7 +3098,6 @@ def _user_type_name(tn):
 
 
 def _struct_scalar_fields(root):
-    pass
     out = {}
 
     def walk(n):
@@ -3231,7 +3122,6 @@ def _struct_scalar_fields(root):
 
 
 def _state_slot_tail(coord):
-    pass
     if not (coord or "").startswith("state."):
         return None
     rest = coord[len("state."):]
@@ -3266,7 +3156,6 @@ SENDER_KEYED_SLOT = re.compile(
 
 
 def normalise_sender_keyed_slot(coord, sender_value, alias=None):
-    pass
     if not coord or sender_value in (None, ""):
         return None
     m = SENDER_KEYED_SLOT.match(str(coord))
@@ -3288,7 +3177,6 @@ STATE_MEMBER_KEYED_SLOT = re.compile(
 
 
 def normalise_state_member_keyed_payloads(paths):
-    pass
     out, evidence, key_sources = [], [], set()
     for entry in paths or ():
         enc, depth, ce = entry[0], entry[1], entry[2]
@@ -3312,7 +3200,6 @@ def normalise_state_member_keyed_payloads(paths):
             target = f"state.{name}[{key_value}]{tail}"
             if target == coord:
                 continue
-
             fresh.setdefault(target, ce[coord])
             fresh.pop(coord, None)
             renamed.append(f"{coord} -> {target}")
@@ -3324,7 +3211,6 @@ def normalise_state_member_keyed_payloads(paths):
 
 
 def normalise_sender_keyed_payloads(paths, alias=None):
-    pass
     out, evidence = [], []
     for entry in paths or ():
         enc, depth, ce = entry[0], entry[1], entry[2]
@@ -3347,7 +3233,6 @@ def normalise_sender_keyed_payloads(paths, alias=None):
 
 
 def mapping_slot_type_ranges(maps, coords):
-    pass
     ranges = {}
     for coord in coords:
         parsed = _state_slot_tail(coord)
@@ -3357,7 +3242,7 @@ def mapping_slot_type_ranges(maps, coords):
         spec = maps.get(name)
         if not spec:
             continue
-        leaf_types = spec[3] if len(spec) > 3 and isinstance(spec[3], dict)\
+        leaf_types = spec[3] if len(spec) > 3 and isinstance(spec[3], dict) \
             else {}
         ty = leaf_types.get(tail)
         if ty is None and tail == "":
@@ -3373,12 +3258,10 @@ MAPPING_SOURCE_META_KEY = "__source_mapping_key"
 
 
 def map_esbmc_certifiable(base):
-    pass
     return ESBMC_MAP_BASE_RE.match(base or "") is not None
 
 
 def mapping_source_key(name, spec):
-    pass
     if not name:
         return None
     if spec and isinstance(spec[-1], dict):
@@ -3389,7 +3272,6 @@ def mapping_source_key(name, spec):
 
 
 def _alias_mapping_spec(spec, source_key):
-    pass
     if not spec or len(spec) < 2:
         return spec
     kts, vts = spec[0], spec[1]
@@ -3399,7 +3281,6 @@ def _alias_mapping_spec(spec, source_key):
 
 
 def mapping_query_key(maps, source_key):
-    pass
     if not maps or not source_key:
         return None
     aliases = sorted(name for name, spec in maps.items()
@@ -3412,7 +3293,6 @@ def mapping_query_key(maps, source_key):
 
 
 def add_esbmc_mapping_aliases(maps, state_store_names):
-    pass
     out = dict(maps or {})
     for name, spec in list((maps or {}).items()):
         source_base = mapping_source_key(name, spec)
@@ -3426,7 +3306,6 @@ def add_esbmc_mapping_aliases(maps, state_store_names):
 
 
 def prefer_esbmc_mapping_aliases(maps):
-    pass
     aliases_by_source = {}
     for name, spec in (maps or {}).items():
         source = mapping_source_key(name, spec)
@@ -3441,14 +3320,10 @@ def prefer_esbmc_mapping_aliases(maps):
     return preferred
 
 
-
-
-
 AGGREGATE_FIELD_COORD_RE = re.compile(r"^state\.([A-Za-z_$][\w$]*?)(?:\$\d+)?\.([A-Za-z_$][\w$]*)")
 
 
 def filter_unreferenced_aggregate_fields(coords, member_dependencies):
-    pass
     kept, dropped = [], []
     for coord in coords or []:
         match = AGGREGATE_FIELD_COORD_RE.match(str(coord))
@@ -3466,7 +3341,6 @@ def filter_unreferenced_aggregate_fields(coords, member_dependencies):
 
 
 def state_coord_type_ranges(ast_path, contract, coords, state_store_names=None):
-    pass
     wanted = set(coords or [])
     try:
         state_types = contract_state_types(ast_path, contract)
@@ -3487,30 +3361,20 @@ def state_coord_type_ranges(ast_path, contract, coords, state_store_names=None):
     return out
 
 
-
-
-
-
 STATE_SLOT_COORD_BUDGET = 6
 
 
 def state_coord_source_name(coord):
-    pass
     text = str(coord)
     if not text.startswith("state."):
         return None
     head = text[len("state."):]
     for sep in ("[", "."):
         head = head.split(sep, 1)[0]
-
-
-
-
     return re.sub(r"\$\d+$", "", head)
 
 
 def filter_unreferenced_state_coords(coords, dependencies, budget=STATE_SLOT_COORD_BUDGET):
-    pass
     if dependencies is None:
         return list(coords or []), [], {}
     live = {str(name) for name in dependencies}
@@ -3528,10 +3392,6 @@ def filter_unreferenced_state_coords(coords, dependencies, budget=STATE_SLOT_COO
             subscripted.append(coord)
         else:
             kept.append(coord)
-
-
-
-
     subscripted.sort(key=lambda c: (len(str(c)), str(c)))
     kept.extend(subscripted[:budget])
     for coord in subscripted[budget:]:
@@ -3542,20 +3402,10 @@ def filter_unreferenced_state_coords(coords, dependencies, budget=STATE_SLOT_COO
     return kept, sorted(dropped), reasons
 
 def unit_params(ast_path, contract, unit, declaration_id=None):
-    pass
     ast = _ast_root(ast_path)
     if ast is None:
         return []
     if contract:
-
-
-
-
-
-
-
-
-
         nodes = _chain_nodes(ast, contract)
         if not nodes:
             target = next(
@@ -3578,11 +3428,6 @@ def unit_params(ast_path, contract, unit, declaration_id=None):
                 params = []
                 declared_names = {p.get("name") for p in ps if p.get("name")}
                 for ordinal, p in enumerate(ps):
-
-
-
-
-
                     name = p.get("name")
                     if not name:
                         name = f"omitted_param_{ordinal}"
@@ -3600,14 +3445,10 @@ def unit_params(ast_path, contract, unit, declaration_id=None):
 
     for node in nodes:
         walk(node)
-
-
-
     return found[-1] if found else []
 
 
 def state_pin_agreement(observations, path_count):
-    pass
     if path_count <= 0:
         return False
     if len(observations) != path_count:
@@ -3626,15 +3467,12 @@ def propose_slot_coords(maps,
                         dependencies=None,
                         slot_accesses=None,
                         key_literals=None):
-    pass
     cand, skipped = [], []
     param_types = dict(params)
     key_literals = dict(key_literals or {})
 
     def spec_parts(spec):
         kts = spec[0]
-
-
         if isinstance(kts, str):
             kts = (kts, )
         tails = list(spec[2]) if len(spec) > 2 else [""]
@@ -3737,7 +3575,6 @@ def propose_slot_coords(maps,
         spec = maps[m]
         kts, tails = spec_parts(spec)
 
-
         per_level, bad = [], False
         for lvl, kt in enumerate(kts):
             keys = [key_name(p) for p, pt in params if key_matches(p, kt)]
@@ -3756,14 +3593,6 @@ def propose_slot_coords(maps,
         if bad:
             continue
 
-
-
-
-
-
-
-
-
         combos = [[]]
         for keys in per_level:
             combos = [c + [k] for c in combos for k in keys]
@@ -3781,7 +3610,6 @@ def propose_slot_coords(maps,
 
 
 def lowering_artifacts(coords, declared, param_types=None):
-    pass
     param_types = dict(param_types or {})
     if not declared:
         return {}
@@ -3802,7 +3630,6 @@ def lowering_artifacts(coords, declared, param_types=None):
 
 
 def constructor_param_immutables(ast_path, contract):
-    pass
     if not ast_path or not os.path.exists(ast_path) or not contract:
         return set()
     try:
@@ -3839,7 +3666,6 @@ def constructor_param_immutables(ast_path, contract):
                      and f.get("kind") == "constructor"), None)
 
     def visit(c, free_param_ids, depth):
-        pass
         ctor = ctor_of(c)
         if ctor is None or depth > 6:
             return
@@ -3853,10 +3679,6 @@ def constructor_param_immutables(ast_path, contract):
                 if (n.get("nodeType") == "Assignment" and n.get("operator") == "="
                         and ident_ref(n.get("rightHandSide")) in free):
                     d = decls.get(ident_ref(n.get("leftHandSide")))
-
-
-
-
                     ty = str(((d or {}).get("typeDescriptions") or {}).get("typeString") or "")
                     if (d is not None and d.get("mutability") == "immutable"
                             and not ty.startswith(("address", "contract ", "interface "))):
@@ -3886,17 +3708,11 @@ def constructor_param_immutables(ast_path, contract):
 
 
 def unsettable_coords(coords, mutability):
-    pass
     out = {}
     for c in coords:
         source_name = state_coord_source_name(c)
         if source_name is None:
             continue
-
-
-
-
-
         mu = mutability.get(source_name)
         if mu in ("immutable", "constant"):
             out[c] = mu
@@ -3904,9 +3720,6 @@ def unsettable_coords(coords, mutability):
 
 
 def _pin_source_name(name):
-
-
-
     resolved = state_coord_source_name(name)
     if resolved is not None:
         return resolved
@@ -3916,7 +3729,6 @@ def _pin_source_name(name):
 
 
 def nonquery_literal_constant_pins(pins, literal_constant_types):
-    pass
     out = set()
     types = literal_constant_types or {}
     for name in pins or {}:
@@ -3929,13 +3741,11 @@ def nonquery_literal_constant_pins(pins, literal_constant_types):
 
 
 def certification_query_pins(pins, omit=None):
-    pass
     omit = set(omit or ())
     return {n: v for n, v in sorted((pins or {}).items()) if n not in omit}
 
 
 def drop_unexpressible_query_names(names, pins=None, *region_maps):
-    pass
     dropped = set()
     for n in sorted(set(names or ())):
         if pins is not None and n in pins:
@@ -3952,7 +3762,6 @@ def drop_unexpressible_query_names(names, pins=None, *region_maps):
 
 
 def geometric_values(limit, lo=0):
-    pass
     vals, v = [0], 1
     while v <= limit:
         vals.append(v)
@@ -3968,7 +3777,6 @@ def geometric_values(limit, lo=0):
 
 
 def thin_to(values, k):
-    pass
     if k >= len(values) or k <= 0:
         return list(values)
     if k == 1:
@@ -3979,7 +3787,6 @@ def thin_to(values, k):
 
 
 def budget_probe_values(values_by_coord, n_paths, budget):
-    pass
     if budget <= 0 or not values_by_coord:
         return dict(values_by_coord), None
     ncoord = len(values_by_coord)
@@ -4003,7 +3810,6 @@ def budget_probe_values(values_by_coord, n_paths, budget):
 
 
 def level0_candidates(paths, coords, perturb=False, type_ranges=None):
-    pass
     out = {}
     for c in coords:
         vals = sorted({ce[c] for _, _, ce in paths if c in ce})
@@ -4015,12 +3821,6 @@ def level0_candidates(paths, coords, perturb=False, type_ranges=None):
             nb = []
             if v - 1 >= (lo if lo is not None else 0):
                 nb.append(v - 1)
-
-
-
-
-
-
             if hi is not None and v + 1 <= hi:
                 nb.append(v + 1)
             vals = sorted(set(vals) | set(nb))
@@ -4029,7 +3829,6 @@ def level0_candidates(paths, coords, perturb=False, type_ranges=None):
 
 
 def outward_ladder(m, M, tlo, thi, budget=0):
-    pass
     vals = {m, M, tlo, thi}
     up, down = [], []
     step = 1
@@ -4041,8 +3840,6 @@ def outward_ladder(m, M, tlo, thi, budget=0):
         down.append(m - step)
         step *= 2
     if budget > 0:
-
-
         up, down = up[:budget], down[:budget]
     vals.update(up)
     vals.update(down)
@@ -4050,7 +3847,6 @@ def outward_ladder(m, M, tlo, thi, budget=0):
 
 
 def known_inside(paths, members, coords, pins, type_ranges=None):
-    pass
     notes, kept = [], {}
     live_by_enc, n_violate, n_missing = live_witness_vectors(paths, members, pins)
     for enc, _, _ in paths:
@@ -4071,9 +3867,6 @@ def known_inside(paths, members, coords, pins, type_ranges=None):
     for c in coords:
         per_path = [kept[enc].get(c) for enc, _, _ in paths]
         if any(v is None for v in per_path):
-
-
-
             continue
         los = [v[0] for v in per_path]
         his = [v[-1] for v in per_path]
@@ -4092,12 +3885,10 @@ def known_inside(paths, members, coords, pins, type_ranges=None):
 
 
 def single_point_coords(box):
-    pass
     return sorted(n for n, (lo, hi) in box.items() if lo == hi)
 
 
 def point_has_known_member(members, enc, coord, point, pins):
-    pass
     for vec in members.get(enc) or []:
         bad = False
         for name, value in pins.items():
@@ -4112,7 +3903,6 @@ def point_has_known_member(members, enc, coord, point, pins):
 
 
 def equality_coords(boxes, coords, expected_paths):
-    pass
     if len(boxes) < expected_paths or not boxes:
         return []
     out = []
@@ -4126,64 +3916,21 @@ BOX_RE = re.compile(r"path enc=(\d+) depth=\d+ OUTER box \(D_path is CONTAINED i
 BRACKET_RE = re.compile(r"path enc=(\d+) BRACKET \(refine[^)]*\): (.*)")
 REGION_RE = re.compile(r"path enc=(\d+) CERTIFIED region after subtracting sibling outer boxes "
                        r"\(zero queries\): ([^—]*)(— WARNING.*)?")
-
-
-
-
-
-
-
-
-
-
-
-
 _INT = r"-?\d+"
 SHRINK_RE = re.compile(r"retry with (\S+) in \[(" + _INT + r"), (" + _INT + r")\]")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 PUNCH_LINE_RE = re.compile(r"PUNCH SUGGESTION for '[^']*' — (.*)$", re.M)
 PUNCH_PAIR_RE = re.compile(r"(\S+) != (" + _INT + r")")
-
-
-
-
-
-
 TYPE_RANGE_RE = re.compile(r"coordinate '([^']+)' has TYPE RANGE \[(" + _INT + r"), (" + _INT +
                            r")\]")
-
-
-
 
 INTERVAL_RE = re.compile(r"(\S+) in \[(" + _INT + r"), (" + _INT + r")\](?: \\ \{([-0-9, ]+)\})?")
 
 
 def parse_intervals(text):
-
-
     return {m.group(1): (int(m.group(2)), int(m.group(3))) for m in INTERVAL_RE.finditer(text)}
 
 
 def parse_holes(text):
-    pass
     out = {}
     for m in INTERVAL_RE.finditer(text):
         if m.group(4):
@@ -4192,7 +3939,6 @@ def parse_holes(text):
 
 
 def brackets_for(coord, brackets, type_range=None):
-    pass
     lo, hi = None, None
     type_lo, type_hi = type_range or (0, UINT256_MAX)
     for txt in brackets.values():
@@ -4200,44 +3946,10 @@ def brackets_for(coord, brackets, type_range=None):
                 re.escape(coord) + r" (upper|lower) in [\[(](" + _INT + r"), (" + _INT + r")[\])]",
                 txt):
             a, b = int(m.group(2)), int(m.group(3))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             if m.group(1) == "upper" and a <= 0 and b >= UINT256_MAX:
                 continue
             if m.group(1) == "lower" and a <= 0 and b >= UINT256_MAX:
                 continue
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             if a <= type_lo and b >= type_hi:
                 continue
             lo = a if lo is None else min(lo, a)
@@ -4246,7 +3958,6 @@ def brackets_for(coord, brackets, type_range=None):
 
 
 def single_path_outer_claim_shards(spec, claim_lower_bound):
-    pass
     coords = spec.get("coords") or []
     paths = spec.get("paths") or []
     if len(paths) != 1 or len(coords) <= 1 or claim_lower_bound <= 32:
@@ -4267,7 +3978,6 @@ def single_path_outer_claim_shards(spec, claim_lower_bound):
 
 
 def parse_outer_round_output(log):
-    pass
     boxes, brackets, regions, warned = {}, {}, {}, set()
     region_holes, type_ranges = {}, {}
     for line in log.splitlines():
@@ -4292,7 +4002,6 @@ def parse_outer_round_output(log):
 
 
 def log_ladder_values(lo, hi, probes):
-    pass
     lo, hi = int(lo), int(hi)
     width = hi - lo
     if width < 2:
@@ -4300,17 +4009,10 @@ def log_ladder_values(lo, hi, probes):
     n = max(2, int(probes) + 2)
     half = max(1, n // 2)
     vals = set()
-
-
-
-
-
     L = math.log2(max(lo, 1))
     H = math.log2(hi)
     for i in range(1, half + 1):
         vals.add(int(round(2 ** (L + i * (H - L) / (half + 1)))))
-
-
     bits = width.bit_length() - 1
     js = sorted({round(i * bits / max(1, half - 1)) for i in range(half)}) if half > 1 else [0]
     for j in js:
@@ -4322,12 +4024,7 @@ LOG_LADDER_MIN_WIDTH = 1 << 16
 
 
 def free_entry_state_establish(names, existing=None):
-    pass
     out = dict(existing or {})
-
-
-
-
     keep = set(out) | {v for v in out.values() if isinstance(v, str)}
     for n in names:
         if isinstance(n, str) and n.startswith("state.") and n not in keep:
@@ -4360,7 +4057,6 @@ def outer_round(esbmc,
                 path_values=None,
                 establish=None,
                 log_ladder=False):
-    pass
     values_by_coord = values_by_coord or {}
     extra_values = extra_values or {}
     spec_coords = []
@@ -4370,42 +4066,10 @@ def outer_round(esbmc,
         if c in values_by_coord:
             spec_coords.append({"name": c, "values": [str(v) for v in values_by_coord[c]]})
             continue
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         extra = [str(v) for v in sorted(extra_values.get(c, ()))]
         if geometric:
-
-
-
-
-
-
-
-
-
             tr = (type_ranges or {}).get(c, (0, UINT256_MAX))
             vals = [str(v) for v in geometric_values(tr[1], tr[0])]
-
-
-
-
-
-
-
-
-
             pr = (prune_inside or {}).get(c)
             if pr:
                 before = len(vals)
@@ -4415,29 +4079,6 @@ def outer_round(esbmc,
             spec_coords.append({"name": c, "values": None})
         else:
             if spans is None:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                 raise SystemExit(f"[round] a LEVEL-0 round was asked about coordinate "
                                  f"'{c}', which has no candidate list. Level 0's candidates "
                                  f"are the values the siblings' own counterexamples take, so "
@@ -4449,18 +4090,7 @@ def outer_round(esbmc,
                                  f"coordinate nobody asked about")
             lo, hi = spans[c]
             if log_ladder and int(hi) - int(lo) > LOG_LADDER_MIN_WIDTH:
-
-
-
                 rungs = [str(v) for v in log_ladder_values(lo, hi, probes)]
-
-
-
-
-
-
-
-
                 member_vals = set()
                 for _enc, _d, _ce in paths:
                     v = _ce.get(c)
@@ -4500,37 +4130,10 @@ def outer_round(esbmc,
         } for e, d, ce in paths]
     }
     if establish:
-
-
         spec["establish"] = [{
             "target": target,
             "source": source
         } for target, source in sorted(establish.items())]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     pv_note = None
     if path_values and claim_budget > 0:
         npair = sum(len(p) for p in path_values.values()) or 1
@@ -4577,12 +4180,6 @@ def outer_round(esbmc,
         for sc in spec_coords:
             if sc.get("values") is None:
                 sc["values"] = geo[sc["name"]]
-
-
-
-
-
-
     if geometric and prune_inside is not None:
         if pruned:
             print("[probe] LADDER PRUNED: " +
@@ -4610,22 +4207,6 @@ def outer_round(esbmc,
         candidate_values_per_direction=n_probe,
         timeout_s=timeout,
     )
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     claim_lower_bound = n_probe * 2 * len(paths)
     shard_specs = single_path_outer_claim_shards(spec, claim_lower_bound)
     round_specs = []
@@ -4658,38 +4239,6 @@ def outer_round(esbmc,
             print(f"[round] outer-box coordinate shard {shard_index}/"
                   f"{len(round_specs)}: "
                   f"{round_specs[shard_index - 1][1]['coords'][0]['name']}")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         shard_log = run(esbmc,
                         sol,
                         contract,
@@ -4707,40 +4256,9 @@ def outer_round(esbmc,
             break
     log = "\n".join(logs)
     _wall = time.time() - _t0
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     print(f"[round] {kind}: {_wall:.1f}s wall, {len(spec_coords)} coordinate(s),"
           f" ~{n_probe} candidate value(s) per direction, {len(paths)} path(s)")
     print("[round] " + round_accounting(log))
-
-
     _m_reached = REACHED_RE.search(log)
     try:
         _decided = int(_m_reached.group(1)) if _m_reached else 0
@@ -4748,18 +4266,6 @@ def outer_round(esbmc,
         _decided = 0
     if _decided > 0 and _wall > 0:
         LAST_ROUND_PER_CLAIM_S[0] = _wall / _decided
-
-
-
-
-
-
-
-
-
-
-
-
     failure = shard_failure or round_failure_reason(log)
     write_generalise_progress(
         cwd,
@@ -4777,47 +4283,7 @@ def outer_round(esbmc,
             unresolvable_coords(log))
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 CERTIFY_RESULT_RE = re.compile(r"^(?:ERROR: )?--path-cov-certify: RESULT: ([A-Z][A-Z-]*)")
-
-
-
-
-
-
-
-
 
 CERTIFY_RESULT_MAP = {
     "CERTIFIED": "SUCCESSFUL",
@@ -4828,43 +4294,17 @@ CERTIFY_RESULT_MAP = {
     "UNDECIDED-TRUNCATED": "UNDECIDED_TRUNCATED",
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 CERT_UNEXPRESSIBLE_RE = re.compile(
     r"REFUSING THE QUERY because coordinate '([^']+)' cannot be expressed")
-
-
-
-
-
-
 
 CERT_TRUNCATED_RE = re.compile(r"RESULT: UNDECIDED-TRUNCATED.*?Loops truncated: (.*)$", re.M)
 
 
 def unexpressible_coords(log):
-    pass
     return sorted(set(CERT_UNEXPRESSIBLE_RE.findall(log)))
 
 
 def verdict(log):
-    pass
     result = None
     seen = "UNKNOWN"
     for line in log.splitlines():
@@ -4894,7 +4334,6 @@ def verdict(log):
 
 
 def boxes_intersect(a, b, a_holes=None, b_holes=None):
-    pass
     a_holes = a_holes or {}
     b_holes = b_holes or {}
     for n, (lo, hi) in a.items():
@@ -4960,7 +4399,6 @@ def relation_constrained_boxes_intersect(a,
 
 
 def certified_overlap(ok, holes=None, established=None, extcall_pins=None):
-    pass
     bad = []
     holes = holes or {}
     established = established or {}
@@ -4982,7 +4420,6 @@ DECISION_RE = re.compile(r"Runtime decision procedure: ([0-9.]+)s")
 
 
 def round_accounting(log):
-    pass
     m = REACHED_RE.search(log)
     decided, total = (m.group(1), m.group(2)) if m else ("?", "?")
     times = sorted(float(x) for x in DECISION_RE.findall(log))
@@ -4993,63 +4430,19 @@ def round_accounting(log):
         dist = (f"per-query wall: n={len(times)} max={times[-1]:.3f}s "
                 f"median={med:.3f}s total={sum(times):.1f}s")
     else:
-
-
         dist = "per-query wall: NO query reported a decision time"
     return (f"accounting: {decided} of {total} probe(s) reached the solver; "
             f"{dist}; verdicts PASSED={npass} FAILED={nfail}")
 
 
 def unresolvable_coords(log):
-    pass
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     return sorted(
         set(re.findall(r"has no input named '([^']+)'", log))
         | set(re.findall(r"REFUSING coordinate '([^']+)'", log)))
 
 
 def round_failure_reason(log):
-    pass
     unresolved = unresolvable_coords(log)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     if unresolved and not BOX_RE.search(log):
         return ("the outer-box round rejected coordinate(s) " + ", ".join(unresolved) +
                 " as unresolvable and produced no box at all, so nothing was "
@@ -5058,18 +4451,9 @@ def round_failure_reason(log):
     if "[run] TIMEOUT after" in log:
         return ("no outer-box round finished, so nothing was measured for "
                 "this path (a BUDGET outcome, not a property of the path)")
-
-
-
-
-
     m = re.search(r"\[run\] EXIT (-?\d+)", log)
     if m and m.group(1) not in ("0", "1"):
         code = m.group(1)
-
-
-
-
         why = {
             "6": "conversion error",
             "124": "killed on timeout",
@@ -5087,7 +4471,6 @@ def round_failure_reason(log):
 
 
 def empty_coords(box, holes=None):
-    pass
     holes = holes or {}
     out = []
     for n, (lo, hi) in box.items():
@@ -5101,7 +4484,6 @@ def empty_coords(box, holes=None):
 
 
 def ce_in_region(box, holes, ce):
-    pass
     holes = holes or {}
     bad = []
     for n, (lo, hi) in sorted(box.items()):
@@ -5116,7 +4498,6 @@ def ce_in_region(box, holes, ce):
 
 
 def region_size(box, holes=None):
-    pass
     holes = holes or {}
     total = 1
     for n, (lo, hi) in sorted(box.items()):
@@ -5130,7 +4511,6 @@ def region_size(box, holes=None):
 
 
 def coordinate_accounting(payload, buckets):
-    pass
     where = {}
     for n in sorted(payload):
         hit = [b for b, names in buckets.items() if n in (names or ())]
@@ -5146,7 +4526,6 @@ def witness_values(cwd,
                    state_types=None,
                    extcall_coord_specs=None,
                    slot_alias=None):
-    pass
     report = os.path.join(cwd, "cov-report.json")
     if not os.path.exists(report):
         return {}
@@ -5160,14 +4539,6 @@ def witness_values(cwd,
         return claim_unit(c) == unit or same_path_function(c.get("path_function"), unit)
 
     def _fold(ce):
-
-
-
-
-
-
-
-
         folded, _ev = normalise_sender_keyed_payloads([(0, 0, ce)], slot_alias)
         return folded[0][2] if folded else ce
 
@@ -5199,7 +4570,6 @@ def safety_witness_list(cwd,
                         state_types=None,
                         extcall_coord_specs=None,
                         slot_alias=None):
-    pass
     report = os.path.join(cwd, "cov-report.json")
     if not os.path.exists(report):
         return []
@@ -5239,8 +4609,6 @@ def _dep_ast_root(ast_path):
     try:
         with open(ast_path) as f:
             txt = f.read()
-
-
         root = json.loads(txt[txt.index("{"):])
     except (OSError, ValueError, TypeError):
         root = None
@@ -5275,7 +4643,6 @@ def _dep_line_of(src, starts):
 
 
 def _dep_idents(node):
-    pass
     out = set()
     if isinstance(node, dict):
         nt = node.get("nodeType")
@@ -5304,7 +4671,6 @@ def _dep_idents(node):
 
 
 def unit_dependence_cone(ast_path, sol_path, contract, unit, line):
-    pass
     root = _dep_ast_root(ast_path)
     starts = _dep_src_line_starts(sol_path)
     if root is None or line is None or not starts:
@@ -5352,7 +4718,6 @@ def unit_dependence_cone(ast_path, sol_path, contract, unit, line):
 
 
 def coord_base_name(coord):
-    pass
     c = str(coord)
     if c.startswith("state."):
         c = c[6:]
@@ -5366,7 +4731,6 @@ def coord_base_name(coord):
 
 def safety_cut_from_witnesses(box, holes, ce, pins, ranges, assumed_hs, safety_wits,
                               ast_path, sol_path, contract, unit):
-    pass
     per_coord = {}
     for line, wit in safety_wits:
         cone = unit_dependence_cone(ast_path, sol_path, contract, unit, line)
@@ -5396,29 +4760,12 @@ def safety_cut_from_witnesses(box, holes, ce, pins, ranges, assumed_hs, safety_w
 
 
 def payload_extras(c):
-    pass
     out = {}
     for e in (c.get("extcall_returns") or []):
-        name = (e.get("symbol") or e.get("name")) if isinstance(e, dict)\
+        name = (e.get("symbol") or e.get("name")) if isinstance(e, dict) \
             else None
         if not name:
             continue
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         if name in ("old_sender", "old_value"):
             continue
         try:
@@ -5484,7 +4831,6 @@ def _function_return_types_from_source(source):
 
 
 def extcall_length_coordinate_specs(source, contract, unit):
-    pass
     chunk = _source_contract_chunk(source or "", contract)
     if not chunk:
         return []
@@ -5549,9 +4895,49 @@ def _is_loop_guard_claim(claim, loop_var, coord):
     return text in (f"{loop_var}<{coord}", f"!({loop_var}<{coord})")
 
 
+def structural_extcall_length_no_loop_regions(paths, path_decisions, coords, specs):
+    coord_set = set(coords or [])
+    specs_by_coord = {
+        spec.get("coord"): spec
+        for spec in (specs or []) if isinstance(spec, dict) and spec.get("coord") in coord_set
+        and spec.get("loop_var") and spec.get("loop_init") is not None
+    }
+    out, holes, reasons, chosen = {}, {}, {}, set()
+    for enc, _depth, ce in sorted(paths):
+        for coord, spec in sorted(specs_by_coord.items()):
+            if coord not in ce:
+                continue
+            try:
+                init = parse_int(spec.get("loop_init"))
+            except (TypeError, ValueError):
+                continue
+            loop_var = spec.get("loop_var")
+            guards = [
+                d for d in (path_decisions.get(enc) or [])
+                if _is_loop_guard_claim(d.get("branch_claim"), loop_var, coord)
+            ]
+            if not guards:
+                continue
+            first_guard = min(guards, key=lambda d: int(d.get("index") or 0))
+            if not _is_positive_loop_guard_claim(first_guard.get("branch_claim"), loop_var, coord):
+                continue
+            key = (coord, init)
+            if key in chosen:
+                continue
+            chosen.add(key)
+            out[enc] = {coord: (0, init)}
+            holes[enc] = {}
+            reasons[enc] = ("STRUCTURAL external-call array length no-loop region: "
+                            f"{coord} is {spec.get('array_local')}.length from "
+                            f"{spec.get('state_var')}.{spec.get('signature')}, and the "
+                            f"first loop guard {loop_var} < {coord} exits when "
+                            f"{coord} in [0, {init}]. Stage 4 realizes this coordinate "
+                            "with a Foundry interface mock.")
+            break
+    return out, holes, reasons
+
 
 def extraction_caveats(claims):
-    pass
     out = {}
     for c in claims:
         for k, v in (c.get("ce_extraction") or {}).items():
@@ -5561,13 +4947,11 @@ def extraction_caveats(claims):
 
 
 def assumed_holes(holes, pins):
-    pass
     out = {n: list(v) for n, v in (holes or {}).items() if n not in pins}
     return out
 
 
 def assumed_ranges(box, pins):
-    pass
     r = dict(box)
     for n, v in pins.items():
         r[n] = (v, v)
@@ -5575,7 +4959,6 @@ def assumed_ranges(box, pins):
 
 
 def outside_assumed(name, value, ranges, holes=None):
-    pass
     r = ranges.get(name) if ranges else None
     if not r:
         return False
@@ -5586,7 +4969,6 @@ def outside_assumed(name, value, ranges, holes=None):
 
 
 def divergence_pairs(path_ce, wit_ce, ranges=None, holes=None):
-    pass
     if not wit_ce:
         return [], [], [], []
     only_path = sorted(set(path_ce) - set(wit_ce))
@@ -5599,20 +4981,10 @@ def divergence_pairs(path_ce, wit_ce, ranges=None, holes=None):
 
 
 def divergence_text(path_ce, wit_ce, bounded, caveats=None, ranges=None, holes=None):
-    pass
     if not wit_ce:
         return ("; the refutation carried NO payload, so the differing quantity "
                 "could not be read at all -- that is a missing harvest, NOT a "
                 "finding of 'no difference'")
-
-
-
-
-
-
-
-
-
     diff, untrusted, only_path, only_wit = divergence_pairs(path_ce, wit_ce, ranges, holes)
     asym = ""
     if only_path or only_wit:
@@ -5620,14 +4992,6 @@ def divergence_text(path_ce, wit_ce, bounded, caveats=None, ranges=None, holes=N
                 "comparison above covers only the shared ones" +
                 (f" -- only in this path's: {', '.join(only_path)}" if only_path else "") +
                 (f" -- only in the witness's: {', '.join(only_wit)}" if only_wit else ""))
-
-
-
-
-
-
-
-
     untrusted_note = ""
     if untrusted:
 
@@ -5645,12 +5009,6 @@ def divergence_text(path_ce, wit_ce, bounded, caveats=None, ranges=None, holes=N
                           "a nested call overwrites msg.sender with the callee's identity; "
                           "either way the reported value says nothing about what separates "
                           "these paths")
-
-
-
-
-
-
     if not diff and untrusted:
         return ("; every difference between the witness and this path's "
                 "counterexample was on a quantity whose reported value "
@@ -5658,8 +5016,6 @@ def divergence_text(path_ce, wit_ce, bounded, caveats=None, ranges=None, holes=N
                 "usable. This is NOT the empty-divergence case: it is a payload "
                 "that could not be compared" + asym + untrusted_note)
     if not diff and asym:
-
-
         return ("; the witness agrees with this path's counterexample on every "
                 "scalar the two payloads have in common" + asym + untrusted_note)
     if not diff:
@@ -5668,9 +5024,6 @@ def divergence_text(path_ce, wit_ce, bounded, caveats=None, ranges=None, holes=N
                "separates the two is not in the payload at all -- an unnamed "
                "intermediate, an external-call return, or a non-scalar. This "
                "is the explicit unknown bucket, not an empty result")
-
-
-
         for fam, why in sorted((caveats or {}).items()):
             msg += (f". The report additionally states that '{fam}' is NOT "
                     f"harvested at all, so it could not have shown up in the "
@@ -5685,7 +5038,6 @@ def divergence_text(path_ce, wit_ce, bounded, caveats=None, ranges=None, holes=N
 
 
 def cut_towards(lo, hi, wv, pv):
-    pass
     if pv < wv:
         return (lo, min(hi, wv - 1))
     if pv > wv:
@@ -5694,14 +5046,12 @@ def cut_towards(lo, hi, wv, pv):
 
 
 def coord_kept(lo, hi, holes=()):
-    pass
     if hi < lo:
         return 0
     return (hi - lo + 1) - len([v for v in holes if lo <= v <= hi])
 
 
 def tiny_safety_cut_retreat(box, coord, removed, ce, streak, threshold):
-    pass
     if removed != 1 or streak < threshold:
         return None
     if coord not in box or coord not in ce:
@@ -5716,7 +5066,6 @@ def tiny_safety_cut_retreat(box, coord, removed, ce, streak, threshold):
 
 
 def _coord_survival_rank(name):
-    pass
     if is_env(name):
         return 0
     if name.startswith("state."):
@@ -5725,7 +5074,6 @@ def _coord_survival_rank(name):
 
 
 def _coord_retreat_rank(name):
-    pass
     if is_env(name):
         return 0
     if name.startswith("state."):
@@ -5734,7 +5082,6 @@ def _coord_retreat_rank(name):
 
 
 def multi_difference_retreat(box, holes, ce, usable, pins):
-    pass
     actionable = []
     for name, pv, wv in usable:
         if name in pins or name not in box:
@@ -5769,30 +5116,15 @@ def multi_difference_retreat(box, holes, ce, usable, pins):
     retreatable = [item for item in actionable if item["name"] != survivor["name"]]
     if not retreatable:
         return {}
-
-
     retreatable.sort(key=lambda item: (item["retreat"], item["width"], item["name"]))
     return {item["name"]: item["value"] for item in retreatable}
 
 
 def refutation_response(box, holes, ce, wit, pins, ranges=None, assumed_hs=None, restrict=None):
-    pass
     usable, untrusted, only_path, _only_wit = divergence_pairs(ce, wit, ranges, assumed_hs)
     if not wit:
         return "no-payload", None
     if restrict:
-
-
-
-
-
-
-
-
-
-
-
-
         narrowed = [t for t in usable if t[0] in restrict]
         if narrowed:
             usable = narrowed
@@ -5811,17 +5143,9 @@ def refutation_response(box, holes, ce, wit, pins, ranges=None, assumed_hs=None,
     best, best_removed, retreat = None, None, {}
     for name, pv, wv in usable:
         if name in pins or name not in box:
-
-
-
-
             continue
         lo, hi = box[name]
         hs = tuple(holes.get(name, ()))
-
-
-
-
         if not (lo <= wv <= hi and lo <= pv <= hi):
             continue
         if pv in hs:
@@ -5832,14 +5156,8 @@ def refutation_response(box, holes, ce, wit, pins, ranges=None, assumed_hs=None,
         nlo, nhi = nb
         before, after = coord_kept(lo, hi, hs), coord_kept(nlo, nhi, hs)
         if after <= 0 or after >= before:
-
-
             continue
         if after == 1:
-
-
-
-
             retreat[name] = pv
             continue
         removed = before - after
@@ -5850,35 +5168,6 @@ def refutation_response(box, holes, ce, wit, pins, ranges=None, assumed_hs=None,
         return "cut", (best[1], best[2], best[3], best[0])
     if retreat:
         return "pin", retreat
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     fallback = {
         n: pv
         for n, pv, _wv in usable if n in box and n not in pins and box[n][0] != box[n][1]
@@ -5886,13 +5175,6 @@ def refutation_response(box, holes, ce, wit, pins, ranges=None, assumed_hs=None,
     }
     if fallback:
         return "pin", fallback
-
-
-
-
-
-
-
     outside = sorted(n for n, pv, _wv in usable
                      if n in box and n not in pins and not (box[n][0] <= pv <= box[n][1]))
     if outside:
@@ -5901,7 +5183,6 @@ def refutation_response(box, holes, ce, wit, pins, ranges=None, assumed_hs=None,
 
 
 def shrink_target(log, pins):
-    pass
     m = SHRINK_RE.search(log)
     if not m:
         return None
@@ -5912,7 +5193,6 @@ def shrink_target(log, pins):
 
 
 def punch_targets(log, pins, box=None):
-    pass
     if "RESULT: UNSAFE" in log:
         return []
     m = PUNCH_LINE_RE.search(log)
@@ -5932,26 +5212,20 @@ def punch_targets(log, pins, box=None):
 
 
 def cut_of(box, nb):
-    pass
     d = [n for n in nb if box.get(n) != nb[n]]
     return d[0] if len(d) == 1 else None
 
 
 def copy_holes(holes):
-    pass
     return {k: list(v) for k, v in (holes or {}).items()}
 
 
 def split_on_cut(box, coord, lo, hi):
-    pass
     if coord not in box:
         return dict(box), []
     olo, ohi = box[coord]
     lo, hi = max(lo, olo), min(hi, ohi)
     if lo > hi:
-
-
-
         return dict(box), []
     kept = dict(box)
     kept[coord] = (lo, hi)
@@ -5971,7 +5245,6 @@ VIOLATED_HEAD_RE = re.compile(r"^Violated property:\s*$")
 
 
 def violated_properties(log):
-    pass
     out, cur = [], None
     for line in log.splitlines():
         if VIOLATED_HEAD_RE.match(line.rstrip()):
@@ -6015,7 +5288,6 @@ def certify(esbmc,
             extcall_coord_specs=None,
             slot_alias=None,
             certify_extra=()):
-    pass
     holes = holes or {}
 
     def bound(n, lo, hi):
@@ -6050,12 +5322,6 @@ def certify(esbmc,
     path = os.path.abspath(os.path.join(cwd, "cert.json"))
     with open(path, "w") as f:
         json.dump(spec, f)
-
-
-
-
-
-
     stale = os.path.join(cwd, "cov-report.json")
     if os.path.exists(stale):
         os.remove(stale)
@@ -6074,18 +5340,6 @@ def certify(esbmc,
     log = run(esbmc,
               sol,
               contract, ["--path-cov-certify", path, "--cov-report-json"],
-
-
-
-
-
-
-
-
-
-
-
-
               max_tx,
               timeout,
               cwd,
@@ -6097,9 +5351,6 @@ def certify(esbmc,
     _wall = time.time() - _t0
     v = verdict(log)
     if v in ("UNKNOWN", "UNDECIDED_TRUNCATED"):
-
-
-
         diagnostic_path = os.path.join(cwd, f"singlepoint_enc{enc}_unknown.log")
         try:
             with open(diagnostic_path, "w", encoding="utf-8") as stream:
@@ -6122,27 +5373,8 @@ def certify(esbmc,
         failure=round_failure_reason(log) if v == "UNKNOWN" else None,
     )
     why = "UNSAFE" if "RESULT: UNSAFE" in log else None
-
-
-
-
-
     unexp = unexpressible_coords(log)
     if v != "FAILED":
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         if v == "UNKNOWN":
             why = round_failure_reason(log)
         elif v == "UNDECIDED_TRUNCATED":
@@ -6153,14 +5385,6 @@ def certify(esbmc,
                    "this line")
         return v, None, {}, [], unexp, why, []
     if want_property:
-
-
-
-
-
-
-
-
         try:
             with open(os.path.join(cwd, "singlepoint_enc%s.log" % enc), "w") as _lf:
                 _lf.write(log)
@@ -6168,9 +5392,6 @@ def certify(esbmc,
             print("[certify] could not persist the single-point log for "
                   "enc=%s: %s -- the verdict below still stands, only the "
                   "trace behind it is unavailable" % (enc, _e))
-
-
-
         blocks = violated_properties(log)
         if blocks:
             why = ("ESBMC's own `Violated property` block(s) on this "
@@ -6182,9 +5403,6 @@ def certify(esbmc,
                    "about --result-only -- but it still leaves which cause "
                    "applies UNKNOWN, and is never evidence that no inserted "
                    "check was tripped")
-
-
-
     wit = witness_values(cwd,
                          unit,
                          state_structs=state_structs,
@@ -6199,12 +5417,6 @@ def certify(esbmc,
                                       state_types=state_types,
                                       extcall_coord_specs=extcall_coord_specs,
                                       slot_alias=slot_alias) if why == "UNSAFE" else []
-
-
-
-
-
-
     punches = punch_targets(log, pins, box)
     cut = shrink_target(log, pins)
     if cut is None:
@@ -6216,7 +5428,6 @@ def certify(esbmc,
 
 
 def resolve_scope(scope, focus_flag, unit):
-    pass
     if scope is not None and focus_flag:
         raise SystemExit("[scope] --scope and --focus are two spellings of one decision, "
                          "and accepting both would make the recorded `scope` depend on "
@@ -6234,10 +5445,6 @@ def resolve_scope(scope, focus_flag, unit):
         raise SystemExit(f"[scope] --scope {scope!r} names no unit. Use 'whole', 'focus', "
                          f"or a comma-separated list of public/external function names.")
     if unit not in names:
-
-
-
-
         raise SystemExit(f"[scope] --scope names {', '.join(names)}, which does not include "
                          f"the unit being generalised ('{unit}'). The dispatcher could then "
                          f"never enter it, so every path would come back unwitnessed and "
@@ -6246,34 +5453,10 @@ def resolve_scope(scope, focus_flag, unit):
     return "focus:" + ",".join(names), ",".join(names)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 RUN_CONFIG_SCHEMA = "solidity-path-generalise-config/3"
 
 
 def file_identity(path):
-    pass
     if not path:
         return None
     resolved = path
@@ -6282,13 +5465,12 @@ def file_identity(path):
     abspath = os.path.realpath(resolved)
     try:
         st = os.stat(abspath)
-        return {"path": abspath, "size": st.st_size, "mtime_ns": st.st_mtime_ns}
+        return {"path": abspath, "size": st.st_size}
     except OSError:
-        return {"path": abspath, "size": None, "mtime_ns": None}
+        return {"path": abspath, "size": None}
 
 
 def _single_option(argv, flag):
-    pass
     positions = [i for i, value in enumerate(argv) if value == flag]
     if not positions:
         return None
@@ -6312,9 +5494,7 @@ def _realpath_or_none(path):
 
 
 def validate_enumeration_import(index_path, report_path, esbmc, sol, ast, contract, unit,
-                                scope_label, max_tx, memlimit, probe_witnesses, esbmc_args,
-                                k_path_coverage=False):
-    pass
+                                scope_label, max_tx, memlimit, probe_witnesses, esbmc_args):
     if not index_path:
         raise SystemExit("[enumerate-import] --enumeration-report requires "
                          "--enumeration-index")
@@ -6444,13 +5624,9 @@ def validate_enumeration_import(index_path, report_path, esbmc, sol, ast, contra
                        expected_witnesses)
                 expect("command all-witnesses", "--all-witnesses" in argv, bool(probe_witnesses))
                 expect("command path probe", "--path-cov-probe" in argv, bool(probe_witnesses))
-                expect("command branch-function probe", "--branch-function-coverage" in argv,
-                       bool(probe_witnesses))
-                expect("command k-path probe", "--k-path-coverage" in argv,
-                       bool(probe_witnesses and k_path_coverage))
             expect("command solver/ESBMC flags", all(flag in argv for flag in esbmc_args), True)
 
-    report_claims = report_data.get("claims") if isinstance(report_data, dict)\
+    report_claims = report_data.get("claims") if isinstance(report_data, dict) \
         else None
     if not isinstance(report_claims, list):
         mismatches.append("unit report: claims absent or malformed")
@@ -6461,17 +5637,11 @@ def validate_enumeration_import(index_path, report_path, esbmc, sol, ast, contra
 
 
 def arg_value(args, name, default=None):
-    pass
     return getattr(args, name, default)
 
 
 def run_config(args, scope_label):
-    pass
-
-
-
-
-    cfg = {
+    return {
         "schema":
         RUN_CONFIG_SCHEMA,
         "contract":
@@ -6507,7 +5677,7 @@ def run_config(args, scope_label):
         "max_holes":
         arg_value(args, "max_holes", 0),
         "timeout":
-        arg_value(args, "timeout", 600),
+        arg_value(args, "timeout", 900),
         "ce_collection_only":
         bool(arg_value(args, "ce_collection_only", False)),
         "memlimit":
@@ -6563,13 +5733,9 @@ def run_config(args, scope_label):
         "allow_recursive_helper_enumeration":
         bool(arg_value(args, "allow_recursive_helper_enumeration", False)),
     }
-    if arg_value(args, "with_k_path_coverage", False):
-        cfg["k_path_coverage"] = True
-    return cfg
 
 
 def stamp_workdir(cwd, cfg):
-    pass
     path = os.path.join(cwd, "run-config.json")
     if os.path.exists(path):
         try:
@@ -6595,7 +5761,7 @@ def stamp_workdir(cwd, cfg):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="VeriPUT command-line interface",
+    ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--esbmc", default="esbmc")
     ap.add_argument("--sol", required=True)
@@ -6728,7 +5894,7 @@ def main():
                     "neither cut is strictly better, and a policy that "
                     "silently changes what a default run reports is a "
                     "policy nobody chose. Raise it to opt in.")
-    ap.add_argument("--timeout", type=int, default=600)
+    ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--ast",
                     default=None,
                     help="prebuilt .solast, passed positionally. Needed for "
@@ -6937,18 +6103,6 @@ def main():
                     "--max-holes, --slot-coords and --state-struct-fields "
                     "follow. It changes the ladder, and therefore what "
                     "every region was measured by.")
-    ap.add_argument("--with-k-path-coverage",
-                    action="store_true",
-                    help="add ESBMC --k-path-coverage to the --probe-witnesses "
-                    "enumeration run, on top of --branch-function-coverage. "
-                    "ESBMC rejects --path-cov-probe without "
-                    "--branch-function-coverage, so k-path coverage is added "
-                    "to that pass rather than replacing it. Requires "
-                    "--probe-witnesses. Under this flag the ESBMC report "
-                    "summary (covered/percentage) and the printed k-path "
-                    "percentage are not meaningful; the driver reads only the "
-                    "per-claim verdicts and witnesses. DEFAULT OFF, so every "
-                    "recorded number reproduces verbatim.")
     ap.add_argument("--probe-ladder",
                     action="store_true",
                     help="lay the GEOMETRIC BRACKET round's ladder PER PATH, "
@@ -7164,7 +6318,7 @@ def main():
                     "nothing there and cost ~6x per probe (MEASURED on "
                     "motivation_FeeVault: level-0 28s -> 188s), while a "
                     "certificate issued without them is about wrapped "
-                    "arithmetic, not Solidity 0.8 (TODO 29). A witness that "
+                    "arithmetic, not Solidity 0.8. A witness that "
                     "only exists under wrapping is caught by the single-point "
                     "check, which carries these arguments too.")
     ap.add_argument("--log-ladder", action="store_true",
@@ -7199,7 +6353,7 @@ def main():
                     "the transaction prefix left -- which at --max-tx 1 is the "
                     "constructor's value, so a mapping-slot bound certified "
                     "vacuously and the bound-finding round reported both sides "
-                    "proved at the type limit (TODO 25). Stage 4 writes every "
+                    "proved at the type limit. Stage 4 writes every "
                     "state coordinate it renders before the call, so this is "
                     "the slice a PUT actually exercises. Sound in one direction "
                     "only: a superset of the reachable entry states is "
@@ -7322,16 +6476,6 @@ def main():
                     "flattened wrappers shaped as `return f(args...)`.")
     ap.add_argument("--workdir", default=None)
     args = ap.parse_args()
-
-
-
-
-
-
-
-
-
-
     query_max_tx = int(args.query_max_tx or 0) or args.max_tx
     if query_max_tx != args.max_tx:
         print(f"[query] --query-max-tx {query_max_tx}: outer-box rounds and certification "
@@ -7348,9 +6492,6 @@ def main():
     if bool(args.enumeration_index) != bool(args.enumeration_report):
         raise SystemExit("--enumeration-index and --enumeration-report must be "
                          "passed together")
-
-
-
 
     refusal = check_esbmc_args(args.esbmc_arg)
     if refusal:
@@ -7386,13 +6527,7 @@ def main():
     cwd = args.workdir or tempfile.mkdtemp(prefix="pathgen-")
     os.makedirs(cwd, exist_ok=True)
 
-
-
-
     scope_label, focus = resolve_scope(args.scope, args.focus, args.unit)
-    if args.with_k_path_coverage and not args.probe_witnesses:
-        raise SystemExit("--with-k-path-coverage only affects the --probe-witnesses "
-                         "enumeration run; pass --probe-witnesses N as well")
     stamp_workdir(cwd, run_config(args, scope_label))
     write_generalise_progress(
         cwd,
@@ -7477,20 +6612,14 @@ def main():
                                                scope_label=scope_label,
                                                param_types=enumeration_param_types,
                                                state_types=enumeration_state_types,
-                                               extcall_coord_specs=extcall_length_specs,
-                                               k_path_coverage=args.with_k_path_coverage)
+                                               extcall_coord_specs=extcall_length_specs)
     args.path_function = resolved_path_function
-
-
-
-
-
 
     sender_key_alias = {}
     if args.ast:
         try:
             alias_maps, _alias_refused = mapping_state_vars(args.ast, args.contract)
-            alias_store_names, _alias_evidence =\
+            alias_store_names, _alias_evidence = \
                 contract_state_esbmc_store_names(args.ast, args.contract)
             alias_maps = prefer_esbmc_mapping_aliases(
                 add_esbmc_mapping_aliases(alias_maps, alias_store_names))
@@ -7532,14 +6661,6 @@ def main():
         salvage=read_enumeration_salvage(cwd),
     )
     if not paths:
-
-
-
-
-
-
-
-
         fatal, why = empty_enumeration_reason(cwd, args.unit)
         empty_diag = empty_enumeration_diagnostic(cwd, args.unit,
                                                   ast_path=getattr(args, 'ast', None),
@@ -7590,6 +6711,12 @@ def main():
         print("[ce-collection] persisted refutation evidence only; no "
               f"region was certified and no test was emitted: {artifact}")
         return 0
+    arith_conditions_seen = enumeration_has_arith_conditions(cwd)
+    if arith_conditions_seen:
+        print("[structural] checked-arithmetic conditions were seen during "
+              "enumeration; simple decision regions will still be measured by "
+              "ESBMC certification, because source branch decisions alone do "
+              "not exclude overflow/div-by-zero panic inputs")
     query_unit = args.path_function or args.unit
     print(f"[enumerate] exact query unit: {query_unit}")
     print(f"[enumerate] {len(paths)} witnessed path(s): " + ", ".join(f"enc={e} depth={d}"
@@ -7600,55 +6727,15 @@ def main():
               ", ".join(f"enc={enc}:{kind}"
                         for enc, kind in sorted(abi_classes.items()) if kind is not None))
     if refused:
-
-
         print(f"[coords] UNSUPPORTED, refused as coordinates (not scalar): "
               f"{', '.join(refused)}. Every region below is a statement about "
               f"the slice through whatever values they took in the "
               f"counterexample, and does NOT generalise over them.")
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     env_names = sorted({k for _, _, ce in paths for k in ce if is_env(k)} - set(args.env_coord))
     if args.env_coord:
         print(f"[env] probed as free coordinate(s): "
               f"{', '.join(sorted(args.env_coord))}")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     fn_mut = function_mutability(args.ast, args.contract)
     mu = fn_mut.get(args.unit)
@@ -7662,9 +6749,6 @@ def main():
     elif "msg.value" in pins:
         pass
     elif mu is None:
-
-
-
         print("[env] msg.value NOT auto-pinned: this unit's stateMutability "
               "could not be read" +
               (" (no --ast given)"
@@ -7672,9 +6756,6 @@ def main():
                f"'{args.unit}')") + ". A non-payable unit cannot certify while msg.value is "
               "unconstrained, so this is a yield loss with a nameable cause")
     elif mu == "payable":
-
-
-
         print("[env] msg.value NOT pinned: this unit is PAYABLE, so a call may "
               "carry value and pinning it to 0 would exclude reachable inputs")
     else:
@@ -7693,21 +6774,8 @@ def main():
                                                    f"{candidate['arm']}"
                                                    for candidate in candidates)
                         for enc, candidates in sorted(abi_candidates.items())))
-
-
-
     initial_pin_excluded = pinned_slice_exclusions(paths, pins, path_extras)
     paths = [path for path in paths if path[0] not in initial_pin_excluded]
-
-
-
-
-
-
-
-
-
-
     if args.env_coord_disagreed:
         promoted, kept = derive_env_coord_disagreed(paths, env_names, pins)
         if promoted:
@@ -7718,13 +6786,24 @@ def main():
                   "so pinning it is impossible and leaving it unconstrained "
                   "refuses certification however far the box is shrunk")
         else:
-
-
             print("[env] --env-coord-disagreed derived NOTHING" +
                   (": no environment quantity is in this unit's payload"
                    if not env_names else ": every candidate was excluded -- " + "; ".join(kept)) +
                   ". No coordinate was added")
     if args.pin_agreed_establishable_env:
+        relation_env_coords = relation_establishable_env_sources(
+            paths, path_decisions, pins, sorted({k
+                                                 for _, _, ce in paths
+                                                 for k in ce} - set(pins)), env_names)
+        if relation_env_coords:
+            env_names = [n for n in env_names if n not in relation_env_coords]
+            print("[env] NOT pinned because a complete-path decision can "
+                  "establish state from this environment coordinate: " +
+                  ", ".join(sorted(relation_env_coords)) +
+                  ". These stay free until the structural relation pass, "
+                  "which can certify an explicit entry assignment such as "
+                  "`state.owner := msg.sender` instead of collapsing both "
+                  "sides to a concrete point")
         agreed, kept = derive_agreed_establishable_env_pins(paths, env_names, pins)
         for n, v in agreed.items():
             pins.setdefault(n, v)
@@ -7766,11 +6845,6 @@ def main():
                   f"{', '.join(disagreed)}. Left unconstrained, so a path "
                   f"guarded by one of these cannot certify.")
     elif env_names:
-
-
-
-
-
         loose = [n for n in env_names if n not in pins]
         if loose:
             print(f"[env] {len(loose)} environment quantity(s) left "
@@ -7782,13 +6856,6 @@ def main():
 
     coords = sorted({k for _, _, ce in paths for k in ce} - set(pins) - set(env_names))
 
-
-
-
-
-
-
-
     observed_payload_names = {k for _, _, ce in paths for k in ce}
     unobserved_param_coords = unobserved_scalar_parameter_coords(enumeration_param_types,
                                                                  observed_payload_names, pins,
@@ -7799,11 +6866,6 @@ def main():
               "as full-domain scalar coordinates: " + ", ".join(unobserved_param_coords) +
               ". The path did not read these caller inputs; it did not prove "
               "that they are fixed")
-
-
-
-
-
 
     state_dependency_filter = {
         "mode": "disabled",
@@ -7821,13 +6883,6 @@ def main():
                                                                     args.unit,
                                                                     declaration_id=declaration_id)
     if state_deps is not None and not has_assembly:
-
-
-
-
-
-
-
         if member_key_sources:
             kept_keys = sorted(k for k in member_key_sources
                                if k not in {str(n) for n in state_deps})
@@ -7877,24 +6932,6 @@ def main():
             print("[coords] state dependency filtering disabled: inline "
                   "assembly is present in the target closure")
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     artifacts = lowering_artifacts(coords, declared_struct_fields(args.ast),
                                    enumeration_param_types)
     if artifacts:
@@ -7907,16 +6944,10 @@ def main():
 
     unsettable_query_pins = set()
     unsettable = unsettable_coords(coords, state_mutability(args.ast))
-
-
     deploy_coords = constructor_param_immutables(args.ast, args.contract)
     deploy_kept = sorted(c for c in unsettable
                          if state_coord_source_name(c) in deploy_coords)
     if deploy_kept and not args.deployment_coords:
-
-
-
-
         print("[coords] DEPLOYMENT coordinate(s) AVAILABLE but pinned in this run: " +
               ", ".join(deploy_kept) + ". Each is an immutable copied straight from a "
               "constructor parameter; a retry with --deployment-coords frees them and "
@@ -7958,27 +6989,7 @@ def main():
               "generalised over as if a test could set it. Pass --ast to have "
               "them pinned instead")
 
-
-
-
-
-
-
-
-
     if args.pin_agreed_state and args.free_entry_state:
-
-
-
-
-
-
-
-
-
-
-
-
         state_coords = [c for c in coords if c.startswith("state.")]
         print("[coords] --pin-agreed-state is a no-op under --free-entry-state: "
               f"{len(state_coords)} state coordinate(s) stay FREE (the query frees "
@@ -7987,11 +6998,16 @@ def main():
               (", ".join(sorted(state_coords)) or "(none)"))
     elif args.pin_agreed_state:
         agreed_state, varying = {}, []
-        live_by_enc, n_pin_witness_bad, n_pin_witness_missing =\
+        relation_state = relation_establishable_state_targets(paths, path_decisions, pins, coords)
+        relation_kept = []
+        live_by_enc, n_pin_witness_bad, n_pin_witness_missing = \
             live_witness_vectors(paths, members, pins)
         witness_varied = []
         for c in list(coords):
             if not c.startswith("state."):
+                continue
+            if c in relation_state:
+                relation_kept.append(c)
                 continue
             observations, vals = [], set()
             for enc, _depth, ce in paths:
@@ -8031,8 +7047,19 @@ def main():
                 print("[coords] STATE PIN witness pool filtered: "
                       f"{n_pin_witness_bad} vector(s) violated an existing pin "
                       f"and {n_pin_witness_missing} missed a pinned name")
+            if relation_kept:
+                print("[coords] STATE NOT PINNED because a complete-path "
+                      "decision can establish it from another coordinate: " +
+                      ", ".join(sorted(relation_kept)) +
+                      ". These stay free until the structural relation pass, "
+                      "which will certify an explicit entry assignment such "
+                      "as `state.owner := msg.sender` instead of collapsing "
+                      "the caller coordinate to a point")
         else:
-            if not varying:
+            if relation_kept and not varying:
+                why_state = (": every agreed state coordinate is relation-"
+                             "establishable")
+            elif not varying:
                 why_state = ": no state coordinate survived to this point"
             else:
                 why_state = (f": the {len(paths)} paths disagree on every state "
@@ -8048,13 +7075,11 @@ def main():
                 print("[coords] STATE PIN witness pool filtered: "
                       f"{n_pin_witness_bad} vector(s) violated an existing pin "
                       f"and {n_pin_witness_missing} missed a pinned name")
-
-
-
-
-
-
-
+            if relation_kept:
+                print("[coords] STATE NOT PINNED because a complete-path "
+                      "decision can establish it from another coordinate: " +
+                      ", ".join(sorted(relation_kept)) +
+                      ". No agreed-state pin was added for these coordinate(s)")
 
     pin_excluded = pinned_slice_exclusions(all_paths, pins)
     if pin_excluded:
@@ -8065,26 +7090,12 @@ def main():
         active_names = {name for _, _, ce in paths for name in ce}
         coords = [name for name in coords if name in active_names]
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     slot_added = []
     static_slot_type_ranges = {}
     slot_decision_cands = {}
     if args.slot_coords or args.slot_coord:
         maps, map_refused = mapping_state_vars(args.ast, args.contract)
-        state_store_names, state_store_evidence =\
+        state_store_names, state_store_evidence = \
             contract_state_esbmc_store_names(args.ast, args.contract)
         for evidence in state_store_evidence:
             print(f"[coords] {evidence}")
@@ -8123,9 +7134,6 @@ def main():
         skipped += key_literal_skipped
         if not args.slot_coords:
             proposed, skipped = [], []
-
-
-
         for c in args.slot_coord:
             if c not in proposed:
                 proposed.append(c)
@@ -8188,15 +7196,6 @@ def main():
                   "about the source and the budget, not about the tool: see "
                   "the lines above for each candidate's reason")
 
-
-
-
-
-
-
-
-
-
     payload_names = {k for _, _, ce in paths for k in ce}
     unaccounted, _where = coordinate_accounting(
         payload_names, {
@@ -8218,14 +7217,6 @@ def main():
         return 1
 
     if not coords:
-
-
-
-
-
-
-
-
         why = []
         if unsettable:
             why.append(f"{len(unsettable)} coordinate(s) are fixed at deployment "
@@ -8249,6 +7240,13 @@ def main():
         no_coord_certified = []
         no_coord_failed = []
         for enc, _depth, ce in sorted(all_paths, key=lambda path: path[0]):
+            reject_detail = structural_no_coordinate_abi_reject_detail(
+                enc, depth_by_enc.get(enc), path_decisions.get(enc), ce)
+            if reject_detail is not None:
+                print(f"  enc={enc}: CERTIFIED — "
+                      f"{reject_detail['reason']}")
+                no_coord_certified.append(reject_detail)
+                continue
             pin_violations = ce_in_region(pin_box, {}, ce)
             if pin_violations:
                 why = (f"EXCLUDED FROM THE SLICE by the pins "
@@ -8262,6 +7260,29 @@ def main():
                     "reason": why,
                     "concrete_fallback": False,
                     "witness_check": "PIN-EXCLUDED-NO-COORDINATE",
+                    "ce": {
+                        n: str(v)
+                        for n, v in sorted(ce_by_enc.get(enc, {}).items())
+                    },
+                })
+                continue
+            if (len(path_decisions.get(enc) or []) == 1
+                    and abi_gate_class(path_decisions.get(enc)) == "body"):
+                reason = ("STRUCTURAL ABI value gate with no free coordinate: "
+                          "the no-coordinate slice satisfies every pin, and the "
+                          "only complete-path decision is the compiler-inserted "
+                          "non-payable body gate")
+                print(f"  enc={enc}: CERTIFIED — {reason}")
+                no_coord_certified.append({
+                    "enc": enc,
+                    "piece": 1,
+                    "depth": depth_by_enc.get(enc),
+                    "verdict": "CERTIFIED",
+                    "retreated": {},
+                    "established": [],
+                    "extcall_pins": {},
+                    "certification_source": "structural-abi-gate-no-coordinate",
+                    "box": [],
                     "ce": {
                         n: str(v)
                         for n, v in sorted(ce_by_enc.get(enc, {}).items())
@@ -8343,19 +7364,6 @@ def main():
             reason=no_coord_reason,
         )
         return 0 if no_coord_certified else 1
-
-
-
-
-
-
-
-
-
-
-
-
-
     literal_constant_types = literal_state_constant_types(args.ast, args.contract)
     nonquery_pins = nonquery_literal_constant_pins(pins, literal_constant_types)
     if nonquery_pins:
@@ -8378,7 +7386,7 @@ def main():
         unsettable_query_pins=sorted(unsettable_query_pins),
         state_dependency_filter=state_dependency_filter,
     )
-    declaration_id = path_function_declaration_id(args.path_function)\
+    declaration_id = path_function_declaration_id(args.path_function) \
         if args.path_function else None
     coord_types = dict(
         unit_params(args.ast, args.contract, args.unit, declaration_id=declaration_id))
@@ -8389,36 +7397,41 @@ def main():
     }
     parameter_type_ranges.update(dynamic_parameter_length_ranges(coord_types))
     constants = literal_state_constants(args.ast, args.contract)
-    state_store_names_for_ranges, _state_store_range_evidence =\
+    state_store_names_for_ranges, _state_store_range_evidence = \
         contract_state_esbmc_store_names(args.ast, args.contract)
     state_type_ranges = state_coord_type_ranges(args.ast, args.contract, coords,
                                                 state_store_names_for_ranges)
     declared_type_ranges = dict(parameter_type_ranges)
     declared_type_ranges.update(state_type_ranges)
     declared_type_ranges.update(static_slot_type_ranges)
+    structural_seed_regions, structural_seed_holes, structural_seed_source, \
+        structural_seed_retreats, structural_seed_establishes = {}, {}, {}, {}, {}
+    pre_structural_regions, pre_structural_holes, pre_structural_source = \
+        structural_extcall_length_no_loop_regions(
+            paths, path_decisions, coords, extcall_length_specs)
+    if pre_structural_regions:
+        print("[structural] " + ", ".join(f"enc={enc}" for enc in sorted(pre_structural_regions)) +
+              " has an external-call array length no-loop product region; "
+              "removing it from uncontrolled-split filtering and "
+              "outer-box/refine so ESBMC does not have to query an "
+              "unresolvable extcall local")
+        paths = [p for p in paths if p[0] not in pre_structural_regions]
 
     def query_pins():
         return certification_query_pins(pins, omit=nonquery_pins)
 
     def outer_pins():
-        pass
         return {n: v for n, v in query_pins().items() if not str(n).startswith("extcall.")}
 
     def outer_establish(round_coords):
-        pass
         if not args.free_entry_state:
             return None
         return free_entry_state_establish(
             [n for n in list(round_coords) + list(query_pins()) if n not in unsettable]) or None
 
     def certify_establish(relation_establishes, box_names):
-        pass
         est = dict(relation_establishes or {})
         if args.free_entry_state:
-
-
-
-
             est = free_entry_state_establish(
                 [n for n in list(box_names) + list(query_pins()) if n not in unsettable], est)
         return est
@@ -8475,25 +7488,118 @@ def main():
         args.refine_rounds = 0
         brackets, regions, warned, round_failure = {}, {}, set(), None
         region_holes = {}
+        structural_regions = None
+        structural_region_source = {}
         last_failure = None
     else:
         brackets = regions = warned = round_failure = region_holes = None
+        structural_regions = None
+        structural_region_source = {}
+    structural_region_retreats = {}
+    structural_region_establishes = {}
 
+    for enc, _depth, ce in paths:
+        got = _structural_decision_region(path_decisions.get(enc),
+                                          ce,
+                                          pins,
+                                          coords,
+                                          coord_types=coord_types,
+                                          type_ranges=declared_type_ranges,
+                                          constants=constants,
+                                          allow_relation_retreat=True,
+                                          allow_relation_establish=True)
+        if got is None:
+            continue
+        box, h, reason, retreated, established = got
+        if not retreated and not established:
+            continue
+        structural_seed_regions[enc] = box
+        structural_seed_holes[enc] = h
+        structural_seed_source[enc] = reason
+        structural_seed_retreats[enc] = retreated
+        structural_seed_establishes[enc] = established
+    if structural_seed_regions:
+        print("[structural] relation-aware seed region(s) available for " +
+              ", ".join(f"enc={enc}" for enc in sorted(structural_seed_regions)) +
+              ". These do NOT skip ESBMC certification; they replace the "
+              "product-box ladder result for those paths so owner/sender "
+              "relations are tested as an established entry-state slice.")
+    seed_excluded_by_pin = {
+        enc
+        for enc, _depth, ce in paths if ce_in_region({
+            n: (v, v)
+            for n, v in pins.items()
+        }, {}, ce)
+    }
+    if (structural_seed_regions and paths
+            and all(enc in structural_seed_regions or enc in seed_excluded_by_pin
+                    for enc, _depth, _ce in paths)):
+        if args.level0 or args.probe_witnesses or args.probe_ladder:
+            print("[structural] every path not excluded by pins has a "
+                  "relation-aware seed; skipping level0, witness pool "
+                  "probes and per-path ladders")
+        args.level0 = False
+        args.probe_witnesses = 0
+        args.probe_ladder = False
+
+    if paths and not arith_conditions_seen:
+        candidate_structural_regions, candidate_structural_holes, \
+            candidate_structural_source = {}, {}, {}
+        for enc, _depth, ce in paths:
+            got = structural_decision_region(path_decisions.get(enc),
+                                             ce,
+                                             pins,
+                                             coords,
+                                             coord_types=coord_types,
+                                             type_ranges=declared_type_ranges,
+                                             constants=constants)
+            if got is None:
+                continue
+            box, h, reason = got
+            candidate_structural_regions[enc] = box
+            candidate_structural_holes[enc] = h
+            candidate_structural_source[enc] = reason
+        if (candidate_structural_regions and len(candidate_structural_regions) < len(paths)):
+            pre_structural_regions.update(candidate_structural_regions)
+            pre_structural_holes.update(candidate_structural_holes)
+            pre_structural_source.update(candidate_structural_source)
+            print("[structural] " + ", ".join(f"enc={enc}"
+                                              for enc in sorted(candidate_structural_regions)) +
+                  " already has a simple decision product region; removing "
+                  "it from ladder/refine so harder sibling paths cannot hide "
+                  "a certified ABI/source gate")
+            paths = [p for p in paths if p[0] not in candidate_structural_regions]
+
+    if paths and not arith_conditions_seen:
+        early_structural_regions, _, _ = structural_decision_regions(
+            paths,
+            path_decisions,
+            pins,
+            coords,
+            coord_types=coord_types,
+            type_ranges=declared_type_ranges,
+            constants=constants)
+        if early_structural_regions is not None:
+            if args.level0 or args.probe_witnesses or args.probe_ladder:
+                print("[structural] every witnessed path is already "
+                      "expressible as a simple decision product region; "
+                      "skipping level0, witness pool probes, per-path ladders, "
+                      "bracket and refine")
+            args.level0 = False
+            args.probe_witnesses = 0
+            args.probe_ladder = False
 
     eq_values, cand = {}, {}
-
-
-
-
     unresolvable = set()
     pre_dropped_unresolvable = set()
 
     def drop_unresolvable_query_pins(stage, names):
-        pass
         fresh = set(names or ()) - pre_dropped_unresolvable
         if not fresh:
             return set()
-        dropped = drop_unexpressible_query_names(fresh, pins, {}, {}, {}, {})
+        dropped = drop_unexpressible_query_names(fresh, pins, structural_seed_regions,
+                                                 structural_seed_holes, pre_structural_regions,
+                                                 pre_structural_holes)
         if dropped:
             pre_dropped_unresolvable.update(dropped)
             print(f"[{stage}] PRE-DROPPED " + ", ".join(sorted(dropped)) +
@@ -8505,16 +7611,9 @@ def main():
                   "refusing the batch.")
         return dropped
 
-
-
-
-
-
-
     type_ranges = dict(declared_type_ranges)
 
     def merge_type_ranges(measured):
-        pass
         for name, measured_range in (measured or {}).items():
             previous = type_ranges.get(name)
             if previous is None:
@@ -8528,20 +7627,9 @@ def main():
                 print(f"[types] ignoring contradictory measured range for "
                       f"{name}: source={previous}, measured={measured_range}")
 
-
-
-
-
     at_risk = set()
     if args.level0:
         cand = level0_candidates(paths, coords)
-
-
-
-
-
-
-
         for slot_c, slot_vals in (slot_decision_cands or {}).items():
             if slot_c not in coords or slot_c in cand:
                 continue
@@ -8561,19 +7649,6 @@ def main():
                   "the value the source decision constrains it to is the only "
                   "candidate a payload cannot supply; ESBMC certification still "
                   "decides whether the region holds")
-
-
-
-
-
-
-
-
-
-
-
-
-
         l0_coords = [c for c in coords if c in cand]
         l0_skipped = [c for c in coords if c not in cand]
         if l0_skipped:
@@ -8606,14 +7681,8 @@ def main():
                 "any of them), so no level-0 round was issued at all", {}, {}, [])
         unresolvable.update(unres)
         drop_unresolvable_query_pins("level0", unres)
-
-
-
-
         merge_type_ranges(tr_new)
         if l0_failure:
-
-
             print(f"[level0] round measured NOTHING — {l0_failure}; "
                   f"descending to the geometric ladder for every coordinate")
         else:
@@ -8622,43 +7691,6 @@ def main():
                 pts = single_point_coords(b)
                 print(f"[level0] enc={enc} single-point on: " +
                       (", ".join(f"{n}=={b[n][0]}" for n in pts) if pts else "(none)"))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                 blind = []
                 confirmed_by_member = []
                 for n in pts:
@@ -8669,11 +7701,6 @@ def main():
                         confirmed_by_member.append(n)
                     else:
                         blind.append(n)
-
-
-
-
-
                 at_risk.update(blind)
                 if confirmed_by_member:
                     print(f"[level0] enc={enc}: point on " + ", ".join(confirmed_by_member) +
@@ -8704,25 +7731,6 @@ def main():
                       "is NOT the same as 'no path has a point projection' -- "
                       "the per-path results are printed above")
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         if args.level0_perturb and at_risk:
             pert = level0_candidates(paths, coords, perturb=True, type_ranges=type_ranges)
             widened = {
@@ -8731,11 +7739,6 @@ def main():
             }
             no_range = [c for c in sorted(at_risk) if c not in type_ranges]
             if no_range:
-
-
-
-
-
                 print("[level0b] ⚠ no TYPE RANGE published for " + ", ".join(no_range) +
                       ": only the LOWER neighbour is probed there. That can "
                       "refute a point but cannot establish vacuity, because "
@@ -8799,31 +7802,13 @@ def main():
                             print(f"[level0b] enc={enc}: CONFIRMED point on " + ", ".join(still) +
                                   " — the neighbour was refuted, so this is a "
                                   "genuine single-value domain")
-
-
-
                     cand = cand2
-
-
-
-
-
-
-
-
-
-
-
 
     prune, endpoints, kept_pool = {}, {}, {}
     probe_extra = dict(cand)
     if args.probe_witnesses:
         n_vec = {enc: len(members.get(enc) or []) for enc, _, _ in paths}
         if max(n_vec.values(), default=0) <= 1:
-
-
-
-
             print(f"[probe] ⚠ --probe-witnesses {args.probe_witnesses} was "
                   f"requested and every path came back with ONE input vector. "
                   f"Nothing below can fire. That is a statement about this "
@@ -8835,10 +7820,6 @@ def main():
             print(n)
         varied = sorted(
             (enc, c, vs) for enc, per in kept_pool.items() for c, vs in per.items() if len(vs) > 1)
-
-
-
-
         print(f"[probe] pool: {sum(n_vec.values())} input vector(s) COLLECTED "
               f"over {len(paths)} path(s) (the DISCARD line above, if any, "
               f"says how many of them were kept out of the pool); "
@@ -8846,10 +7827,6 @@ def main():
         for enc, c, vs in varied:
             print(f"[probe]   enc={enc} {c}: known members bracket "
                   f"[{vs[0]}, {vs[-1]}] ({len(vs)} distinct)")
-
-
-
-
         if not varied:
             print("[probe] no (path, coordinate) pair varied. ⛔ That is NOT "
                   "evidence that any of them is a point -- a single value "
@@ -8864,7 +7841,6 @@ def main():
         for c, vs in endpoints.items():
             probe_extra[c] = sorted(set(probe_extra.get(c, ())) | set(vs))
 
-
     path_ladders = None
     if args.probe_ladder:
         if not args.probe_witnesses:
@@ -8876,11 +7852,6 @@ def main():
         for enc, _, _ in paths:
             for c, vs in sorted((kept_pool.get(enc) or {}).items()):
                 if c not in type_ranges:
-
-
-
-
-
                     no_tr.add(c)
                     continue
                 tlo, thi = type_ranges[c]
@@ -8909,14 +7880,6 @@ def main():
                 mem = kept_pool[enc][c]
                 print(f"[probe]   enc={enc} {c}: anchored at [{mem[0]}, "
                       f"{mem[-1]}], {len(vs)} rung(s)")
-
-
-
-
-
-
-
-
         n_dropped = sum(dropped.values())
         if n_dropped:
             print(f"[probe] LADDER CAPPED at --probe-ladder-budget "
@@ -8933,18 +7896,94 @@ def main():
                 if n:
                     print(f"[probe]   enc={enc} {c}: {n} rung(s) dropped")
 
-
-
-
-
-
-
-
-
-
-
-    if paths:
-
+    structural_region_source = {}
+    structural_holes = {}
+    structural_reasons = {}
+    structural_region_retreats = {}
+    structural_region_establishes = {}
+    if not paths:
+        structural_regions = {}
+    elif (structural_seed_regions
+          and all(enc in structural_seed_regions or enc in seed_excluded_by_pin
+                  for enc, _depth, _ce in paths)):
+        structural_regions = dict(structural_seed_regions)
+        structural_holes = dict(structural_seed_holes)
+        structural_reasons = {}
+        structural_region_retreats = dict(structural_seed_retreats)
+        structural_region_establishes = dict(structural_seed_establishes)
+    elif arith_conditions_seen:
+        structural_regions, structural_holes, structural_reasons, \
+            structural_region_retreats, structural_region_establishes = \
+            structural_decision_regions_with_relations(
+                paths, path_decisions, pins, coords, coord_types=coord_types,
+                type_ranges=type_ranges, constants=constants)
+        structural_region_retreats = structural_region_retreats or {}
+        structural_region_establishes = structural_region_establishes or {}
+        if structural_regions is not None and not any(
+                list(structural_region_retreats.values()) +
+                list(structural_region_establishes.values())):
+            structural_regions = None
+            structural_holes = {}
+            structural_reasons = {}
+            structural_region_retreats = {}
+            structural_region_establishes = {}
+    else:
+        structural_regions, structural_holes, structural_reasons = \
+            structural_decision_regions(
+                paths, path_decisions, pins, coords, coord_types=coord_types,
+                type_ranges=type_ranges, constants=constants)
+        if structural_regions is None:
+            structural_regions, structural_holes, structural_reasons, \
+                structural_region_retreats, structural_region_establishes = \
+                structural_decision_regions_with_relations(
+                    paths, path_decisions, pins, coords,
+                    coord_types=coord_types, type_ranges=type_ranges,
+                    constants=constants)
+            structural_region_retreats = structural_region_retreats or {}
+            structural_region_establishes = structural_region_establishes or {}
+            if structural_regions is not None and not any(
+                    list(structural_region_retreats.values()) +
+                    list(structural_region_establishes.values())):
+                structural_regions = None
+                structural_holes = {}
+                structural_reasons = {}
+                structural_region_retreats = {}
+                structural_region_establishes = {}
+    if paths and structural_regions is not None:
+        brackets, regions, warned, round_failure = {}, structural_regions, \
+            set(), None
+        region_holes = structural_holes
+        if structural_region_retreats or structural_region_establishes:
+            structural_region_source = {}
+            print("[structural] relation-aware simple decision regions "
+                  f"derived for every witnessed path; skipping geometric "
+                  f"bracket and refine. {len(regions)} region(s) now go to "
+                  f"ESBMC certification, not structural certification, because "
+                  f"the product box relies on a per-path entry-state relation" +
+                  (" and checked-arithmetic conditions were seen elsewhere "
+                   "in the enumeration" if arith_conditions_seen else ""))
+        else:
+            structural_region_source = structural_reasons
+            print("[structural] simple decision regions derived for every "
+                  f"witnessed path; skipping geometric bracket and refine. "
+                  f"{len(regions)} region(s) now go directly to structural "
+                  f"certification")
+        for enc in sorted(regions):
+            bits = []
+            for n, (lo, hi) in sorted(regions[enc].items()):
+                h = sorted((region_holes.get(enc) or {}).get(n, ()))
+                bits.append(f"{n} in [{lo}, {hi}]" +
+                            (f" \\ {{{', '.join(map(str, h))}}}" if h else ""))
+            print(f"[structural] enc={enc}: " + ", ".join(bits))
+            if structural_region_retreats.get(enc):
+                print(f"[structural] enc={enc}: relation retreat " +
+                      ", ".join(f"{n}=={v}"
+                                for n, v in sorted(structural_region_retreats[enc].items())))
+            if structural_region_establishes.get(enc):
+                print(f"[structural] enc={enc}: relation establish " + ", ".join(
+                    f"{target}:={source}"
+                    for target, source in sorted(structural_region_establishes[enc].items())))
+    elif paths:
         if args.skip_bracket:
             brackets, regions, warned, round_failure = {}, {}, set(), None
             region_holes = {}
@@ -8980,56 +8019,18 @@ def main():
             unresolvable.update(unres)
             drop_unresolvable_query_pins("bracket", unres)
             print(f"[bracket] {brackets}")
-
-
-
-
-
-
-
-
-
-
-
     last_failure = round_failure
 
-
     def _span(c):
-
-
-
-
         lo, hi = (brackets_for(c, brackets, type_ranges.get(c)) or (0, UINT256_MAX))
         tlo, thi = type_ranges.get(c, (0, UINT256_MAX))
         return (max(lo, tlo), min(hi, thi))
 
-    if paths:
+    if structural_regions is None:
         spans = {c: _span(c) for c in coords}
         for r in range(args.refine_rounds):
-
-
-
-
-
-
-
-
             first_round_cutoff = (1.0 - DRIVER_CERTIFY_RESERVE) * args.timeout
             cutoff = first_round_cutoff if r == 0 else DRIVER_REFINE_SHARE * args.timeout
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             round_probes = args.probes
             per_claim = LAST_ROUND_PER_CLAIM_S[0]
             if per_claim and coords and paths:
@@ -9050,7 +8051,7 @@ def main():
                          if r == 0 else
                          f"refine rounds may use at most "
                          f"{int(DRIVER_REFINE_SHARE*100)}% of it")
-                      + "; certification proceeds on the current spans (TODO 30 #2)")
+                      + "; certification proceeds on the current spans")
                 break
             (_, brackets, regions, warned, round_failure, region_holes, tr_new,
              unres) = outer_round(args.esbmc,
@@ -9089,14 +8090,6 @@ def main():
 
     dropped_by_certify = set(pre_dropped_unresolvable)
     if unresolvable:
-
-
-
-
-
-
-
-
         pinned_too = sorted(n for n in unresolvable if n in pins)
         print("[coords] the outer-box rounds refused " + ", ".join(sorted(unresolvable)) +
               " as coordinate(s) of this unit, so no OUTER BOX carries a "
@@ -9104,8 +8097,9 @@ def main():
                                  f"certification branch folds pins into the box, so the query "
                                  f"may be refused on them and the pin dropped below" if pinned_too
                                  else " and every region below holds for ALL their values"))
-        pre_dropped = drop_unexpressible_query_names(
-            unresolvable, pins, regions, region_holes, {}, {}, {}, {})
+        pre_dropped = drop_unexpressible_query_names(unresolvable, pins, regions, region_holes,
+                                                     structural_seed_regions, structural_seed_holes,
+                                                     pre_structural_regions, pre_structural_holes)
         if pre_dropped:
             dropped_by_certify.update(pre_dropped)
             print("[certify] PRE-DROPPED " + ", ".join(sorted(pre_dropped)) +
@@ -9116,33 +8110,17 @@ def main():
                   "certified region below therefore holds for ALL values of "
                   "the dropped name(s)")
 
-
     failed = dict(pin_excluded)
     failed.update(pre_failed)
-    ok, ok_holes, ok_retreated, ok_established, ok_source =\
+    ok, ok_holes, ok_retreated, ok_established, ok_source = \
         {}, {}, {}, {}, {}
-
-
-
-
     ok_refinement_used = {}
-
-
-
-
     ok_extcall = {}
-
-
-
     witness_check = {}
-
-
-
 
 
     def run_single_point_witness_check(enc, depth, ce, xpins, establishes,
                                        witness_timeout=None):
-        pass
         if not args.witness_check:
             return ""
         _witness_timeout = int(witness_timeout) if witness_timeout is not None else args.timeout
@@ -9186,28 +8164,6 @@ def main():
                     "DISCHARGED, so this path's witness satisfies the "
                     "compiler-inserted checks and its concrete replay test stands")
         if wv == "FAILED":
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             _pd = path_decisions.get(enc) or {}
             _decs = _pd.get("decisions") if isinstance(_pd, dict) else _pd
             _decs = [d for d in (_decs or []) if isinstance(d, dict)]
@@ -9262,12 +8218,22 @@ def main():
             return False
         if not args.witness_check:
             return True
-
-
-
         return witness_check.get(enc) in ("SUCCESSFUL", "HASH-UNDECIDED-FORGE")
 
-
+    for enc, box in sorted(pre_structural_regions.items()):
+        key = (enc, 1)
+        ok[key] = dict(box)
+        ok_holes[key] = copy_holes(pre_structural_holes.get(enc) or {})
+        ok_refinement_used[key] = False
+        if str(pre_structural_source.get(enc)
+               or "").startswith("STRUCTURAL external-call array length no-loop region"):
+            ok_source[key] = "structural-extcall-length-no-loop"
+        else:
+            ok_source[key] = "structural-simple-decision"
+        witness_check[enc] = "STRUCTURAL"
+        print(f"[certify enc={enc}] STRUCTURAL simple decision region: "
+              f"{pre_structural_source[enc]}. No ESBMC certification query "
+              "is started for this path.")
     partial_after_signal = False
 
     def _on_sigterm(signum, frame):
@@ -9277,24 +8243,6 @@ def main():
     except (ValueError, OSError):
         pass
     try:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
       def _unbounded_coord_count(_enc):
           _box = regions.get(_enc)
           if not _box:
@@ -9314,22 +8262,6 @@ def main():
                           paths[_i][1], paths[_i][0]))
       for _region_idx, _orig_idx in enumerate(_certify_seq):
         enc, depth, ce = paths[_orig_idx]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         _regions_left = len(paths) - _region_idx
         _budget_remaining = args.timeout - driver_elapsed()
         certify_timeout = int(max(
@@ -9337,6 +8269,11 @@ def main():
             min(args.timeout,
                 _budget_remaining // max(1, _regions_left))))
         box = regions.get(enc)
+        if enc in structural_seed_regions:
+            box = structural_seed_regions[enc]
+            print(f"[certify enc={enc}] using relation-aware structural "
+                  f"seed: {structural_seed_source[enc]}. ESBMC certification "
+                  f"is still required for this path.")
         if box is None:
             excluded_by_pin = ce_in_region({n: (pv, pv) for n, pv in pins.items()}, {}, ce)
             if excluded_by_pin:
@@ -9353,42 +8290,10 @@ def main():
                 continue
             failed[enc] = (last_failure or "no fully bounded region was measured")
             continue
-
-
-
-
-
-        holes = dict(region_holes.get(enc) or {})
+        holes = dict(structural_seed_holes.get(enc) or (region_holes.get(enc) or {}))
         xpins = dict(path_extras.get(enc, {})) if args.pin_extcall else {}
         empty = empty_coords(box, holes)
         if empty:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             excluded_by_pin = ce_in_region({n: (pv, pv) for n, pv in pins.items()}, {}, ce)
             if excluded_by_pin:
                 failed[enc] = (f"EXCLUDED FROM THE SLICE by the pins "
@@ -9402,10 +8307,6 @@ def main():
                                f"applied. Counting it against the certification rate "
                                f"prices a stated design cost as a search result")
                 continue
-
-
-
-
             point = {n: (ce[n], ce[n]) for n in box if n in ce}
             point_bad = ce_in_region(point, holes, ce)
             missing = sorted(set(box) - set(point))
@@ -9421,15 +8322,36 @@ def main():
                                f"counterexample DOES satisfy every pin, so the emptiness is "
                                f"not attributable to them -- it came out of the subtraction")
                 failed[enc] += run_single_point_witness_check(
-                    enc, depth, ce, xpins, {},
+                    enc, depth, ce, xpins,
+                    dict(
+                        structural_seed_establishes.get(enc)
+                        or structural_region_establishes.get(enc) or {}),
                     witness_timeout=certify_timeout)
                 continue
         if enc in warned:
-
-
             print(f"[certify enc={enc}] region overlaps an unseparated sibling; "
                   f"certifying anyway, the query is what decides")
-
+        if enc in structural_region_source:
+            key = (enc, 1)
+            ok[key] = dict(box)
+            ok_holes[key] = copy_holes(holes)
+            ok_source[key] = "structural-simple-decision"
+            witness_check[enc] = "STRUCTURAL"
+            print(f"[certify enc={enc}] {structural_region_source[enc]}. "
+                  f"No ESBMC certification query is started for this path.")
+            continue
+        structural = structural_abi_gate_certificate(path_decisions.get(enc), box, holes, ce)
+        if structural:
+            print(f"[certify enc={enc}] structural ABI gate recognized: "
+                  f"{structural}. The normal ESBMC k-induction and non-vacuity "
+                  "query is still required.")
+        if xpins:
+            print(f"[certify enc={enc}] --pin-extcall: fixing " +
+                  ", ".join(f"{n}=={v}" for n, v in sorted(xpins.items())) +
+                  " at this path's counterexample value. These are NOT call "
+                  "arguments: the region below holds of the executions in "
+                  "which the callee behaved this way, and a test rendering it "
+                  "has to realise that some other way")
         queue = [(dict(box), copy_holes(holes), True, False)]
         piece_no, piece_fail = 0, []
         while queue:
@@ -9438,24 +8360,18 @@ def main():
             if piece_no > 1 and driver_elapsed() > DRIVER_PIECE_SHARE * args.timeout:
                 print(f"[certify enc={enc} piece {piece_no}] SKIPPED: {driver_elapsed():.0f}s of "
                       f"the {args.timeout}s unit budget are spent; discarded-side pieces are "
-                      f"tried only inside the first {int(DRIVER_PIECE_SHARE*100)}% (TODO 30 #2)")
+                      f"tried only inside the first {int(DRIVER_PIECE_SHARE*100)}%")
                 continue
             tag = (f"enc={enc}" if args.max_region_pieces <= 1 else f"enc={enc} piece {piece_no}")
             last_wit, last_wit_box = {}, dict(box)
             last_safety_wits = []
-
-
-
-
-
             prev_size = region_size(box, holes)
             reason = None
-
-
-
-
-            retreated = {}
-            established = certify_establish({}, box)
+            retreated = dict(
+                structural_seed_retreats.get(enc) or structural_region_retreats.get(enc) or {})
+            established = certify_establish(
+                structural_seed_establishes.get(enc) or structural_region_establishes.get(enc)
+                or {}, box)
             tiny_safety_cut_coord, tiny_safety_cut_streak = None, 0
             for _ in range(args.shrink_rounds):
                 v, nb, wit, punches, unexp, unknown_why, safety_wits = certify(
@@ -9483,37 +8399,9 @@ def main():
                     state_types=enumeration_state_types,
                     extcall_coord_specs=extcall_length_specs,
                     slot_alias=sender_key_alias)
-
-
-
-
-
-
-
-
-
-
-
-
                 while unexp:
-
-
-
-
-
                     gone = [n for n in unexp if n in pins or n in box or n in holes or n in xpins]
                     if not gone:
-
-
-
-
-
-
-
-
-
-
-
                         reason = ("the certification query was REFUSED on " + ", ".join(unexp) +
                                   ", and this driver holds no pin, bound or hole "
                                   "under that spelling, so it could not drop them "
@@ -9526,19 +8414,8 @@ def main():
                         xpins.pop(n, None)
                         box.pop(n, None)
                         holes.pop(n, None)
-
-
-
                         if established.get(n) == "*":
                             established.pop(n, None)
-
-
-
-
-
-
-
-
                     dropped_by_certify.update(gone)
                     print(f"[certify {tag}] DROPPED " + ", ".join(gone) +
                           " — the certification query cannot express "
@@ -9568,17 +8445,6 @@ def main():
                         focus=focus,
                         memlimit=args.memlimit,
                         holes=holes,
-
-
-
-
-
-
-
-
-
-
-
                         esbmc_args=tuple(args.esbmc_arg),
                     certify_extra=tuple(args.certify_esbmc_arg),
                         state_structs=args.state_struct_fields,
@@ -9588,50 +8454,13 @@ def main():
                         extcall_coord_specs=extcall_length_specs,
                         slot_alias=sender_key_alias)
                 if reason is not None:
-
-
-
                     break
                 if wit:
                     last_wit = wit
                     last_wit_box = dict(box)
                     last_safety_wits = list(safety_wits or [])
                 if v == "SUCCESSFUL":
-
-
-
-
-
-
-
-
-
-
-
                     if has_ce:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                         excluded = ce_in_region({n: (v, v) for n, v in pins.items()}, {}, ce)
                         if excluded:
                             reason = ("this path is EXCLUDED FROM THE SLICE by the "
@@ -9662,16 +8491,7 @@ def main():
                               f"non-emptiness guarantee is the tool's "
                               f"non-vacuity witness alone")
                     ok[(enc, piece_no)] = box
-
-
-
-
                     ok_holes[(enc, piece_no)] = copy_holes(holes)
-
-
-
-
-
                     ok_retreated[(enc, piece_no)] = dict(retreated)
                     ok_refinement_used[(enc, piece_no)] = bool(refinement_used)
                     ok_established[(enc, piece_no)] = dict(established)
@@ -9685,19 +8505,6 @@ def main():
                               ", ".join(f"{n}=={v}" for n, v in sorted(retreated.items())))
                     break
                 if v == "VACUOUS":
-
-
-
-
-
-
-
-
-
-
-
-
-
                     reason = ("region is VACUOUS: the certification query witnessed "
                               "NO execution admitted by it that walks this path, so "
                               "every exit assert held for want of an execution. "
@@ -9705,21 +8512,6 @@ def main():
                               "a certificate")
                     break
                 if v == "UNDECIDED_TRUNCATED":
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                     reason = ("the certification query returned "
                               "UNDECIDED-TRUNCATED: a loop was cut at the unwind "
                               "bound while unwinding assertions were disabled, so "
@@ -9733,17 +8525,6 @@ def main():
                               "to get a verdict")
                     break
                 if v == "UNKNOWN":
-
-
-
-
-
-
-
-
-
-
-
                     reason = ("no verdict from the certification query "
                               "(ESBMC printed neither SUCCESSFUL nor FAILED)" +
                               (f" — {unknown_why}"
@@ -9752,45 +8533,6 @@ def main():
                                "cause is NOT one of the three this driver "
                                "knows how to name"))
                     break
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                 _sib_members = [sce for _se, _sd, sce in paths if _se != enc]
                 _cmp = [c for c in box if c in last_wit]
                 _known_sibling_point = bool(_cmp) and any(
@@ -9822,12 +8564,6 @@ def main():
                     print(f"[punch {tag}] " + ", ".join(f"{c} != {val}"
                                                         for c, val in usable) + f"  |R| {new_size}")
                     continue
-
-
-
-
-
-
                 if args.cut_policy == "spec":
                     _rng = assumed_ranges(last_wit_box, pins)
                     _ahs = assumed_holes(holes, pins)
@@ -9846,10 +8582,6 @@ def main():
                     if kind is None:
                         kind, payload = refutation_response(box, holes, ce, last_wit, pins, _rng, _ahs)
                     if kind == "coords-gate":
-
-
-
-
                         reason = (
                             "REFERRED TO THE COORDINATE GATE (method "
                             "§Coordinates), not retried: the refuting witness "
@@ -9872,18 +8604,6 @@ def main():
                                             set(last_wit_box) | set(pins), caveats, _rng, _ahs))
                         break
                     if kind == "no-retreat":
-
-
-
-
-
-
-
-
-
-
-
-
                         reason = (
                             "refuted, and §Certification's retreat does not "
                             "apply to this PIECE: every coordinate the "
@@ -9901,13 +8621,6 @@ def main():
                         break
                     if kind == "pin":
                         tiny_safety_cut_coord, tiny_safety_cut_streak = None, 0
-
-
-
-
-
-
-
                         applied = {n: v for n, v in payload.items() if box.get(n) != (v, v)}
                         if applied:
                             refinement_used = True
@@ -9920,8 +8633,6 @@ def main():
                                   f" at its x_pi value and carrying on with "
                                   f"the others  |R| {prev_size}")
                             continue
-
-
                         reason = (
                             "refuted, and every coordinate the refutation "
                             "points at is ALREADY pinned at its x_pi value, so "
@@ -9973,16 +8684,6 @@ def main():
                         set(last_wit_box) | set(pins), caveats, assumed_ranges(last_wit_box, pins),
                         assumed_holes(holes, pins)))
                     break
-
-
-
-
-
-
-
-
-
-
                 new_size = region_size(nb, holes)
                 if new_size > prev_size:
                     reason = (f"INVARIANT VIOLATED: the shrink WIDENED the region "
@@ -9991,24 +8692,7 @@ def main():
                               f"inputs that were never measured. Refusing to continue "
                               f"this path")
                     break
-
-
-
-
-
-
-
-
                 coord = cut_of(box, nb)
-
-
-
-
-
-
-
-
-
                 if coord is not None and coord in box:
                     olo, ohi = box[coord]
                     nlo, nhi = nb[coord]
@@ -10047,62 +8731,23 @@ def main():
                                     assumed_ranges(last_wit_box, pins), assumed_holes(holes, pins)))
             if reason is not None:
                 piece_fail.append(reason)
-
-
-
-
         if not any(k[0] == enc for k in ok):
             failed[enc] = piece_fail[0] if piece_fail else "no piece was measured"
             if len(piece_fail) > 1:
                 failed[enc] += (f" (and {len(piece_fail) - 1} further piece(s) of this "
                                 f"path also failed: " + "; ".join(piece_fail[1:]) + ")")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             failed[enc] += run_single_point_witness_check(
-                enc, depth, ce, xpins, {},
+                enc, depth, ce, xpins,
+                dict(
+                    structural_seed_establishes.get(enc) or structural_region_establishes.get(enc)
+                    or {}),
                 witness_timeout=certify_timeout)
-
-
-
-
-
-
-
-
-
-
 
     except BudgetStop:
         partial_after_signal = True
         print(f"[certify] BUDGET SIGNAL (SIGTERM) at {driver_elapsed():.0f}s: the certification "
               f"loop ends here; {len(ok)} certified region(s) so far are written as a PARTIAL "
-              f"result (TODO 30 #2)")
+              f"result")
     overlap = certified_overlap(ok, ok_holes, ok_established, ok_extcall)
     if overlap:
         print("\n=== INVARIANT VIOLATED: certified regions intersect ===")
@@ -10122,10 +8767,6 @@ def main():
         return 1
 
     print("\n=== CERTIFIED REGIONS ===")
-
-
-
-
     by_enc = {}
     for key in ok:
         by_enc.setdefault(key[0], []).append(key)
@@ -10137,19 +8778,9 @@ def main():
             hs = ok_holes.get(key) or {}
 
             def _one(n, lo, hi, hs=hs):
-
-
-
-
-
                 v = sorted(hs.get(n, ()))
                 return (f"{n} in [{lo}, {hi}]" +
                         (" \\ {" + ", ".join(str(x) for x in v) + "}" if v else ""))
-
-
-
-
-
 
             label = (f"enc={enc}"
                      if len(keys) == 1 else f"enc={enc} piece {key[1]} ({i} of {len(keys)} "
@@ -10174,40 +8805,12 @@ def main():
             suffix = "; this path falls back to its concrete counterexample test"
         print(f"  enc={enc}: NOT CERTIFIED — {why}{suffix}")
     if dropped_by_certify:
-
-
-
-
-
-
         print("\n  COORDINATE ACCOUNTING, amended: " + ", ".join(sorted(dropped_by_certify)) +
               " left every bucket during certification — the query could not "
               "express them, so the pins were dropped. Every region above is "
               "therefore a statement holding for ALL their values, which is "
               "STRONGER than the slice originally asked for. They appear in "
               "no pin list above because the list is printed after the drop")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     ce_by_enc = {e: ce for e, _d, ce in all_paths}
     depth_by_enc = {e: d for e, d, _ce in all_paths}
@@ -10229,11 +8832,6 @@ def main():
         bool(args.log_ladder),
         "certify_esbmc_args":
         list(args.certify_esbmc_arg),
-
-
-
-
-
         "scope":
         scope_label,
         "extcall_length_coordinates":
@@ -10244,8 +8842,6 @@ def main():
             "report": file_identity(enumeration_report_path),
             "salvage": read_enumeration_salvage(cwd),
         },
-
-
         "pins": {
             n: str(v)
             for n, v in sorted(pins.items())
@@ -10273,24 +8869,6 @@ def main():
                 depth_by_enc.get(key[0]),
                 "verdict":
                 "CERTIFIED",
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                 "retreated": {
                     n: str(v)
                     for n, v in sorted((ok_retreated.get(key) or {}).items())
@@ -10300,10 +8878,6 @@ def main():
                     "target": target,
                     "source": source
                 } for target, source in sorted((ok_established.get(key) or {}).items())],
-
-
-
-
                 "extcall_pins": {
                     n: str(v)
                     for n, v in sorted((ok_extcall.get(key) or {}).items())
@@ -10324,10 +8898,6 @@ def main():
                 },
             } for key in sorted(ok)
         ],
-
-
-
-
         "not_certified": [
             {
                 "enc": e,
@@ -10335,12 +8905,6 @@ def main():
                 "verdict": "NOT_CERTIFIED",
                 "reason": why,
                 "concrete_fallback": concrete_fallback_cleared(e),
-
-
-
-
-
-
                 "witness_check": witness_check.get(e),
                 "ce": {
                     n: str(v)

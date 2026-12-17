@@ -1,21 +1,21 @@
 Compiling `src/flat.sol`... Done! (0.466168644s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_ccsolbmc__UniswapV3MigratorProxy/src/flat.sol:UniswapV3MigratorProxy
 Running slither on `src/flat.sol`... Done! (0.355204696s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 483 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/4865983282188502695.txt
+ Saved reproducer to corpus/coverage/4865983282188502695.txt
 [Worker 0] New coverage: 486 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/3018710362040146384.txt
+ Saved reproducer to corpus/coverage/3018710362040146384.txt
 [Worker 0] New coverage: 540 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/6013463254492036340.txt
+ Saved reproducer to corpus/coverage/6013463254492036340.txt
 [status] tests: 0/4, fuzzing: 28730/100000000, values: [], cov: 540, corpus: 3, gas/s: 235785548
 [status] tests: 0/4, fuzzing: 58639/100000000, values: [], cov: 540, corpus: 3, gas/s: 245508382
 [status] tests: 0/4, fuzzing: 86457/100000000, values: [], cov: 540, corpus: 3, gas/s: 228308603
 [status] tests: 0/4, fuzzing: 114215/100000000, values: [], cov: 540, corpus: 3, gas/s: 227957191
 [status] tests: 0/4, fuzzing: 142304/100000000, values: [], cov: 540, corpus: 3, gas/s: 230604709
 [Worker 0] New coverage: 540 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/4947113288879683222.txt
+ Saved reproducer to corpus/coverage/4947113288879683222.txt
 [status] tests: 0/4, fuzzing: 168904/100000000, values: [], cov: 540, corpus: 4, gas/s: 218818770
 [status] tests: 0/4, fuzzing: 196604/100000000, values: [], cov: 540, corpus: 4, gas/s: 228298984
 [status] tests: 0/4, fuzzing: 224315/100000000, values: [], cov: 540, corpus: 4, gas/s: 228197364
@@ -227,3 +227,4 @@ Saving test reproducers... Done! (0.000001072s)
 Saving corpus... Done! (0.00021642s)
 Saving foundry reproducers... Done! (0.000631126s)
 Saving coverage... Done! (0.004671898s)
+

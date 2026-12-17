@@ -1,16 +1,16 @@
 Compiling `src/flat.sol`... Done! (2.500507048s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/rc_reentrancy__modifier_reentrancy__SmartFix__modifier_reentrancy/src/flat.sol:ModifierEntrancy
 Running slither on `src/flat.sol`... Done! (0.854575304s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 207 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/929962403770982618.txt
+ Saved reproducer to corpus/coverage/929962403770982618.txt
 [Worker 0] New coverage: 210 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/3829414638820032002.txt
+ Saved reproducer to corpus/coverage/3829414638820032002.txt
 [Worker 0] New coverage: 286 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/6989648870217312150.txt
+ Saved reproducer to corpus/coverage/6989648870217312150.txt
 [Worker 0] New coverage: 463 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/7373122503760686513.txt
+ Saved reproducer to corpus/coverage/7373122503760686513.txt
 [status] tests: 0/4, fuzzing: 14716/100000000, values: [], cov: 463, corpus: 4, gas/s: 223374731
 [status] tests: 0/4, fuzzing: 31510/100000000, values: [], cov: 463, corpus: 4, gas/s: 254914100
 [status] tests: 0/4, fuzzing: 50653/100000000, values: [], cov: 463, corpus: 4, gas/s: 290524381
@@ -227,3 +227,4 @@ Saving test reproducers... Done! (0.000001716s)
 Saving corpus... Done! (0.000281739s)
 Saving foundry reproducers... Done! (0.000619645s)
 Saving coverage... Done! (0.011611059s)
+

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.13;
 
-
-
-
+/// --------------------------------------------------------------------
+/// @notice This file was automatically generated using fuzz-utils 
+/// --------------------------------------------------------------------
 
 import "forge-std/Test.sol";
 import "forge-std/console2.sol";
@@ -15,8 +15,8 @@ contract AssetListFactory_Echidna_Test is Test {
     function setUp() public {
         target = new AssetListFactory();
     }
-
-    function test_auto_createAssetList_0() public {
+    // Reproduced from: corpus/coverage/1651237834992731153.txt
+    function test_auto_createAssetList_0() public { 
         CometConfiguration.AssetConfig[] memory dynCometConfiguration.AssetConfigArr_0 = new CometConfiguration.AssetConfig[](5);
 		dynCometConfiguration.AssetConfigArr_0[0] = CometConfiguration.AssetConfig(0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint8(222),uint64(13),uint64(16641887842836666303),uint64(7904118648911593768),uint128(25));
 		dynCometConfiguration.AssetConfigArr_0[1] = CometConfiguration.AssetConfig(0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint8(222),uint64(13),uint64(16641887842836666303),uint64(7904118648911593768),uint128(25));
@@ -1791,9 +1791,9 @@ contract AssetListFactory_Echidna_Test is Test {
         vm.prank(0x0000000000000000000000000000000000020000);
         target.createAssetList(dynCometConfiguration.AssetConfigArr_0);
     }
-
-
-    function test_auto_createAssetList_1() public {
+    
+    // Reproduced from: corpus/coverage/9173026929077273310.txt
+    function test_auto_createAssetList_1() public { 
         CometConfiguration.AssetConfig[] memory dynCometConfiguration.AssetConfigArr_0 = new CometConfiguration.AssetConfig[](5);
 		dynCometConfiguration.AssetConfigArr_0[0] = CometConfiguration.AssetConfig(0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint8(222),uint64(13),uint64(16641887842836666303),uint64(7904118648911593768),uint128(25));
 		dynCometConfiguration.AssetConfigArr_0[1] = CometConfiguration.AssetConfig(0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint8(222),uint64(13),uint64(16641887842836666303),uint64(7904118648911593768),uint128(25));
@@ -3891,9 +3891,9 @@ contract AssetListFactory_Echidna_Test is Test {
         vm.prank(0x0000000000000000000000000000000000030000);
         target.createAssetList(dynCometConfiguration.AssetConfigArr_0);
     }
-
-
-    function test_auto_createAssetList_2() public {
+    
+    // Reproduced from: corpus/coverage/7661022481476535005.txt
+    function test_auto_createAssetList_2() public { 
         CometConfiguration.AssetConfig[] memory dynCometConfiguration.AssetConfigArr_0 = new CometConfiguration.AssetConfig[](5);
 		dynCometConfiguration.AssetConfigArr_0[0] = CometConfiguration.AssetConfig(0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint8(222),uint64(13),uint64(16641887842836666303),uint64(7904118648911593768),uint128(25));
 		dynCometConfiguration.AssetConfigArr_0[1] = CometConfiguration.AssetConfig(0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint8(222),uint64(13),uint64(16641887842836666303),uint64(7904118648911593768),uint128(25));
@@ -6221,9 +6221,9 @@ contract AssetListFactory_Echidna_Test is Test {
         vm.prank(0x0000000000000000000000000000000000020000);
         target.createAssetList(dynCometConfiguration.AssetConfigArr_0);
     }
-
-
-    function test_auto_createAssetList_3() public {
+    
+    // Reproduced from: corpus/coverage/3406305865748483219.txt
+    function test_auto_createAssetList_3() public { 
         CometConfiguration.AssetConfig[] memory dynCometConfiguration.AssetConfigArr_0 = new CometConfiguration.AssetConfig[](5);
 		dynCometConfiguration.AssetConfigArr_0[0] = CometConfiguration.AssetConfig(0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint8(222),uint64(13),uint64(16641887842836666303),uint64(7904118648911593768),uint128(25));
 		dynCometConfiguration.AssetConfigArr_0[1] = CometConfiguration.AssetConfig(0x0000000000000000000000000000000000030000,0x00000000000000000000000000000001fffffffE,uint8(222),uint64(13),uint64(16641887842836666303),uint64(7904118648911593768),uint128(25));
@@ -8442,5 +8442,7 @@ contract AssetListFactory_Echidna_Test is Test {
         vm.prank(0x0000000000000000000000000000000000010000);
         target.createAssetList(dynCometConfiguration.AssetConfigArr_0);
     }
-
+    
 }
+
+    

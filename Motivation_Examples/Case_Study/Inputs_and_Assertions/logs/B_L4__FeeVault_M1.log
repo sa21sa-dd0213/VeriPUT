@@ -1,0 +1,27 @@
+$ (cd work/B_L4__FeeVault_M1 && forge test -vv --threads 1 --fuzz-runs 10000 --fuzz-seed 0x56657269505554 --match-contract ^DiscountTest$ --match-test ^test_discountLowersFee\()
+# forge build rc=0
+Compiling 22 files with Solc 0.8.34
+Solc 0.8.34 finished in 885.48ms
+Compiler run successful with warnings:
+Warning (3420): Source file does not specify required compiler version! Consider adding "pragma solidity ^0.8.34;"
+--> test/L4.t.sol
+
+
+# forge test rc=1 wall=0.484s
+No files changed, compilation skipped
+
+Ran 1 test for test/L4.t.sol:DiscountTest
+[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0x073e24ac000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000a11ce000000000000000000000000000000000000000000000000000000000000c2fe args=[2, 659918 [6.599e5], 49918 [4.991e4]]] test_discountLowersFee(uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 9.41ms (9.00ms CPU time)
+
+Ran 1 test suite in 13.26ms (9.41ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/L4.t.sol:DiscountTest
+[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0x073e24ac000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000a11ce000000000000000000000000000000000000000000000000000000000000c2fe args=[2, 659918 [6.599e5], 49918 [4.991e4]]] test_discountLowersFee(uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+
+Fuzz seed: 0x56657269505554 (use `--fuzz-seed` to reproduce)

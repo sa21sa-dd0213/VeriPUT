@@ -1,0 +1,95 @@
+ESBMC version 8.2.0 64-bit x86_64 linux
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+--path-cov-arith-resolve: a witnessed path whose counterexample violates an enabled arithmetic check will be re-solved ONCE with that check's own condition assumed. A non-wrapping witness replaces the wrapping one; if none exists the path is reachable only through a checked-arithmetic revert, which is counted in its own cell and NOT folded into U. The cost -- claims re-solved and seconds spent -- is printed at the end of the run rather than left to be inferred.
+Solidity: auto-selecting 'bitwuzla' as SMT backend (Z3 is much slower on 256-bit bit-vector arithmetic). Override with --z3 / --cvc5 / --bitwuzla / --boolector or --default-solver.
+Parsing <workspace>/Work/paper_data/feevault_three_tests/esbmc/subjects/motivation_FeeVault/flat.sol.solast
+Converting
+[focus-closure-prune] focus 'deposit,setDiscount,withdraw': converting 3 of 3 callable bodies; a pruned body reached at symex reports the bodiless prune-violation marker (re-run with --no-focus-closure-prune)
+WARNING: Solidity harness: transaction sequence bounded to 1 tx (default). A VERIFICATION SUCCESSFUL result is bounded -- it means no violation within 1 transaction(s), NOT an unbounded proof; bugs requiring more transactions are not explored. Use --solidity-precise (or --solidity-max-tx 0) for an unbounded proof.
+Generating GOTO Program
+GOTO program creation time: 0.432s
+--solidity-path-coverage: k-induction proof query; leaving symex unwind unset so --max-k-step controls the proof strategy. Path enumeration retains its own structural loop cap of 4
+Adding Solidity complete-path coverage assertions...
+--path-cov-certify: CERTIFICATION QUERY for unit 'sol:@C@FeeVault@F@withdraw#193' path enc=119 depth=6 over 19 bounded input(s) and 3 entry relation(s). The per-path identity asserts are NOT emitted in this mode and NO [Coverage] block is printed — a certified box makes these claims HOLD, which the coverage counters would report as uncovered. THE RESULT OF THIS RUN IS THE `RESULT:` LINE, not the VERIFICATION SUCCESSFUL / FAILED verdict: a non-vacuity witness is emitted at this path's own exit and is REFUTED on every run that certifies, so a CERTIFIED box prints VERIFICATION FAILED. RESULT is one of CERTIFIED (every input in the box walks this path), REFUTED (the counterexample is an input inside the box that leaves it), VACUOUS (the box admits no execution that walks this path at all, so the run establishes nothing), UNDECIDED (nothing was refuted but the solver could not answer) or UNDECIDED-TRUNCATED (a loop was cut at the unwind bound while unwinding assertions were disabled, so the executions that would have witnessed this path may simply have been assumed away -- VACUOUS is then not a statement this run is entitled to make). THIS LIST IS THE COMPLETE SET and a driver must branch on all of it: an unrecognised token is a tool that knows something the driver does not, and reading it as "no verdict line" silently falls back to the VERIFICATION SUCCESSFUL / FAILED line this very message says not to use
+--solidity-path-coverage with --cov-report-json: exempting 52 symbol(s) from slicing so each path's counterexample values survive into the report (1 contract object(s), 18 contract-scope store(s), 18 function parameter(s), 15 environment; 0 object(s)/store(s) of other contracts left to the slicer); slicing stays enabled for everything else
+--solidity-path-coverage: EXPANDING AN EMIT: sol:@C@FeeVault@F@Deposited#29 at file <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol line 14 function deposit
+--solidity-path-coverage: EXPANDING AN EMIT: sol:@C@FeeVault@F@Withdrawn#37 at file <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol line 41 function withdraw
+--solidity-path-coverage: expanded 2 internal call(s) into their calling unit (call depth bound = 4), so a callee's decisions are part of its caller's path identity
+--solidity-path-coverage: unit 'sol:@C@FeeVault@F@deposit#56' emits 1 event(s), in program order: sol:@C@FeeVault@F@Deposited#29
+--solidity-path-coverage: path enc=1 depth=0 emits 1 event(s): sol:@C@FeeVault@F@Deposited#29
+--solidity-path-coverage: unit 'sol:@C@FeeVault@F@withdraw#193' emits 1 event(s), in program order: sol:@C@FeeVault@F@Withdrawn#37
+--path-cov-certify: unit 'sol:@C@FeeVault@F@withdraw#193' — established 0 relation-backed entry assignment(s), FREED 3 entry-state coordinate(s), assumed 0 materialized path guard(s) and 19 input bound(s) (0 hole(s) punched) at entry and asserted `tr == 119 && cnt == 6` at ALL 6 exit(s) of the unit. Asserting at every exit is what makes the query non-vacuous: an input inside the box that walks a DIFFERENT path leaves through a different exit, and would never be checked if the assert sat only on this path's own exit
+--solidity-path-coverage: instrumented 6 complete path(s) across 3 unit(s) (loop bound = 4 iterations)
+--solidity-path-coverage: path distribution — 3 unit(s), 7 path(s) total, max 14 in 'sol:@C@FeeVault@F@withdraw#193', mean 2.3; before internal-call expansion the same units had 16 path(s), so expansion multiplied them by 0.44x
+--solidity-path-coverage: 2 in-scope function(s) are internal/private and are therefore not units; they have no path set of their own and appear inside the paths of the units that call them
+GOTO program processing time: 0.014s
+Checking base case, k = 1
+Starting Bounded Model Checking
+Symex completed in: 0.007s (369 assignments)
+Slicing time: 0.001s (removed 170 assignments)
+Generated 10 VCC(s), 10 remaining after simplification (199 assignments)
+--solidity-path-coverage: bulk pre-pass round 1: solving 10 eligible claim(s) in ONE query (0 peeled so far)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.002s
+Solving with solver Bitwuzla 0.8.2
+Runtime decision procedure: 0.085s
+--solidity-path-coverage: bulk pre-pass round 2: solving 9 eligible claim(s) in ONE query (1 peeled so far)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Bitwuzla 0.8.2
+Runtime decision procedure: 1.101s
+--solidity-path-coverage: bulk pre-pass PROVED 9 of 10 eligible claim(s) in 2 round(s) (1.263s); the per-claim loop solves only the 1 it could not clear
+Slicing time: 0.000s (removed 6 assignments)
+Solving claim 'withdraw:path:119#exit0 at file <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol line 22 function withdraw' with solver Bitwuzla 0.8.2
+  (held in the bulk pre-pass; no per-claim solve)
+✓ PASSED: 'withdraw:path:119#exit0 at file <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol line 22 function withdraw'
+Slicing time: 0.000s (removed 0 assignments)
+Solving claim 'withdraw:path:119#nonvacuous at file <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol line 22 function withdraw' with solver Bitwuzla 0.8.2
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Bitwuzla 0.8.2
+Runtime decision procedure: 0.022s
+✗ FAILED: 'withdraw:path:119#nonvacuous at file <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol line 22 function withdraw'
+Slicing time: 0.001s (removed 0 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Bitwuzla 0.8.2
+Runtime decision procedure: 0.030s
+--path-cov-arith-resolve: 'withdraw:path:119#nonvacuous' had a counterexample the chain rejects; re-solved under 6 arithmetic condition(s) and took the non-wrapping witness instead
+--solidity-path-coverage: CE journal cov-ce-journal.json updated after first witness for claim 2 of 10: 1 witnessed path(s) on disk, 1 with non-empty inputs (complete=false)
+--solidity-path-coverage: CE journal cov-ce-journal.json updated after claim 2 of 10: 1 witnessed path(s) on disk, 1 with non-empty inputs (complete=false)
+Slicing time: 0.000s (removed 0 assignments)
+Solving claim 'withdraw:path:119#exit3 at file <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol line 22 function withdraw' with solver Bitwuzla 0.8.2
+  (held in the bulk pre-pass; no per-claim solve)
+✓ PASSED: 'withdraw:path:119#exit3 at file <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol line 22 function withdraw'
+Slicing time: 0.001s (removed 6 assignments)
+Solving claim 'withdraw:path:119#exit5 at' with solver Bitwuzla 0.8.2
+  (held in the bulk pre-pass; no per-claim solve)
+✓ PASSED: 'withdraw:path:119#exit5 at'
+Slicing time: 0.000s (removed 6 assignments)
+Slicing time: 0.001s (removed 6 assignments)
+Slicing time: 0.000s (removed 6 assignments)
+Slicing time: 0.000s (removed 6 assignments)
+Slicing time: 0.000s (removed 6 assignments)
+Slicing time: 0.000s (removed 6 assignments)
+
+VERIFICATION FAILED
+
+Bug found (k = 1)
+Checking forward condition, k = 1
+Starting Bounded Model Checking
+Symex completed in: 0.003s (359 assignments)
+Slicing time: 0.001s (removed 176 assignments)
+Generated 0 VCC(s), 0 remaining after simplification (183 assignments)
+BMC program time: 0.004s
+
+Solution found by the forward condition; all states are reachable (k = 1)
+--solidity-path-coverage: 4 of 7 instrumented path claim(s) reached the solver across 1 unit(s)
+--path-cov-certify: no [Coverage] block is printed in certification mode — the claims here are `assume(box); assert(tr == pi)`, so a CERTIFIED box makes them hold and would be counted as uncovered
+--path-cov-certify: RESULT: CERTIFIED — every input the box admits walks path enc=119 (3 of 6 exit assert(s) discharged by the solver, 3 at exits the box makes unreachable), and NON-VACUITY was witnessed, so this is a statement about executions rather than about an empty box. K-INDUCTION: discharged by the inductive proof strategy
+--path-cov-certify: the run's VERIFICATION SUCCESSFUL / FAILED line is NOT the result of this mode. The non-vacuity witness is REFUTED on every run that certifies, so a certified box prints VERIFICATION FAILED. Read the RESULT line above
+--solidity-path-coverage: CE PAYLOADS published for 1 witness(es) across 1 witnessed path(s); 0 path(s) carry more than one (--all-witnesses is off). Every witness of a path is a further point in that path's input domain, which is what a sibling span needs and what one counterexample cannot give
+--solidity-path-coverage: DECISION SEQUENCES published for 1 of 1 witnessed path(s) (6 step(s), 0 unrecorded, 1 synthesised ABI value gate). A path with no sequence cannot be projected onto decisions, and the synthesised gate has no branch-coverage counterpart, so both are named rather than folded in
+--solidity-path-coverage: EVENT SEQUENCES published for 1 of 1 witnessed path(s), 1 of them non-empty (1 emit(s) total). An EMPTY array is a measurement ("this path emits nothing recordable") and a MISSING field is not, so the two are counted apart; and `recordable` excludes the qualified spelling `emit L.E(x)`, which the front end drops
+Coverage report written to cov-report.json
+--solidity-path-coverage: CE journal cov-ce-journal.json updated at run end: 1 witnessed path(s) on disk, 1 with non-empty inputs (complete=true)

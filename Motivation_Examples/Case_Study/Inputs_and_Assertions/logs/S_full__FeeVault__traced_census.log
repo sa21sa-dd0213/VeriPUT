@@ -1,0 +1,26 @@
+$ (cd work/S_full__FeeVault__traced && forge test -vv --threads 1 --fuzz-runs 10000 --fuzz-seed 0x56657269505554 --match-contract ^Census$ --match-test ^test_census\()
+# forge build rc=0
+Compiling 23 files with Solc 0.8.34
+Solc 0.8.34 finished in 1.65s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:147:5:
+    |
+147 |     uint256 _pre_discountBps_msg_sender = (uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(3))))) & 65535);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:166:5:
+    |
+166 |     uint256 _post_discountBps_msg_sender = (uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(3))))) & 65535);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+# forge test rc=0 wall=5.237s
+No files changed, compilation skipped
+
+Ran 1 test for test/Census.t.sol:Census
+[PASS] test_census(address,uint256,uint256,uint256,uint256,uint16) (runs: 10000, μ: 370852, ~: 130014)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 5.01s (5.01s CPU time)
+
+Ran 1 test suite in 5.01s (5.01s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

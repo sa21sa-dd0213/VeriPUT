@@ -1,24 +1,24 @@
 Compiling `src/flat.sol`... Done! (0.56364788s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ensdomains__ens-contracts__SimplePublicSuffixList/src/flat.sol:SimplePublicSuffixList
 Running slither on `src/flat.sol`... Done! (0.939940094s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 648 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/6157234655487643070.txt
+ Saved reproducer to corpus/coverage/6157234655487643070.txt
 [Worker 0] New coverage: 723 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/4324439519493592550.txt
+ Saved reproducer to corpus/coverage/4324439519493592550.txt
 [Worker 0] New coverage: 1006 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/6243801596055132803.txt
+ Saved reproducer to corpus/coverage/6243801596055132803.txt
 [status] tests: 0/6, fuzzing: 1727/100000000, values: [], cov: 1219, corpus: 3, gas/s: 21330343
 [Worker 0] New coverage: 1219 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/3224213495246957967.txt
+ Saved reproducer to corpus/coverage/3224213495246957967.txt
 [status] tests: 0/6, fuzzing: 3865/100000000, values: [], cov: 1219, corpus: 4, gas/s: 25592518
 [status] tests: 0/6, fuzzing: 5955/100000000, values: [], cov: 1219, corpus: 4, gas/s: 25270923
 [Worker 0] New coverage: 1219 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/3337077918138596380.txt
+ Saved reproducer to corpus/coverage/3337077918138596380.txt
 [status] tests: 0/6, fuzzing: 7959/100000000, values: [], cov: 1219, corpus: 5, gas/s: 24752578
 [Worker 0] New coverage: 1284 instr, 1 contracts, 6 seqs in corpus
-Saved reproducer to corpus/coverage/1017982577905023392.txt
+ Saved reproducer to corpus/coverage/1017982577905023392.txt
 [status] tests: 0/6, fuzzing: 9777/100000000, values: [], cov: 1284, corpus: 6, gas/s: 23327862
 [status] tests: 0/6, fuzzing: 11696/100000000, values: [], cov: 1284, corpus: 6, gas/s: 24736465
 [status] tests: 0/6, fuzzing: 13480/100000000, values: [], cov: 1284, corpus: 6, gas/s: 16890605
@@ -233,3 +233,4 @@ Saving test reproducers... Done! (0.000001641s)
 Saving corpus... Done! (0.001118736s)
 Saving foundry reproducers... Done! (0.000590997s)
 Saving coverage... Done! (0.020174112s)
+

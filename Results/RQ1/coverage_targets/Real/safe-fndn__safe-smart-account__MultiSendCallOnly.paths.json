@@ -1,0 +1,60 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 1,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "MultiSendCallOnly",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 3,
+  "path_reachable_branch_items": 1,
+  "runtime_anchor_pcs": 1,
+  "runtime_instructions": 420,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "6ef0c95093925a1531eff1811f175e10f1c0df9c421f4fced5cce9732507c7ae",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "safe-fndn__safe-smart-account__MultiSendCallOnly",
+  "unanchored_branch_items": 0,
+  "units": {
+    "0x8d80ff0a": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "63:0:0": 2
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        62
+      ],
+      "entry_states": 1,
+      "language_states": 3,
+      "machine_states": 573,
+      "path_count": 3,
+      "source_range": [
+        87,
+        1511
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

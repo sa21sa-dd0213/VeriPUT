@@ -1,0 +1,17 @@
+$ (cd work/A_L2__FeeVault_M2 && forge test -vv --threads 1 --fuzz-runs 10000 --fuzz-seed 0x56657269505554 --match-contract ^CoverageTest$ --match-test ^test_discountedWithdrawal\()
+# forge build rc=0
+Compiling 22 files with Solc 0.8.34
+Solc 0.8.34 finished in 897.48ms
+Compiler run successful with warnings:
+Warning (3420): Source file does not specify required compiler version! Consider adding "pragma solidity ^0.8.34;"
+--> test/L2.t.sol
+
+
+# forge test rc=0 wall=0.332s
+No files changed, compilation skipped
+
+Ran 1 test for test/L2.t.sol:CoverageTest
+[PASS] test_discountedWithdrawal() (gas: 104342)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.07ms (146.20µs CPU time)
+
+Ran 1 test suite in 13.45ms (1.07ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

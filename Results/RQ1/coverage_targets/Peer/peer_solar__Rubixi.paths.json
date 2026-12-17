@@ -1,0 +1,537 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 12,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "Rubixi",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 48,
+  "path_reachable_branch_items": 12,
+  "runtime_anchor_pcs": 12,
+  "runtime_instructions": 2165,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "3a21fab90e29f527abb7dcbd3cefb8851af8566fabbed06760bbb5b94db5e80b",
+  "special_units": [
+    [
+      "fallback",
+      816,
+      871
+    ]
+  ],
+  "split_boundaries": true,
+  "subject_id": "peer_solar__Rubixi",
+  "unanchored_branch_items": 1,
+  "units": {
+    "0x09dfdc71": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        777
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 261,
+      "path_count": 2,
+      "source_range": [
+        4811,
+        5210
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x253459e3": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        835
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 131,
+      "path_count": 2,
+      "source_range": [
+        5416,
+        5554
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x4229616d": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "95:8:0": 2
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        863
+      ],
+      "entry_states": 1,
+      "language_states": 3,
+      "machine_states": 329,
+      "path_count": 3,
+      "source_range": [
+        3124,
+        3431
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x57d4021b": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1116
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 165,
+      "path_count": 2,
+      "source_range": [
+        5220,
+        5406
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x67f809e9": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1179
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 24,
+      "path_count": 1,
+      "source_range": [
+        458,
+        540
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x686f2c90": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "78:5:0": 2
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1245
+      ],
+      "entry_states": 1,
+      "language_states": 3,
+      "machine_states": 79,
+      "path_count": 2,
+      "source_range": [
+        2614,
+        2808
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x6fbaaa1e": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1440
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 193,
+      "path_count": 1,
+      "source_range": [
+        4046,
+        4505
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x8a5fb3ca": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1482
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 193,
+      "path_count": 1,
+      "source_range": [
+        4515,
+        4801
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x9dbc4f9b": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "152:11:0": 2
+          },
+          {},
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1521
+      ],
+      "entry_states": 1,
+      "language_states": 3,
+      "machine_states": 268,
+      "path_count": 3,
+      "source_range": [
+        5851,
+        6197
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xa26dbf26": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1666
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 66,
+      "path_count": 1,
+      "source_range": [
+        5564,
+        5681
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xa6f9dae1": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1678
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 45,
+      "path_count": 1,
+      "source_range": [
+        3508,
+        3607
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xb4022950": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "86:6:0": 2,
+            "88:7:0": 3
+          },
+          {},
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "78:5:0": 3,
+            "88:7:0": 3
+          },
+          {
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1830
+      ],
+      "entry_states": 1,
+      "language_states": 4,
+      "machine_states": 339,
+      "path_count": 7,
+      "source_range": [
+        2818,
+        3114
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xced92670": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "108:9:0": 2
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2082
+      ],
+      "entry_states": 1,
+      "language_states": 3,
+      "machine_states": 48,
+      "path_count": 2,
+      "source_range": [
+        3617,
+        3785
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xd11f13df": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2202
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 138,
+      "path_count": 2,
+      "source_range": [
+        5691,
+        5841
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xfae14192": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "114:10:0": 2
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2227
+      ],
+      "entry_states": 1,
+      "language_states": 3,
+      "machine_states": 40,
+      "path_count": 2,
+      "source_range": [
+        3795,
+        3940
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "fallback": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:1": 1,
+            "41:1:0": 2,
+            "48:2:0": 3,
+            "59:3:0": 2,
+            "59:3:1": 2,
+            "60:4:0": 4
+          },
+          {},
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {
+            "-1:-1:1": 1,
+            "59:3:0": 2,
+            "59:3:1": 2,
+            "60:4:0": 4
+          },
+          {
+            "59:3:1": 2
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        249
+      ],
+      "entry_states": 1,
+      "language_states": 5,
+      "machine_states": 2860,
+      "path_count": 16,
+      "source_range": [
+        816,
+        871
+      ],
+      "unit_kind": "fallback",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

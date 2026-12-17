@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.512061299s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_soltg__simple_if_struct_2/src/flat.sol:Csi5
 Running slither on `src/flat.sol`... Done! (0.368874736s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
@@ -7,11 +7,11 @@ Loaded 0 transaction sequences from corpus/coverage
   Call sequence:
 Csi5.check() Time delay: 361136 seconds Block delay: 4896
 
-Saved reproducer to corpus/reproducers-unshrunk/1247269851006943864.txt
+ Saved reproducer to corpus/reproducers-unshrunk/1247269851006943864.txt
 [Worker 0] New coverage: 92 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/8782369539547389465.txt
+ Saved reproducer to corpus/coverage/8782369539547389465.txt
 [Worker 0] New coverage: 95 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/1596040894399727548.txt
+ Saved reproducer to corpus/coverage/1596040894399727548.txt
 [status] tests: 1/2, fuzzing: 72644/100000000, values: [], cov: 95, corpus: 2, gas/s: 565846728
 [status] tests: 1/2, fuzzing: 157218/100000000, values: [], cov: 95, corpus: 2, gas/s: 658679430
 [status] tests: 1/2, fuzzing: 235652/100000000, values: [], cov: 95, corpus: 2, gas/s: 610864856
@@ -213,11 +213,11 @@ Saved reproducer to corpus/coverage/1596040894399727548.txt
 [status] tests: 1/2, fuzzing: 14581112/100000000, values: [], cov: 95, corpus: 2, gas/s: 567846749
 [Worker 0] Time limit reached. Stopping.
 [status] tests: 1/2, fuzzing: 14594578/100000000, values: [], cov: 95, corpus: 2, gas/s: 314589868
-check(): failed!💥
+check(): failed!💥  
   Call sequence:
     Csi5.check()
 
-Traces:
+Traces: 
 
 AssertionFailed(..): passing
 
@@ -232,3 +232,4 @@ Saving test reproducers... Done! (0.002403424s)
 Saving corpus... Done! (0.000411409s)
 Saving foundry reproducers... Done! (0.00120384s)
 Saving coverage... Done! (0.002283488s)
+

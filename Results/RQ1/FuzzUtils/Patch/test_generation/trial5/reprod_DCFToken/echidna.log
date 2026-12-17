@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.880656046s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/reprod_DCFToken/src/flat.sol:DCF
 Running slither on `src/flat.sol`... Done! (0.843585103s)
 
 echidna: Constructor arguments are required: [("_liquidityReceiveAddress",address)]

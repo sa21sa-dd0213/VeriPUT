@@ -1,16 +1,16 @@
 Compiling `src/flat.sol`... Done! (0.59816076s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/rc_access_control__mycontract__sGuard__mycontract/src/flat.sol:MyContract
 Running slither on `src/flat.sol`... Done! (0.507429686s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 276 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/4122396922148229867.txt
+ Saved reproducer to corpus/coverage/4122396922148229867.txt
 [Worker 0] New coverage: 279 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/6365476461466920342.txt
+ Saved reproducer to corpus/coverage/6365476461466920342.txt
 [Worker 0] New coverage: 286 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/2179853888134165099.txt
+ Saved reproducer to corpus/coverage/2179853888134165099.txt
 [Worker 0] New coverage: 290 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/2509684206474825888.txt
+ Saved reproducer to corpus/coverage/2509684206474825888.txt
 [status] tests: 0/2, fuzzing: 26636/100000000, values: [], cov: 290, corpus: 4, gas/s: 264819621
 [status] tests: 0/2, fuzzing: 51182/100000000, values: [], cov: 290, corpus: 4, gas/s: 243090947
 [status] tests: 0/2, fuzzing: 75710/100000000, values: [], cov: 290, corpus: 4, gas/s: 243377599
@@ -225,3 +225,4 @@ Saving test reproducers... Done! (0.000001743s)
 Saving corpus... Done! (0.000283868s)
 Saving foundry reproducers... Done! (0.000933368s)
 Saving coverage... Done! (0.003648654s)
+

@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (0.58638889s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/balancer__balancer-v3-monorepo__CallAndRevert/src/flat.sol:CallAndRevert
 Running slither on `src/flat.sol`... Done! (0.478309573s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 592 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/201752318364208897.txt
+ Saved reproducer to corpus/coverage/201752318364208897.txt
 [Worker 0] New coverage: 595 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/969313353669605039.txt
+ Saved reproducer to corpus/coverage/969313353669605039.txt
 [status] tests: 0/2, fuzzing: 14279/100000000, values: [], cov: 595, corpus: 2, gas/s: 120914888
 [status] tests: 0/2, fuzzing: 28482/100000000, values: [], cov: 595, corpus: 2, gas/s: 120092550
 [status] tests: 0/2, fuzzing: 41115/100000000, values: [], cov: 595, corpus: 2, gas/s: 106884051
@@ -221,3 +221,4 @@ Saving test reproducers... Done! (0.000001643s)
 Saving corpus... Done! (0.000322221s)
 Saving foundry reproducers... Done! (0.000728817s)
 Saving coverage... Done! (0.008847736s)
+

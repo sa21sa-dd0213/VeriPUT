@@ -1,0 +1,16 @@
+inputs,assertions,contract,seconds_for_10000_inputs
+certified region,exit behavior,reference,1.64
+certified region,exit behavior,M1,1.64
+certified region,exit behavior,M2,2.18
+certified region,"exit behavior, R1, and R2",reference,1.78
+certified region,"exit behavior, R1, and R2",M1,1.77
+certified region,"exit behavior, R1, and R2",M2,1.73
+unconstrained,exit behavior,reference,1.41
+unconstrained,exit behavior,M1,1.41
+unconstrained,exit behavior,M2,1.50
+unconstrained,"exit behavior, R1, and R2",reference,1.44
+unconstrained,"exit behavior, R1, and R2",M1,1.39
+unconstrained,"exit behavior, R1, and R2",M2,1.60
+hand-written range,fee bounds,reference,1.21
+hand-written range,fee bounds,M1,1.09
+hand-written range,fee bounds,M2,1.02

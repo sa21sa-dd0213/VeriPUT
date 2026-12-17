@@ -2,7 +2,7 @@
 pragma solidity ^0.8.0;
 
 
-contract MultiSigWallet {
+contract MultiSigWallet_1 {
 
     address private _owner;
     mapping(address => uint8) private _owners;

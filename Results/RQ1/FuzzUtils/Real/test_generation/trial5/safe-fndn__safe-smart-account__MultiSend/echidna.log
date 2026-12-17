@@ -1,10 +1,10 @@
 Compiling `src/flat.sol`... Done! (0.452235479s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/safe-fndn__safe-smart-account__MultiSend/src/flat.sol:MultiSend
 Running slither on `src/flat.sol`... Done! (0.406911779s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 388 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/1781515802449811352.txt
+ Saved reproducer to corpus/coverage/1781515802449811352.txt
 [status] tests: 0/2, fuzzing: 20049/100000000, values: [], cov: 388, corpus: 1, gas/s: 152502275
 [status] tests: 0/2, fuzzing: 40683/100000000, values: [], cov: 388, corpus: 1, gas/s: 156992655
 [status] tests: 0/2, fuzzing: 60263/100000000, values: [], cov: 388, corpus: 1, gas/s: 148911253
@@ -219,3 +219,4 @@ Saving test reproducers... Done! (0.000000902s)
 Saving corpus... Done! (0.000106392s)
 Saving foundry reproducers... Done! (0.000921857s)
 Saving coverage... Done! (0.004622193s)
+

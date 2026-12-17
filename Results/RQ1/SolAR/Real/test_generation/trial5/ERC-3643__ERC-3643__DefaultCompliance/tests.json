@@ -1,61 +1,61 @@
 [
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00026",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00028",
-        "anonymous_hex_00019",
-        32
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "transferred",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00026",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00022",
-        "anonymous_hex_00017",
-        73901996594270450642062211061006049980247295113672063718878583735383427127277
-      ],
-      "frm": "anonymous_hex_00021",
-      "method": "canTransfer",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00026",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017",
-        0
-      ],
-      "frm": "anonymous_hex_00017",
-      "method": "destroyed",
-      "n": 2,
-      "value": 0
-    }
-  ]
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "transferred",
+   "args": [
+    "0xb4B5c555876D057122a84e628A29222C7c0eeaD0",
+    "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+    32
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "canTransfer",
+   "args": [
+    "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB",
+    73901996594270450642062211061006049980247295113672063718878583735383427127277
+   ],
+   "frm": "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "destroyed",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB",
+    0
+   ],
+   "frm": "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB",
+   "value": 0
+  }
+ ]
 ]

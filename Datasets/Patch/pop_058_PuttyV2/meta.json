@@ -1,8 +1,15 @@
 {
   "contract": "PuttyV2",
   "dataset": "Patch",
+  "needs_via_ir": true,
   "solc": "0.8.35",
   "solc_bin": "solc",
+  "solc_extra": [
+    "--optimize",
+    "--optimize-runs",
+    "200",
+    "--via-ir"
+  ],
   "source_form": "normalized-flat",
   "subject_id": "pop_058_PuttyV2"
 }

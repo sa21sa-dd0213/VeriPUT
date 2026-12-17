@@ -1,27 +1,27 @@
 Compiling `src/flat.sol`... Done! (0.520608659s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_soltg__state_machine_1_fail/src/flat.sol:Csm1
 Running slither on `src/flat.sol`... Done! (0.896115793s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] Test i() falsified!
   Call sequence:
-Csm1.g() from: anonymous_hex_00008 Time delay: 322247 seconds Block delay: 60267
-Csm1.g() from: anonymous_hex_00009 Time delay: 414579 seconds Block delay: 12493
-Csm1.g() from: anonymous_hex_00010 Time delay: 322371 seconds Block delay: 34720
-Csm1.i() from: anonymous_hex_00009 Time delay: 444463 seconds Block delay: 59983
-Csm1.h() from: anonymous_hex_00009 Time delay: 150273 seconds Block delay: 23275
-Csm1.g() from: anonymous_hex_00008 Time delay: 102 seconds Block delay: 45852
-Csm1.j() from: anonymous_hex_00009 Time delay: 49735 seconds Block delay: 4921
-Csm1.j() from: anonymous_hex_00010 Time delay: 102 seconds Block delay: 53678
-Csm1.i() from: anonymous_hex_00008 Time delay: 209930 seconds Block delay: 15367
+Csm1.g() from: 0x0000000000000000000000000000000000010000 Time delay: 322247 seconds Block delay: 60267
+Csm1.g() from: 0x0000000000000000000000000000000000020000 Time delay: 414579 seconds Block delay: 12493
+Csm1.g() from: 0x0000000000000000000000000000000000030000 Time delay: 322371 seconds Block delay: 34720
+Csm1.i() from: 0x0000000000000000000000000000000000020000 Time delay: 444463 seconds Block delay: 59983
+Csm1.h() from: 0x0000000000000000000000000000000000020000 Time delay: 150273 seconds Block delay: 23275
+Csm1.g() from: 0x0000000000000000000000000000000000010000 Time delay: 102 seconds Block delay: 45852
+Csm1.j() from: 0x0000000000000000000000000000000000020000 Time delay: 49735 seconds Block delay: 4921
+Csm1.j() from: 0x0000000000000000000000000000000000030000 Time delay: 102 seconds Block delay: 53678
+Csm1.i() from: 0x0000000000000000000000000000000000010000 Time delay: 209930 seconds Block delay: 15367
 
-Saved reproducer to corpus/reproducers-unshrunk/7160088993480176979.txt
+ Saved reproducer to corpus/reproducers-unshrunk/7160088993480176979.txt
 [Worker 0] New coverage: 156 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/1524248766021739385.txt
+ Saved reproducer to corpus/coverage/1524248766021739385.txt
 [Worker 0] New coverage: 159 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/8241717548831595254.txt
+ Saved reproducer to corpus/coverage/8241717548831595254.txt
 [Worker 0] New coverage: 177 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/8043314870046274319.txt
+ Saved reproducer to corpus/coverage/8043314870046274319.txt
 [status] tests: 1/6, fuzzing: 24731/100000000, values: [], cov: 177, corpus: 3, gas/s: 194904061
 [status] tests: 1/6, fuzzing: 58417/100000000, values: [], cov: 177, corpus: 3, gas/s: 265951273
 [status] tests: 1/6, fuzzing: 92333/100000000, values: [], cov: 177, corpus: 3, gas/s: 267904429
@@ -227,12 +227,12 @@ f(): passing
 j(): passing
 h(): passing
 g(): passing
-i(): failed!💥
+i(): failed!💥  
   Call sequence:
     Csm1.j()
     Csm1.i()
 
-Traces:
+Traces: 
 
 AssertionFailed(..): passing
 
@@ -246,3 +246,4 @@ Saving test reproducers... Done! (0.000707533s)
 Saving corpus... Done! (0.000207225s)
 Saving foundry reproducers... Done! (0.000812773s)
 Saving coverage... Done! (0.003584317s)
+

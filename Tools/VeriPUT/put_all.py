@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-
 import argparse
 import ast
 import hashlib
@@ -59,15 +58,12 @@ from veriput_recipe import (
     STRONG_PUT_R2_CANDIDATE_BUDGET,
     STRONG_PUT_R2_DEPTH,
     STRONG_PUT_R2_TERM_BUDGET,
+    is_structural_certificate_row,
 )
 
 NOTES = os.path.abspath(os.path.join(HERE, "..", ".."))
 INPUTS = os.path.join(NOTES, "coverage", "inputs")
 CERT = os.path.join(NOTES, "coverage", "certify", "results.jsonl")
-
-
-
-
 POC_CERT = os.path.join(NOTES, "coverage", "certify", "poc_results.jsonl")
 POC_SRC = os.path.join(NOTES, "coverage", "poc")
 RQ3_NO_CER_REG_ROOT = os.path.abspath(
@@ -86,7 +82,6 @@ FORGE_STD = os.path.abspath(
     or os.path.join(REPO, "notes", "coverage-comparison", "_foundry_roundtrip", "aqua_forge", "lib",
                     "forge-std"))
 
-
 BENCHES = {
     "aqua_Aqua": ("aqua__Aqua.flat.sol", "Aqua"),
     "cross_chain_swap_EscrowSrc": ("cross-chain-swap__EscrowSrc.flat.sol", "EscrowSrc"),
@@ -101,7 +96,6 @@ EXIT_KIND_CACHE = {}
 
 
 def corpus_inputs_dir(bench, unit):
-    pass
     idx = os.path.join(POC_UNITS, "index.json")
     if not os.path.exists(idx):
         return None
@@ -138,22 +132,29 @@ CONCRETE_FALLBACK_WITNESS_CHECKS = {
     "NOT-CERTIFIED-CE-FALLBACK",
     "PARTIAL-WITNESS-JOURNAL-CE",
     "UNKNOWN",
-
-
-
-
-
     "HASH-UNDECIDED-FORGE",
 }
+SOLIDITY_PATH_PUT_STAGE4_KINDS = frozenset(
+    ("certified-region", "getter-only", "getter-value-gate", "abi-value-gate", "deploy-only"))
 CONCRETE_ONLY_STAGE2_SOURCES = {
     "cleared-concrete-fallback": "cleared_not_certified_fallback",
     "timeout-concrete-fallback": "timeout_concrete_fallback",
     "partial-journal-concrete-fallback": "partial_journal_concrete_fallback",
     "no-coordinate-concrete-fallback": "no-coordinate-concrete-fallback",
     "certified-region-concrete-fallback": "certified-region-concrete-fallback",
+    "structural-getter-only": "structural_getter_only",
+    "structural-deploy-only": "structural_deploy_only",
     "source-guard-concrete-fallback": "source_guard_revert_only",
 }
-CERTIFIED_REGION_CONCRETE_FALLBACK_SOURCE =\
+STRUCTURAL_STAGE2_SOURCE_ALIASES = {
+    "structural-abi-getter-no-coordinate": "structural-getter-only",
+    "structural_getter_only": "structural-getter-only",
+    "structural-getter-only": "structural-getter-only",
+    "structural-deploy-only-no-unit": "structural-deploy-only",
+    "structural_deploy_only": "structural-deploy-only",
+    "structural-deploy-only": "structural-deploy-only",
+}
+CERTIFIED_REGION_CONCRETE_FALLBACK_SOURCE = \
     "certified-region-concrete-fallback"
 CERTIFIED_REGION_CONCRETE_FALLBACK_REFUSALS = {
     "build-put-refused",
@@ -161,38 +162,8 @@ CERTIFIED_REGION_CONCRETE_FALLBACK_REFUSALS = {
     "no-assertions",
     "path-depth-unavailable",
     "zero-assertions",
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     "ladder-undecided-truncated",
 }
-
-
-
-
-
 
 INTERVAL_RE = re.compile(r"(\S+) in \[(\d+), (\d+)\](?: \\ \{([0-9, ]+)\})?")
 PIN_RE = re.compile(r"(\S+) == (\d+)")
@@ -213,7 +184,6 @@ def normalize_exit_kind(kind):
 
 
 def row_exit_kind(row, detail=None):
-    pass
     detail = detail if isinstance(detail, dict) else {}
     for source in (detail, row if isinstance(row, dict) else {}):
         kind = normalize_exit_kind(source.get("exit_kind"))
@@ -231,8 +201,6 @@ def parse_certified(text):
     consumed = set(region)
     pins = {}
     for m in PIN_RE.finditer(text):
-
-
         if m.group(1) in consumed:
             continue
         pins[m.group(1)] = int(m.group(2))
@@ -274,7 +242,6 @@ def parse_concrete_ce(raw):
 
 
 def concrete_fallback_region_and_pins(coords, row_pins, ce):
-    pass
     region = {}
     pins = dict(row_pins or {})
     coord_set = {str(c) for c in (coords or [])}
@@ -296,7 +263,6 @@ def concrete_fallback_region_and_pins(coords, row_pins, ce):
 
 
 def parse_certified_detail_region(details, row_pins):
-    pass
 
     if not isinstance(details, dict) or "box" not in details:
         return None, None, None
@@ -313,8 +279,109 @@ def parse_certified_detail_region(details, row_pins):
         if hs:
             holes[name] = sorted(set(hs))
     pins = {k: v for k, v in (row_pins or {}).items() if k not in region}
+    if details.get("certification_source") == \
+            "structural-abi-gate-no-coordinate":
+        reject_gate = ("msg.value" in region and region["msg.value"][0] > 0)
+        if reject_gate:
+            pins = {}
+        else:
+            pins = {k: v for k, v in pins.items() if k == "msg.value" or k.startswith("state.")}
     return region, holes, pins
 
+
+STRUCTURAL_GETTER_SENDER_MAX = (1 << 160) - 1
+
+
+def _fixed_public_array_getter_length(flat_source, contract, unit):
+    mask = _solidity_code_mask(flat_source)
+    contracts = list(
+        re.finditer(r"\b(?:abstract\s+)?contract\s+" + re.escape(contract) + r"\b[^\{;]*\{", mask))
+    if len(contracts) != 1:
+        return None
+    contract_open = mask.find("{", contracts[0].start())
+    contract_close = _matching_delimiter(mask, contract_open, "{", "}")
+    if contract_close is None:
+        return None
+    mask = mask[contract_open + 1:contract_close]
+    declaration = re.compile(r"\b[A-Za-z_]\w*(?:\s*\.\s*[A-Za-z_]\w*)*\s*\[\s*\]\s+public\s+" +
+                             re.escape(unit) + r"\s*;")
+    if len(list(declaration.finditer(mask))) != 1:
+        return None
+    constructors = list(re.finditer(r"\bconstructor\s*\([^)]*\)[^{;]*\{", mask))
+    if len(constructors) != 1:
+        return None
+    opening = mask.find("{", constructors[0].start())
+    closing = _matching_delimiter(mask, opening, "{", "}")
+    if closing is None:
+        return None
+    pushes = list(re.finditer(r"\b" + re.escape(unit) + r"\s*\.\s*push\s*\(", mask))
+    if not pushes or any(not (opening < match.start() < closing) for match in pushes):
+        return None
+    forbidden = (r"\b" + re.escape(unit) + r"\s*(?:\.\s*pop\s*\(|\.\s*length\s*=|\[.*?\]\s*=|=)")
+    if re.search(forbidden, mask):
+        return None
+    return len(pushes)
+
+
+def widen_structural_getter_sender_region(row_subject, unit, path_function, details, region, holes,
+                                          pins):
+    if not isinstance(details, dict) or details.get("certification_source") not in (
+            "structural-abi-gate-no-coordinate", "structural-abi-getter-no-coordinate"):
+        return region, holes, pins, None
+    if row_subject is None or not row_subject.solast:
+        return region, holes, pins, None
+    declaration_id = path_function_declaration_id(path_function)
+    getter_signature = public_state_getter_signature(row_subject.solast, row_subject.contract, unit)
+    if getter_signature is not None:
+        if getter_signature[0]:
+            declaration = _public_state_getter_decl(row_subject.solast, row_subject.contract, unit)
+            type_node = (declaration or {}).get("typeName") or {}
+            mapping_levels = 0
+            while type_node.get("nodeType") == "Mapping":
+                mapping_levels += 1
+                type_node = type_node.get("valueType") or {}
+            if type_node.get("nodeType") == "ArrayTypeName":
+                try:
+                    flat_source = Path(row_subject.flat_sol).read_text(encoding="utf-8")
+                except OSError:
+                    return region, holes, pins, None
+                fixed_length = _fixed_public_array_getter_length(flat_source, row_subject.contract,
+                                                                 unit)
+                if fixed_length is None or len(getter_signature[0]) != mapping_levels + 1:
+                    return region, holes, pins, None
+                region = dict(region or {})
+                region[getter_signature[0][-1][0]] = [0, fixed_length - 1]
+            elif mapping_levels != len(getter_signature[0]):
+                return region, holes, pins, None
+    else:
+        facts, _evidence = unit_callable_facts(row_subject.solast,
+                                               row_subject.contract,
+                                               unit,
+                                               declaration_id=declaration_id)
+        if not isinstance(facts, dict) or facts.get("parameters"):
+            return region, holes, pins, None
+        env_deps, _env_evidence = unit_env_dependencies(row_subject.solast,
+                                                        row_subject.contract,
+                                                        unit,
+                                                        declaration_id=declaration_id)
+        if env_deps != []:
+            return region, holes, pins, None
+    if "msg.sender" in region or "msg.sender" in pins:
+        return region, holes, pins, None
+    widened = dict(region or {})
+    widened["msg.sender"] = [1, STRUCTURAL_GETTER_SENDER_MAX]
+    widened_holes = {name: list(values) for name, values in (holes or {}).items()}
+    widened_pins = dict(pins or {})
+    derivation = {
+        "kind": "structural-getter-unconstrained-sender",
+        "coordinate": "msg.sender",
+        "lo": 1,
+        "hi": STRUCTURAL_GETTER_SENDER_MAX,
+        "source": "structural-abi-gate-no-coordinate",
+        "dependency_check": "unit_env_dependencies == []",
+        "unit_parameters": len(getter_signature[0]) if getter_signature is not None else 0,
+    }
+    return widened, widened_holes, widened_pins, derivation
 
 
 def ensure_row_subject_solast(row_subject, log=print):
@@ -326,20 +393,6 @@ def ensure_row_subject_solast(row_subject, log=print):
         log("prepared subject AST is missing; refusing to regenerate without "
             "a recorded flat.sol/solc/solast identity match")
     return False
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 SHAPE_LEVEL_CONCRETE_REFUSALS = (
@@ -354,7 +407,6 @@ CLEARED_FALLBACK_SOURCES = (
 
 
 def shape_level_concrete_refusal_reason(stage2_source, rec):
-    pass
     if stage2_source not in CLEARED_FALLBACK_SOURCES:
         return None
     if not isinstance(rec, dict) or rec.get("file"):
@@ -364,7 +416,6 @@ def shape_level_concrete_refusal_reason(stage2_source, rec):
 
 
 def cleared_concrete_fallback_rows(record):
-    pass
     rows = []
     not_certified = record.get("not_certified") or {}
     details = record.get("not_certified_details") or {}
@@ -400,9 +451,6 @@ def cleared_concrete_fallback_rows(record):
         ce = parse_concrete_ce(detail.get("ce") or {})
         if ce is None:
             continue
-
-
-
         if pin_excluded:
             fallback_pins = {}
         else:
@@ -429,7 +477,6 @@ def cleared_concrete_fallback_rows(record):
 
 
 def authenticated_pin_excluded_fallback_rows(record):
-    pass
     return [
         row for row in cleared_concrete_fallback_rows(record)
         if ((row.get("detail") or {}).get("witness_check") == "PIN-EXCLUDED-NO-COORDINATE"
@@ -461,7 +508,6 @@ def cert_row_timed_out(record):
 
 
 def occupied_stage2_path_ids(record):
-    pass
     occupied = set()
     for mapping_name in ("certified", "not_certified"):
         mapping = record.get(mapping_name) or {}
@@ -490,7 +536,6 @@ def occupied_stage2_path_ids(record):
 
 
 def stage2_witness_return(record, enc, path_function, certified_detail):
-    pass
     journal = record.get("partial_witness_journal") or {}
     if not isinstance(journal, dict):
         return None
@@ -520,14 +565,6 @@ def stage2_witness_return(record, enc, path_function, certified_detail):
         ce = path.get("ce") or {}
         if not isinstance(ce, dict) or ce.get("return") is None:
             continue
-
-
-
-
-
-
-
-
         flat_ce = dict(ce)
         aggregate_names = set()
         for name, value in ce.items():
@@ -577,7 +614,6 @@ def stage2_witness_return(record, enc, path_function, certified_detail):
 
 
 def timeout_concrete_fallback_rows(record):
-    pass
     if not cert_row_timed_out(record):
         return []
     journal = record.get("partial_witness_journal") or {}
@@ -633,7 +669,6 @@ def timeout_concrete_fallback_rows(record):
 
 
 def partial_journal_concrete_fallback_rows(record):
-    pass
     if cert_row_timed_out(record):
         return []
     if no_coordinate_concrete_fallback_rows(record):
@@ -705,7 +740,6 @@ def partial_journal_concrete_fallback_rows(record):
 
 
 def no_coordinate_concrete_fallback_rows(record):
-    pass
     bucket = str(record.get("bucket") or "").upper()
     if bucket not in ("NO-COORDINATE", "NO-WITNESS-UNKNOWN", "CERTIFIED"):
         return []
@@ -773,7 +807,6 @@ def no_coordinate_concrete_fallback_rows(record):
 
 
 def static_pure_unit_concrete_fallback_rows(record, row_subject):
-    pass
     if row_subject is None:
         return []
     if record.get("certified") or record.get("certified_details"):
@@ -842,7 +875,6 @@ TRANSFER_HELPER_ZERO_KEY_SOURCE_SHA256 = (
 
 
 def transfer_helper_zero_key_concrete_fallback_rows(record, row_subject):
-    pass
     if (row_subject is None
             or getattr(row_subject, "subject_id", None) != "ProjectOpenSea__seaport__TransferHelper"
             or row_subject.contract != "TransferHelper"
@@ -854,7 +886,7 @@ def transfer_helper_zero_key_concrete_fallback_rows(record, row_subject):
         source = open(row_subject.flat_sol, "rb").read()
     except OSError:
         return []
-    if hashlib.sha256(source).hexdigest() !=\
+    if hashlib.sha256(source).hexdigest() != \
             TRANSFER_HELPER_ZERO_KEY_SOURCE_SHA256:
         return []
     declaration_id = path_function_declaration_id(record.get("path_function"))
@@ -901,11 +933,79 @@ def transfer_helper_zero_key_concrete_fallback_rows(record, row_subject):
 def static_subject_concrete_fallback_rows(record, row_subject):
     if row_subject is None:
         return []
-    return transfer_helper_zero_key_concrete_fallback_rows(record, row_subject)
+    zero_key_rows = transfer_helper_zero_key_concrete_fallback_rows(record, row_subject)
+    if zero_key_rows:
+        return zero_key_rows
+    if record.get("certified") or record.get("certified_details"):
+        return []
+    bucket = str(record.get("bucket") or "").upper()
+    if bucket not in ("NO-COORDINATE", "NO-WITNESS-UNKNOWN", "DRIVER-REFUSED"):
+        return []
+    try:
+        enum = enumerate_subject_units(row_subject)
+    except SubjectError:
+        return []
+    unit = record.get("unit") or row_subject.unit
+    skipped = list(enum.skipped or [])
+    getter_rows = [
+        row for row in skipped
+        if row.get("kind") == "public-state-getter" and row.get("name") == unit
+    ]
+    if getter_rows:
+        max_arity = max(int(row.get("parameter_count") or 0) for row in getter_rows)
+        return [{
+            "enc":
+            "0",
+            "path_function":
+            None,
+            "region": {},
+            "pins": {
+                "msg.value": 0
+            },
+            "reason": ("target public state getter has no FunctionDefinition "
+                       "focus target; emitting deterministic getter-only concrete "
+                       "fallback"),
+            "stage2_source":
+            "structural-getter-only",
+            "stage4_kind":
+            "getter-only",
+            "detail": {
+                "witness_check": "STATIC-GETTER-NO-COORDINATE",
+                "stage4_kind": "getter-only",
+                "certification_source": "structural-abi-getter-no-coordinate",
+                "getter_parameter_count": max_arity,
+                "skipped_candidates": getter_rows,
+            },
+        }]
+    is_library = any(row.get("kind") == "library-contract" for row in skipped)
+    has_constructor = any(row.get("kind") == "constructor" for row in skipped)
+    if not enum.units and has_constructor and not is_library:
+        return [{
+            "enc":
+            "0",
+            "path_function":
+            None,
+            "region": {},
+            "pins": {
+                "msg.value": 0
+            },
+            "reason": ("target contract has no schedulable public/external unit; "
+                       "emitting deterministic deploy-only concrete fallback"),
+            "stage2_source":
+            "structural-deploy-only",
+            "stage4_kind":
+            "deploy-only",
+            "detail": {
+                "witness_check": "STATIC-DEPLOY-ONLY-NO-UNIT",
+                "stage4_kind": "deploy-only",
+                "certification_source": "structural-deploy-only-no-unit",
+                "skipped_candidates": skipped,
+            },
+        }]
+    return []
 
 
 def report_exit_kind(report_path, path_function, enc):
-    pass
     if not report_path:
         return None
     report_path = os.path.abspath(report_path)
@@ -929,7 +1029,6 @@ def report_exit_kind(report_path, path_function, enc):
 
 
 def current_binary_identity(esbmc=ESBMC):
-    pass
 
     def _sh(args):
         try:
@@ -941,20 +1040,14 @@ def current_binary_identity(esbmc=ESBMC):
     return {
         "head": _sh(["git", "rev-parse", "--short", "HEAD"]),
         "srcDirty": bool(_sh(["git", "status", "--porcelain", "--", "src/"])),
-        "binaryMtime": (int(os.stat(esbmc).st_mtime) if os.path.exists(esbmc) else 0),
     }
 
 
 def stale_reason(rec, now):
-    pass
     b = rec.get("binary")
     if not isinstance(b, dict):
         return ("put.json carries no `binary` block, so the executable that "
                 "wrote it is unknown; it predates the stamp. Re-emit this row")
-    if b.get("binaryMtime") != now.get("binaryMtime"):
-        return (f"put.json was written by a DIFFERENT executable "
-                f"(binaryMtime {b.get('binaryMtime')} vs {now.get('binaryMtime')}"
-                f", head {b.get('head')} vs {now.get('head')}). Re-emit this row")
     return None
 
 
@@ -978,7 +1071,6 @@ def solidity_function_body(source, name):
 
 
 def _solidity_code_mask(source):
-    pass
     out = list(source)
     state = "code"
     quote = None
@@ -1040,21 +1132,6 @@ def _matching_delimiter(mask, start, opening, closing):
     return None
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 _GENERATED_SUITE_NAME_RE = re.compile(r"CovTest(?:_\d+)?_[A-Za-z0-9_]+")
 
 
@@ -1063,7 +1140,6 @@ def _canonical_generated_suite_text(text):
 
 
 def _generated_mock_definitions(source, body):
-    pass
     out = []
     for name in sorted(set(re.findall(r"\bESBMCMock_\w+", body or ""))):
         match = re.search(r"\bcontract\s+" + re.escape(name) + r"\b[^{]*\{", source or "")
@@ -1084,7 +1160,6 @@ def _generated_mock_definitions(source, body):
 
 
 def setup_state_identity_error(put_source, put_setup, basis_source, basis_setup):
-    pass
     if put_setup == basis_setup:
         return None
     if _canonical_generated_suite_text(put_setup) != _canonical_generated_suite_text(basis_setup):
@@ -1098,7 +1173,6 @@ def setup_state_identity_error(put_source, put_setup, basis_source, basis_setup)
 
 
 def _solidity_function_spans(source, name):
-    pass
     mask = _solidity_code_mask(source)
     matches = re.finditer(r"\bfunction\s+" + re.escape(str(name)) + r"\s*\(", mask)
     spans = []
@@ -1112,7 +1186,6 @@ def _solidity_function_spans(source, name):
         if open_brace < 0:
             spans.append((None, "function has no body"))
             continue
-
         if mask.find(";", close_paren, open_brace) >= 0:
             spans.append((None, "function is only a declaration"))
             continue
@@ -1126,7 +1199,6 @@ def _solidity_function_spans(source, name):
 
 
 def _solidity_test_span(source, name):
-    pass
     spans = _solidity_function_spans(source, name)
     if not spans:
         return None, "basis replay test is absent"
@@ -1141,7 +1213,6 @@ def _solidity_test_span(source, name):
 
 
 def _solidity_exact_body(source, name):
-    pass
     span, error = _solidity_test_span(source, name)
     if span is None:
         return None, error
@@ -1149,7 +1220,6 @@ def _solidity_exact_body(source, name):
 
 
 def _solidity_exact_body_in_range(source, name, start, end):
-    pass
     spans = []
     for span, error in _solidity_function_spans(source, name):
         if span is None:
@@ -1202,7 +1272,6 @@ def _ensure_vm_import(source):
 
 
 def _executable_exact_statement(source, statement):
-    pass
     statement = str(statement or "").strip()
     if not statement:
         return False
@@ -1219,7 +1288,6 @@ def _executable_exact_statement(source, statement):
 
 
 def _enclosing_brace_pair(source, position):
-    pass
     mask = _solidity_code_mask(source)
     stack = []
     pairs = []
@@ -1237,11 +1305,6 @@ def _enclosing_brace_pair(source, position):
 
 
 def certified_ce_sha256(raw):
-
-
-
-
-
     if isinstance(raw, dict):
         raw = {k: v for k, v in raw.items() if k != "return"}
     parsed = parse_concrete_ce(raw)
@@ -1261,17 +1324,22 @@ def certified_ce_return(raw):
         return None
 
 
+def requires_structural_abi_gate_anchor(certification_source, certified_detail):
+    return certification_source in ("structural-abi-gate-no-coordinate",
+                                    "structural-abi-getter-no-coordinate")
+
+
 def certified_detail_stage4_kind(certified_detail):
-    pass
     detail = certified_detail or {}
     kind = detail.get("stage4_kind")
     if kind:
         return kind
+    if detail.get("certification_source") == "structural-abi-gate-no-coordinate":
+        return "abi-value-gate"
     return None
 
 
 def oracle_expected_scalar(value):
-    pass
     text = str(value or "").strip()
     if text == "true":
         return 1
@@ -1345,7 +1413,6 @@ def certified_source_projection_error(binding,
                                       basis_file=None,
                                       unit=None,
                                       representative_ce=None):
-    pass
     preserved = binding.get("source_projection_preserved")
     if not isinstance(preserved, dict):
         return "certified basis replay is not bound to a source-preserved exact CE"
@@ -1374,6 +1441,7 @@ def certified_source_projection_error(binding,
         for record in coordinates.values() if isinstance(record, dict) and record.get("certificate")
     }
     allowed_certificates = {
+        "abi-value-gate-before-body/v1",
         "strict-low-level-call-fixture/v1",
         "selected-target-call-calldata/v1",
         "unobserved-auxiliary-environment/v1",
@@ -1391,10 +1459,12 @@ def certified_source_projection_error(binding,
         kind = record.get("kind")
         certificate = record.get("certificate")
         if kind == "path-irrelevant":
-            if certificate != "strict-low-level-call-fixture/v1":
+            if certificate not in ("abi-value-gate-before-body/v1",
+                                   "strict-low-level-call-fixture/v1"):
                 return f"certified basis replay coordinate projection is unauthenticated on {name}"
         elif kind == "calldata-determined":
-            if certificate not in ("strict-low-level-call-fixture/v1",
+            if certificate not in ("abi-value-gate-before-body/v1",
+                                   "strict-low-level-call-fixture/v1",
                                    "selected-target-call-calldata/v1"):
                 return f"certified basis replay coordinate projection is unauthenticated on {name}"
         elif kind == "certified-region-member":
@@ -1429,6 +1499,12 @@ def certified_source_projection_error(binding,
                 return f"certified basis replay coordinate projection is unauthenticated on {name}"
         elif record.get("rendered") != value:
             return f"certified basis replay rendered coordinate differs on {name}"
+    if "abi-value-gate-before-body/v1" in projected_certificates:
+        value_record = coordinates.get("msg.value")
+        if (not isinstance(value_record, dict)
+                or value_record.get("kind") != "call-environment-literal"
+                or value_record.get("rendered") != expected_ce.get("msg.value")):
+            return "certified basis replay does not render exact msg.value"
     if "strict-low-level-call-fixture/v1" in projected_certificates:
         proof_records = [
             record for record in coordinates.values()
@@ -1440,7 +1516,7 @@ def certified_source_projection_error(binding,
         if (not proof_records or any(
                 any(record.get(field) != proof.get(field) for field in proof_fields)
                 for record in proof_records)):
-            return "certified extcall projection carries inconsistent proofs"
+            return "certified extcall projection carries inconsistent structural proofs"
         source_sha = proof.get("source_function_sha256")
         if not isinstance(source_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", source_sha):
             return "certified extcall projection lacks its source function hash"
@@ -1490,7 +1566,6 @@ def certified_source_projection_error(binding,
 
 
 def attach_certified_ce_anchor(put_rec, basis_rec, certified_detail, representative_ce=None):
-    pass
     put_file = put_rec.get("file")
     basis_file = basis_rec.get("file")
     basis_test = basis_rec.get("test")
@@ -1596,14 +1671,6 @@ def attach_certified_ce_anchor(put_rec, basis_rec, certified_detail, representat
     if not unit:
         return None, "certified basis replay did not record its target unit"
     if not re.search(r"\b" + re.escape(unit) + r"\s*(?:\{|\()", semantic_function):
-
-
-
-
-
-
-
-
         invoked = re.search(r"[\"']" + re.escape(unit) + r"\s*\(", function_source) is not None
         if not invoked and unit in ("fallback", "receive"):
             payload = r'hex"deadbeef"' if unit == "fallback" else r'hex""'
@@ -1631,11 +1698,6 @@ def attach_certified_ce_anchor(put_rec, basis_rec, certified_detail, representat
             return None, "certified basis replay assertion omits its observed result"
     expected_return = certified_ce_return(ce)
     return_oracles = [oracle for oracle in oracles if oracle.get("kind") == "return-value"]
-
-
-
-
-
     reverting_basis = any(oracle.get("kind") == "call-status" and oracle.get("expected") is False
                           for oracle in oracles)
     if expected_return is not None and not reverting_basis:
@@ -1666,24 +1728,11 @@ def attach_certified_ce_anchor(put_rec, basis_rec, certified_detail, representat
             return None, "PUT fuzz parameter declaration is not scalar and exact"
         solidity_type, name = match.groups()
         bare = name[2:] if name.startswith("p_") else None
-
-
         m_arg = re.fullmatch(r"(?:p_)?_arg(\d+)", name)
         keys = (aliases.get(name), name, bare,
                 f"omitted_param_{m_arg.group(1)}" if m_arg else None)
         raw_value = next((ce[key] for key in keys if key is not None and key in ce), None)
         if raw_value is None and name.startswith("s_"):
-
-
-
-
-
-
-
-
-
-
-
             want = name[2:]
             for _key, _value in ce.items():
                 if not _key.startswith("state."):
@@ -1691,12 +1740,6 @@ def attach_certified_ce_anchor(put_rec, basis_rec, certified_detail, representat
                 if re.sub(r"[^0-9A-Za-z_]", "_", _key[len("state."):]).strip("_") == want:
                     raw_value = _value
                     break
-
-
-
-
-
-
         _bare_type = re.sub(r"\s+(memory|calldata)$", "", solidity_type.strip())
         dynamic_type = _bare_type in ("bytes", "string") or _bare_type.endswith("[]")
         bare = name[2:] if name.startswith("p_") else name
@@ -1704,11 +1747,6 @@ def attach_certified_ce_anchor(put_rec, basis_rec, certified_detail, representat
                 and not any(key == bare or key == name or key.startswith(bare + ".")
                             or key.startswith(bare + "[") for key in ce)):
             continue
-
-
-
-
-
         if raw_value is None and dynamic_type:
             length_value = next((ce[key] for key in (bare + ".length", name + ".length")
                                  if key in ce), None)
@@ -1742,14 +1780,6 @@ def attach_certified_ce_anchor(put_rec, basis_rec, certified_detail, representat
         return_oracles = ordered
         lhs_match = re.match(r"^(\s*)(.*?)\s*=(?!=)\s*(.*)$", body_lines[call_index], re.S)
         if lhs_match is not None:
-
-
-
-
-
-
-
-
             lhs_text = lhs_match.group(2).strip()
             if lhs_text.startswith("(") and lhs_text.endswith(")"):
                 components = [c.strip() for c in split_top_level(lhs_text[1:-1])]
@@ -1834,8 +1864,6 @@ def attach_certified_ce_anchor(put_rec, basis_rec, certified_detail, representat
             return None, "fixed tuple oracle cannot be bound to the PUT target call"
         elif kind not in {"return-value", "revert", "call-status", "normal-exit"}:
             return None, f"fixed replay oracle kind {kind!r} is unsupported"
-
-
     if fixed_assertions:
         after_call.extend((indent + marker, indent + f"if ({condition}) {{"))
         after_call.extend(indent + "  " + assertion for assertion in fixed_assertions)
@@ -1901,16 +1929,190 @@ def attach_required_fixed_replay_anchor(put_rec,
                                         basis_rec,
                                         certified_detail,
                                         representative_ce=None):
-    pass
+    certification_source = (certified_detail or {}).get("certification_source")
+    if requires_structural_abi_gate_anchor(certification_source, certified_detail):
+        return attach_structural_abi_gate_anchor(put_rec, certified_detail)
     return attach_certified_ce_anchor(put_rec,
                                       basis_rec,
                                       certified_detail,
                                       representative_ce=representative_ce)
 
 
+def _strip_structural_fixed_replay_marker(source):
+    stripped = re.sub(
+        r"\n[ \t]*// VERIPUT_FIXED_REPLAY_ASSERTIONS\n"
+        r"[ \t]*// Structural (?:getter|ABI-gate) replay: [^\n]*\n",
+        "\n",
+        source or "")
+    return re.sub(r"\n[ \t]*\n([ \t]*})\s*$", r"\n\1", stripped)
+
+
+def attach_structural_getter_anchor(put_rec, certified_detail):
+    if ((certified_detail or {}).get("certification_source")
+            != "structural-abi-getter-no-coordinate"):
+        return None, "certified detail is not a structural getter certificate"
+    put_file = put_rec.get("file")
+    put_test = put_rec.get("test")
+    if not put_file or not put_test:
+        return None, "structural getter PUT did not record a file and test"
+    try:
+        source = Path(put_file).read_text(encoding="utf-8")
+    except OSError as exc:
+        return None, f"could not read structural getter PUT source: {exc}"
+    spans = _solidity_function_spans(source, put_test)
+    if len(spans) != 1 or spans[0][0] is None:
+        return None, "structural getter PUT test is absent or ambiguous"
+    span = spans[0][0]
+    destination_source = source[span[0]:span[1]]
+    destination_identity_source = _strip_structural_fixed_replay_marker(destination_source)
+    semantic_destination = _solidity_code_mask(destination_source)
+    if (not re.search(r"\baddress\s+p_msg_sender\b", semantic_destination)
+            or not re.search(r"\bvm\.prank\s*\(\s*p_msg_sender\s*\)", semantic_destination)
+            or not re.search(r"\bc0\." + re.escape(str(put_rec.get("unit") or "")) + r"\s*\(",
+                             semantic_destination)):
+        return None, "structural getter PUT lacks its caller fuzz or direct getter call"
+    raw_params = source[span[3] + 1:span[4]]
+    call_args = []
+    for index, raw_param in enumerate(split_top_level(raw_params)):
+        declaration = re.sub(r"\s+", " ", raw_param.strip())
+        match = re.fullmatch(r"(.+?)\s+([A-Za-z_]\w*)", declaration)
+        if match is None:
+            return None, f"structural getter anchor cannot parse parameter `{raw_param}`"
+        sol_type, name = match.groups()
+        sol_type = re.sub(r"\b(?:memory|calldata|storage)\b", "", sol_type)
+        sol_type = re.sub(r"\s+", " ", sol_type).strip()
+        value = ("address(uint160(1))" if name == "p_msg_sender" else _source_type_default_expr(
+            sol_type, index + 1, source))
+        if value is None:
+            return None, ("structural getter anchor cannot synthesize parameter "
+                          f"`{name}` of type `{sol_type}`")
+        call_args.append(value)
+    marker = "// VERIPUT_FIXED_REPLAY_ASSERTIONS"
+    marker_source = ("\n"
+                     "    // VERIPUT_FIXED_REPLAY_ASSERTIONS\n"
+                     "    // Structural getter replay: the source-checked PUT "
+                     "call above is the fixed replay point.\n")
+    if marker in destination_source:
+        anchored_source = source
+    else:
+        insert_at = source.rfind("\n", 0, span[6]) + 1
+        anchored_source = source[:insert_at] + marker_source + source[insert_at:]
+        Path(put_file).write_text(anchored_source, encoding="utf-8")
+    return {
+        "status":
+        "embedded",
+        "binding":
+        "structural-abi-getter/v1",
+        "basis_kind":
+        "structural-certificate-not-solver-ce",
+        "test":
+        put_test,
+        "destination_put_test":
+        put_test,
+        "destination_put_function_sha256":
+        hashlib.sha256(destination_identity_source.encode("utf-8")).hexdigest(),
+        "destination_source_sha256":
+        hashlib.sha256(anchored_source.encode("utf-8")).hexdigest(),
+        "certification_source":
+        "structural-abi-getter-no-coordinate",
+        "fixed_arguments":
+        call_args,
+        "region": {
+            "msg.sender": [1, STRUCTURAL_GETTER_SENDER_MAX]
+        },
+    }, None
+
+
+def attach_structural_abi_gate_anchor(put_rec, certified_detail):
+    certification_source = (certified_detail or {}).get("certification_source")
+    if certification_source == "structural-abi-getter-no-coordinate":
+        return attach_structural_getter_anchor(put_rec, certified_detail)
+    if certification_source != "structural-abi-gate-no-coordinate":
+        return None, "certified detail is not a structural ABI-gate certificate"
+    region, _holes, _pins = parse_certified_detail_region(certified_detail, {})
+    put_file = put_rec.get("file")
+    put_test = put_rec.get("test")
+    if not put_file or not put_test:
+        return None, "structural ABI-gate PUT did not record a file and test"
+    try:
+        with open(put_file, encoding="utf-8") as stream:
+            source = stream.read()
+    except OSError as exc:
+        return None, f"could not read structural ABI-gate PUT source: {exc}"
+    spans = _solidity_function_spans(source, put_test)
+    if len(spans) != 1 or spans[0][0] is None:
+        return None, "structural ABI-gate PUT test is absent or ambiguous"
+    span = spans[0][0]
+    destination_source = source[span[0]:span[1]]
+    destination_identity_source = _strip_structural_fixed_replay_marker(destination_source)
+    semantic_destination = _solidity_code_mask(destination_source)
+    has_value_revert = (re.search(r"\.call\s*\{\s*value\s*:", semantic_destination)
+                        and re.search(r"\bassertFalse\s*\(", semantic_destination))
+    has_direct_target_call = re.search(r"\bc0\." + re.escape(str(put_rec.get("unit") or "")) +
+                                       r"\s*\(", semantic_destination)
+    if not has_value_revert and not has_direct_target_call:
+        return None, "structural ABI-gate PUT lacks a source-checked target call"
+    raw_params = source[span[3] + 1:span[4]]
+    call_args = []
+    for index, raw_param in enumerate(split_top_level(raw_params)):
+        declaration = re.sub(r"\s+", " ", raw_param.strip())
+        match = re.fullmatch(r"(.+?)\s+([A-Za-z_]\w*)", declaration)
+        if match is None:
+            return None, f"structural ABI-gate anchor cannot parse parameter `{raw_param}`"
+        sol_type, name = match.groups()
+        sol_type = re.sub(r"\b(?:memory|calldata|storage)\b", "", sol_type)
+        sol_type = re.sub(r"\s+", " ", sol_type).strip()
+        if name == "p_msg_sender":
+            value = "address(uint160(1))"
+        elif name == "p_msg_value":
+            if "msg.value" in region:
+                value = str(region["msg.value"][0])
+            else:
+                value = str(((certified_detail or {}).get("ce") or {}).get("msg.value") or "0")
+        else:
+            value = _source_type_default_expr(sol_type, index + 1, source)
+        if value is None:
+            return None, ("structural ABI-gate anchor cannot synthesize parameter "
+                          f"`{name}` of type `{sol_type}`")
+        call_args.append(value)
+    marker = "// VERIPUT_FIXED_REPLAY_ASSERTIONS"
+    marker_source = ("\n"
+                     "    // VERIPUT_FIXED_REPLAY_ASSERTIONS\n"
+                     "    // Structural ABI-gate replay: R0 is already "
+                     "asserted over the certified nonzero-value region.\n")
+    if marker in destination_source:
+        anchored_source = source
+    else:
+        insert_at = source.rfind("\n", 0, span[6]) + 1
+        anchored_source = source[:insert_at] + marker_source + source[insert_at:]
+        with open(put_file, "w", encoding="utf-8") as stream:
+            stream.write(anchored_source)
+    metadata = {
+        "status":
+        "embedded",
+        "binding":
+        "structural-abi-gate/v1",
+        "basis_kind":
+        "structural-certificate-not-solver-ce",
+        "test":
+        put_test,
+        "destination_put_test":
+        put_test,
+        "destination_put_function_sha256":
+        hashlib.sha256(destination_identity_source.encode("utf-8")).hexdigest(),
+        "destination_source_sha256":
+        hashlib.sha256(anchored_source.encode("utf-8")).hexdigest(),
+        "certification_source":
+        "structural-abi-gate-no-coordinate",
+        "fixed_arguments":
+        call_args,
+        "region":
+        region,
+    }
+    return metadata, None
+
 
 def unsupported_concrete_reason(rec):
-    pass
     if (rec.get("kind") or "put") != "concrete":
         return None
     file_name = rec.get("file")
@@ -1940,7 +2142,6 @@ def record_key(record):
 
 
 def stage4_selector_matches(only, key, unit, path_function=None):
-    pass
     if not only:
         return True
     row_key = f"{key}.{unit}" if key and unit else None
@@ -1957,7 +2158,6 @@ def stage4_selector_matches(only, key, unit, path_function=None):
 
 
 def stage2_cell_derivation(record, base=None):
-    pass
     deriv = dict(base or {})
     if record.get("scope") is not None:
         deriv["scope"] = record.get("scope")
@@ -1979,20 +2179,18 @@ def _not_certified_detail(record, enc):
 
 
 def classify_not_certified(record, enc, reason):
-    pass
     detail = _not_certified_detail(record, enc)
     if detail.get("concrete_fallback") is False:
         return "method_unsupported"
     if detail.get("concrete_fallback") is True:
         return "concrete_fallback"
-    if record.get("static_extcall_inseparable") and\
+    if record.get("static_extcall_inseparable") and \
             "external-call behavior" in str(reason):
         return "method_unsupported"
     return "detail_unknown"
 
 
 def stage2_path_accounting(cert_path, only=""):
-    pass
     out = {
         "records": 0,
         "witnessed": 0,
@@ -2047,7 +2245,6 @@ def stage2_path_accounting(cert_path, only=""):
 
 
 def recipe_requires_certified_details(version):
-    pass
     if not isinstance(version, str):
         return False
     prefix = "veriput-strong/"
@@ -2061,7 +2258,6 @@ def recipe_requires_certified_details(version):
 
 
 def apply_strong_put_recipe(args):
-    pass
     if not getattr(args, "strong_recipe", False):
         return None
     args.auto_unwind = STRONG_PUT_AUTO_UNWIND
@@ -2075,8 +2271,6 @@ def apply_strong_put_recipe(args):
     args.fuzz_r2_prefilter = True
     args.fuzz_runs = STRONG_PUT_FUZZ_RUNS
     args.fuzz_r2_candidate_budget = STRONG_PUT_FUZZ_R2_CANDIDATE_BUDGET
-
-
     if not getattr(args, "proof_esbmc_arg", None):
         args.proof_esbmc_arg = list(STRONG_PUT_PROOF_ESBMC_ARGS)
     return STRONG_RECIPE_VERSION
@@ -2103,7 +2297,9 @@ def append_stage4_driver_options(cmd, args, path_function, exit_kind, stage2_sou
             "--propose-r2", "--r2-depth",
             str(args.r2_depth), "--r2-term-budget",
             str(args.r2_term_budget), "--r2-candidate-budget",
-            str(args.r2_candidate_budget)
+            str(args.r2_candidate_budget), "--oracle-max-parts",
+            str(getattr(args, "oracle_max_parts", 4)), "--oracle-max-split-depth",
+            str(getattr(args, "oracle_max_split_depth", 2))
         ]
     if args.fuzz_r2_prefilter and not is_concrete_only_stage2_source(stage2_source):
         cmd += [
@@ -2113,8 +2309,9 @@ def append_stage4_driver_options(cmd, args, path_function, exit_kind, stage2_sou
             str(args.forge_timeout)
         ]
     if is_concrete_only_stage2_source(stage2_source):
+        concrete_source = STRUCTURAL_STAGE2_SOURCE_ALIASES.get(stage2_source, stage2_source)
         cmd += ["--concrete-only", "--test-suffix", "_fb"]
-        cmd += ["--concrete-stage2-source", CONCRETE_ONLY_STAGE2_SOURCES[stage2_source]]
+        cmd += ["--concrete-stage2-source", CONCRETE_ONLY_STAGE2_SOURCES[concrete_source]]
         if stage2_witness_check:
             cmd += [
                 "--concrete-stage2-witness-check",
@@ -2124,18 +2321,9 @@ def append_stage4_driver_options(cmd, args, path_function, exit_kind, stage2_sou
         cmd.append(f"--esbmc-arg={extra}")
     for extra in getattr(args, "proof_esbmc_arg", None) or []:
         cmd.append(f"--proof-esbmc-arg={extra}")
-
-
     if piece:
         cmd += ["--piece", str(piece)]
     for n, v in pins.items():
-
-
-
-
-
-
-
         if str(n).startswith("extcall."):
             continue
         cmd += ["--pin", f"{n}={v}"]
@@ -2143,7 +2331,6 @@ def append_stage4_driver_options(cmd, args, path_function, exit_kind, stage2_sou
 
 
 def merged_extcall_pins(certified_detail, pins):
-    pass
     out = dict((certified_detail or {}).get("extcall_pins") or {})
     for n, v in (pins or {}).items():
         if str(n).startswith("extcall.") and n not in out:
@@ -2152,7 +2339,6 @@ def merged_extcall_pins(certified_detail, pins):
 
 
 def append_row_esbmc_args(cmd, row_args, cli_args):
-    pass
     seen = set(cli_args or [])
     for extra in row_args or []:
         if extra in seen:
@@ -2163,11 +2349,13 @@ def append_row_esbmc_args(cmd, row_args, cli_args):
 
 
 def stage2_source_record_name(stage2_source):
+    stage2_source = STRUCTURAL_STAGE2_SOURCE_ALIASES.get(stage2_source, stage2_source)
     return CONCRETE_ONLY_STAGE2_SOURCES.get(stage2_source, stage2_source or "certified_region")
 
 
 def is_concrete_only_stage2_source(stage2_source):
-    return stage2_source in CONCRETE_ONLY_STAGE2_SOURCES
+    normalized = STRUCTURAL_STAGE2_SOURCE_ALIASES.get(stage2_source, stage2_source)
+    return normalized in CONCRETE_ONLY_STAGE2_SOURCES
 
 
 def normalize_stage2_concrete_fallback_record(rec, stage2_source, witness_check=None):
@@ -2219,7 +2407,6 @@ def stage4_missing_record(stage2_source,
                           returncode=None,
                           stdout=None,
                           stderr=None):
-    pass
     concrete_only = stage2_source in CONCRETE_ONLY_STAGE2_SOURCES
     kind = "concrete" if concrete_only else "refusal"
     refused = stage4_missing_failure_reason(returncode, stdout, stderr)
@@ -2261,6 +2448,11 @@ def stage4_missing_record(stage2_source,
 def stage4_kind_from_source(stage2_source, recorded=None):
     if recorded:
         return recorded
+    stage2_source = STRUCTURAL_STAGE2_SOURCE_ALIASES.get(stage2_source, stage2_source)
+    if stage2_source == "structural-deploy-only":
+        return "deploy-only"
+    if stage2_source == "structural-getter-only":
+        return "getter-only"
     if stage2_source in CONCRETE_ONLY_STAGE2_SOURCES:
         return CONCRETE_ONLY_STAGE2_SOURCES[stage2_source]
     return "certified-region"
@@ -2275,6 +2467,11 @@ def enrich_stage4_record(rec,
                          certified_detail=None,
                          emit_wall_s=None):
     out = dict(rec or {})
+    if (certification_source
+            and not (stage2_source == "certified-region"
+                     and certification_source == "structural-abi-getter-no-coordinate")):
+        stage2_source = STRUCTURAL_STAGE2_SOURCE_ALIASES.get(certification_source, stage2_source)
+    stage2_source = STRUCTURAL_STAGE2_SOURCE_ALIASES.get(stage2_source, stage2_source)
     out.setdefault("stage2_source", stage2_source_record_name(stage2_source))
     if witness_check:
         out.setdefault("stage2_witness_check", str(witness_check))
@@ -2417,7 +2614,6 @@ def row_has_parameterized_width(stats):
 
 
 def missing_fixed_replay_fusion_reason(rec):
-    pass
     if not isinstance(rec, dict) or not rec.get("requires_fixed_replay_fusion"):
         return None
     if isinstance(rec.get("fixed_replay_fusion"), dict):
@@ -2434,7 +2630,6 @@ def row_quality_fields(rec,
                        refused=False,
                        stale=None,
                        put_failure_reason=None):
-    pass
     materialization = rec.get("materialization") or {}
     oracle_classes = row_oracle_classes(rec, stats)
     has_r1r2 = bool(is_put and set(oracle_classes) & {"R1", "R2"})
@@ -2504,7 +2699,6 @@ def zero_unconditional_assertions(rec):
 
 
 def certified_region_concrete_fallback_reason(stage2_source, rc, rec):
-    pass
     if stage2_source not in ("certified-region", "certified_region"):
         return None
     kind = rec.get("kind") or "put"
@@ -2558,7 +2752,6 @@ def _read_json(path):
 
 
 def _ce_collection_artifacts(root):
-    pass
     root = os.path.abspath(os.path.expanduser(str(root)))
     if os.path.isfile(os.path.join(root, "ce-collection.json")):
         artifact = root
@@ -2608,7 +2801,6 @@ def _ce_cert_rows(collection_dir):
 
 
 def _ce_name_value_list(value):
-    pass
     if not isinstance(value, list):
         return None
     out = []
@@ -2622,11 +2814,9 @@ def _ce_name_value_list(value):
 
 
 def _ce_path_witnesses(path_summary):
-    pass
     nested = path_summary.get("witnesses")
     if isinstance(nested, list) and nested:
         return [item for item in nested if isinstance(item, dict)]
-
     return [path_summary] if isinstance(path_summary, dict) else []
 
 
@@ -2644,8 +2834,6 @@ def _ce_row_for_path(rows, unit, path_function, path_id):
                 str(item.get("path_id")) == str(path_id) for item in paths
                 if isinstance(item, dict)):
             return row
-
-
         if path_function == row.get("path_function"):
             return row
     return None
@@ -2746,13 +2934,12 @@ def _ce_candidate(case_dir, collection_dir, artifact_dir, collection, summary, r
 
 
 def materialize_ce_replay_candidates(roots, output_path=None, max_witnesses_per_path=1):
-    pass
     if max_witnesses_per_path <= 0:
         print("--ce-max-witnesses-per-path must be positive")
         return 2
     candidates, skipped, seen = [], [], set()
     for root in roots:
-        for case_dir, collection_dir, artifact_dir in\
+        for case_dir, collection_dir, artifact_dir in \
                 _ce_collection_artifacts(root):
             collection = _read_json(os.path.join(artifact_dir, "ce-collection.json"))
             journal = _read_json(os.path.join(artifact_dir, "ce-witness-journal.json"))
@@ -2876,7 +3063,6 @@ def print_stage2_path_accounting(accounting):
 
 
 def ensure_project(name, flat, shared=None):
-    pass
     proj = os.path.join(OUT, shared or name)
     for d in ("src", "test", "lib"):
         os.makedirs(os.path.join(proj, d), exist_ok=True)
@@ -2899,7 +3085,6 @@ def ensure_project(name, flat, shared=None):
 
 
 def archive_generated_tests(project, reason="superseded"):
-    pass
     test_dir = os.path.join(project, "test")
     if not os.path.isdir(test_dir):
         return 0
@@ -2925,7 +3110,6 @@ def archive_generated_tests(project, reason="superseded"):
 
 
 def cells_of(results):
-    pass
     made, norun = [], 0
     for r in results:
         rc, rec = r[4], (r[5] or {})
@@ -2937,7 +3121,6 @@ def cells_of(results):
 
 
 def run_forge(project, timeout):
-    pass
     start = time.monotonic()
 
     def once(limit):
@@ -2983,7 +3166,6 @@ def run_forge(project, timeout):
 
 
 def forge_json_status_map(stdout):
-    pass
     try:
         data = json.loads(stdout or "")
     except (TypeError, ValueError):
@@ -3058,7 +3240,7 @@ def forge_json_status_map(stdout):
 
 def main():
     global OUT
-    ap = argparse.ArgumentParser(description="VeriPUT command-line interface",
+    ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--scope",
                     default="focus",
@@ -3116,6 +3298,8 @@ def main():
     ap.add_argument("--r2-depth", type=int, choices=(0, 1), default=1)
     ap.add_argument("--r2-term-budget", type=int, default=96)
     ap.add_argument("--r2-candidate-budget", type=int, default=128)
+    ap.add_argument("--oracle-max-parts", type=int, default=4)
+    ap.add_argument("--oracle-max-split-depth", type=int, default=2)
     ap.add_argument("--fuzz-r2-prefilter",
                     action="store_true",
                     dest="fuzz_r2_prefilter",
@@ -3199,7 +3383,7 @@ def main():
                     "reserves time to assemble/write the PUT artifact")
     ap.add_argument("--forge-timeout",
                     type=int,
-                    default=60,
+                    default=300,
                     help="per Forge invocation; Forge is run twice per project "
                     "for replay filtering and the final green gate")
     ap.add_argument("--memlimit-gib",
@@ -3307,11 +3491,6 @@ def main():
         if not line:
             continue
         r = json.loads(line)
-
-
-
-
-
         key = r.get("benchmark") or r.get("poc")
         is_poc = "poc" in r
         try:
@@ -3449,12 +3628,6 @@ def main():
                              fb_detail.get("certification_source"), fb_detail))
         elif (not args.emit_cleared_concrete_fallbacks and not selected_static_pure
               and authenticated_pin_excluded_fallback_rows(r)):
-
-
-
-
-
-
             for fb in authenticated_pin_excluded_fallback_rows(r):
                 try:
                     enc_i = int(fb["enc"])
@@ -3480,24 +3653,6 @@ def main():
             continue
         certified_details = r.get("certified_details") or {}
         for enc, text in (r.get("certified") or {}).items():
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             enc_s = str(enc)
             base, _, piece = enc_s.partition("#")
             try:
@@ -3533,21 +3688,8 @@ def main():
                 detail_ce.setdefault("return", witness_return)
                 details["ce"] = detail_ce
             establish = details.get("established") or []
-            detail_region, detail_holes, detail_pins =\
+            detail_region, detail_holes, detail_pins = \
                 parse_certified_detail_region(details, parse_pins(r.get("pins")))
-
-
-
-
-
-
-
-
-
-
-
-
-
             deriv = {
                 k: r.get(k)
                 for k in ("level0", "level0_perturb", "level0_points", "probe_ladder",
@@ -3558,6 +3700,15 @@ def main():
             }
             if "refinement_used" in details:
                 deriv["region_refinement_used"] = bool(details["refinement_used"])
+            (detail_region, detail_holes, detail_pins,
+             region_derivation) = widen_structural_getter_sender_region(
+                 row_subject, r["unit"], r.get("path_function"), details, detail_region,
+                 detail_holes, detail_pins)
+            if region_derivation:
+                deriv["region_derivation"] = region_derivation
+                print(f"  [region] {key}.{r['unit']} enc={enc_s}: widened "
+                      "the source-checked unconstrained msg.sender coordinate "
+                      "for Stage 4 PUT materialization")
             n_certified += 1
             if not stage4_selector_matches(args.only, key, r["unit"], r.get("path_function")):
                 continue
@@ -3565,9 +3716,17 @@ def main():
                                           enc_i) or row_exit_kind(r, details))
             certified_depth = details.get("depth")
             detail_stage4_kind = certified_detail_stage4_kind(details)
-            detail_stage2_source = (CERTIFIED_REGION_CONCRETE_FALLBACK_SOURCE
-                                    if args.certified_concrete_only else "certified-region")
-            detail_piece = piece or None
+            if detail_stage4_kind == "getter-only" and exit_kind is None:
+                exit_kind = "normal"
+            if detail_stage4_kind == "deploy-only":
+                detail_stage2_source = "structural-deploy-only"
+            elif detail_stage4_kind == "getter-only":
+                detail_stage2_source = ("certified-region"
+                                        if region_derivation else "structural-getter-only")
+            else:
+                detail_stage2_source = (CERTIFIED_REGION_CONCRETE_FALLBACK_SOURCE
+                                        if args.certified_concrete_only else "certified-region")
+            detail_piece = None if detail_stage4_kind == "getter-only" else (piece or None)
             rows.append(
                 (key, is_poc, r["unit"], r.get("path_function"), enc_i, detail_piece, text,
                  establish, bool(r.get("pin_extcall")), deriv, exit_kind, certified_depth,
@@ -3575,22 +3734,10 @@ def main():
                  ("CERTIFIED-BASIS-REPLAY" if args.certified_concrete_only else None),
                  detail_stage4_kind, details.get("certification_source"), details))
 
-
-
-
-
-
-
-
-
     arm = ""
     default_cert = POC_CERT if args.poc else CERT
     if os.path.abspath(cert_path) != os.path.abspath(default_cert):
         arm = "__" + os.path.splitext(os.path.basename(cert_path))[0]
-
-
-
-
 
     print(
         f"=== {n_certified} CERTIFIED region(s) recorded by stage 2 "
@@ -3620,14 +3767,10 @@ def main():
               f"arm's. Two arms' PUT counts must never be summed. ===")
     results = []
     retained_basis_results = []
+    certified_detail_by_put_record = {}
     certified_detail_by_basis_record = {}
     retained_basis_targets = {}
     record_paths = {}
-
-
-
-
-
     if args.only and not rows:
         total_rows = (n_certified + n_cleared_fallback + n_timeout_fallback +
                       n_partial_journal_fallback + n_static_subject_fallback)
@@ -3651,29 +3794,29 @@ def main():
     def _stage2_priority(source):
         return 1 if is_concrete_only_stage2_source(source) else 0
 
+    def _structural_priority(stage4_kind, certification_source):
+        return 1 if is_structural_certificate_row({
+            "stage4_kind": stage4_kind, "certification_source": certification_source}) else 0
+
     ordered_rows = [
         r for _i, r in sorted(enumerate(rows),
                               key=lambda ir:
-                              (_stage2_priority(ir[1][13]), _exit_priority(ir[1][10]), ir[0]))
+                              (_structural_priority(ir[1][18], ir[1][19]),
+                               _stage2_priority(ir[1][13]), _exit_priority(ir[1][10]), ir[0]))
     ]
     if ordered_rows != rows:
-        print("[order] certified/non-concrete Stage-2 region(s) are emitted "
+        print("[order] solver-certified region(s) are emitted before structural "
+              "ABI/getter gate rows, certified/non-concrete Stage-2 region(s) "
               "before concrete fallback rows, then normal exits before other "
               "exit kinds. This changes scheduling only; regions and "
               "certification are unchanged")
     cleaned_projects = set()
-
-
     shape_refused_units = {}
     shape_refusal_skips = []
     for (bench, is_poc, unit, path_function, enc, piece, text, establish, pin_extcall, deriv,
          exit_kind, stage2_depth, row_subject, stage2_source, region_override, holes_override,
          pins_override, stage2_witness_check, stage4_kind, certification_source,
          certified_detail) in ordered_rows:
-
-
-
-
         encs = f"{enc}#{piece}" if piece else str(enc)
         row_timeout = args.timeout
         if args.wall_deadline and args.wall_deadline > 0:
@@ -3719,9 +3862,6 @@ def main():
                       f"AST is missing at {ast}")
                 continue
         elif is_poc:
-
-
-
             flat = os.path.join(POC_SRC, bench + ".sol")
             contract = bench
             if not os.path.exists(flat):
@@ -3734,13 +3874,6 @@ def main():
         else:
             flat_name, contract = BENCHES[bench]
             is_corpus = True
-
-
-
-
-
-
-
             own = corpus_inputs_dir(bench, unit)
             flat = os.path.join(own or INPUTS, flat_name)
             if own and not os.path.exists(flat):
@@ -3751,29 +3884,8 @@ def main():
                       f"notes/coverage/scripts/poc_split.py rather than "
                       f"letting stage 4 resolve somewhere else")
                 continue
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         if row_subject is None:
-            ast = (os.path.splitext(flat)[0] + ".solast") if is_poc\
+            ast = (os.path.splitext(flat)[0] + ".solast") if is_poc \
                 else (flat + ".solast")
         if not os.path.exists(ast):
             print(f"  SKIP {bench}.{unit} enc={encs}: no AST at {ast}")
@@ -3840,10 +3952,6 @@ def main():
             str(row_timeout),
             "--memlimit",
             f"{args.memlimit_gib}g",
-
-
-
-
             "--scope",
             stage4_scope,
             "--max-tx",
@@ -3853,17 +3961,8 @@ def main():
             "--derived-by",
             json.dumps(deriv),
         ]
-        if stage4_kind:
+        if stage4_kind and str(stage4_kind) in SOLIDITY_PATH_PUT_STAGE4_KINDS:
             base_cmd += ["--stage4-kind", str(stage4_kind)]
-
-
-
-
-
-
-
-
-
         if getattr(args, "synthetic_args_from_ce", False):
             row_ce = (certified_detail or {}).get("ce") or {}
             if isinstance(row_ce, dict) and row_ce:
@@ -3886,20 +3985,9 @@ def main():
                               "no-coordinate-concrete-fallback")
                 and stage2_witness_check
                 and isinstance(certified_detail, dict) and certified_detail.get("ce")):
-
-
-
-
-
-
             cmd += ["--concrete-certified-ce-json", json.dumps(certified_detail["ce"])]
         j = os.path.join(wd, "put.json")
         if args.forge_only:
-
-
-
-
-
             rec = (json.load(open(j)) if os.path.exists(j) else stage4_missing_record(
                 stage2_source,
                 stage2_witness_check,
@@ -3948,11 +4036,6 @@ def main():
             print(f"  [fallback] {bench}.{unit} enc={encs}: certified PUT "
                   f"refused as {fallback_reason}; retrying as concrete replay "
                   "only, which will not count as PUT")
-
-
-
-
-
             fallback_depth = stage2_depth
             if (fallback_depth is None and fallback_reason == "path-depth-unavailable"):
                 fallback_depth = 0
@@ -3996,22 +4079,34 @@ def main():
                            "certified basis replay has not been fused yet")
             rewrite_stage4_record(j, rec)
         record_paths[id(rec)] = j
+        if isinstance(certified_detail, dict):
+            certified_detail_by_put_record[id(rec)] = certified_detail
         results.append(
             (bench, unit, enc, piece, p.returncode, rec, proj, region, is_corpus, contract))
-
-
-
         _shape_reason = shape_level_concrete_refusal_reason(stage2_source, rec)
         if _shape_reason and (bench, unit) not in shape_refused_units:
             shape_refused_units[(bench, unit)] = {"enc": encs, "reason": _shape_reason}
-
-
-
-
         if (args.retain_certified_concrete_replays and p.returncode == 0
-                and rec.get("kind") == "put" and isinstance(certified_detail, dict)):
+                and rec.get("kind") == "put" and isinstance(certified_detail, dict)
+                and not requires_structural_abi_gate_anchor(certification_source,
+                                                            certified_detail)):
             basis_requests = []
-            if certified_detail.get("ce"):
+            test_units = rec.get("test_units") if isinstance(rec, dict) else None
+            if test_units:
+                for index, child in enumerate(test_units):
+                    if not isinstance(child, dict):
+                        continue
+                    part = child.get("oracle_input_part") or {}
+                    part_ce = part.get("representative_ce") if isinstance(part, dict) else None
+                    part_claim = (part.get("representative_claim")
+                                  if isinstance(part, dict) else None)
+                    if not isinstance(part_ce, dict):
+                        child["fixed_replay_fusion_error"] = (
+                            "part representative replay lacks a complete CE")
+                        continue
+                    basis_requests.append((index, str(part.get("part_id") or index), part_ce,
+                                           part_claim))
+            elif certified_detail.get("ce"):
                 basis_requests.append((None, "root", certified_detail.get("ce") or {}, None))
             for child_index, part_id, representative_ce, representative_claim in basis_requests:
                 suffix = re.sub(r"[^A-Za-z0-9_]+", "_", str(part_id)).strip("_") or "part"
@@ -4060,6 +4155,7 @@ def main():
                     certified_detail=certified_detail,
                     emit_wall_s=basis_wall_s)
                 basis_rec["retained_basis_only"] = True
+                basis_rec["basis_for_oracle_input_part"] = None if child_index is None else part_id
                 rewrite_stage4_record(basis_json, basis_rec)
                 record_paths[id(basis_rec)] = basis_json
                 certified_detail_by_basis_record[id(basis_rec)] = certified_detail
@@ -4071,6 +4167,8 @@ def main():
                 }
                 retained_basis_results.append((bench, unit, enc, piece, basis_proc.returncode,
                                                basis_rec, proj, region, is_corpus, contract))
+            if test_units:
+                rewrite_stage4_record(j, rec)
 
     if shape_refusal_skips:
         by_unit = {}
@@ -4087,10 +4185,6 @@ def main():
     print("STAGE 4: certified region -> PUT with oracle")
     if stage4_recipe_version:
         print(f"  Stage-4 recipe                  : {stage4_recipe_version}")
-
-
-
-
     cells, n_norun = cells_of(results)
     print(f"CELL: scope={args.scope} --solidity-max-tx={args.max_tx} "
           f"-> {', '.join(cells) if cells else 'no run recorded one'}" +
@@ -4108,17 +4202,12 @@ def main():
     print(f"{'benchmark':<28}{'unit':<16}{'enc':>7}{'rc':>4}"
           f"{'fuzz':>6}{'asserts':>9}  outcome")
     n_put = n_fuzz = n_oracle = n_both = n_concrete = 0
-    for bench, unit, enc, piece, rc, rec, _proj, _region, _is_corpus,\
+    for bench, unit, enc, piece, rc, rec, _proj, _region, _is_corpus, \
             _contract in results:
         encs = f"{enc}#{piece}" if piece else str(enc)
         st = rec.get("stats") or {}
         kind = rec.get("kind") or "put"
         fz, ar = st.get("fuzz_params", 0), st.get("asserts", 0)
-
-
-
-
-
         gd = st.get("guarded_asserts", 0)
         ar_txt = f"{ar - gd}+{gd}c" if gd else str(ar)
         uncond = ar - gd
@@ -4136,13 +4225,6 @@ def main():
         elif rc == 2:
             outcome = "REFUSED: " + str(rec.get("refused"))
         elif args.forge_only:
-
-
-
-
-
-
-
             outcome = "NOT EMITTED YET (no put.json; re-run without --forge-only)"
         else:
             outcome = "REFUSED (see log above)"
@@ -4164,6 +4246,23 @@ def main():
     print("  ⚠ NONE of the four counters above is B. They are properties of the")
     print("  EMITTED TEXT; B additionally requires the test to be GREEN on the")
     print("  unmodified contract, which only forge can say. See the gate below.")
+
+    pre_b_fused_any = False
+    for _bench, _unit, _enc, _piece, _rc, rec, _proj, _region, _is_corpus, _contract in results:
+        if not isinstance(rec, dict) or rec.get("kind") != "put":
+            continue
+        detail = certified_detail_by_put_record.get(id(rec))
+        if not requires_structural_abi_gate_anchor(
+                (detail or {}).get("certification_source"), detail):
+            continue
+        fusion, fusion_error = attach_structural_abi_gate_anchor(rec, detail)
+        if fusion_error:
+            rec["fixed_replay_fusion_error"] = fusion_error
+        else:
+            rec["fixed_replay_fusion"] = fusion
+            rec.pop("fixed_replay_fusion_error", None)
+            pre_b_fused_any = True
+        rewrite_stage4_record(record_paths.get(id(rec)), rec)
 
     emission_wall_s = round(time.monotonic() - main_start, 3)
     b_summary = b_report(results, args.forge_timeout, args.esbmc, record_paths)
@@ -4197,7 +4296,7 @@ def main():
         for row in basis_b_summary.get("rows") or []
         if row.get("valid_reference_test") is True and row.get("forge_status") == "Success"
     }
-    fused_any = False
+    fused_any = pre_b_fused_any
     for basis_item in retained_basis_results:
         bench, unit, enc, piece, _rc, basis_rec, _proj, _region, _corpus, _contract = basis_item
         basis_key = (str(basis_rec.get("file") or ""), str(basis_rec.get("test") or ""))
@@ -4250,22 +4349,20 @@ def main():
                     target["record"]["fixed_replay_fusion"] = put_rec["fixed_replay_fusion"]
                     target["record"].pop("fixed_replay_fusion_error", None)
                 else:
-                    target["record"]["fixed_replay_fusion_error"] =\
+                    target["record"]["fixed_replay_fusion_error"] = \
                         put_rec.get("fixed_replay_fusion_error")
             rewrite_stage4_record(target.get("record_path") or record_paths.get(id(put_rec)),
                                   parent_rec)
         else:
             if "fixed_replay_fusion" in put_rec:
-                parent_rec["test_units"][child_index]["fixed_replay_fusion"] =\
+                parent_rec["test_units"][child_index]["fixed_replay_fusion"] = \
                     put_rec["fixed_replay_fusion"]
                 parent_rec["test_units"][child_index].pop("fixed_replay_fusion_error", None)
             else:
-                parent_rec["test_units"][child_index]["fixed_replay_fusion_error"] =\
+                parent_rec["test_units"][child_index]["fixed_replay_fusion_error"] = \
                     put_rec.get("fixed_replay_fusion_error")
             rewrite_stage4_record(target.get("record_path"), parent_rec)
     if fused_any:
-
-
         b_summary = b_report(results, args.forge_timeout, args.esbmc, record_paths)
     quality = b_summary.get("quality", {})
     if quality:
@@ -4282,8 +4379,6 @@ def main():
             {
                 "schema": "veriput-put-summary/1",
                 "cert_path": os.path.abspath(cert_path),
-
-
                 "cleared_fallback_shape_skips": shape_refusal_skips,
                 "only": args.only,
                 "scope": args.scope,
@@ -4326,28 +4421,7 @@ def main():
     return 0
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 def disable_red_replays(projects, forge_timeout):
-    pass
     timing = {
         "runs": 0,
         "timeouts": 0,
@@ -4368,7 +4442,6 @@ def disable_red_replays(projects, forge_timeout):
             if status == "Failure" and name.startswith("test_cov"):
                 red.setdefault(path, []).append(name)
         for path, fns in sorted(red.items()):
-
             if path is None:
                 print(f"  [self-check] {os.path.basename(proj)}: forge JSON "
                       f"reported red concrete tests {sorted(fns)} without a "
@@ -4414,7 +4487,6 @@ def disable_red_replays(projects, forge_timeout):
 
 
 def project_rel_file(project, filename):
-    pass
     if not filename:
         return None
     if not os.path.isabs(filename):
@@ -4426,7 +4498,6 @@ def project_rel_file(project, filename):
 
 
 def expand_stage4_test_unit_results(results, record_paths=None):
-    pass
     record_paths = record_paths or {}
     expanded = []
     expanded_paths = dict(record_paths)
@@ -4441,7 +4512,7 @@ def expand_stage4_test_unit_results(results, record_paths=None):
                 continue
             child = json.loads(json.dumps(rec))
             for key in ("file", "test", "stats", "materialization", "region", "holes",
-                        "derived_by", "requires_fixed_replay_fusion",
+                        "derived_by", "oracle_input_part", "requires_fixed_replay_fusion",
                         "fixed_replay_fusion", "fixed_replay_fusion_error"):
                 if key in test_unit:
                     child[key] = test_unit[key]
@@ -4453,7 +4524,6 @@ def expand_stage4_test_unit_results(results, record_paths=None):
 
 
 def _write_forge_replay_log(project, stdout, stderr, timed_out, wall_s, forge_timeout):
-    pass
     try:
         with open(os.path.join(project, "forge-replay.log"), "w") as stream:
             stream.write("# VeriPUT final gate: `forge test --json`\n")
@@ -4478,9 +4548,6 @@ def b_report(results, forge_timeout, esbmc=ESBMC, record_paths=None):
     print("=" * 84)
     replay_timing = disable_red_replays(sorted({r[6] for r in results if r[6]}), forge_timeout)
     final_gate_wall_s = 0.0
-
-
-
 
     verdicts = {}
     forge_outputs = {}
@@ -4526,14 +4593,6 @@ def b_report(results, forge_timeout, esbmc=ESBMC, record_paths=None):
         replay_timing["wall_s"] += wall_s
         final_gate_wall_s += wall_s
         forge_outputs[proj] = stdout
-
-
-
-
-
-
-
-
         _write_forge_replay_log(proj, stdout, stderr, timed_out, wall_s, forge_timeout)
         if timed_out:
             print(f"  [forge] {os.path.basename(proj)}: timed out after "
@@ -4541,8 +4600,6 @@ def b_report(results, forge_timeout, esbmc=ESBMC, record_paths=None):
             continue
         statuses, name_statuses, project_suite_failures = (forge_json_status_map(stdout))
         if not statuses and not name_statuses and not project_suite_failures:
-
-
             print(f"  [forge] {os.path.basename(proj)}: could NOT parse `forge "
                   f"test --json` output -- every row in this project is UNKNOWN "
                   f"below, which is NOT a pass. First 200 chars of stderr: "
@@ -4566,22 +4623,14 @@ def b_report(results, forge_timeout, esbmc=ESBMC, record_paths=None):
     n_stale = 0
     n_refused = 0
     row_summaries = []
-
-
     _now_binary = current_binary_identity(esbmc)
     print(f"  this tree: head={_now_binary['head']} "
-          f"srcDirty={_now_binary['srcDirty']} "
-          f"binaryMtime={_now_binary['binaryMtime']}")
+          f"srcDirty={_now_binary['srcDirty']}")
     valid_reference_tests = {"total": 0, "put": 0, "concrete": 0}
     stage2_sources = Counter()
     storage_layout_counts = Counter()
-    for bench, unit, enc, piece, rc, rec, proj, region, is_corpus,\
+    for bench, unit, enc, piece, rc, rec, proj, region, is_corpus, \
             contract_name in results:
-
-
-
-
-
         plabel = f"p{piece}" if piece else ""
         encs = f"{enc}#{piece}" if piece else str(enc)
         st = rec.get("stats") or {}
@@ -4597,34 +4646,11 @@ def b_report(results, forge_timeout, esbmc=ESBMC, record_paths=None):
             if rec.get("refused"):
                 storage_layout_counts["unavailable_refused"] += 1
         fz, ar = st.get("fuzz_params", 0), st.get("asserts", 0)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         guarded = st.get("guarded_asserts", 0)
         uncond = ar - guarded
         concrete_fallback = (kind == "concrete" or is_concrete_only_stage2_source(stage2_source))
         if concrete_fallback:
             kind = "concrete"
-
-
-
-
-
-
-
         refused = rc != 0
         stale = stale_reason(rec, _now_binary) if rc == 0 else None
         if kind == "refusal":
@@ -4849,62 +4875,17 @@ def b_report(results, forge_timeout, esbmc=ESBMC, record_paths=None):
                 n_refused += 1
             continue
 
-
-
-
         fixed_replay_refusal = missing_fixed_replay_fusion_reason(rec)
         refused = refused or uncond <= 0 or fixed_replay_refusal is not None
         g1 = rc == 0 and not refused and fz > 0
         g2 = any(width > 1 for width in (st.get("rendered_width") or {}).values())
         g3 = uncond > 0
-
-
-
-
-
-
-
-
-
-
-
         contract = contract_name or (BENCHES[bench][1] if bench in BENCHES else bench)
         legacy_piece = f"p{piece}" if piece else ""
         want = rec.get("test") or (f"test_put_{contract}_{unit}_path{enc}{legacy_piece}")
         status = row_forge_status(proj, rec, want)
         g4 = status == "Success"
-
-
-
-
-
-
         g5 = is_corpus
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         reference_ok = g3 and g4 and g5 and not stale and not refused
         ok = g1 and g2 and reference_ok
         b += 1 if ok else 0

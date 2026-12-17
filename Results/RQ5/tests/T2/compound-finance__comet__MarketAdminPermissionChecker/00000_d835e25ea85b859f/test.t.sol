@@ -1,0 +1,204 @@
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.0;
+
+import {Vm} from "forge-std/Vm.sol";
+import {Test} from "forge-std/Test.sol";
+import {MarketAdminPermissionChecker} from "../src/flat.sol";
+
+contract MarketAdminPermissionCheckerCovTest_0 is Test {
+  MarketAdminPermissionChecker c0;
+  function setUp() public {
+    c0 = new MarketAdminPermissionChecker(address(uint160(1000)), address(uint160(0)), address(uint160(0)));
+  }
+}
+
+contract MarketAdminPermissionCheckerCovTest_1 is Test {
+  MarketAdminPermissionChecker c0;
+  function setUp() public {
+    c0 = new MarketAdminPermissionChecker(address(uint160(730750818665451459101842416358141509832261238783)), address(uint160(0)), address(uint160(0)));
+  }
+}
+
+contract MarketAdminPermissionCheckerCovTest_2 is Test {
+  MarketAdminPermissionChecker c0;
+  function setUp() public {
+    c0 = new MarketAdminPermissionChecker(address(uint160(4294967295)), address(uint160(0)), address(uint160(0)));
+  }
+}
+
+contract MarketAdminPermissionCheckerCovTest_3 is Test {
+  MarketAdminPermissionChecker c0;
+  function setUp() public {
+    c0 = new MarketAdminPermissionChecker(address(uint160(730750818665451459101842416358141509832261238783)), address(uint160(0)), address(uint160(4294967295)));
+  }
+}
+
+contract MarketAdminPermissionCheckerCovTest_4 is Test {
+  MarketAdminPermissionChecker c0;
+  function setUp() public {
+    c0 = new MarketAdminPermissionChecker(address(uint160(730750818665451459101842416358141509832261238783)), address(uint160(0)), address(uint160(730750818665451459101842416358141509832261238783)));
+  }
+}
+
+contract MarketAdminPermissionCheckerCovTest_5_MarketAdminPermissionChecker_checkUpdatePermission_put15p1_p1_part_part0_r is Test {
+  MarketAdminPermissionChecker c0;
+  function setUp() public {
+    c0 = new MarketAdminPermissionChecker(address(uint160(1000)), address(uint160(1461501637330902918203684832716283019655932542975)), address(uint160(0)));
+  }
+
+  function _veriput_parameterized(address p_msg_sender, uint256 p_block_timestamp, uint256 p_block_number, address callerAddress) internal {
+    p_msg_sender = address(uint160(bound(uint256(uint160(p_msg_sender)), 1, 1461501637330902918203684832716283019655932542975)));
+    p_block_timestamp = bound(p_block_timestamp, 0, 115792089237316195423570985008687907853269984665640564039457584007913129639935);
+    p_block_number = bound(p_block_number, 0, 115792089237316195423570985008687907853269984665640564039457584007913129639935);
+    callerAddress = address(uint160(bound(uint256(uint160(callerAddress)), 0, 0)));
+
+    vm.startStateDiffRecording();
+    vm.prank(address(uint160(1000)));
+    try c0.setMarketAdmin(address(uint160(uint256(uint256(uint160(callerAddress)))))) {} catch { assertTrue(false, "setup call reverted"); }
+    {
+      Vm.AccountAccess[] memory _sd = vm.stopAndReturnStateDiff();
+      for (uint256 _i = 0; _i < _sd.length; _i++) {
+        for (uint256 _j = 0; _j < _sd[_i].storageAccesses.length; _j++) {
+          Vm.StorageAccess memory _a = _sd[_i].storageAccesses[_j];
+          if (!_a.isWrite || _a.reverted) continue;
+          bool _dup = false;
+          for (uint256 _k = 0; _k <= _i && !_dup; _k++) {
+            uint256 _n = _k < _i ? _sd[_k].storageAccesses.length : _j;
+            for (uint256 _m = 0; _m < _n; _m++) {
+              Vm.StorageAccess memory _b = _sd[_k].storageAccesses[_m];
+              if (_b.isWrite && !_b.reverted && _b.account == _a.account && _b.slot == _a.slot) { _dup = true; break; }
+            }
+          }
+          if (_dup) continue;
+          uint256 _allowed = 0;
+          if (_a.account == address(c0) && _a.slot == bytes32(bytes32(uint256(1)))) _allowed |= uint256(1461501637330902918203684832716283019655932542975) << 0;
+          assertEq((uint256(_a.previousValue) ^ uint256(vm.load(_a.account, _a.slot))) & ~_allowed, 0, "setup call changed storage outside the entry-state coordinates");
+        }
+      }
+    }
+    assertEq((uint256(vm.load(address(c0), bytes32(uint256(1)))) >> 0) & 1461501637330902918203684832716283019655932542975, uint256(uint256(uint160(callerAddress))) & 1461501637330902918203684832716283019655932542975, "setup calls did not establish this entry-state value");
+    uint256 _pre_marketAdmin = (uint256(vm.load(address(c0), bytes32(uint256(1)))) & 1461501637330902918203684832716283019655932542975);
+    uint256 _pre_marketAdminPaused = ((uint256(vm.load(address(c0), bytes32(uint256(1)))) >> 160) & 255);
+    vm.assume(0 == _pre_marketAdmin);
+    vm.assume(_pre_marketAdminPaused == 0);
+    vm.warp(p_block_timestamp);
+    vm.roll(p_block_number);
+    vm.chainId(0);
+    vm.fee(0);
+    vm.blobBaseFee(0);
+    vm.prevrandao(uint256(0));
+    vm.txGasPrice(0);
+    vm.coinbase(address(uint160(0)));
+    vm.prank(p_msg_sender);
+    c0.checkUpdatePermission(callerAddress);
+    if (p_msg_sender == address(uint160(0)) && p_block_timestamp == uint256(115792089237316195423570985008687907853269984665640564039457584007913129639934) && p_block_number == uint256(115792089237316195423570985008687907853269984665640564039457584007913129639934) && callerAddress == address(uint160(0))) {
+    }
+    uint256 _post_marketAdmin = (uint256(vm.load(address(c0), bytes32(uint256(1)))) & 1461501637330902918203684832716283019655932542975);
+    uint256 _post_marketAdminPaused = ((uint256(vm.load(address(c0), bytes32(uint256(1)))) >> 160) & 255);
+    assertEq(_post_marketAdmin, _pre_marketAdmin, "marketAdmin: post == pre");
+    assertEq(_post_marketAdminPaused, _pre_marketAdminPaused, "marketAdminPaused: post == pre");
+    vm.prank(address(uint160(0)));
+    try c0.setMarketAdmin(address(uint160(63617))) {} catch {}
+  }
+
+  function test_put_MarketAdminPermissionChecker_checkUpdatePermission_path15p1_part_part0_r(address p_msg_sender, uint256 p_block_timestamp, uint256 p_block_number, address callerAddress) public {
+    { uint256 _veriput_s0 = vm.snapshotState();
+    { uint256 _s0s0 = vm.snapshotState(); vm.warp(1); vm.roll(1); MarketAdminPermissionCheckerCovTest_0__S00 _s0_0 = new MarketAdminPermissionCheckerCovTest_0__S00(); vm.deal(address(_s0_0), type(uint96).max); _s0_0.setUp(); _s0_0._w_test_cov_6(); require(vm.revertToState(_s0s0), "veriput stage0: revertToState"); }
+
+      require(vm.revertToState(_veriput_s0), "veriput stage0: revertToState"); }
+
+    _veriput_parameterized(p_msg_sender, p_block_timestamp, p_block_number, callerAddress);
+  }
+}
+
+contract MarketAdminPermissionCheckerCovTest_6 is Test {
+  MarketAdminPermissionChecker c0;
+  function setUp() public {
+    c0 = new MarketAdminPermissionChecker(address(uint160(4294967295)), address(uint160(1461501637330902918203684832716283019655932542975)), address(uint160(4294967295)));
+  }
+}
+
+contract MarketAdminPermissionCheckerCovTest_0__S00 is Test {
+  MarketAdminPermissionChecker c0;
+  function setUp() public {
+    c0 = new MarketAdminPermissionChecker(address(uint160(1)), address(uint160(0)), address(uint160(0)));
+  }
+  function _w_test_cov_0() public {
+    _veriput_test = "test_cov_0";
+    vm.prank(address(uint160(0)));
+    { bool _ok0 = false; try c0.owner{gas: 16000000}() { _ok0 = true; } catch {} _veriput_oracle_r0(0, _ok0); }
+  }
+  function _veriput_expected_test_cov_0(uint256 n) internal pure returns (bool) {
+    if (n == 0) return true;
+    revert("veriput oracle: unknown call index");
+  }
+  function _w_test_cov_1() public {
+    _veriput_test = "test_cov_1";
+    vm.prank(address(uint160(2147483649)));
+    { bool _ok0 = false; try c0.owner{gas: 16000000}() { _ok0 = true; } catch {} _veriput_oracle_r0(0, _ok0); }
+  }
+  function _veriput_expected_test_cov_1(uint256 n) internal pure returns (bool) {
+    if (n == 0) return true;
+    revert("veriput oracle: unknown call index");
+  }
+  function _w_test_cov_2() public {
+    _veriput_test = "test_cov_2";
+    vm.prank(address(uint160(1)));
+    { bool _ok0 = false; try c0.owner{gas: 16000000}() { _ok0 = true; } catch {} _veriput_oracle_r0(0, _ok0); }
+  }
+  function _veriput_expected_test_cov_2(uint256 n) internal pure returns (bool) {
+    if (n == 0) return true;
+    revert("veriput oracle: unknown call index");
+  }
+  function _w_test_cov_3() public {
+    _veriput_test = "test_cov_3";
+    vm.prank(address(uint160(0)));
+    { bool _ok0 = false; try c0.pauseMarketAdmin{gas: 16000000}() { _ok0 = true; } catch {} _veriput_oracle_r0(0, _ok0); }
+  }
+  function _veriput_expected_test_cov_3(uint256 n) internal pure returns (bool) {
+    if (n == 0) return true;
+    revert("veriput oracle: unknown call index");
+  }
+  function _w_test_cov_4() public {
+    _veriput_test = "test_cov_4";
+    vm.prank(address(uint160(2147483649)));
+    { bool _ok0 = false; try c0.pauseMarketAdmin{gas: 16000000}() { _ok0 = true; } catch {} _veriput_oracle_r0(0, _ok0); }
+  }
+  function _veriput_expected_test_cov_4(uint256 n) internal pure returns (bool) {
+    if (n == 0) return false;
+    revert("veriput oracle: unknown call index");
+  }
+  function _w_test_cov_5() public {
+    _veriput_test = "test_cov_5";
+    vm.prank(address(uint160(1)));
+    { bool _ok0 = false; try c0.pauseMarketAdmin{gas: 16000000}() { _ok0 = true; } catch {} _veriput_oracle_r0(0, _ok0); }
+  }
+  function _veriput_expected_test_cov_5(uint256 n) internal pure returns (bool) {
+    if (n == 0) return true;
+    revert("veriput oracle: unknown call index");
+  }
+  function _w_test_cov_6() public {
+    _veriput_test = "test_cov_6";
+    vm.prank(address(uint160(0)));
+    { bool _ok0 = false; try c0.checkUpdatePermission{gas: 16000000}(address(uint160(0))) { _ok0 = true; } catch {} _veriput_oracle_r0(0, _ok0); }
+  }
+  function _veriput_expected_test_cov_6(uint256 n) internal pure returns (bool) {
+    if (n == 0) return true;
+    revert("veriput oracle: unknown call index");
+  }
+
+  function _veriput_oracle_r0(uint256 n, bool ok) internal {
+    assertEq(ok, _veriput_expected(n), "R0: fixed witness call outcome must match the reference");
+  }
+  string internal _veriput_test;
+  function _veriput_expected(uint256 n) internal view returns (bool) {
+    if (keccak256(bytes(_veriput_test)) == keccak256(bytes("test_cov_0"))) return _veriput_expected_test_cov_0(n);
+    if (keccak256(bytes(_veriput_test)) == keccak256(bytes("test_cov_1"))) return _veriput_expected_test_cov_1(n);
+    if (keccak256(bytes(_veriput_test)) == keccak256(bytes("test_cov_2"))) return _veriput_expected_test_cov_2(n);
+    if (keccak256(bytes(_veriput_test)) == keccak256(bytes("test_cov_3"))) return _veriput_expected_test_cov_3(n);
+    if (keccak256(bytes(_veriput_test)) == keccak256(bytes("test_cov_4"))) return _veriput_expected_test_cov_4(n);
+    if (keccak256(bytes(_veriput_test)) == keccak256(bytes("test_cov_5"))) return _veriput_expected_test_cov_5(n);
+    if (keccak256(bytes(_veriput_test)) == keccak256(bytes("test_cov_6"))) return _veriput_expected_test_cov_6(n);
+    revert("veriput oracle: unknown test");
+  }
+}

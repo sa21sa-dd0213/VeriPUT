@@ -1,0 +1,846 @@
+[
+ {
+  "row": "A_L2",
+  "arm": "FeeVault",
+  "line": "[PASS] test_discountedWithdrawal() (gas: 104342)",
+  "runs": null,
+  "status": "PASS",
+  "suite_time": "588.92µs",
+  "wall_s": 0.273,
+  "build_rc": 0,
+  "vac_status": "FAIL",
+  "vac_reason": "VACUITY_PROBE",
+  "vac_runs": null
+ },
+ {
+  "row": "A_L2",
+  "arm": "FeeVault_M1",
+  "line": "[FAIL: panic: arithmetic underflow or overflow (0x11)] test_discountedWithdrawal() (gas: 78138)",
+  "runs": null,
+  "status": "FAIL",
+  "reason": "panic: arithmetic underflow or overflow (0x11)",
+  "suite_time": "454.37µs",
+  "wall_s": 0.545,
+  "build_rc": 0
+ },
+ {
+  "row": "A_L2",
+  "arm": "FeeVault_M2",
+  "line": "[PASS] test_discountedWithdrawal() (gas: 104342)",
+  "runs": null,
+  "status": "PASS",
+  "suite_time": "1.07ms",
+  "wall_s": 0.332,
+  "build_rc": 0,
+  "vac_status": "FAIL",
+  "vac_reason": "VACUITY_PROBE",
+  "vac_runs": null
+ },
+ {
+  "row": "B_L4",
+  "arm": "FeeVault",
+  "line": "[PASS] test_discountLowersFee(uint256,uint256,uint16) (runs: 10000, μ: 132484, ~: 132349)",
+  "runs": 10000,
+  "status": "PASS",
+  "suite_time": "693.25ms",
+  "wall_s": 0.973,
+  "build_rc": 0,
+  "vac_status": "FAIL",
+  "vac_reason": "VACUITY_PROBE",
+  "vac_runs": 0,
+  "census_n": 10000,
+  "census": {
+   "PASS": 10000
+  },
+  "census_full_top": {
+   "PASS": 10000
+  }
+ },
+ {
+  "row": "B_L4",
+  "arm": "FeeVault_M1",
+  "line": "[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0x073e24ac000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000a11ce000000000000000000000000000000000000000000000000000000000000c2fe args=[2, 659918 [6.599e5], 49918 [4.991e4]]] test_discountLowersFee(uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)",
+  "runs": 0,
+  "status": "FAIL",
+  "ce_calldata": "0x073e24ac000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000a11ce000000000000000000000000000000000000000000000000000000000000c2fe",
+  "ce_args": [
+   "2",
+   "659918",
+   "49918"
+  ],
+  "reason": "panic: arithmetic underflow or overflow (0x11)",
+  "suite_time": "9.41ms",
+  "wall_s": 0.484,
+  "build_rc": 0,
+  "replay_status": "FAIL",
+  "replay_reason": "panic: arithmetic underflow or overflow (0x11)",
+  "census_n": 10000,
+  "census": {
+   "panic 0x11": 10000
+  },
+  "census_full_top": {
+   "panic 0x11": 10000
+  }
+ },
+ {
+  "row": "B_L4",
+  "arm": "FeeVault_M2",
+  "line": "[FAIL: assertion failed: 2792 > 335; counterexample: calldata=0x073e24ac00000000000000000000000000000000000000000000000000000000000000fa00000000000000000000000000000000000000000000000000000000000008ad0000000000000000000000000000000000000000000000000000000000001896 args=[250, 2221, 6294]] test_discountLowersFee(uint256,uint256,uint16) (runs: 1, μ: 132291, ~: 132291)",
+  "runs": 1,
+  "status": "FAIL",
+  "ce_calldata": "0x073e24ac00000000000000000000000000000000000000000000000000000000000000fa00000000000000000000000000000000000000000000000000000000000008ad0000000000000000000000000000000000000000000000000000000000001896",
+  "ce_args": [
+   "250",
+   "2221",
+   "6294"
+  ],
+  "reason": "assertion failed: 2792 > 335",
+  "suite_time": "8.61ms",
+  "wall_s": 0.294,
+  "build_rc": 0,
+  "replay_status": "FAIL",
+  "replay_reason": "assertion failed: 2792 > 335",
+  "census_n": 10000,
+  "census": {
+   "assert `assertion failed` (a > b)": 9719,
+   "PASS": 281
+  },
+  "census_full_top": {
+   "PASS": 281,
+   "Error: assertion failed: 528 > 249": 21,
+   "Error: assertion failed: 424 > 286": 11,
+   "Error: assertion failed: 3577 > 249": 10,
+   "Error: assertion failed: 318 > 286": 10,
+   "Error: assertion failed: 2685 > 286": 9,
+   "Error: assertion failed: 3580 > 249": 9,
+   "Error: assertion failed: 2682 > 249": 9
+  }
+ },
+ {
+  "row": "X_witness_exit",
+  "arm": "FeeVault",
+  "line": "[PASS] test_point_witness() (gas: 155880)",
+  "runs": null,
+  "status": "PASS",
+  "suite_time": "783.95µs",
+  "wall_s": 0.261,
+  "build_rc": 0,
+  "vac_status": "FAIL",
+  "vac_reason": "VACUITY_PROBE",
+  "vac_runs": null
+ },
+ {
+  "row": "X_witness_exit",
+  "arm": "FeeVault_M1",
+  "line": "[FAIL: panic: arithmetic underflow or overflow (0x11)] test_point_witness() (gas: 124749)",
+  "runs": null,
+  "status": "FAIL",
+  "reason": "panic: arithmetic underflow or overflow (0x11)",
+  "suite_time": "779.11µs",
+  "wall_s": 0.414,
+  "build_rc": 0
+ },
+ {
+  "row": "X_witness_exit",
+  "arm": "FeeVault_M2",
+  "line": "[PASS] test_point_witness() (gas: 155880)",
+  "runs": null,
+  "status": "PASS",
+  "suite_time": "749.28µs",
+  "wall_s": 0.516,
+  "build_rc": 0,
+  "vac_status": "FAIL",
+  "vac_reason": "VACUITY_PROBE",
+  "vac_runs": null
+ },
+ {
+  "row": "X_region_exit",
+  "arm": "FeeVault",
+  "line": "[PASS] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 10000, μ: 178525, ~: 179346)",
+  "runs": 10000,
+  "status": "PASS",
+  "suite_time": "2.29s",
+  "wall_s": 2.808,
+  "build_rc": 0,
+  "vac_status": "FAIL",
+  "vac_reason": "VACUITY_PROBE",
+  "vac_runs": 0,
+  "census_n": 10000,
+  "census": {
+   "PASS": 9888,
+   "ASSUME-REJECTED": 112
+  },
+  "census_full_top": {
+   "PASS": 9888,
+   "ASSUME-REJECTED": 112
+  },
+  "traced_n": 10000,
+  "traced_target_path": "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit",
+  "traced_paths": {
+   "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit": 9868,
+   "withdraw not reached": 132
+  },
+  "traced_path_outcome": [
+   [
+    "inside",
+    "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit",
+    "PASS",
+    9868
+   ],
+   [
+    "n/a",
+    "withdraw not reached",
+    "ASSUME-REJECTED",
+    132
+   ]
+  ]
+ },
+ {
+  "row": "X_region_exit",
+  "arm": "FeeVault_M1",
+  "line": "[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf8023167000000000000000000000000000000000000000000000000000000000000042a00000000000000000000000000000000000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000036000000000000000000000000000000000000000000000000000000000000ffff00000000000000000000000000000000000000000000000000000000000000b30000000000000000000000000000000000000000000000000000000000000001 args=[0x000000000000000000000000000000000000042A, 4294967295 [4.294e9], 54, 65535 [6.553e4], 179, 1]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)",
+  "runs": 0,
+  "status": "FAIL",
+  "ce_calldata": "0xf8023167000000000000000000000000000000000000000000000000000000000000042a00000000000000000000000000000000000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000036000000000000000000000000000000000000000000000000000000000000ffff00000000000000000000000000000000000000000000000000000000000000b30000000000000000000000000000000000000000000000000000000000000001",
+  "ce_args": [
+   "0x000000000000000000000000000000000000042A",
+   "4294967295",
+   "54",
+   "65535",
+   "179",
+   "1"
+  ],
+  "reason": "panic: arithmetic underflow or overflow (0x11)",
+  "suite_time": "8.05ms",
+  "wall_s": 0.258,
+  "build_rc": 0,
+  "replay_status": "FAIL",
+  "replay_reason": "panic: arithmetic underflow or overflow (0x11)",
+  "census_n": 10000,
+  "census": {
+   "panic 0x11": 5310,
+   "PASS": 4573,
+   "ASSUME-REJECTED": 117
+  },
+  "census_full_top": {
+   "panic 0x11": 5310,
+   "PASS": 4573,
+   "ASSUME-REJECTED": 117
+  }
+ },
+ {
+  "row": "X_region_exit",
+  "arm": "FeeVault_M2",
+  "line": "[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf8023167000000000000000000000000000000000000000000000000000000000000042a00000000000000000000000000000000000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000087000000000000000000000000000000000000000000000000000000000000ffff00000000000000000000000000000000000000000000000000000000000000b30000000000000000000000000000000000000000000000000000000000000001 args=[0x000000000000000000000000000000000000042A, 4294967295 [4.294e9], 135, 65535 [6.553e4], 179, 1]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)",
+  "runs": 0,
+  "status": "FAIL",
+  "ce_calldata": "0xf8023167000000000000000000000000000000000000000000000000000000000000042a00000000000000000000000000000000000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000087000000000000000000000000000000000000000000000000000000000000ffff00000000000000000000000000000000000000000000000000000000000000b30000000000000000000000000000000000000000000000000000000000000001",
+  "ce_args": [
+   "0x000000000000000000000000000000000000042A",
+   "4294967295",
+   "135",
+   "65535",
+   "179",
+   "1"
+  ],
+  "reason": "panic: arithmetic underflow or overflow (0x11)",
+  "suite_time": "8.68ms",
+  "wall_s": 0.247,
+  "build_rc": 0,
+  "replay_status": "FAIL",
+  "replay_reason": "panic: arithmetic underflow or overflow (0x11)",
+  "census_n": 10000,
+  "census": {
+   "panic 0x11": 8235,
+   "PASS": 1655,
+   "ASSUME-REJECTED": 110
+  },
+  "census_full_top": {
+   "panic 0x11": 8235,
+   "PASS": 1655,
+   "ASSUME-REJECTED": 110
+  }
+ },
+ {
+  "row": "X_witness_full",
+  "arm": "FeeVault",
+  "line": "[PASS] test_point_witness() (gas: 168963)",
+  "runs": null,
+  "status": "PASS",
+  "suite_time": "800.18µs",
+  "wall_s": 0.519,
+  "build_rc": 0,
+  "vac_status": "FAIL",
+  "vac_reason": "VACUITY_PROBE",
+  "vac_runs": null
+ },
+ {
+  "row": "X_witness_full",
+  "arm": "FeeVault_M1",
+  "line": "[FAIL: panic: arithmetic underflow or overflow (0x11)] test_point_witness() (gas: 125747)",
+  "runs": null,
+  "status": "FAIL",
+  "reason": "panic: arithmetic underflow or overflow (0x11)",
+  "suite_time": "690.04µs",
+  "wall_s": 0.555,
+  "build_rc": 0
+ },
+ {
+  "row": "X_witness_full",
+  "arm": "FeeVault_M2",
+  "line": "[PASS] test_point_witness() (gas: 168963)",
+  "runs": null,
+  "status": "PASS",
+  "suite_time": "771.60µs",
+  "wall_s": 0.481,
+  "build_rc": 0,
+  "vac_status": "FAIL",
+  "vac_reason": "VACUITY_PROBE",
+  "vac_runs": null
+ },
+ {
+  "row": "X_p100_full",
+  "arm": "FeeVault",
+  "line": "[PASS] test_point_p100() (gas: 189039)",
+  "runs": null,
+  "status": "PASS",
+  "suite_time": "879.60µs",
+  "wall_s": 0.26,
+  "build_rc": 0,
+  "vac_status": "FAIL",
+  "vac_reason": "VACUITY_PROBE",
+  "vac_runs": null
+ },
+ {
+  "row": "X_p100_full",
+  "arm": "FeeVault_M1",
+  "line": "[FAIL: return: return == amount: 0 != 1] test_point_p100() (gas: 165762)",
+  "runs": null,
+  "status": "FAIL",
+  "reason": "return: return == amount: 0 != 1",
+  "suite_time": "865.49µs",
+  "wall_s": 0.627,
+  "build_rc": 0
+ },
+ {
+  "row": "X_p100_full",
+  "arm": "FeeVault_M2",
+  "line": "[FAIL: return: return == amount: 0 != 1] test_point_p100() (gas: 165762)",
+  "runs": null,
+  "status": "FAIL",
+  "reason": "return: return == amount: 0 != 1",
+  "suite_time": "649.10µs",
+  "wall_s": 0.295,
+  "build_rc": 0
+ },
+ {
+  "row": "X_region_full",
+  "arm": "FeeVault",
+  "line": "[PASS] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 10000, μ: 191614, ~: 192429)",
+  "runs": 10000,
+  "status": "PASS",
+  "suite_time": "2.55s",
+  "wall_s": 2.812,
+  "build_rc": 0,
+  "vac_status": "FAIL",
+  "vac_reason": "VACUITY_PROBE",
+  "vac_runs": 0,
+  "census_n": 10000,
+  "census": {
+   "PASS": 9869,
+   "ASSUME-REJECTED": 131
+  },
+  "census_full_top": {
+   "PASS": 9869,
+   "ASSUME-REJECTED": 131
+  },
+  "traced_n": 10000,
+  "traced_target_path": "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit",
+  "traced_paths": {
+   "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit": 9871,
+   "withdraw not reached": 129
+  },
+  "traced_path_outcome": [
+   [
+    "inside",
+    "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit",
+    "PASS",
+    9871
+   ],
+   [
+    "n/a",
+    "withdraw not reached",
+    "ASSUME-REJECTED",
+    129
+   ]
+  ]
+ },
+ {
+  "row": "X_region_full",
+  "arm": "FeeVault_M1",
+  "line": "[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf802316700000000000000000000000000000000000000000000000000000000000004e000000000000000000000000000000000000000000000000000000000ffffffff000000000000000000000000000000000000000000000000000000000000007d000000000000000000000000ffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000016b0000000000000000000000000000000000000000000000000000000000000002 args=[0x00000000000000000000000000000000000004E0, 4294967295 [4.294e9], 125, 1461501637330902918203684832716283019655932542975 [1.461e48], 363, 2]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)",
+  "runs": 0,
+  "status": "FAIL",
+  "ce_calldata": "0xf802316700000000000000000000000000000000000000000000000000000000000004e000000000000000000000000000000000000000000000000000000000ffffffff000000000000000000000000000000000000000000000000000000000000007d000000000000000000000000ffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000016b0000000000000000000000000000000000000000000000000000000000000002",
+  "ce_args": [
+   "0x00000000000000000000000000000000000004E0",
+   "4294967295",
+   "125",
+   "1461501637330902918203684832716283019655932542975",
+   "363",
+   "2"
+  ],
+  "reason": "panic: arithmetic underflow or overflow (0x11)",
+  "suite_time": "11.46ms",
+  "wall_s": 0.37,
+  "build_rc": 0,
+  "replay_status": "FAIL",
+  "replay_reason": "panic: arithmetic underflow or overflow (0x11)",
+  "census_n": 10000,
+  "census": {
+   "panic 0x11": 5152,
+   "assert `return: return == amount` (a != b)": 2447,
+   "PASS": 2275,
+   "ASSUME-REJECTED": 126
+  },
+  "census_full_top": {
+   "panic 0x11": 5152,
+   "Error: return: return == amount: 0 != 1": 2447,
+   "PASS": 2275,
+   "ASSUME-REJECTED": 126
+  }
+ },
+ {
+  "row": "X_region_full",
+  "arm": "FeeVault_M2",
+  "line": "[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf802316700000000000000000000000000000000000000000000000000000000000004de00000000000000000000000000000000000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000096000000000000000000000000000000000000000000000000000000000000ffff000000000000000000000000000000000000000000000000000000000000016b0000000000000000000000000000000000000000000000000000000000000001 args=[0x00000000000000000000000000000000000004DE, 4294967295 [4.294e9], 150, 65535 [6.553e4], 363, 1]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)",
+  "runs": 0,
+  "status": "FAIL",
+  "ce_calldata": "0xf802316700000000000000000000000000000000000000000000000000000000000004de00000000000000000000000000000000000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000096000000000000000000000000000000000000000000000000000000000000ffff000000000000000000000000000000000000000000000000000000000000016b0000000000000000000000000000000000000000000000000000000000000001",
+  "ce_args": [
+   "0x00000000000000000000000000000000000004DE",
+   "4294967295",
+   "150",
+   "65535",
+   "363",
+   "1"
+  ],
+  "reason": "panic: arithmetic underflow or overflow (0x11)",
+  "suite_time": "13.33ms",
+  "wall_s": 0.598,
+  "build_rc": 0,
+  "replay_status": "FAIL",
+  "replay_reason": "panic: arithmetic underflow or overflow (0x11)",
+  "census_n": 10000,
+  "census": {
+   "panic 0x11": 8236,
+   "PASS": 1574,
+   "ASSUME-REJECTED": 131,
+   "assert `return: return == amount` (a != b)": 59
+  },
+  "census_full_top": {
+   "panic 0x11": 8236,
+   "PASS": 1574,
+   "ASSUME-REJECTED": 131,
+   "Error: return: return == amount: 0 != 1": 59
+  }
+ },
+ {
+  "row": "S_exit",
+  "arm": "FeeVault",
+  "line": "[FAIL: EvmError: Revert; counterexample: calldata=0xf80231670000000000000000000000000000000000000000000000000000000000001993000000000000000000000000000000000000000000000000000000000000071e000000000000000000000000000000000000000000000000000000000000070d000000000000000000000000ffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000440000000000000000000000000000000000000000000000000000000000002710 args=[0x0000000000000000000000000000000000001993, 1822, 1805, 1461501637330902918203684832716283019655932542975 [1.461e48], 68, 10000 [1e4]]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 4, μ: 159383, ~: 160586)",
+  "runs": 4,
+  "status": "FAIL",
+  "ce_calldata": "0xf80231670000000000000000000000000000000000000000000000000000000000001993000000000000000000000000000000000000000000000000000000000000071e000000000000000000000000000000000000000000000000000000000000070d000000000000000000000000ffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000440000000000000000000000000000000000000000000000000000000000002710",
+  "ce_args": [
+   "0x0000000000000000000000000000000000001993",
+   "1822",
+   "1805",
+   "1461501637330902918203684832716283019655932542975",
+   "68",
+   "10000"
+  ],
+  "reason": "EvmError: Revert",
+  "suite_time": "18.01ms",
+  "wall_s": 0.42,
+  "build_rc": 0,
+  "replay_status": "FAIL",
+  "replay_reason": "EvmError: Revert",
+  "census_n": 10000,
+  "census": {
+   "revert (empty data)": 5255,
+   "PASS": 4729,
+   "panic 0x11": 16
+  },
+  "census_full_top": {
+   "revert (empty data)": 5255,
+   "PASS": 4729,
+   "panic 0x11": 16
+  },
+  "traced_n": 10000,
+  "traced_target_path": "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit",
+  "traced_paths": {
+   "g1=1 g2=0": 4950,
+   "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit": 2884,
+   "g1=1 g2=1 g3=1 g4=1 ok1=1 ok2=1 exit": 1369,
+   "g1=0": 306,
+   "g1=1 g2=1 g3=0 g4=0 ok1=1 ok2=1 exit": 299,
+   "g1=1 g2=1 g3=0 g4=1 ok1=1 ok2=1 exit": 168,
+   "g1=1 g2=1 g3=1": 12,
+   "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=0": 7,
+   "g1=1 g2=1 g3=0": 4,
+   "g1=1 g2=1 g3=0 g4=0 ok1=1 ok2=0": 1
+  },
+  "traced_path_outcome": [
+   [
+    "outside",
+    "g1=1 g2=0",
+    "revert (empty data)",
+    4950
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit",
+    "PASS",
+    2754
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=1 g4=1 ok1=1 ok2=1 exit",
+    "PASS",
+    1369
+   ],
+   [
+    "outside",
+    "g1=0",
+    "revert (empty data)",
+    306
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=0 g4=0 ok1=1 ok2=1 exit",
+    "PASS",
+    299
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=0 g4=1 ok1=1 ok2=1 exit",
+    "PASS",
+    168
+   ],
+   [
+    "inside",
+    "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit",
+    "PASS",
+    130
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=1",
+    "panic 0x11",
+    12
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=0",
+    "revert (empty data)",
+    6
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=0",
+    "panic 0x11",
+    4
+   ],
+   [
+    "inside",
+    "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=0",
+    "revert (empty data)",
+    1
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=0 g4=0 ok1=1 ok2=0",
+    "revert (empty data)",
+    1
+   ]
+  ]
+ },
+ {
+  "row": "S_exit",
+  "arm": "FeeVault_M1",
+  "line": "[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf8023167000000000000000000000000000000000000000000000000000000000000032f000000000000000000000000ffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000697066735800000000000000000000000000000000000000000000000000000000ffffffff000000000000000000000000000000000000000000000000016345785d8a00000000000000000000000000000000000000000000000000000000000000000001 args=[0x000000000000000000000000000000000000032F, 1461501637330902918203684832716283019655932542975 [1.461e48], 452857328472 [4.528e11], 4294967295 [4.294e9], 100000000000000000 [1e17], 1]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)",
+  "runs": 0,
+  "status": "FAIL",
+  "ce_calldata": "0xf8023167000000000000000000000000000000000000000000000000000000000000032f000000000000000000000000ffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000697066735800000000000000000000000000000000000000000000000000000000ffffffff000000000000000000000000000000000000000000000000016345785d8a00000000000000000000000000000000000000000000000000000000000000000001",
+  "ce_args": [
+   "0x000000000000000000000000000000000000032F",
+   "1461501637330902918203684832716283019655932542975",
+   "452857328472",
+   "4294967295",
+   "100000000000000000",
+   "1"
+  ],
+  "reason": "panic: arithmetic underflow or overflow (0x11)",
+  "suite_time": "11.08ms",
+  "wall_s": 0.258,
+  "build_rc": 0,
+  "replay_status": "FAIL",
+  "replay_reason": "panic: arithmetic underflow or overflow (0x11)",
+  "census_n": 10000,
+  "census": {
+   "revert (empty data)": 5271,
+   "PASS": 2458,
+   "panic 0x11": 2271
+  },
+  "census_full_top": {
+   "revert (empty data)": 5271,
+   "PASS": 2458,
+   "panic 0x11": 2271
+  }
+ },
+ {
+  "row": "S_exit",
+  "arm": "FeeVault_M2",
+  "line": "[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf80231670000000000000000000000000000000000000000000000000000000000000326000000000000000000000000ffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000aa00000000000000000000000000000000000000000000000000000000ffffffff000000000000000000000000000000000000000000000000016345785d8a00000000000000000000000000000000000000000000000000000000000000000001 args=[0x0000000000000000000000000000000000000326, 1461501637330902918203684832716283019655932542975 [1.461e48], 170, 4294967295 [4.294e9], 100000000000000000 [1e17], 1]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)",
+  "runs": 0,
+  "status": "FAIL",
+  "ce_calldata": "0xf80231670000000000000000000000000000000000000000000000000000000000000326000000000000000000000000ffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000aa00000000000000000000000000000000000000000000000000000000ffffffff000000000000000000000000000000000000000000000000016345785d8a00000000000000000000000000000000000000000000000000000000000000000001",
+  "ce_args": [
+   "0x0000000000000000000000000000000000000326",
+   "1461501637330902918203684832716283019655932542975",
+   "170",
+   "4294967295",
+   "100000000000000000",
+   "1"
+  ],
+  "reason": "panic: arithmetic underflow or overflow (0x11)",
+  "suite_time": "5.95ms",
+  "wall_s": 0.273,
+  "build_rc": 0,
+  "replay_status": "FAIL",
+  "replay_reason": "panic: arithmetic underflow or overflow (0x11)",
+  "census_n": 10000,
+  "census": {
+   "revert (empty data)": 5255,
+   "panic 0x11": 2423,
+   "PASS": 2322
+  },
+  "census_full_top": {
+   "revert (empty data)": 5255,
+   "panic 0x11": 2423,
+   "PASS": 2322
+  }
+ },
+ {
+  "row": "S_full",
+  "arm": "FeeVault",
+  "line": "[FAIL: EvmError: Revert; counterexample: calldata=0xf802316700000000000000000000000000000000000000000000000000000000000003e1000000000000000000000000ffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000aa00000000000000000000000000000000000000000000000000000000ffffffff00000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000001 args=[0x00000000000000000000000000000000000003E1, 1461501637330902918203684832716283019655932542975 [1.461e48], 170, 4294967295 [4.294e9], 192, 1]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)",
+  "runs": 0,
+  "status": "FAIL",
+  "ce_calldata": "0xf802316700000000000000000000000000000000000000000000000000000000000003e1000000000000000000000000ffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000aa00000000000000000000000000000000000000000000000000000000ffffffff00000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000001",
+  "ce_args": [
+   "0x00000000000000000000000000000000000003E1",
+   "1461501637330902918203684832716283019655932542975",
+   "170",
+   "4294967295",
+   "192",
+   "1"
+  ],
+  "reason": "EvmError: Revert",
+  "suite_time": "9.99ms",
+  "wall_s": 0.407,
+  "build_rc": 0,
+  "replay_status": "FAIL",
+  "replay_reason": "EvmError: Revert",
+  "census_n": 10000,
+  "census": {
+   "revert (empty data)": 5246,
+   "assert `return: return == amount` (a != b)": 3818,
+   "PASS": 920,
+   "panic 0x11": 16
+  },
+  "census_full_top": {
+   "revert (empty data)": 5246,
+   "PASS": 920,
+   "Error: return: return == amount: 244 != 250": 54,
+   "Error: return: return == amount: 245 != 250": 21,
+   "panic 0x11": 16,
+   "Error: return: return == amount: 247 != 250": 14,
+   "Error: return: return == amount: 249 != 250": 12,
+   "Error: return: return == amount: 248 != 250": 12
+  },
+  "traced_n": 10000,
+  "traced_target_path": "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit",
+  "traced_paths": {
+   "g1=1 g2=0": 4953,
+   "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit": 2882,
+   "g1=1 g2=1 g3=1 g4=1 ok1=1 ok2=1 exit": 1370,
+   "g1=0": 306,
+   "g1=1 g2=1 g3=0 g4=0 ok1=1 ok2=1 exit": 299,
+   "g1=1 g2=1 g3=0 g4=1 ok1=1 ok2=1 exit": 168,
+   "g1=1 g2=1 g3=1": 12,
+   "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=0": 5,
+   "g1=1 g2=1 g3=0": 4,
+   "g1=1 g2=1 g3=0 g4=0 ok1=1 ok2=0": 1
+  },
+  "traced_path_outcome": [
+   [
+    "outside",
+    "g1=1 g2=0",
+    "revert (empty data)",
+    4953
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit",
+    "assert `return: return == amount` (a != b)",
+    2026
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=1 g4=1 ok1=1 ok2=1 exit",
+    "assert `return: return == amount` (a != b)",
+    1370
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit",
+    "PASS",
+    727
+   ],
+   [
+    "outside",
+    "g1=0",
+    "revert (empty data)",
+    306
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=0 g4=0 ok1=1 ok2=1 exit",
+    "assert `return: return == amount` (a != b)",
+    233
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=0 g4=1 ok1=1 ok2=1 exit",
+    "assert `return: return == amount` (a != b)",
+    168
+   ],
+   [
+    "inside",
+    "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=1 exit",
+    "PASS",
+    129
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=0 g4=0 ok1=1 ok2=1 exit",
+    "PASS",
+    66
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=1",
+    "panic 0x11",
+    12
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=1 g4=0 ok1=1 ok2=0",
+    "revert (empty data)",
+    5
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=0",
+    "panic 0x11",
+    4
+   ],
+   [
+    "outside",
+    "g1=1 g2=1 g3=0 g4=0 ok1=1 ok2=0",
+    "revert (empty data)",
+    1
+   ]
+  ]
+ },
+ {
+  "row": "S_full",
+  "arm": "FeeVault_M1",
+  "line": "[FAIL: EvmError: Revert; counterexample: calldata=0xf802316700000000000000000000000000000000000000000000000000000000000003e3000000000000000000000000ffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000aa000000000000000000000000000000000000000000000000000000000000271000000000000000000000000000000000000000000000000000000000000000bf0000000000000000000000000000000000000000000000000000000000000002 args=[0x00000000000000000000000000000000000003E3, 1461501637330902918203684832716283019655932542975 [1.461e48], 170, 10000 [1e4], 191, 2]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)",
+  "runs": 0,
+  "status": "FAIL",
+  "ce_calldata": "0xf802316700000000000000000000000000000000000000000000000000000000000003e3000000000000000000000000ffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000aa000000000000000000000000000000000000000000000000000000000000271000000000000000000000000000000000000000000000000000000000000000bf0000000000000000000000000000000000000000000000000000000000000002",
+  "ce_args": [
+   "0x00000000000000000000000000000000000003E3",
+   "1461501637330902918203684832716283019655932542975",
+   "170",
+   "10000",
+   "191",
+   "2"
+  ],
+  "reason": "EvmError: Revert",
+  "suite_time": "7.10ms",
+  "wall_s": 0.37,
+  "build_rc": 0,
+  "replay_status": "FAIL",
+  "replay_reason": "EvmError: Revert",
+  "census_n": 10000,
+  "census": {
+   "revert (empty data)": 5206,
+   "assert `return: return == amount` (a != b)": 2336,
+   "panic 0x11": 2229,
+   "PASS": 229
+  },
+  "census_full_top": {
+   "revert (empty data)": 5206,
+   "panic 0x11": 2229,
+   "PASS": 229,
+   "Error: return: return == amount: 0 != 1": 64,
+   "Error: return: return == amount: 1 != 2": 31,
+   "Error: return: return == amount: 0 != 2": 27,
+   "Error: return: return == amount: 2 != 3": 23,
+   "Error: return: return == amount: 0 != 3": 15
+  }
+ },
+ {
+  "row": "S_full",
+  "arm": "FeeVault_M2",
+  "line": "[FAIL: EvmError: Revert; counterexample: calldata=0xf802316700000000000000000000000000000000000000000000000000000000000003e1000000000000000000000000ffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000007d00000000000000000000000000000000000000000000000000000000ffffffff00000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000001 args=[0x00000000000000000000000000000000000003E1, 1461501637330902918203684832716283019655932542975 [1.461e48], 125, 4294967295 [4.294e9], 192, 1]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)",
+  "runs": 0,
+  "status": "FAIL",
+  "ce_calldata": "0xf802316700000000000000000000000000000000000000000000000000000000000003e1000000000000000000000000ffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000007d00000000000000000000000000000000000000000000000000000000ffffffff00000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000001",
+  "ce_args": [
+   "0x00000000000000000000000000000000000003E1",
+   "1461501637330902918203684832716283019655932542975",
+   "125",
+   "4294967295",
+   "192",
+   "1"
+  ],
+  "reason": "EvmError: Revert",
+  "suite_time": "9.04ms",
+  "wall_s": 0.238,
+  "build_rc": 0,
+  "replay_status": "FAIL",
+  "replay_reason": "EvmError: Revert",
+  "census_n": 10000,
+  "census": {
+   "revert (empty data)": 5255,
+   "panic 0x11": 2434,
+   "assert `return: return == amount` (a != b)": 2114,
+   "PASS": 197
+  },
+  "census_full_top": {
+   "revert (empty data)": 5255,
+   "panic 0x11": 2434,
+   "PASS": 197,
+   "Error: return: return == amount: 1461501637330902918203684832716183019655932542975 != 1461501637330902918203684832716283019655932542975": 9,
+   "Error: return: return == amount: 0 != 100000000000000000": 7,
+   "Error: return: return == amount: 244 != 250": 6,
+   "Error: return: return == amount: 97500000000000000 != 100000000000000000": 4,
+   "Error: return: return == amount: 2040109466 != 2147483648": 3
+  }
+ }
+]

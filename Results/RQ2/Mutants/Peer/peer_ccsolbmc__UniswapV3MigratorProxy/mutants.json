@@ -6,7 +6,7 @@
       "compile_status": "ok",
       "end_line": 23,
       "function": "transferUniswapV3MigratorProxy",
-      "mutant_id": "m000001",
+      "mutant_id": "m9a0c6066",
       "operator": "BOR",
       "original_expression": " == ",
       "replacement_expression": " != ",
@@ -16,7 +16,7 @@
       "compile_status": "ok",
       "end_line": 23,
       "function": "transferUniswapV3MigratorProxy",
-      "mutant_id": "m000002",
+      "mutant_id": "mf5ac1ad8",
       "operator": "EHD",
       "original_expression": "require(msg.sender == owner);",
       "replacement_expression": "/* require(msg.sender == owner); */",
@@ -26,12 +26,11 @@
       "compile_status": "ok",
       "end_line": 24,
       "function": "transferUniswapV3MigratorProxy",
-      "mutant_id": "m000003",
+      "mutant_id": "m69c676bb",
       "operator": "RSD",
       "original_expression": "return _token.transferFrom(_sender, _receiver, _amount);",
       "replacement_expression": "_token.transferFrom(_sender, _receiver, _amount);",
       "start_line": 24
     }
-  ],
-  "subject_id": "peer_ccsolbmc__UniswapV3MigratorProxy"
+  ]
 }

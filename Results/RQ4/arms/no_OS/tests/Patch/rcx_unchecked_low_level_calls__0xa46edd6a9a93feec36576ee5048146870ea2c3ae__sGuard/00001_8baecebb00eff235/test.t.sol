@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.0;
+
+import {Test} from "forge-std/Test.sol";
+import {EBU} from "../src/flat.sol";
+
+contract EBUCovTest_EBU_transfer_put6p1 is Test {
+  EBU c0;
+  function setUp() public {
+    c0 = new EBU();
+  }
+
+  function _veriput_parameterized(address p_msg_sender, address from, address caddress, address[] memory _tos, uint256[] memory v) internal {
+    p_msg_sender = address(uint160(bound(uint256(uint160(p_msg_sender)), 1, 1461501637330902918203684832716283019655932542975)));
+    from = address(uint160(bound(uint256(uint160(from)), 0, 1461501637330902918203684832716283019655932542975)));
+    caddress = address(uint160(bound(uint256(uint160(caddress)), 0, 1461501637330902918203684832716283019655932542975)));
+    _tos = new address[](0);
+    vm.warp(115792089237316195423570985008687907853269984665640564039457584007913129639934);
+    vm.roll(115792089237316195423570985008687907853269984665640564039457584007913129639934);
+    vm.chainId(0);
+    vm.fee(0);
+    vm.blobBaseFee(0);
+    vm.prevrandao(uint256(0));
+    vm.txGasPrice(0);
+    vm.coinbase(address(uint160(0)));
+    vm.prank(p_msg_sender);
+    bool _put_ok = true;
+    try c0.transfer(from, caddress, _tos, v) {} catch { _put_ok = false; }
+  }
+
+  function test_put_EBU_transfer_path6p1(address p_msg_sender, address from, address caddress, address[] memory _tos, uint256[] memory v) public {
+    _veriput_parameterized(p_msg_sender, from, caddress, _tos, v);
+  }
+}

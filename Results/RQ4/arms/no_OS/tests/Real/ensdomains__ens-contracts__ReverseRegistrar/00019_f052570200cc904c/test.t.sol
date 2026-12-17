@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.0;
+import {Test, Vm} from "forge-std/Test.sol";
+import {ENS} from "../src/flat.sol";
+import {ReverseRegistrar} from "../src/flat.sol";
+import {Test} from "forge-std/Test.sol";
+
+contract ESBMCMock_ENS is ENS {
+  function recordExists(bytes32) external pure override returns (bool) { return true; }
+  function ttl(bytes32) external pure override returns (uint64) { return 0; }
+  function resolver(bytes32) external pure override returns (address) { return address(0); }
+  function setTTL(bytes32, uint64) external pure override {}
+  function setOwner(bytes32, address) external pure override {}
+  function setSubnodeRecord(bytes32, bytes32, address, address, uint64) external pure override {}
+  function setRecord(bytes32, address, address, uint64) external pure override {}
+  function owner(bytes32) external pure override returns (address) { return address(0); }
+  function setSubnodeOwner(bytes32, bytes32, address) external pure override returns (bytes32) { return bytes32(0x0000000000000000000000000000000000000000000000000000000000000000); }
+  function setResolver(bytes32, address) external pure override {}
+  function isApprovedForAll(address, address) external pure override returns (bool) { return true; }
+  function setApprovalForAll(address, bool) external pure override {}
+}
+
+contract ReverseRegistrarCovTest_1 is Test {
+  ESBMCMock_ENS mk_ENS_ensAddr;
+  ReverseRegistrar c0;
+  function setUp() public {
+    mk_ENS_ensAddr = new ESBMCMock_ENS();
+    vm.startPrank(address(uint160(1)));
+    c0 = new ReverseRegistrar(mk_ENS_ensAddr);
+    vm.stopPrank();
+  }
+  function test_cov_20() public {
+    _veriput_test = "test_cov_20";
+    { bool _ok0 = false; try c0.claimForAddr{gas: 16000000}(address(uint160(1)), address(uint160(16957)), address(uint160(43129))) { _ok0 = true; } catch {} _veriput_oracle_r0(0, _ok0); }
+    { bool _ok1 = false; try c0.setNameForAddr{gas: 16000000}(address(uint160(41034)), address(uint160(16957)), address(uint160(43129)), "") { _ok1 = true; } catch {} _veriput_oracle_r0(1, _ok1); }
+  }
+  function _veriput_expected_test_cov_20(uint256 n) internal pure returns (bool) {
+    if (n == 0) return true;
+    if (n == 1) return false;
+    revert("veriput oracle: unknown call index");
+  }
+  function _veriput_oracle_r0(uint256 n, bool ok) internal {
+  }
+  string internal _veriput_test;
+  function _veriput_expected(uint256 n) internal view returns (bool) {
+    if (keccak256(bytes(_veriput_test)) == keccak256(bytes("test_cov_20"))) return _veriput_expected_test_cov_20(n);
+    revert("veriput oracle: unknown test");
+  }
+}

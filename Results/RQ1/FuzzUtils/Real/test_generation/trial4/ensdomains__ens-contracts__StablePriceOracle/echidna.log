@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.652080955s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ensdomains__ens-contracts__StablePriceOracle/src/flat.sol:StablePriceOracle
 Running slither on `src/flat.sol`... Done! (0.678660457s)
 
 echidna: Constructor arguments are required: [("_usdOracle",address),("_rentPrices",uint256[])]

@@ -1,20 +1,20 @@
 Compiling `src/flat.sol`... Done! (0.587729451s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ensdomains__ens-contracts__ERC20Recoverable/src/flat.sol:ERC20Recoverable
 Running slither on `src/flat.sol`... Done! (0.625796669s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 558 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/1663694188409887764.txt
+ Saved reproducer to corpus/coverage/1663694188409887764.txt
 [Worker 0] New coverage: 609 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/5729832595572510146.txt
+ Saved reproducer to corpus/coverage/5729832595572510146.txt
 [Worker 0] New coverage: 755 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/5665893216764662319.txt
+ Saved reproducer to corpus/coverage/5665893216764662319.txt
 [Worker 0] New coverage: 758 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/4290949536785827054.txt
+ Saved reproducer to corpus/coverage/4290949536785827054.txt
 [Worker 0] New coverage: 839 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/8771878103766126287.txt
+ Saved reproducer to corpus/coverage/8771878103766126287.txt
 [Worker 0] New coverage: 850 instr, 1 contracts, 6 seqs in corpus
-Saved reproducer to corpus/coverage/5008374778765435426.txt
+ Saved reproducer to corpus/coverage/5008374778765435426.txt
 [status] tests: 0/5, fuzzing: 15774/100000000, values: [], cov: 850, corpus: 6, gas/s: 190711773
 [status] tests: 0/5, fuzzing: 32191/100000000, values: [], cov: 850, corpus: 6, gas/s: 132445886
 [status] tests: 0/5, fuzzing: 46348/100000000, values: [], cov: 850, corpus: 6, gas/s: 114269897
@@ -232,3 +232,4 @@ Saving test reproducers... Done! (0.000001243s)
 Saving corpus... Done! (0.00044001s)
 Saving foundry reproducers... Done! (0.000800836s)
 Saving coverage... Done! (0.01654715s)
+

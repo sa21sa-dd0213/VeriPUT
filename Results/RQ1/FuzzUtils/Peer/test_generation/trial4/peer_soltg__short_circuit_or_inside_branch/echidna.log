@@ -1,18 +1,18 @@
 Compiling `src/flat.sol`... Done! (0.636437995s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_soltg__short_circuit_or_inside_branch/src/flat.sol:cs6
 Running slither on `src/flat.sol`... Done! (0.674843321s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] Test g(bool) falsified!
   Call sequence:
-cs6.g(true) from: anonymous_hex_00009 Time delay: 412373 seconds Block delay: 22664
-cs6.g(false) from: anonymous_hex_00008 Time delay: 31594 seconds Block delay: 15369
+cs6.g(true) from: 0x0000000000000000000000000000000000020000 Time delay: 412373 seconds Block delay: 22664
+cs6.g(false) from: 0x0000000000000000000000000000000000010000 Time delay: 31594 seconds Block delay: 15369
 
-Saved reproducer to corpus/reproducers-unshrunk/152012790298902765.txt
+ Saved reproducer to corpus/reproducers-unshrunk/152012790298902765.txt
 [Worker 0] New coverage: 334 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/8807894978614938950.txt
+ Saved reproducer to corpus/coverage/8807894978614938950.txt
 [Worker 0] New coverage: 337 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/190555264845024332.txt
+ Saved reproducer to corpus/coverage/190555264845024332.txt
 [status] tests: 1/2, fuzzing: 16130/100000000, values: [], cov: 337, corpus: 2, gas/s: 184638739
 [status] tests: 1/2, fuzzing: 37023/100000000, values: [], cov: 337, corpus: 2, gas/s: 237536595
 [status] tests: 1/2, fuzzing: 56625/100000000, values: [], cov: 337, corpus: 2, gas/s: 223565927
@@ -214,11 +214,11 @@ Saved reproducer to corpus/coverage/190555264845024332.txt
 [status] tests: 1/2, fuzzing: 2202173/100000000, values: [], cov: 337, corpus: 2, gas/s: 102526028
 [Worker 0] Time limit reached. Stopping.
 [status] tests: 1/2, fuzzing: 2209537/100000000, values: [], cov: 337, corpus: 2, gas/s: 83787543
-g(bool): failed!💥
+g(bool): failed!💥  
   Call sequence:
     cs6.g(false)
 
-Traces:
+Traces: 
 
 AssertionFailed(..): passing
 
@@ -232,3 +232,4 @@ Saving test reproducers... Done! (0.000736013s)
 Saving corpus... Done! (0.000171254s)
 Saving foundry reproducers... Done! (0.001327141s)
 Saving coverage... Done! (0.006403404s)
+

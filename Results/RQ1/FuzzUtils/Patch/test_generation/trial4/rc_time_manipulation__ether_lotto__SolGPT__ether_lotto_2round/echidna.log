@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (0.644683247s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/rc_time_manipulation__ether_lotto__SolGPT__ether_lotto_2round/src/flat.sol:EtherLotto
 Running slither on `src/flat.sol`... Done! (0.685906982s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 569 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/6187740427945512814.txt
+ Saved reproducer to corpus/coverage/6187740427945512814.txt
 [Worker 0] New coverage: 632 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/1701900897792760235.txt
+ Saved reproducer to corpus/coverage/1701900897792760235.txt
 [status] tests: 0/4, fuzzing: 32116/100000000, values: [], cov: 632, corpus: 2, gas/s: 227052504
 [status] tests: 0/4, fuzzing: 59748/100000000, values: [], cov: 632, corpus: 2, gas/s: 194781044
 [status] tests: 0/4, fuzzing: 87619/100000000, values: [], cov: 632, corpus: 2, gas/s: 196444617
@@ -120,7 +120,7 @@ Saved reproducer to corpus/coverage/1701900897792760235.txt
 [status] tests: 0/4, fuzzing: 3368012/100000000, values: [], cov: 632, corpus: 2, gas/s: 223898674
 [status] tests: 0/4, fuzzing: 3398931/100000000, values: [], cov: 632, corpus: 2, gas/s: 217720492
 [Worker 0] New coverage: 635 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/3402131145771654613.txt
+ Saved reproducer to corpus/coverage/3402131145771654613.txt
 [status] tests: 0/4, fuzzing: 3428887/100000000, values: [], cov: 635, corpus: 3, gas/s: 211074898
 [status] tests: 0/4, fuzzing: 3459139/100000000, values: [], cov: 635, corpus: 3, gas/s: 214510374
 [status] tests: 0/4, fuzzing: 3488575/100000000, values: [], cov: 635, corpus: 3, gas/s: 208618381
@@ -225,3 +225,4 @@ Saving test reproducers... Done! (0.000003699s)
 Saving corpus... Done! (0.000422036s)
 Saving foundry reproducers... Done! (0.001186996s)
 Saving coverage... Done! (0.019017248s)
+

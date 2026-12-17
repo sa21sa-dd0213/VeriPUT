@@ -1,54 +1,54 @@
 [
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00022",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "0x6e6d756c72564d4c45714c484e4b6e574b6920434c65504c697547675665764a"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "reveal",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00019",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [],
-      "frm": "anonymous_hex_00016",
-      "method": "bet",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        "0x0000000000000000000000000000000000000000000000000000000000000000"
-      ],
-      "frm": "anonymous_hex_00017",
-      "method": "setSealedSeed",
-      "n": 3,
-      "value": 0
-    },
-    {
-      "args": [
-        "0x0000000000000000000000000000000000000000000000000000000000000000"
-      ],
-      "frm": "anonymous_hex_00025",
-      "method": "reveal",
-      "n": 4,
-      "value": 0
-    }
-  ]
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "reveal",
+   "args": [
+    "0x6e6d756c72564d4c45714c484e4b6e574b6920434c65504c697547675665764a"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "bet",
+   "args": [],
+   "frm": "0x04652563659ad343922d0347b49bCfdc526B4695",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "setSealedSeed",
+   "args": [
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "frm": "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB",
+   "value": 0
+  },
+  {
+   "n": 4,
+   "method": "reveal",
+   "args": [
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "frm": "0x8bFF2bc58366ED025b7c9F82ea83376FfDa17eb1",
+   "value": 0
+  }
+ ]
 ]

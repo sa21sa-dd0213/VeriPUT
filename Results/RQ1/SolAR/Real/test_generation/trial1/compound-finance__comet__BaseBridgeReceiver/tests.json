@@ -1,57 +1,57 @@
 [
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00019",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00022",
-        "anonymous_hex_00021"
-      ],
-      "frm": "anonymous_hex_00026",
-      "method": "initialize",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00020",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        8
-      ],
-      "frm": "anonymous_hex_00019",
-      "method": "state",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00028",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        8
-      ],
-      "frm": "anonymous_hex_00026",
-      "method": "executeProposal",
-      "n": 2,
-      "value": 0
-    }
-  ]
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "initialize",
+   "args": [
+    "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+    "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA"
+   ],
+   "frm": "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x2488918781150C8428DB81A7f72FAD955Ac9491c",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "state",
+   "args": [
+    8
+   ],
+   "frm": "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0xb4B5c555876D057122a84e628A29222C7c0eeaD0",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "executeProposal",
+   "args": [
+    8
+   ],
+   "frm": "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899",
+   "value": 0
+  }
+ ]
 ]

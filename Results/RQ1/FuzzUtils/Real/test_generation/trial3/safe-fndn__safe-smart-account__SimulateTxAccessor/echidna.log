@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (0.639463539s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/safe-fndn__safe-smart-account__SimulateTxAccessor/src/flat.sol:SimulateTxAccessor
 Running slither on `src/flat.sol`... Done! (0.507881164s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 431 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/934347512612979920.txt
+ Saved reproducer to corpus/coverage/934347512612979920.txt
 [Worker 0] New coverage: 434 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/4731935100909157873.txt
+ Saved reproducer to corpus/coverage/4731935100909157873.txt
 [status] tests: 0/2, fuzzing: 14492/100000000, values: [], cov: 434, corpus: 2, gas/s: 112635315
 [status] tests: 0/2, fuzzing: 33640/100000000, values: [], cov: 434, corpus: 2, gas/s: 223196364
 [status] tests: 0/2, fuzzing: 50654/100000000, values: [], cov: 434, corpus: 2, gas/s: 132245584
@@ -221,3 +221,4 @@ Saving test reproducers... Done! (0.000000812s)
 Saving corpus... Done! (0.000150766s)
 Saving foundry reproducers... Done! (0.000347987s)
 Saving coverage... Done! (0.004432849s)
+

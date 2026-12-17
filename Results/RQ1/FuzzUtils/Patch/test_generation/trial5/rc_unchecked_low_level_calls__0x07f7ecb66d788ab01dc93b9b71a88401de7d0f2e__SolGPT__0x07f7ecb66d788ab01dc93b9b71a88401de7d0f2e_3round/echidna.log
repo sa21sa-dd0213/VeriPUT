@@ -1,0 +1,5 @@
+Compiling `src/flat.sol`... Done! (0.643890793s)
+Analyzing contract: <workspace>/bugfix124/rc_unchecked_low_level_calls__0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e__SolGPT__0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e_3round/src/flat.sol:PoCGame
+Running slither on `src/flat.sol`... Done! (0.469932997s)
+
+echidna: Constructor arguments are required: [("whaleAddress",address),("wagerLimit",uint256)]

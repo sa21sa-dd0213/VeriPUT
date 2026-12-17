@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (0.594227772s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_syntest__MetaCoin/src/flat.sol:MetaCoin
 Running slither on `src/flat.sol`... Done! (0.585380846s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 438 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/4255494588004707689.txt
+ Saved reproducer to corpus/coverage/4255494588004707689.txt
 [Worker 0] New coverage: 441 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/794123552410934306.txt
+ Saved reproducer to corpus/coverage/794123552410934306.txt
 [status] tests: 0/2, fuzzing: 15713/100000000, values: [], cov: 441, corpus: 2, gas/s: 128663169
 [status] tests: 0/2, fuzzing: 39119/100000000, values: [], cov: 441, corpus: 2, gas/s: 191678902
 [status] tests: 0/2, fuzzing: 61370/100000000, values: [], cov: 441, corpus: 2, gas/s: 182228344
@@ -221,3 +221,4 @@ Saving test reproducers... Done! (0.000001042s)
 Saving corpus... Done! (0.000199307s)
 Saving foundry reproducers... Done! (0.000957073s)
 Saving coverage... Done! (0.004434883s)
+

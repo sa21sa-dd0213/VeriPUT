@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (2.728608368s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/sablier-labs__evm-monorepo__BobVaultShare/src/flat.sol:BobVaultShare
 Running slither on `src/flat.sol`... Done! (2.68369749s)
 
 echidna: Constructor arguments are required: [("name_",string),("symbol_",string),("decimals_",uint8),("sablierBob",address),("vaultId",uint256)]

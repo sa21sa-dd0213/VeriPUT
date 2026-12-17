@@ -1,0 +1,412 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 17,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "CometRewards",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 82,
+  "path_reachable_branch_items": 17,
+  "runtime_anchor_pcs": 17,
+  "runtime_instructions": 4065,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "dc4e7793618ee50d1d6bea463aa9fc6df2b1c7a75402d6c35977fc28388c5389",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "compound-finance__comet__CometRewards",
+  "unanchored_branch_items": 0,
+  "units": {
+    "0x01e33667": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "122:5:0": 2,
+            "221:13:0": 2
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        548
+      ],
+      "entry_states": 1,
+      "language_states": 3,
+      "machine_states": 466,
+      "path_count": 4,
+      "source_range": [
+        2727,
+        2918
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x0c340a24": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [],
+      "entry_states": 0,
+      "language_states": 1,
+      "machine_states": 0,
+      "path_count": 1,
+      "source_range": null,
+      "unit_kind": "getter",
+      "unresolved_jump_states": 0
+    },
+    "0x2289b6b8": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [],
+      "entry_states": 0,
+      "language_states": 1,
+      "machine_states": 0,
+      "path_count": 1,
+      "source_range": null,
+      "unit_kind": "getter",
+      "unresolved_jump_states": 0
+    },
+    "0x41e0cad6": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:1": 1,
+            "146:7:0": 2,
+            "208:12:0": 3,
+            "208:12:1": 3
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        857
+      ],
+      "entry_states": 1,
+      "language_states": 4,
+      "machine_states": 1168,
+      "path_count": 6,
+      "source_range": [
+        3212,
+        3724
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x4ff85d94": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:1": 1,
+            "174:8:0": 2,
+            "184:9:0": 2,
+            "186:10:0": 3,
+            "208:12:0": 4,
+            "208:12:1": 4
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          },
+          {
+            "-1:-1:1": 1,
+            "208:12:0": 4,
+            "208:12:1": 4
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "193:11:0": 5
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "221:13:0": 2
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1574
+      ],
+      "entry_states": 1,
+      "language_states": 6,
+      "machine_states": 1819,
+      "path_count": 24,
+      "source_range": [
+        3888,
+        4134
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x6394f161": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "105:3:0": 2,
+            "106:4:0": 2
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1781
+      ],
+      "entry_states": 1,
+      "language_states": 3,
+      "machine_states": 2322,
+      "path_count": 4,
+      "source_range": [
+        2231,
+        2711
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x65e12392": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [],
+      "entry_states": 0,
+      "language_states": 1,
+      "machine_states": 0,
+      "path_count": 1,
+      "source_range": null,
+      "unit_kind": "getter",
+      "unresolved_jump_states": 0
+    },
+    "0x95e36d2c": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:1": 1,
+            "228:14:0": 2,
+            "66:0:0": 2,
+            "67:1:0": 2,
+            "72:2:0": 3,
+            "72:2:1": 3
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2418
+      ],
+      "entry_states": 1,
+      "language_states": 4,
+      "machine_states": 4998,
+      "path_count": 8,
+      "source_range": [
+        2077,
+        2215
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xb7034f7e": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:1": 1,
+            "184:9:0": 2,
+            "186:10:0": 3,
+            "208:12:0": 4,
+            "208:12:1": 4
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          },
+          {
+            "-1:-1:1": 1,
+            "208:12:0": 4,
+            "208:12:1": 4
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "193:11:0": 5
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "221:13:0": 2
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2441
+      ],
+      "entry_states": 1,
+      "language_states": 6,
+      "machine_states": 1487,
+      "path_count": 23,
+      "source_range": [
+        3740,
+        3872
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xb8cc9ce6": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "132:6:0": 2
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2458
+      ],
+      "entry_states": 1,
+      "language_states": 3,
+      "machine_states": 151,
+      "path_count": 2,
+      "source_range": [
+        2932,
+        3197
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xcdc0ca09": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:1": 1,
+            "228:14:0": 2,
+            "66:0:0": 2,
+            "67:1:0": 2,
+            "72:2:0": 3,
+            "72:2:1": 3
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2798
+      ],
+      "entry_states": 1,
+      "language_states": 4,
+      "machine_states": 4971,
+      "path_count": 8,
+      "source_range": [
+        1092,
+        2062
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

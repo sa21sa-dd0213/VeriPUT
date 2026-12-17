@@ -1,0 +1,17 @@
+assertEq(_post_feeReceiver, _pre_feeReceiver, "feeReceiver: post == pre");
+assertLt(_post_deposits_19_msg_sender, _pre_deposits_19_msg_sender, "deposits$19[msg.sender]: post < pre");
+assertEq(_post_discountBps_23_msg_sender, _pre_discountBps_23_msg_sender, "discountBps$23[msg.sender]: post == pre");
+unchecked { assertEq(_post_deposits_msg_sender, (uint256(_pre_deposits_msg_sender) - uint256(amount)), "deposits[msg.sender]: post == (state.deposits[msg.sender] - amount)"); }
+assertLe(_post_deposits_19_msg_sender, _pre_deposits_19_msg_sender, "deposits$19[msg.sender]: post in [0, pre]");
+assertGe(_pre_deposits_19_msg_sender, _post_deposits_19_msg_sender, "deposits$19[msg.sender]: pre - post in [amount, amount] with pre >= post");
+unchecked { assertGe(_pre_deposits_19_msg_sender - _post_deposits_19_msg_sender, amount, "deposits$19[msg.sender]: pre - post in [amount, amount] with pre >= post"); }
+unchecked { assertLe(_pre_deposits_19_msg_sender - _post_deposits_19_msg_sender, amount, "deposits$19[msg.sender]: pre - post in [amount, amount] with pre >= post"); }
+assertLe(_post_discountBps_23_msg_sender, 250, "discountBps$23[msg.sender]: post in [0, state.feeBps]");
+assertLe(_post_discountBps_23_msg_sender, 10000, "discountBps$23[msg.sender]: post in [0, 10000]");
+unchecked { assertLe(_post_discountBps_23_msg_sender, (uint256(_pre_discountBps_23_msg_sender) + uint256(_pre_discountBps_23_msg_sender)), "discountBps$23[msg.sender]: post in [0, (pre + pre)]"); }
+unchecked { assertLe(_post_discountBps_23_msg_sender, (uint256(_pre_discountBps_23_msg_sender) * uint256(_pre_discountBps_23_msg_sender)), "discountBps$23[msg.sender]: post in [0, (pre * pre)]"); }
+unchecked { assertLe(_post_discountBps_23_msg_sender, (uint256(_pre_discountBps_23_msg_sender) + uint256(amount)), "discountBps$23[msg.sender]: post in [0, (pre + amount)]"); }
+unchecked { assertLe(_post_discountBps_23_msg_sender, (uint256(_pre_discountBps_23_msg_sender) + uint256(250)), "discountBps$23[msg.sender]: post in [0, (pre + state.feeBps)]"); }
+unchecked { assertLe(_post_discountBps_23_msg_sender, (uint256(_pre_discountBps_23_msg_sender) * uint256(250)), "discountBps$23[msg.sender]: post in [0, (pre * state.feeBps)]"); }
+unchecked { assertLe(_post_discountBps_23_msg_sender, (uint256(_pre_discountBps_23_msg_sender) + uint256(10000)), "discountBps$23[msg.sender]: post in [0, (pre + 10000)]"); }
+assertEq(uint256(_put_ret), amount, "return: return == amount");

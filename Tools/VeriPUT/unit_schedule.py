@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 
-
 from __future__ import annotations
 
 import argparse
 import json
 import sys
 from collections import Counter
-from datetime import datetime, timezone
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -20,7 +18,7 @@ from solidity_ast_dependencies import path_function_artifact_suffix
 from veriput_path_guard import ensure_path_not_protected
 from veriput_recipe import STRONG_RECIPE_VERSION, strong_certify_args
 
-DEFAULT_TIMEOUT_S = 600
+DEFAULT_TIMEOUT_S = 60
 DEFAULT_RUN_TIMEOUT_S = 60
 DEFAULT_MEMLIMIT_GIB = 8
 SELECTION_STRATEGIES = ("priority", "round-robin-benchmark", "round-robin-subject")
@@ -83,21 +81,18 @@ INTERNAL_TARGET_WRAPPER_UNIT_NAMES = {
     "executeTransaction",
 }
 
-
-
-
 NO_PATH_STATIC_ROUTES = {
-    ("Patch", "acfix_032_CVE_2021_39167"): {
+    ("bugfix124", "acfix_032_CVE_2021_39167"): {
         "failed_unit": "isOperation",
         "replacement": "execute",
         "target": "_afterCall"
     },
-    ("Patch", "acfix_033_CVE_2021_39168"): {
+    ("bugfix124", "acfix_033_CVE_2021_39168"): {
         "failed_unit": "isOperation",
         "replacement": "execute",
         "target": "_afterCall"
     },
-    ("Patch", "acfix_3_5_101_ANCHToken"): {
+    ("bugfix124", "acfix_3_5_101_ANCHToken"): {
         "failed_unit": "balanceOf",
         "replacement": "transfer",
         "target": "_transfer"
@@ -117,7 +112,6 @@ class ScheduleError(ValueError):
 
 
 def _route_initial_no_path_unit(subject: dict, units: list[str]) -> tuple[list[str], dict | None]:
-    pass
     key = (str(subject.get("benchmark") or ""), str(subject.get("subject_id") or ""))
     route = NO_PATH_STATIC_ROUTES.get(key)
     if route is None:
@@ -228,7 +222,7 @@ def default_workdir_root(cert_out: str,
     if cert_out:
         return str(Path(cert_out).expanduser().resolve().parent / f"certify-work-{suffix}")
     recipe = STRONG_RECIPE_VERSION.replace("/", "_")
-    return str(Path.cwd() / ".veriput-work" / recipe / suffix)
+    return f"/tmp/certify_all/{recipe}/{suffix}"
 
 
 def budgeted_certify_argv(argv: list[str],
@@ -237,7 +231,6 @@ def budgeted_certify_argv(argv: list[str],
                           run_timeout_s: int = 0,
                           memlimit_gib: int = 0,
                           workdir: str | None = None) -> list[str]:
-    pass
 
     filtered = []
     skip_next = False
@@ -258,7 +251,6 @@ def budgeted_certify_argv(argv: list[str],
 
 
 def _zero_interface_sender_arm(unit_info: dict | None) -> bool:
-    pass
 
     if not unit_info:
         return False
@@ -387,7 +379,6 @@ def _unit_priority(unit: str,
 
 
 def _unit_cost_rank(unit: str, unit_info: dict | None) -> tuple[int, int, int]:
-    pass
     if not unit_info:
         return (50, 0, 0)
     mutability = unit_info.get("state_mutability") or ""
@@ -417,15 +408,9 @@ def _unit_cost_rank(unit: str, unit_info: dict | None) -> tuple[int, int, int]:
     else:
         tier = 30
     if unit_info.get("delegating_wrapper"):
-
-
-
-
         tier += 20
     if mutability == "payable":
         tier += 10
-
-
     return (tier, int(unit_info.get("internal_call_count") or 0), params, returns)
 
 
@@ -537,7 +522,6 @@ _BUILTIN_CALL_NAMES = frozenset((
 
 
 def _internal_call_count(declaration: dict, by_id: dict | None = None) -> int:
-    pass
 
     def body_count(decl, seen):
         decl_id = decl.get("id")
@@ -570,7 +554,6 @@ def _internal_call_count(declaration: dict, by_id: dict | None = None) -> int:
 
 
 def _declarations_by_id(root) -> dict:
-    pass
     out = {}
     stack = [root]
     while stack:
@@ -585,7 +568,6 @@ def _declarations_by_id(root) -> dict:
 
 
 def _is_single_return_call(declaration: dict) -> bool:
-    pass
     statements = ((declaration.get("body") or {}).get("statements") or [])
     if len(statements) != 1 or statements[0].get("nodeType") != "Return":
         return False
@@ -593,7 +575,6 @@ def _is_single_return_call(declaration: dict) -> bool:
 
 
 def _ast_unit_infos(row: dict, subject: dict, unit: str, templates: list[dict]) -> list[dict]:
-    pass
     ast_path = ((row.get("ast") or {}).get("path") or subject.get("solast"))
     if not ast_path or not Path(ast_path).is_file():
         return templates
@@ -687,13 +668,6 @@ def _ast_unit_infos(row: dict, subject: dict, unit: str, templates: list[dict]) 
                 "delegating_wrapper": _is_single_return_call(declaration),
                 "internal_call_count": _internal_call_count(declaration, declarations_by_id),
             })
-
-
-
-
-
-
-
             owner_name = str(owner.get("name") or "")
             if owner_name and owner_name != str(subject.get("contract") or ""):
                 info["inherited_from_contract"] = owner_name
@@ -792,11 +766,6 @@ def build_schedule(manifest: dict,
                 continue
             expanded_names.add(unit)
             matches = infos.get(unit) or [None]
-
-
-
-
-
             if matches != [None]:
                 matches = _ast_unit_infos(row, subject, unit, matches)
             if len(matches) > 1 and not all(
@@ -886,7 +855,6 @@ def build_schedule(manifest: dict,
     skipped_units_by_reason = Counter(item["reason"] for item in skipped_units)
     return {
         "schema": "veriput-unit-schedule/v1",
-        "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": {
             "schema": manifest.get("schema"),
             "benchmark": manifest.get("benchmark"),
@@ -935,7 +903,7 @@ def build_schedule(manifest: dict,
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="VeriPUT command-line interface")
+    ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("manifest", help="veriput-unit-manifest/v1 JSON path, or '-' for stdin")
     ap.add_argument("--shard", default="", help="select job positions i/n after priority sorting")
     ap.add_argument("--limit",

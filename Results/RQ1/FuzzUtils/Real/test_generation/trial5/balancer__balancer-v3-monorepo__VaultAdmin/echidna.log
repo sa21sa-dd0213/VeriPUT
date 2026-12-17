@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (6.306726554s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/balancer__balancer-v3-monorepo__VaultAdmin/src/flat.sol:VaultAdmin
 Running slither on `src/flat.sol`... Done! (3.156882963s)
 
 echidna: Constructor arguments are required: [("mainVault",address),("pauseWindowDuration",uint32),("bufferPeriodDuration",uint32),("minTradeAmount",uint256),("minWrapAmount",uint256)]

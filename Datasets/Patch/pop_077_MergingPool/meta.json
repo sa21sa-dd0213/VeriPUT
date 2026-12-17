@@ -1,8 +1,12 @@
 {
   "contract": "MergingPool",
   "dataset": "Patch",
+  "needs_via_ir": true,
   "solc": "0.8.35",
   "solc_bin": "solc",
+  "solc_extra": [
+    "--via-ir"
+  ],
   "source_form": "normalized-flat",
   "subject_id": "pop_077_MergingPool"
 }

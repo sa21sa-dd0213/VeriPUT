@@ -1,14 +1,14 @@
 Compiling `src/flat.sol`... Done! (0.545215037s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_soltg__while_nested_break/src/flat.sol:Cwb9
 Running slither on `src/flat.sol`... Done! (0.521060832s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 300 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/1064137325959408416.txt
+ Saved reproducer to corpus/coverage/1064137325959408416.txt
 [Worker 0] New coverage: 338 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/6469310064660064288.txt
+ Saved reproducer to corpus/coverage/6469310064660064288.txt
 [Worker 0] New coverage: 344 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/7063349330144009423.txt
+ Saved reproducer to corpus/coverage/7063349330144009423.txt
 [status] tests: 0/2, fuzzing: 15809/100000000, values: [], cov: 344, corpus: 3, gas/s: 120184980
 [status] tests: 0/2, fuzzing: 34542/100000000, values: [], cov: 344, corpus: 3, gas/s: 213570001
 [status] tests: 0/2, fuzzing: 51244/100000000, values: [], cov: 344, corpus: 3, gas/s: 126901736
@@ -223,3 +223,4 @@ Saving test reproducers... Done! (0.000001776s)
 Saving corpus... Done! (0.000405127s)
 Saving foundry reproducers... Done! (0.000671379s)
 Saving coverage... Done! (0.006867209s)
+

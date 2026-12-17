@@ -1,16 +1,16 @@
 Compiling `src/flat.sol`... Done! (0.506905453s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/sablier-labs__evm-monorepo__FlowNFTDescriptor/src/flat.sol:FlowNFTDescriptor
 Running slither on `src/flat.sol`... Done! (0.684389184s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [status] tests: 0/2, fuzzing: 0/100000000, values: [], cov: 1066, corpus: 0, gas/s: 0
 [Worker 0] New coverage: 1066 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/2577612306871327579.txt
+ Saved reproducer to corpus/coverage/2577612306871327579.txt
 [status] tests: 0/2, fuzzing: 128/100000000, values: [], cov: 1066, corpus: 1, gas/s: 9631462
 [status] tests: 0/2, fuzzing: 229/100000000, values: [], cov: 1066, corpus: 1, gas/s: 7645125
 [status] tests: 0/2, fuzzing: 330/100000000, values: [], cov: 1069, corpus: 1, gas/s: 7644981
 [Worker 0] New coverage: 1069 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/8296448275362800584.txt
+ Saved reproducer to corpus/coverage/8296448275362800584.txt
 [status] tests: 0/2, fuzzing: 431/100000000, values: [], cov: 1069, corpus: 2, gas/s: 11364159
 [status] tests: 0/2, fuzzing: 532/100000000, values: [], cov: 1069, corpus: 2, gas/s: 7576578
 [status] tests: 0/2, fuzzing: 532/100000000, values: [], cov: 1069, corpus: 2, gas/s: 0
@@ -221,3 +221,4 @@ Saving test reproducers... Done! (0.00000131s)
 Saving corpus... Done! (0.000172898s)
 Saving foundry reproducers... Done! (0.000538895s)
 Saving coverage... Done! (0.015704879s)
+

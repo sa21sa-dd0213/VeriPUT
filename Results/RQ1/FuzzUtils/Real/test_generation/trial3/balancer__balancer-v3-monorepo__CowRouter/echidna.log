@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (1.883014589s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/balancer__balancer-v3-monorepo__CowRouter/src/flat.sol:CowRouter
 Running slither on `src/flat.sol`... Done! (2.071075488s)
 
 echidna: Constructor arguments are required: [("vault",address),("protocolFeePercentage",uint256),("feeSweeper",address)]

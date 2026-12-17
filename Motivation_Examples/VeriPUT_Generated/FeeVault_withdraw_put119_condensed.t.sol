@@ -1,8 +1,8 @@
 // CONDENSED BY HAND from FeeVault_withdraw_put119.t.sol (the VeriPUT output) for
 // presentation: comments removed; assertions that are implied by a stronger one,
 // trivially true, or duplicates under a storage alias removed (mechanical rules
-// R1-R5, Scripts/rq/assertion_dedup.py). Nothing was added or strengthened.
-// [strict no-fake-state 2026-09-08] entry state is ESTABLISHED BY REAL
+// R1-R5). Nothing was added or strengthened.
+// [strict no-fake-state] entry state is ESTABLISHED BY REAL
 // TRANSACTIONS: deposits[p_msg_sender] via an actual deposit{value: s}() from
 // p_msg_sender (ledger == contract balance by construction), discountBps via the
 // owner's setDiscount. The former vm.store writes and the vm.deal balance pin on

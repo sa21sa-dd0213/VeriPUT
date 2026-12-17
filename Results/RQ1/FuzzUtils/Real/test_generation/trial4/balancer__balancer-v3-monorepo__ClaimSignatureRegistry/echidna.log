@@ -1,17 +1,17 @@
 Compiling `src/flat.sol`... Done! (1.94810031s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/balancer__balancer-v3-monorepo__ClaimSignatureRegistry/src/flat.sol:ClaimSignatureRegistry
 Running slither on `src/flat.sol`... Done! (1.905559736s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 1387 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/5448729558198826491.txt
+ Saved reproducer to corpus/coverage/5448729558198826491.txt
 [Worker 0] New coverage: 1390 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/685585005187056739.txt
+ Saved reproducer to corpus/coverage/685585005187056739.txt
 [Worker 0] New coverage: 1434 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/2431081764888766657.txt
+ Saved reproducer to corpus/coverage/2431081764888766657.txt
 [status] tests: 0/5, fuzzing: 7623/100000000, values: [], cov: 1434, corpus: 3, gas/s: 76054550
 [Worker 0] New coverage: 1590 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/8539879661378630719.txt
+ Saved reproducer to corpus/coverage/8539879661378630719.txt
 [status] tests: 0/5, fuzzing: 17239/100000000, values: [], cov: 1590, corpus: 4, gas/s: 93340539
 [status] tests: 0/5, fuzzing: 25912/100000000, values: [], cov: 1590, corpus: 4, gas/s: 83756335
 [status] tests: 0/5, fuzzing: 33926/100000000, values: [], cov: 1590, corpus: 4, gas/s: 77868362
@@ -192,7 +192,7 @@ Saved reproducer to corpus/coverage/8539879661378630719.txt
 [status] tests: 0/5, fuzzing: 950496/100000000, values: [], cov: 1590, corpus: 4, gas/s: 46050711
 [status] tests: 0/5, fuzzing: 955266/100000000, values: [], cov: 1590, corpus: 4, gas/s: 46341064
 [Worker 0] New coverage: 1803 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/8438944313391375249.txt
+ Saved reproducer to corpus/coverage/8438944313391375249.txt
 [status] tests: 0/5, fuzzing: 960152/100000000, values: [], cov: 1803, corpus: 5, gas/s: 46870931
 [status] tests: 0/5, fuzzing: 965198/100000000, values: [], cov: 1803, corpus: 5, gas/s: 48387953
 [status] tests: 0/5, fuzzing: 970405/100000000, values: [], cov: 1803, corpus: 5, gas/s: 49710753
@@ -230,3 +230,4 @@ Saving test reproducers... Done! (0.000001765s)
 Saving corpus... Done! (0.00089108s)
 Saving foundry reproducers... Done! (0.001694434s)
 Saving coverage... Done! (0.194919258s)
+

@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.0;
+import {Test} from "forge-std/Test.sol";
+import {DToken} from "../src/flat.sol";
+
+contract DTokenCovTest_0 is Test {
+  DToken c0;
+  function setUp() public {
+    vm.startPrank(address(uint160(0)));
+    c0 = new DToken();
+    vm.stopPrank();
+  }
+  function test_cov_3() public {
+    _veriput_test = "test_cov_3";
+    vm.prank(address(uint160(0)));
+    { bool _ok0 = false; try c0.totalSupply{gas: 16000000}() { _ok0 = true; } catch {} _veriput_oracle_r0(0, _ok0); }
+  }
+  function _veriput_expected_test_cov_3(uint256 n) internal pure returns (bool) {
+    if (n == 0) return false;
+    revert("veriput oracle: unknown call index");
+  }
+  function _veriput_oracle_r0(uint256 n, bool ok) internal {
+  }
+  string internal _veriput_test;
+  function _veriput_expected(uint256 n) internal view returns (bool) {
+    if (keccak256(bytes(_veriput_test)) == keccak256(bytes("test_cov_3"))) return _veriput_expected_test_cov_3(n);
+    revert("veriput oracle: unknown test");
+  }
+}

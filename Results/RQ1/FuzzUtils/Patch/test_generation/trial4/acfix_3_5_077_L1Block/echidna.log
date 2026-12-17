@@ -1,26 +1,26 @@
 Compiling `src/flat.sol`... Done! (0.649063456s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/acfix_3_5_077_L1Block/src/flat.sol:L1Block
 Running slither on `src/flat.sol`... Done! (0.398525313s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 412 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/8481809111109343373.txt
+ Saved reproducer to corpus/coverage/8481809111109343373.txt
 [Worker 0] New coverage: 415 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/6489816206229743748.txt
+ Saved reproducer to corpus/coverage/6489816206229743748.txt
 [Worker 0] New coverage: 485 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/4696317266522584633.txt
+ Saved reproducer to corpus/coverage/4696317266522584633.txt
 [status] tests: 0/12, fuzzing: 4921/100000000, values: [], cov: 485, corpus: 3, gas/s: 41654872
 [Worker 0] New coverage: 534 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/2724003258866553257.txt
+ Saved reproducer to corpus/coverage/2724003258866553257.txt
 [Worker 0] New coverage: 661 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/5374870881762350676.txt
+ Saved reproducer to corpus/coverage/5374870881762350676.txt
 [Worker 0] New coverage: 735 instr, 1 contracts, 6 seqs in corpus
-Saved reproducer to corpus/coverage/109654611109756918.txt
+ Saved reproducer to corpus/coverage/109654611109756918.txt
 [status] tests: 0/12, fuzzing: 11549/100000000, values: [], cov: 735, corpus: 6, gas/s: 56115522
 [status] tests: 0/12, fuzzing: 17693/100000000, values: [], cov: 735, corpus: 6, gas/s: 52012673
 [status] tests: 0/12, fuzzing: 23124/100000000, values: [], cov: 735, corpus: 6, gas/s: 45995499
 [Worker 0] New coverage: 814 instr, 1 contracts, 7 seqs in corpus
-Saved reproducer to corpus/coverage/6449266683946146417.txt
+ Saved reproducer to corpus/coverage/6449266683946146417.txt
 [status] tests: 0/12, fuzzing: 28371/100000000, values: [], cov: 814, corpus: 7, gas/s: 44428050
 [status] tests: 0/12, fuzzing: 33619/100000000, values: [], cov: 814, corpus: 7, gas/s: 66651197
 [status] tests: 0/12, fuzzing: 38696/100000000, values: [], cov: 814, corpus: 7, gas/s: 42982945
@@ -28,15 +28,15 @@ Saved reproducer to corpus/coverage/6449266683946146417.txt
 [status] tests: 0/12, fuzzing: 48538/100000000, values: [], cov: 814, corpus: 7, gas/s: 40744375
 [status] tests: 0/12, fuzzing: 52952/100000000, values: [], cov: 814, corpus: 7, gas/s: 37361718
 [Worker 0] New coverage: 839 instr, 1 contracts, 8 seqs in corpus
-Saved reproducer to corpus/coverage/7243644370445667508.txt
+ Saved reproducer to corpus/coverage/7243644370445667508.txt
 [status] tests: 0/12, fuzzing: 57356/100000000, values: [], cov: 839, corpus: 8, gas/s: 37260644
 [status] tests: 0/12, fuzzing: 61932/100000000, values: [], cov: 839, corpus: 8, gas/s: 38758003
 [Worker 0] New coverage: 864 instr, 1 contracts, 9 seqs in corpus
-Saved reproducer to corpus/coverage/4442968734115422306.txt
+ Saved reproducer to corpus/coverage/4442968734115422306.txt
 [status] tests: 0/12, fuzzing: 66498/100000000, values: [], cov: 864, corpus: 9, gas/s: 38628877
 [status] tests: 0/12, fuzzing: 71193/100000000, values: [], cov: 864, corpus: 9, gas/s: 39738696
 [Worker 0] New coverage: 1011 instr, 1 contracts, 10 seqs in corpus
-Saved reproducer to corpus/coverage/6425211278350315347.txt
+ Saved reproducer to corpus/coverage/6425211278350315347.txt
 [status] tests: 0/12, fuzzing: 75839/100000000, values: [], cov: 1011, corpus: 10, gas/s: 39359567
 [status] tests: 0/12, fuzzing: 80586/100000000, values: [], cov: 1011, corpus: 10, gas/s: 40209381
 [status] tests: 0/12, fuzzing: 85171/100000000, values: [], cov: 1011, corpus: 10, gas/s: 58242830
@@ -247,3 +247,4 @@ Saving test reproducers... Done! (0.000002257s)
 Saving corpus... Done! (0.002248414s)
 Saving foundry reproducers... Done! (0.000880714s)
 Saving coverage... Done! (0.010378742s)
+

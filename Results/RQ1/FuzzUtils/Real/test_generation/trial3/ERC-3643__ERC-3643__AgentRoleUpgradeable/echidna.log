@@ -1,20 +1,20 @@
 Compiling `src/flat.sol`... Done! (0.664099577s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ERC-3643__ERC-3643__AgentRoleUpgradeable/src/flat.sol:AgentRoleUpgradeable
 Running slither on `src/flat.sol`... Done! (0.788369981s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 352 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/7930850815156548993.txt
+ Saved reproducer to corpus/coverage/7930850815156548993.txt
 [Worker 0] New coverage: 495 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/302490937338622987.txt
+ Saved reproducer to corpus/coverage/302490937338622987.txt
 [Worker 0] New coverage: 546 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/7653698326775202336.txt
+ Saved reproducer to corpus/coverage/7653698326775202336.txt
 [status] tests: 0/7, fuzzing: 17104/100000000, values: [], cov: 546, corpus: 3, gas/s: 136352431
 [status] tests: 0/7, fuzzing: 32456/100000000, values: [], cov: 546, corpus: 3, gas/s: 122423695
 [status] tests: 0/7, fuzzing: 45672/100000000, values: [], cov: 546, corpus: 3, gas/s: 158077632
 [status] tests: 0/7, fuzzing: 57855/100000000, values: [], cov: 546, corpus: 3, gas/s: 97172949
 [Worker 0] New coverage: 627 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/539559083734237471.txt
+ Saved reproducer to corpus/coverage/539559083734237471.txt
 [status] tests: 0/7, fuzzing: 70000/100000000, values: [], cov: 627, corpus: 4, gas/s: 96856337
 [status] tests: 0/7, fuzzing: 83074/100000000, values: [], cov: 627, corpus: 4, gas/s: 104288580
 [status] tests: 0/7, fuzzing: 94279/100000000, values: [], cov: 627, corpus: 4, gas/s: 89359156
@@ -230,3 +230,4 @@ Saving test reproducers... Done! (0.000001443s)
 Saving corpus... Done! (0.00027243s)
 Saving foundry reproducers... Done! (0.001516403s)
 Saving coverage... Done! (0.045619614s)
+

@@ -1,18 +1,18 @@
 Compiling `src/flat.sol`... Done! (0.658064538s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/safe-fndn__safe-smart-account__MultiSendCallOnly/src/flat.sol:MultiSendCallOnly
 Running slither on `src/flat.sol`... Done! (0.463787878s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 363 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/354788840643116508.txt
+ Saved reproducer to corpus/coverage/354788840643116508.txt
 [Worker 0] New coverage: 367 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/8915869087179027226.txt
+ Saved reproducer to corpus/coverage/8915869087179027226.txt
 [status] tests: 0/2, fuzzing: 11584/100000000, values: [], cov: 367, corpus: 2, gas/s: 86341055
 [status] tests: 0/2, fuzzing: 31285/100000000, values: [], cov: 367, corpus: 2, gas/s: 146527271
 [status] tests: 0/2, fuzzing: 49971/100000000, values: [], cov: 367, corpus: 2, gas/s: 138931833
 [status] tests: 0/2, fuzzing: 65662/100000000, values: [], cov: 367, corpus: 2, gas/s: 116663105
 [Worker 0] New coverage: 367 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/1061840772663062448.txt
+ Saved reproducer to corpus/coverage/1061840772663062448.txt
 [status] tests: 0/2, fuzzing: 81212/100000000, values: [], cov: 367, corpus: 3, gas/s: 173283629
 [status] tests: 0/2, fuzzing: 95856/100000000, values: [], cov: 367, corpus: 3, gas/s: 108847525
 [status] tests: 0/2, fuzzing: 110042/100000000, values: [], cov: 367, corpus: 3, gas/s: 105415389
@@ -223,3 +223,4 @@ Saving test reproducers... Done! (0.000000964s)
 Saving corpus... Done! (0.000287874s)
 Saving foundry reproducers... Done! (0.000464721s)
 Saving coverage... Done! (0.00358805s)
+

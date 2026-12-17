@@ -1,20 +1,21 @@
-# Reproducing the released tables and re-running a measurement.
+# Every Python script of this repository runs on the standard library of
+# CPython >= 3.10, except the replay of SolAR tests (see below).
 #
-# `Scripts/audit_release.py`, `Scripts/export_tables.py`,
-# `Scripts/run_with_budget.py` and `Scripts/coverage/` use only the Python
-# standard library, so a stock CPython is enough for every command documented
-# in README.md.
-#
-#   python >= 3.10
-#
-# The external programs those scripts drive are NOT Python packages and are
-# pinned by `Scripts/protocol.json`:
+# External programs:
 #
 #   solc    0.8.35
 #   forge   1.7.1        (path coverage uses Tools/Foundry/forge-veriput-path.gz)
-#   esbmc   8.2.0        (Tools/ESBMC/esbmc.gz)
-#   forge-std 1.11.0     (VERIPUT_FORGE_STD)
+#   esbmc   8.2.0        (Tools/ESBMC/esbmc.gz, Tools/ESBMC/lib.tar.gz)
+#   forge-std 1.16.2     (VERIPUT_FORGE_STD)
 #
-# No third-party Python distribution is required.  This file is intentionally
-# empty of requirements so that `pip install -r requirements.txt` succeeds and
-# records that fact.
+# Scripts/rq2/run_sumo.py installs @morenabarboni/sumo with npm in its work
+# directory.
+#
+# SolAR and SynTest replays (Scripts/rq2/kill_solar.py, Scripts/rq2/kill_syntest.py,
+# Scripts/coverage/replay_coverage.py) need Node.js and
+#
+#   npm install ganache-cli@6.12.2 truffle@5.1.65 chai@4.3.7 chai-as-promised@7.1.1 mocha@10.2.0
+#
+# SolAR replays also need web3 5.0.0, which runs on Python 3.8:
+#
+#   pip install web3==5.0.0

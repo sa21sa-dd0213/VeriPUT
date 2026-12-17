@@ -1,0 +1,111 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 9,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "PredictTheBlockHashChallenge",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 9,
+  "path_reachable_branch_items": 9,
+  "runtime_anchor_pcs": 9,
+  "runtime_instructions": 484,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "03cdea2cbca049d7fe42e13eb6dcf808927eb29dd4a3485898051fadaad60f30",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "rc_bad_randomness__old_blockhash__SolGPT__old_blockhash_1round",
+  "unanchored_branch_items": 2,
+  "units": {
+    "0x11da60b4": {
+      "dfa": {
+        "accepting": [
+          3
+        ],
+        "edges": [
+          {
+            "26:3:0": 1,
+            "26:3:1": 2
+          },
+          {
+            "-1:-1:1": 3
+          },
+          {
+            "27:4:0": 1,
+            "27:4:1": 4
+          },
+          {},
+          {
+            "-1:-1:0": 3,
+            "32:5:0": 5
+          },
+          {
+            "-1:-1:0": 3,
+            "-1:-1:1": 3
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        95
+      ],
+      "entry_states": 1,
+      "language_states": 6,
+      "machine_states": 193,
+      "path_count": 5,
+      "source_range": [
+        509,
+        880
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xed7f559c": {
+      "dfa": {
+        "accepting": [
+          3
+        ],
+        "edges": [
+          {
+            "18:1:0": 1,
+            "18:1:1": 2
+          },
+          {
+            "-1:-1:1": 3
+          },
+          {
+            "19:2:0": 1,
+            "19:2:1": 4
+          },
+          {},
+          {
+            "-1:-1:0": 3,
+            "-1:-1:1": 3
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        540
+      ],
+      "entry_states": 1,
+      "language_states": 5,
+      "machine_states": 163,
+      "path_count": 4,
+      "source_range": [
+        261,
+        503
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

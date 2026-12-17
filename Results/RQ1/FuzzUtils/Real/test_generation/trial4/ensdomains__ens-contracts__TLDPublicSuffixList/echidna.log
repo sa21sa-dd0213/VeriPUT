@@ -1,15 +1,15 @@
 Compiling `src/flat.sol`... Done! (0.754552098s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ensdomains__ens-contracts__TLDPublicSuffixList/src/flat.sol:TLDPublicSuffixList
 Running slither on `src/flat.sol`... Done! (0.833832691s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 536 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/2589614112868771176.txt
+ Saved reproducer to corpus/coverage/2589614112868771176.txt
 [Worker 0] New coverage: 539 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/8568805356625568814.txt
+ Saved reproducer to corpus/coverage/8568805356625568814.txt
 [status] tests: 0/2, fuzzing: 4829/100000000, values: [], cov: 539, corpus: 2, gas/s: 37727743
 [Worker 0] New coverage: 539 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/3315939092596729771.txt
+ Saved reproducer to corpus/coverage/3315939092596729771.txt
 [status] tests: 0/2, fuzzing: 17606/100000000, values: [], cov: 539, corpus: 3, gas/s: 100057847
 [status] tests: 0/2, fuzzing: 28773/100000000, values: [], cov: 539, corpus: 3, gas/s: 87442246
 [status] tests: 0/2, fuzzing: 38821/100000000, values: [], cov: 539, corpus: 3, gas/s: 118012086
@@ -223,3 +223,4 @@ Saving test reproducers... Done! (0.000019001s)
 Saving corpus... Done! (0.000332083s)
 Saving foundry reproducers... Done! (0.000632066s)
 Saving coverage... Done! (0.014356508s)
+

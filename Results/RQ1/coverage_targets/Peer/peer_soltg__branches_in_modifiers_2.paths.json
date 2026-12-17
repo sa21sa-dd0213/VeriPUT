@@ -1,0 +1,97 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 4,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "Ci2",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 13,
+  "path_reachable_branch_items": 4,
+  "runtime_anchor_pcs": 4,
+  "runtime_instructions": 354,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "b910b00aa133698e2ff150e143ac0c1e9a4cdfaac289433f5b13bef7f5c0c8f8",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "peer_soltg__branches_in_modifiers_2",
+  "unanchored_branch_items": 0,
+  "units": {
+    "0x26121ff0": {
+      "dfa": {
+        "accepting": [
+          3
+        ],
+        "edges": [
+          {
+            "14:1:0": 1,
+            "22:2:0": 2,
+            "28:3:0": 2
+          },
+          {
+            "-1:-1:0": 3,
+            "-1:-1:1": 3,
+            "9:0:0": 4
+          },
+          {
+            "14:1:0": 1
+          },
+          {},
+          {
+            "-1:-1:0": 3,
+            "-1:-1:1": 3
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        95
+      ],
+      "entry_states": 1,
+      "language_states": 5,
+      "machine_states": 535,
+      "path_count": 12,
+      "source_range": [
+        252,
+        709
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x60fe47b1": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        272
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 10,
+      "path_count": 1,
+      "source_range": [
+        712,
+        755
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-
 from __future__ import annotations
 
 import hashlib
@@ -10,13 +9,12 @@ import re
 import shutil
 import subprocess
 import tempfile
-import time
 from pathlib import Path
 
 SCHEMA = "veriput-rq1-concrete-replay-manifest/v1"
 STORE_DIR = "concrete-replays"
 MANIFEST_NAME = "manifest.json"
-DEFAULT_INVALIDATION_LEDGER = Path(__file__).resolve().parents[1] /\
+DEFAULT_INVALIDATION_LEDGER = Path(__file__).resolve().parents[1] / \
     "rq1_tuple_frontend_pollution_audit.json"
 
 
@@ -55,7 +53,6 @@ def _foundry_project(test_file: Path) -> Path:
 
 
 def _copy_file(source: Path, destination: Path) -> None:
-    pass
     destination.parent.mkdir(parents=True, exist_ok=True)
     with source.open("rb") as src, destination.open("wb") as dst:
         shutil.copyfileobj(src, dst, length=1024 * 1024)
@@ -63,7 +60,6 @@ def _copy_file(source: Path, destination: Path) -> None:
 
 
 def _privatize_tree(root: Path) -> None:
-    pass
     for path in root.rglob("*"):
         if not path.is_file() or path.is_symlink() or path.stat().st_nlink <= 1:
             continue
@@ -115,16 +111,13 @@ def replay_identity(row: dict) -> dict:
         "stage2_source": row.get("stage2_source") or record.get("stage2_source"),
         "stage2_witness_check": (row.get("stage2_witness_check")
                                  or record.get("stage2_witness_check")),
-
-
-
-
-
+        "oracle_input_part": (row.get("basis_for_oracle_input_part")
+                              if row.get("basis_for_oracle_input_part") is not None else
+                              record.get("basis_for_oracle_input_part")),
     }
 
 
 def _relative_provenance(subject_dir: Path, path: object) -> dict:
-    pass
     if not path:
         return {"path_class": "missing"}
     candidate = Path(str(path)).expanduser().resolve()
@@ -148,7 +141,6 @@ def _artifact_key(row: dict) -> tuple:
 
 
 def _concrete_test_key(row: dict) -> tuple:
-    pass
     test_file = Path(str(row.get("file") or ""))
     flat_file = test_file.parent.parent / "src" / "flat.sol"
     return (_artifact_key(row), str(row.get("test")
@@ -167,7 +159,6 @@ def _entry_test_key(entry: dict) -> tuple:
 
 
 def persistence_publication_key(row: dict) -> str | None:
-    pass
     kind = row.get("kind") if isinstance(row, dict) else None
     if kind == "concrete":
         key = (kind, *_concrete_test_key(row))
@@ -181,7 +172,6 @@ def persistence_publication_key(row: dict) -> str | None:
 
 
 def _put_requires_concrete_basis(row: dict) -> bool:
-    pass
     if not isinstance(row, dict) or row.get("kind") != "put":
         return False
     record = _load_record(row.get("put_json"))
@@ -192,7 +182,6 @@ def _put_requires_concrete_basis(row: dict) -> bool:
 
 
 def _fused_put_basis_error(row: dict) -> str | None:
-    pass
     put_json = Path(str(row.get("put_json") or ""))
     record = _load_record(put_json)
     if not put_json.is_file() or not record:
@@ -217,7 +206,6 @@ def _fused_put_basis_error(row: dict) -> str | None:
 
 
 def _entry_test_keys(entry: dict) -> set[tuple]:
-    pass
     keys = {_entry_test_key(entry)}
     origin = entry.get("origin") if isinstance(entry, dict) else None
     if (isinstance(origin, dict) and entry.get("recovered_from_test_sha256")
@@ -246,14 +234,11 @@ def _entry_test_keys(entry: dict) -> set[tuple]:
 
 
 def _entry_is_currently_not_generalized(entry: dict, put_keys: set[tuple]) -> bool:
-    pass
     if entry.get("generalization_status") != "not-generalized":
         return False
     origin = entry.get("origin") if isinstance(entry, dict) else None
     if not isinstance(origin, dict):
         return False
-
-
     key = _artifact_key(origin)
     if key in put_keys:
         return False
@@ -263,7 +248,6 @@ def _entry_is_currently_not_generalized(entry: dict, put_keys: set[tuple]) -> bo
 
 
 def _authenticated_put_basis_hashes(entry: dict, subject_dir: Path | None = None) -> dict[str, str]:
-    pass
     origin = entry.get("origin") if isinstance(entry, dict) else None
     if not isinstance(origin, dict):
         return {}
@@ -279,17 +263,7 @@ def _authenticated_put_basis_hashes(entry: dict, subject_dir: Path | None = None
     hashes = {
         str(put_origin["sha256"]): "authenticated-put-json-sha256",
     }
-
-
     rel_path = str(put_origin.get("path") or "")
-
-
-
-
-
-
-
-
     sibling = re.match(r"^(.*)__basis_concrete(?:__[A-Za-z0-9_]+)?/put\.json$", rel_path)
     if subject_dir is not None and sibling:
         put_path = subject_dir / (sibling.group(1) + "/put.json")
@@ -300,7 +274,6 @@ def _authenticated_put_basis_hashes(entry: dict, subject_dir: Path | None = None
 
 def _execution_evidence_errors(subject_dir: Path, entry: dict, project: Path,
                                test_file: Path) -> list[str]:
-    pass
     evidence = entry.get("execution_evidence")
     if not evidence:
         return [f"{entry.get('replay_id')}: missing Forge replay log"]
@@ -347,7 +320,6 @@ def _semantic_solidity(source: str,
                        *,
                        preserve_strings: bool = False,
                        preserve_length: bool = False) -> str:
-    pass
     output = []
     position = 0
     while position < len(source):
@@ -384,7 +356,6 @@ def _semantic_solidity(source: str,
 
 
 def _solidity_function(source: str, name: str) -> tuple[str, str] | None:
-    pass
     semantic = _semantic_solidity(source, preserve_length=True)
     match = re.search(r"\bfunction\s+" + re.escape(name) + r"\s*\(", semantic)
     if match is None:
@@ -412,7 +383,6 @@ def _solidity_function(source: str, name: str) -> tuple[str, str] | None:
 
 
 def _solidity_function_sources(source: str, name: str) -> list[tuple[str, str, str]]:
-    pass
     semantic = _semantic_solidity(source, preserve_length=True)
     results = []
     for match in re.finditer(r"\bfunction\s+" + re.escape(name) + r"\s*\(", semantic):
@@ -431,9 +401,180 @@ def _solidity_function_sources(source: str, name: str) -> list[tuple[str, str, s
     return results
 
 
+def _structural_put_basis_error(row: dict) -> str | None:
+    put_json = Path(str(row.get("put_json") or ""))
+    record = _load_record(put_json)
+    if not put_json.is_file() or not record:
+        return "structural basis put.json is unavailable"
+    record_anchor = record.get("ce_anchor")
+    evidence_row = row
+    required_summary = ("ce_anchor_forge_status", "gates", "certification_source",
+                        "certified_detail_source", "certified_detail_stage4_kind")
+    if any(evidence_row.get(field) is None for field in required_summary):
+        summary_path = put_json.parents[2] / "put-summary.json"
+        try:
+            summary = json.loads(summary_path.read_text(errors="replace"))
+        except (OSError, json.JSONDecodeError, IndexError):
+            return "structural basis put-summary evidence is unavailable"
+        candidates = [
+            item for item in (summary.get("deliverable_b") or {}).get("rows") or []
+            if isinstance(item, dict) and item.get("kind") == "put"
+            and item.get("test") == row.get("test") and item.get("file") == row.get("file")
+            and item.get("unit") == row.get("unit") and item.get("enc") == row.get("enc")
+            and item.get("piece") == row.get("piece") and item.get("ce_anchor") == record_anchor
+        ]
+        if len(candidates) != 1:
+            return "structural basis put-summary row is absent or ambiguous"
+        evidence_row = candidates[0]
+    if (evidence_row.get("kind") != "put" or evidence_row.get("is_put") is not True
+            or evidence_row.get("b") is not True
+            or evidence_row.get("valid_reference_test") is not True
+            or evidence_row.get("forge_status") != "Success"
+            or evidence_row.get("ce_anchor_forge_status") != "Success"
+            or evidence_row.get("refused") is True or evidence_row.get("stale")):
+        return "structural basis summary is not a green deliverable PUT"
+    gates = evidence_row.get("gates")
+    if (not isinstance(gates, dict) or any(
+            gates.get(name) is not True
+            for name in ("fuzz", "width", "assert", "green", "corpus"))):
+        return "structural basis summary does not retain all PUT gates"
+    anchor = row.get("ce_anchor") or evidence_row.get("ce_anchor")
+    if not isinstance(anchor, dict) or anchor != record_anchor:
+        return "structural basis summary and put.json anchors differ"
+    if (anchor.get("status") != "embedded" or anchor.get("binding") != "structural-abi-gate/v1"
+            or anchor.get("basis_kind") != "structural-certificate-not-solver-ce"
+            or anchor.get("certification_source") != "structural-abi-gate-no-coordinate"):
+        return "structural basis provenance is incomplete"
+    if (record.get("kind") != "put" or record.get("stage2_source") != "certified-region"
+            or record.get("stage4_kind") != "abi-value-gate"
+            or record.get("certification_source") != "structural-abi-gate-no-coordinate"
+            or record.get("certified_detail_source") != "structural-abi-gate-no-coordinate"
+            or record.get("certified_detail_stage4_kind") != "abi-value-gate"
+            or evidence_row.get("stage2_source") != "certified-region"
+            or evidence_row.get("stage4_kind") != "abi-value-gate"
+            or evidence_row.get("certification_source") != "structural-abi-gate-no-coordinate"
+            or evidence_row.get("certified_detail_source") != "structural-abi-gate-no-coordinate"
+            or evidence_row.get("certified_detail_stage4_kind") != "abi-value-gate"):
+        return "structural basis certificate source is not exact"
+
+    for field in ("path_function", "unit", "enc", "piece", "test"):
+        if (field == "path_function" and not record.get(field)):
+            return "structural basis put.json lacks path_function"
+        if row.get(field) is not None and row.get(field) != record.get(field):
+            return f"structural basis summary differs from put.json on {field}"
+    destination_test = str(anchor.get("destination_put_test") or "")
+    anchor_test = str(anchor.get("test") or "")
+    if (not destination_test or destination_test != str(row.get("test") or "")
+            or not re.fullmatch(r"test_structural_anchor_[0-9a-f]{16}", anchor_test)):
+        return "structural basis test identity is invalid"
+
+    source_path = Path(str(row.get("file") or ""))
+    record_path = Path(str(record.get("file") or ""))
+    if (not source_path.is_file() or not record_path.is_file()
+            or source_path.resolve() != record_path.resolve()):
+        return "structural basis source file differs from put.json"
+    source = source_path.read_text(errors="replace")
+    if anchor.get("destination_source_sha256") != hashlib.sha256(
+            source.encode("utf-8")).hexdigest():
+        return "structural basis destination source hash differs"
+    destination_functions = _solidity_function_sources(source, destination_test)
+    anchor_functions = _solidity_function_sources(source, anchor_test)
+    if len(destination_functions) != 1 or len(anchor_functions) != 1:
+        return "structural basis functions are absent or ambiguous"
+    destination_source, destination_params, destination_body = destination_functions[0]
+    if anchor.get("destination_put_function_sha256") != hashlib.sha256(
+            destination_source.encode("utf-8")).hexdigest():
+        return "structural basis destination function hash differs"
+    semantic_destination = re.sub(r"\s+", "", _semantic_solidity(destination_body))
+    if (not re.search(r"\.call\{value:p_msg_value\}", semantic_destination)
+            or "assertFalse(" not in semantic_destination):
+        return "structural basis destination is not a value-gate PUT"
+
+    fixed_arguments = anchor.get("fixed_arguments")
+    if (not isinstance(fixed_arguments, list) or not fixed_arguments
+            or any(not isinstance(value, str) or not value.strip() for value in fixed_arguments)):
+        return "structural basis fixed arguments are invalid"
+    params = [item.strip() for item in destination_params.split(",") if item.strip()]
+    if len(params) != len(fixed_arguments):
+        return "structural basis fixed argument arity differs"
+    region = anchor.get("region")
+    record_region = record.get("region")
+    try:
+        value_bounds = [int(str(value), 0) for value in region["msg.value"]]
+        record_bounds = [int(str(value), 0) for value in record_region["msg.value"]]
+    except (KeyError, TypeError, ValueError):
+        return "structural basis msg.value region is invalid"
+    if (set(region) != {"msg.value"} or not set(record_region).issubset({"msg.value", "msg.sender"})
+            or value_bounds != record_bounds or len(value_bounds) != 2 or value_bounds[0] <= 0
+            or value_bounds[1] < value_bounds[0]):
+        return "structural basis msg.value region is not exact"
+    value_indexes = [
+        index for index, param in enumerate(params) if re.search(r"\bp_msg_value\s*$", param)
+    ]
+    if (len(value_indexes) != 1 or fixed_arguments[value_indexes[0]] != str(value_bounds[0])):
+        return "structural basis fixed msg.value differs from its region"
+    if "msg.sender" in record_region:
+        try:
+            sender_bounds = [int(str(value), 0) for value in record_region["msg.sender"]]
+        except (TypeError, ValueError):
+            return "structural basis msg.sender region is invalid"
+        sender_indexes = [
+            index for index, param in enumerate(params) if re.search(r"\bp_msg_sender\s*$", param)
+        ]
+        sender_value = (re.fullmatch(r"address\(uint160\((\d+)\)\)",
+                                     fixed_arguments[sender_indexes[0]])
+                        if len(sender_indexes) == 1 else None)
+        if (len(sender_bounds) != 2 or sender_bounds[1] < sender_bounds[0] or sender_value is None
+                or not sender_bounds[0] <= int(sender_value.group(1)) <= sender_bounds[1]):
+            return "structural basis fixed msg.sender differs from its region"
+
+    expected_anchor = (f"  function {anchor_test}() public {{\n"
+                       f"    this.{destination_test}({', '.join(fixed_arguments)});\n"
+                       "  }\n")
+    if anchor.get("anchor_source_sha256") != hashlib.sha256(
+            expected_anchor.encode("utf-8")).hexdigest():
+        return "structural basis anchor source hash differs"
+    anchor_source, anchor_params, anchor_body = anchor_functions[0]
+    del anchor_source
+    expected_call = re.sub(
+        r"\s+", "",
+        _semantic_solidity(f"this.{destination_test}({', '.join(fixed_arguments)});",
+                           preserve_strings=True))
+    actual_call = re.sub(r"\s+", "", _semantic_solidity(anchor_body, preserve_strings=True))
+    if anchor_params.strip() or actual_call != expected_call:
+        return "structural basis anchor does not make the exact fixed call"
+    if expected_anchor not in source:
+        return "structural basis canonical anchor source is absent"
+
+    gate = anchor.get("forge_gate")
+    if (not isinstance(gate, dict) or gate.get("put_test") != destination_test
+            or gate.get("anchor_test") != anchor_test or gate.get("put_status") != "Success"
+            or gate.get("anchor_status") != "Success"
+            or gate.get("source_sha256") != _sha256(source_path)):
+        return "structural basis double Forge gate is incomplete"
+    suite_name = str(gate.get("suite_log") or "")
+    suite_path = put_json.parent / suite_name
+    if (not suite_name or Path(suite_name).name != suite_name or not suite_path.is_file()
+            or gate.get("suite_log_sha256") != _sha256(suite_path)):
+        return "structural basis Forge suite evidence differs"
+    try:
+        forge_doc = json.loads(suite_path.read_text(errors="replace"))
+    except json.JSONDecodeError:
+        return "structural basis Forge suite evidence is not JSON"
+    statuses = {}
+    for contract_result in forge_doc.values():
+        if not isinstance(contract_result, dict):
+            continue
+        for test_name, test_result in (contract_result.get("test_results") or {}).items():
+            for expected_test in (destination_test, anchor_test):
+                if test_name == expected_test or test_name.startswith(f"{expected_test}("):
+                    statuses.setdefault(expected_test, []).append(test_result.get("status"))
+    if any(statuses.get(test) != ["Success"] for test in (destination_test, anchor_test)):
+        return "structural basis Forge suite did not execute both exact tests"
+    return None
+
 
 def _source_grounded_createcall_basis_error(row: dict) -> str | None:
-    pass
     put_json = Path(str(row.get("put_json") or ""))
     record = _load_record(put_json)
     if not put_json.is_file() or not record:
@@ -446,7 +587,7 @@ def _source_grounded_createcall_basis_error(row: dict) -> str | None:
             or record.get("stage2_source") != "source_grounded_createcall_create2"
             or record.get("stage4_kind") != "source-grounded-create2-put"
             or record.get("contract") != "CreateCall"
-            or record.get("benchmark_key") != "Real__safe-fndn__safe-smart-account__CreateCall"
+            or record.get("benchmark_key") != "stress243__safe-fndn__safe-smart-account__CreateCall"
             or record.get("subject_id") != "safe-fndn__safe-smart-account__CreateCall"
             or record.get("unit") != "performCreate2" or not record.get("path_function")
             or record.get("enc") is None):
@@ -582,7 +723,6 @@ def _source_grounded_createcall_basis_error(row: dict) -> str | None:
 
 
 def _is_zero_bytes32_ce(value: object) -> bool:
-    pass
     text = str(value).strip() if value is not None else ""
     if text in {"0", "0x0", "0x" + ("0" * 64)}:
         return True
@@ -600,7 +740,6 @@ def _is_zero_bytes32_ce(value: object) -> bool:
 
 
 def _source_grounded_fifs_basis_error(row: dict) -> str | None:
-    pass
     put_json = Path(str(row.get("put_json") or ""))
     record = _load_record(put_json)
     if not put_json.is_file() or not record:
@@ -762,7 +901,6 @@ def _source_grounded_fifs_basis_error(row: dict) -> str | None:
 
 
 def _physical_test_kind(row: dict) -> str | None:
-    pass
     test_file = Path(str(row.get("file") or ""))
     if not test_file.is_file():
         return None
@@ -786,7 +924,6 @@ def _matching_delimiter(text: str, start: int, opening: str, closing: str) -> in
 
 def _try_completion_is_bound(body: str, unit: str, receiver: str, observed: str,
                              assertion: str) -> bool:
-    pass
     target = re.search(
         r"\btry\s+" + re.escape(receiver) + r"\s*\.\s*" + re.escape(unit) +
         r"\s*(?:\{[^{}]*\}\s*)?\(", body, re.S)
@@ -843,7 +980,6 @@ def _try_completion_is_bound(body: str, unit: str, receiver: str, observed: str,
 
 def deterministic_replay_oracles(test_file: Path, test: str,
                                  unit: str) -> tuple[list[dict], list[str]]:
-    pass
     try:
         source = test_file.read_text(errors="replace")
     except OSError as exc:
@@ -1036,7 +1172,6 @@ def _structured_oracle_errors(oracles: object) -> list[str]:
 
 
 def _fixed_assert_eq(assertion: object, observed: object, expected: object) -> bool:
-    pass
     text = re.sub(r"\s+", "", _semantic_solidity(str(assertion or "")))
     if not text.startswith("assertEq(") or not text.endswith(");"):
         return False
@@ -1063,7 +1198,6 @@ def _fixed_assert_eq(assertion: object, observed: object, expected: object) -> b
 
 
 def _event_log_statements(oracle: dict) -> tuple[str, str, str] | None:
-    pass
     receiver = str(oracle.get("target_receiver") or "")
     observed = str(oracle.get("observed") or "")
     expected = oracle.get("expected")
@@ -1132,7 +1266,6 @@ def _split_fixed_event_arguments(source: str) -> list[str] | None:
 
 
 def _fixed_event_expression(expression: str) -> bool:
-    pass
     text = expression.strip()
     if re.fullmatch(r"(?:0x[0-9A-Fa-f]+|[0-9]+|true|false|hex[\"'][0-9A-Fa-f]*[\"'])", text):
         return True
@@ -1167,7 +1300,6 @@ def _fixed_event_expression(expression: str) -> bool:
 
 
 def _consume_allowed_fragments(compact: str, fragments: list[str]) -> str | None:
-    pass
     remaining = compact
     while remaining:
         hit = next((fragment
@@ -1182,7 +1314,6 @@ def _event_log_binding_errors(body: str,
                               unit: str,
                               oracle: dict,
                               allowed_after: list[str] | None = None) -> list[str]:
-    pass
     receiver = str(oracle.get("target_receiver") or "")
     observed = str(oracle.get("observed") or "")
     statements = _event_log_statements(oracle)
@@ -1248,7 +1379,6 @@ def _event_log_binding_errors(body: str,
 
 def _event_log_recovery_errors(source: str, original: str, test: str, unit: str,
                                oracle: dict) -> list[str]:
-    pass
     original_function = _solidity_function(original, test)
     if original_function is None or original_function[0].strip():
         return ["event recovery source is absent, malformed, or parameterized"]
@@ -1276,7 +1406,6 @@ def _event_log_recovery_errors(source: str, original: str, test: str, unit: str,
 
 
 def _storage_slot_statements(oracle: dict) -> tuple[str, str] | None:
-    pass
     receiver = str(oracle.get("target_receiver") or "")
     observed = str(oracle.get("observed") or "")
     expected = str(oracle.get("expected") or "")
@@ -1307,7 +1436,6 @@ def _storage_slot_binding_errors(body: str,
                                  unit: str,
                                  oracle: dict,
                                  allowed_between: list[str] | None = None) -> list[str]:
-    pass
     receiver = str(oracle.get("target_receiver") or "")
     observed = str(oracle.get("observed") or "")
     expected = str(oracle.get("expected") or "")
@@ -1320,13 +1448,6 @@ def _storage_slot_binding_errors(body: str,
         return ["storage-slot oracle is not an exact fixed assertEq"]
 
     semantic = re.sub(r"\s+", "", _semantic_solidity(body))
-
-
-
-
-
-
-
     calls = list(
         re.finditer(
             r"(?<![A-Za-z0-9_$])(?:(try))?" + re.escape(receiver) + r"\." + re.escape(unit) +
@@ -1345,13 +1466,6 @@ def _storage_slot_binding_errors(body: str,
     if len(raw_low_level_calls) == len(semantic_low_level_calls) == 1:
         calls.extend(semantic_low_level_calls)
     if unit in ("fallback", "receive"):
-
-
-
-
-
-
-
         calls.extend(
             re.finditer(
                 r"address\(" + re.escape(receiver) + r"\)\.call(?:\{[^{}]*\})?\(", semantic))
@@ -1360,11 +1474,6 @@ def _storage_slot_binding_errors(body: str,
         return ["storage-slot oracle is not bound to exactly one selected target call"]
     call_end = semantic.find(";", calls[0].start())
     if calls[0].lastindex and calls[0].group(1) == "try":
-
-
-
-
-
         call_open = semantic.find("(", calls[0].start() + len("try"))
         cursor = _matching_delimiter(semantic, call_open, "(", ")")
         cursor = -1 if cursor is None else cursor + 1
@@ -1403,7 +1512,6 @@ def _storage_slot_binding_errors(body: str,
 
 def _storage_slot_recovery_errors(source: str, original: str, test: str, unit: str,
                                   oracle: dict) -> list[str]:
-    pass
     original_function = _solidity_function(original, test)
     if original_function is None or original_function[0].strip():
         return ["storage-slot recovery source is absent, malformed, or parameterized"]
@@ -1429,7 +1537,6 @@ def _storage_slot_recovery_errors(source: str, original: str, test: str, unit: s
 def _allowed_concrete_oracle_fragments(oracles: list[dict], current_index: int, *,
                                        include_event_read: bool,
                                        preserve_strings: bool) -> list[str]:
-    pass
     fragments = []
 
     def compact(text: str) -> str:
@@ -1728,7 +1835,6 @@ def load_manifest(subject_dir: Path) -> dict:
 
 
 def invalidated_cases(path: Path = DEFAULT_INVALIDATION_LEDGER) -> set[str]:
-    pass
     try:
         doc = json.loads(path.read_text(errors="replace"))
     except (OSError, json.JSONDecodeError):
@@ -1740,7 +1846,6 @@ def invalidated_cases(path: Path = DEFAULT_INVALIDATION_LEDGER) -> set[str]:
 def invalidation_applies(case: str,
                          tests: list[dict],
                          path: Path = DEFAULT_INVALIDATION_LEDGER) -> bool:
-    pass
     if case not in invalidated_cases(path):
         return False
     try:
@@ -1753,8 +1858,6 @@ def invalidation_applies(case: str,
             retained_mtimes.append(Path(str(test.get("file") or "")).stat().st_mtime)
         except OSError:
             continue
-
-
     return not retained_mtimes or max(retained_mtimes) <= ledger_mtime
 
 
@@ -1867,7 +1970,6 @@ def audit_manifest(subject_dir: Path, manifest: dict | None = None) -> list[str]
 
 
 def repair_manifest_independence(subject_dir: Path, manifest: dict | None = None) -> list[str]:
-    pass
     manifest = manifest or load_manifest(subject_dir)
     changed = False
     for entry in manifest.get("entries") or []:
@@ -1889,7 +1991,6 @@ def repair_manifest_independence(subject_dir: Path, manifest: dict | None = None
             changed = True
     errors = audit_manifest(subject_dir, manifest)
     if changed and not errors:
-        manifest["updated_at"] = time.time()
         _atomic_json(subject_dir / STORE_DIR / MANIFEST_NAME, manifest)
     return errors
 
@@ -1898,7 +1999,6 @@ def partition_legacy_entries(subject_dir: Path,
                              manifest: dict | None = None,
                              *,
                              apply: bool = False) -> dict:
-    pass
     manifest = manifest or load_manifest(subject_dir)
     active = []
     legacy = list(manifest.get("legacy_entries") or [])
@@ -1910,7 +2010,7 @@ def partition_legacy_entries(subject_dir: Path,
             moved.append(str(entry.get("replay_id") or ""))
         else:
             active.append(entry)
-    updated = {**manifest, "entries": active, "legacy_entries": legacy, "updated_at": time.time()}
+    updated = {**manifest, "entries": active, "legacy_entries": legacy}
     if apply and moved:
         _atomic_json(subject_dir / STORE_DIR / MANIFEST_NAME, updated)
     return {
@@ -1926,7 +2026,6 @@ def persist_concrete_replay(subject_dir: Path,
                             *,
                             dry_run: bool = False,
                             forge_timeout: int = 20) -> dict:
-    pass
     if row.get("kind") != "concrete" or row.get("valid_reference_test") is not True:
         raise ReplayPersistenceError("only a valid concrete reference test may be persisted")
     source_test = Path(str(row.get("file") or "")).expanduser().resolve()
@@ -1938,11 +2037,6 @@ def persist_concrete_replay(subject_dir: Path,
     source_grounded_stage2 = identity.get("stage2_source") in {
         "source-grounded-manual-concrete-replay",
         "source_grounded_callable_recovery",
-
-
-
-
-
         "source_constructor_revert_fallback",
     }
     if not source_grounded_stage2 and (not identity.get("path_function")
@@ -2007,13 +2101,12 @@ def persist_concrete_replay(subject_dir: Path,
             original_source = source_test.read_text(errors="replace")
             recovered_source = recovered_from.read_text(errors="replace")
             recovery_errors = []
-
             injected = "".join(
                 _storage_slot_statements(oracle)[0] + _storage_slot_statements(oracle)[1]
                 for oracle in storage_oracles)
             source_compact = re.sub(r"\s+", "", _semantic_solidity(original_source))
             recovered_compact = re.sub(r"\s+", "", _semantic_solidity(recovered_source))
-            if recovered_compact.count(injected) != 1 or\
+            if recovered_compact.count(injected) != 1 or \
                     recovered_compact.replace(injected, "", 1) != source_compact:
                 recovery_errors.append(
                     "storage-slot recovery changes content beyond exact assertions")
@@ -2196,7 +2289,6 @@ def persist_concrete_replay(subject_dir: Path,
         "forge_passed_tests": passed,
         "forge_log": replay_log.relative_to(destination).as_posix(),
         "forge_log_sha256": _sha256(replay_log),
-        "forge_verified_at": time.time(),
     })
 
     manifest = load_manifest(subject_dir)
@@ -2209,11 +2301,9 @@ def persist_concrete_replay(subject_dir: Path,
         elif isinstance(item, dict):
             legacy_entries.append(item)
     entries = {item.get("replay_id"): item for item in active_entries if item.get("replay_id")}
-    entry["persisted_at"] = time.time()
     entries[replay_id] = entry
     manifest.update({
         "schema": SCHEMA,
-        "updated_at": time.time(),
         "entries": [entries[key] for key in sorted(entries)],
         "legacy_entries": legacy_entries,
     })
@@ -2227,7 +2317,6 @@ def persist_concrete_replay(subject_dir: Path,
 def persistence_coverage(valid_tests: list[dict],
                          entries: list[dict],
                          subject_dir: Path | None = None) -> dict:
-    pass
     valid = [
         row for row in valid_tests
         if isinstance(row, dict) and row.get("valid_reference_test") is True
@@ -2235,8 +2324,6 @@ def persistence_coverage(valid_tests: list[dict],
     puts = [row for row in valid if row.get("kind") == "put"]
     concretes = [row for row in valid if row.get("kind") == "concrete"]
     unrecognized_valid_count = len(valid) - len(puts) - len(concretes)
-
-
     all_put_keys = {_artifact_key(row) for row in valid if _physical_test_kind(row) == "put"}
     put_keys = {
         _artifact_key(row)
@@ -2255,7 +2342,7 @@ def persistence_coverage(valid_tests: list[dict],
     persisted_not_generalized_tests = set()
     confirmed_not_generalized_keys = set()
     persisted_basis_artifacts = set()
-    persisted_special_basis_artifacts = set()
+    persisted_structural_basis_artifacts = set()
     persisted_fused_basis_artifacts = set()
     persisted_generalized_entries = 0
     persisted_not_generalized_entries = 0
@@ -2280,10 +2367,11 @@ def persistence_coverage(valid_tests: list[dict],
                 persisted_not_generalized_entries += 1
                 persisted_not_generalized_tests.update(_entry_test_keys(entry))
     for row in puts:
-        if (_source_grounded_createcall_basis_error(row) is None
+        if (_structural_put_basis_error(row) is None
+                or _source_grounded_createcall_basis_error(row) is None
                 or _source_grounded_fifs_basis_error(row) is None):
             put_json = Path(str(row.get("put_json") or ""))
-            persisted_special_basis_artifacts.add(
+            persisted_structural_basis_artifacts.add(
                 (_artifact_key(row), str(row.get("test") or ""), _sha256(put_json)))
         if _fused_put_basis_error(row) is None:
             put_json = Path(str(row.get("put_json") or ""))
@@ -2298,7 +2386,7 @@ def persistence_coverage(valid_tests: list[dict],
         if (_put_requires_concrete_basis(row)
                 and (not identity.get("path_function") or identity.get("enc") is None
                      or (basis_key not in persisted_basis_artifacts
-                         and basis_key not in persisted_special_basis_artifacts
+                         and basis_key not in persisted_structural_basis_artifacts
                          and basis_key not in persisted_fused_basis_artifacts))):
             missing_puts.append({
                 **replay_identity(row),
@@ -2333,7 +2421,7 @@ def persistence_coverage(valid_tests: list[dict],
         basis_key = (_artifact_key(row), str(row.get("test") or ""),
                      _sha256(put_json) if put_json.is_file() else "")
         if (not _put_requires_concrete_basis(row) or basis_key in persisted_basis_artifacts
-                or basis_key in persisted_special_basis_artifacts
+                or basis_key in persisted_structural_basis_artifacts
                 or basis_key in persisted_fused_basis_artifacts):
             publishable_validity_keys.append(persistence_publication_key(row))
     return {
@@ -2348,7 +2436,7 @@ def persistence_coverage(valid_tests: list[dict],
         "invalid_manifest_entry_count":
         len(entries) - len(audited_entries),
         "case_replay_persisted":
-        bool(audited_entries or persisted_special_basis_artifacts),
+        bool(audited_entries or persisted_structural_basis_artifacts),
         "valid_put_count":
         len(puts),
         "valid_concrete_count":
@@ -2361,8 +2449,8 @@ def persistence_coverage(valid_tests: list[dict],
         len(identity_unmatched_concretes),
         "persisted_generalized_replay_entry_count":
         persisted_generalized_entries,
-        "persisted_special_basis_count":
-        len(persisted_special_basis_artifacts),
+        "persisted_structural_basis_count":
+        len(persisted_structural_basis_artifacts),
         "persisted_fused_put_basis_count":
         len(persisted_fused_basis_artifacts),
         "persisted_not_generalized_replay_entry_count":
@@ -2393,7 +2481,6 @@ def persistence_coverage(valid_tests: list[dict],
 
 
 def annotate_generalization(subject_dir: Path, valid_tests: list[dict]) -> dict:
-    pass
     put_tests = {}
     for row in valid_tests:
         if (not isinstance(row, dict) or row.get("kind") != "put"
@@ -2445,7 +2532,6 @@ def annotate_generalization(subject_dir: Path, valid_tests: list[dict]) -> dict:
         "same_path_candidates": counts["same-path-candidate"],
         "not_generalized": counts["not-generalized"],
     }
-    manifest["updated_at"] = time.time()
     errors = audit_manifest(subject_dir, manifest)
     if errors:
         raise ReplayPersistenceError("; ".join(errors))

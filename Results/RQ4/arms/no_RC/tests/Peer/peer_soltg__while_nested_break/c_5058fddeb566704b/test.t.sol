@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.0;
+import {Test} from "forge-std/Test.sol";
+import {Cwb9} from "../src/flat.sol";
+
+contract Cwb9CovTest is Test {
+  Cwb9 c0;
+  function setUp() public {
+    c0 = new Cwb9();
+  }
+  function test_cov_1() public {
+    _veriput_test = "test_cov_1";
+    { bool _ok0 = false; try c0.f{gas: 16000000}(8, 0, false, false) { _ok0 = true; } catch {} _veriput_oracle_r0(0, _ok0); }
+  }
+  function _veriput_expected_test_cov_1(uint256 n) internal pure returns (bool) {
+    if (n == 0) return true;
+    revert("veriput oracle: unknown call index");
+  }
+  function _veriput_oracle_r0(uint256 n, bool ok) internal {
+    assertEq(ok, _veriput_expected(n), "R0: fixed witness call outcome must match the reference");
+  }
+  string internal _veriput_test;
+  function _veriput_expected(uint256 n) internal view returns (bool) {
+    if (keccak256(bytes(_veriput_test)) == keccak256(bytes("test_cov_1"))) return _veriput_expected_test_cov_1(n);
+    revert("veriput oracle: unknown test");
+  }
+}

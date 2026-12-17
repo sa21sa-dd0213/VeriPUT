@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.0;
+
+import {Test} from "forge-std/Test.sol";
+import {OnChainLiquidator} from "../src/flat.sol";
+
+contract OnChainLiquidatorCovTest_OnChainLiquidator_sweepToken_concrete204_fb is Test {
+  OnChainLiquidator c0;
+  function setUp() public {
+    c0 = new OnChainLiquidator(address(uint160(1000)), address(uint160(1001)), address(uint160(1002)), address(uint160(1003)), address(uint160(1004)), address(uint160(1005)), address(uint160(1006)));
+    address _esbmc_ctor_state_mock_0_0 = address(uint160(1002));
+    address _esbmc_ctor_state_mock_0_4 = address(uint160(1001));
+    address _esbmc_ctor_state_mock_0_8 = address(uint160(1000));
+    address _esbmc_ctor_state_mock_0_12 = address(uint160(1005));
+    address _esbmc_ctor_state_mock_0_16 = address(uint160(1006));
+    address _esbmc_ctor_state_mock_0_20 = address(uint160(1006));
+  }
+  function test_cov_0() public {
+    vm.warp(57896044618658097711785492504343953926634992332820282019728792003956564819969);
+    vm.roll(57896044618658097711785492504343953926634992332820282019728792003956564819969);
+    vm.chainId(0);
+    vm.fee(0);
+    vm.blobBaseFee(0);
+    vm.prevrandao(uint256(0));
+    vm.txGasPrice(0);
+    vm.coinbase(address(uint160(0)));
+    vm.prank(address(uint160(0)), address(uint160(0)));
+    vm.expectRevert();
+    c0.sweepToken(address(uint160(0)), uint256(57896044618658097711785492504343953926634992332820282019728792003956564819967), address(uint160(0)));
+  }
+}

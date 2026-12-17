@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (0.636601369s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/acfix_088_EmergencyOracleFactory/src/flat.sol:EmergencyOracleFactory
 Running slither on `src/flat.sol`... Done! (0.572724408s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 255 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/1068153795483079651.txt
+ Saved reproducer to corpus/coverage/1068153795483079651.txt
 [Worker 0] New coverage: 352 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/6089853166212351474.txt
+ Saved reproducer to corpus/coverage/6089853166212351474.txt
 [status] tests: 0/3, fuzzing: 15569/100000000, values: [], cov: 352, corpus: 2, gas/s: 126634049
 [status] tests: 0/3, fuzzing: 33162/100000000, values: [], cov: 352, corpus: 2, gas/s: 143083774
 [status] tests: 0/3, fuzzing: 52692/100000000, values: [], cov: 352, corpus: 2, gas/s: 158800457
@@ -222,3 +222,4 @@ Saving test reproducers... Done! (0.000001084s)
 Saving corpus... Done! (0.000153613s)
 Saving foundry reproducers... Done! (0.000418568s)
 Saving coverage... Done! (0.048259645s)
+

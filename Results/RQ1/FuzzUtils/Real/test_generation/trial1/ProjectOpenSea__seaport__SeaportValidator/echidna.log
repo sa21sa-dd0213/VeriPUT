@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (19.428808337s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ProjectOpenSea__seaport__SeaportValidator/src/flat.sol:SeaportValidator
 Running slither on `src/flat.sol`... Done! (14.093763049s)
 
 echidna: Constructor arguments are required: [("readOnlyOrderValidatorAddress",address),("seaportValidatorHelperAddress",address),("conduitControllerAddress",address)]

@@ -1,18 +1,18 @@
 Compiling `src/flat.sol`... Done! (0.510738019s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_solar__EIP20StandardToken/src/flat.sol:EIP20StandardToken
 Running slither on `src/flat.sol`... Done! (0.410487127s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 820 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/7509975735827098637.txt
+ Saved reproducer to corpus/coverage/7509975735827098637.txt
 [Worker 0] New coverage: 940 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/3471091605155675062.txt
+ Saved reproducer to corpus/coverage/3471091605155675062.txt
 [Worker 0] New coverage: 1065 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/2875807113599930257.txt
+ Saved reproducer to corpus/coverage/2875807113599930257.txt
 [Worker 0] New coverage: 1153 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/495247061912982042.txt
+ Saved reproducer to corpus/coverage/495247061912982042.txt
 [Worker 0] New coverage: 1178 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/1425486453532431262.txt
+ Saved reproducer to corpus/coverage/1425486453532431262.txt
 [status] tests: 0/7, fuzzing: 12878/100000000, values: [], cov: 1178, corpus: 5, gas/s: 125124842
 [status] tests: 0/7, fuzzing: 25781/100000000, values: [], cov: 1178, corpus: 5, gas/s: 125092722
 [status] tests: 0/7, fuzzing: 35931/100000000, values: [], cov: 1178, corpus: 5, gas/s: 98314481
@@ -232,3 +232,4 @@ Saving test reproducers... Done! (0.000001699s)
 Saving corpus... Done! (0.000832141s)
 Saving foundry reproducers... Done! (0.001023503s)
 Saving coverage... Done! (0.023766605s)
+

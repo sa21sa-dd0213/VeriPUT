@@ -11,24 +11,24 @@ contract CCSolBMCDerived is Test {
     receive() external payable {}
 
     function setUp() public {
-
-
-
+        // ⛔ HARNESS CONVENTION, not tool output: constructor arguments are zero-valued.
+        // A counterexample never carries them; the same convention applies to every tool
+        // so the comparison does not turn on CE format.
         target = new Randomness();
     }
 
     function test_ce_0_setSealedSeed() public {
-
+        // counterexample #0, violated assertion at line 13
 
         target.setSealedSeed(bytes32(uint256(0)));
     }
     function test_ce_1_bet() public {
-
+        // counterexample #4, violated assertion at line 25
 
         target.bet();
     }
     function test_ce_2_reveal() public {
-
+        // counterexample #6, violated assertion at line 30
 
         target.reveal(bytes32(uint256(0)));
     }

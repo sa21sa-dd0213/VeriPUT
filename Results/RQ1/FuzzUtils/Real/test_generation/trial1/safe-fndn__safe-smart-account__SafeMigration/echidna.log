@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.508570367s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/safe-fndn__safe-smart-account__SafeMigration/src/flat.sol:SafeMigration
 Running slither on `src/flat.sol`... Done! (0.785077032s)
 
 echidna: Constructor arguments are required: [("safeSingleton",address),("safeL2Singleton",address),("fallbackHandler",address)]

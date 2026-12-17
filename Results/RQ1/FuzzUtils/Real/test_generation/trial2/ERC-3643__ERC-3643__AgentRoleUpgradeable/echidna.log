@@ -1,16 +1,16 @@
 Compiling `src/flat.sol`... Done! (0.690022592s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ERC-3643__ERC-3643__AgentRoleUpgradeable/src/flat.sol:AgentRoleUpgradeable
 Running slither on `src/flat.sol`... Done! (0.596231807s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 349 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/3074795812436639029.txt
+ Saved reproducer to corpus/coverage/3074795812436639029.txt
 [Worker 0] New coverage: 492 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/3896194139714599401.txt
+ Saved reproducer to corpus/coverage/3896194139714599401.txt
 [Worker 0] New coverage: 495 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/8508937661724506411.txt
+ Saved reproducer to corpus/coverage/8508937661724506411.txt
 [Worker 0] New coverage: 546 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/2699035969561548359.txt
+ Saved reproducer to corpus/coverage/2699035969561548359.txt
 [status] tests: 0/7, fuzzing: 17783/100000000, values: [], cov: 546, corpus: 4, gas/s: 141738075
 [status] tests: 0/7, fuzzing: 33079/100000000, values: [], cov: 546, corpus: 4, gas/s: 182790215
 [status] tests: 0/7, fuzzing: 46955/100000000, values: [], cov: 546, corpus: 4, gas/s: 110590090
@@ -25,7 +25,7 @@ Saved reproducer to corpus/coverage/2699035969561548359.txt
 [status] tests: 0/7, fuzzing: 158317/100000000, values: [], cov: 546, corpus: 4, gas/s: 149622747
 [status] tests: 0/7, fuzzing: 170518/100000000, values: [], cov: 546, corpus: 4, gas/s: 97211894
 [Worker 0] New coverage: 627 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/8038939028037934594.txt
+ Saved reproducer to corpus/coverage/8038939028037934594.txt
 [status] tests: 0/7, fuzzing: 181972/100000000, values: [], cov: 627, corpus: 5, gas/s: 91276893
 [status] tests: 0/7, fuzzing: 193438/100000000, values: [], cov: 627, corpus: 5, gas/s: 91386514
 [status] tests: 0/7, fuzzing: 205238/100000000, values: [], cov: 627, corpus: 5, gas/s: 94047983
@@ -232,3 +232,4 @@ Saving test reproducers... Done! (0.000001368s)
 Saving corpus... Done! (0.000350431s)
 Saving foundry reproducers... Done! (0.000752214s)
 Saving coverage... Done! (0.035362988s)
+

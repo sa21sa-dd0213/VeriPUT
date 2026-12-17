@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (0.600497863s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ensdomains__ens-contracts__UniversalSigValidator/src/flat.sol:UniversalSigValidator
 Running slither on `src/flat.sol`... Done! (0.626688864s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 1332 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/5794959142617041510.txt
+ Saved reproducer to corpus/coverage/5794959142617041510.txt
 [Worker 0] New coverage: 1335 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/1493920162538324462.txt
+ Saved reproducer to corpus/coverage/1493920162538324462.txt
 [status] tests: 0/4, fuzzing: 4086/100000000, values: [], cov: 1335, corpus: 2, gas/s: 43048693
 [status] tests: 0/4, fuzzing: 9739/100000000, values: [], cov: 1335, corpus: 2, gas/s: 59459502
 [status] tests: 0/4, fuzzing: 15186/100000000, values: [], cov: 1335, corpus: 2, gas/s: 57371132
@@ -223,3 +223,4 @@ Saving test reproducers... Done! (0.000001232s)
 Saving corpus... Done! (0.000273619s)
 Saving foundry reproducers... Done! (0.000559803s)
 Saving coverage... Done! (0.019442392s)
+

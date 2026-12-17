@@ -1,20 +1,20 @@
 Compiling `src/flat.sol`... Done! (0.722360813s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/compound-finance__comet__AssetListFactory/src/flat.sol:AssetListFactory
 Running slither on `src/flat.sol`... Done! (0.639977823s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 1764 instr, 2 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/5256860017528897252.txt
+ Saved reproducer to corpus/coverage/5256860017528897252.txt
 [status] tests: 0/2, fuzzing: 202/100000000, values: [], cov: 1764, corpus: 1, gas/s: 14981007
 [Worker 0] New coverage: 2706 instr, 2 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/1356399219609613725.txt
+ Saved reproducer to corpus/coverage/1356399219609613725.txt
 [Worker 0] New coverage: 2706 instr, 2 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/6467305605293980762.txt
+ Saved reproducer to corpus/coverage/6467305605293980762.txt
 [status] tests: 0/2, fuzzing: 505/100000000, values: [], cov: 2706, corpus: 3, gas/s: 25360870
 [status] tests: 0/2, fuzzing: 707/100000000, values: [], cov: 2706, corpus: 3, gas/s: 16990482
 [status] tests: 0/2, fuzzing: 909/100000000, values: [], cov: 2706, corpus: 3, gas/s: 16956293
 [Worker 0] New coverage: 2739 instr, 2 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/3914885227823072674.txt
+ Saved reproducer to corpus/coverage/3914885227823072674.txt
 [status] tests: 0/2, fuzzing: 1158/100000000, values: [], cov: 2739, corpus: 4, gas/s: 20169293
 [status] tests: 0/2, fuzzing: 1360/100000000, values: [], cov: 2739, corpus: 4, gas/s: 16600404
 [status] tests: 0/2, fuzzing: 1635/100000000, values: [], cov: 2739, corpus: 4, gas/s: 22766273
@@ -225,3 +225,4 @@ Saving test reproducers... Done! (0.000001373s)
 Saving corpus... Done! (0.146350282s)
 Saving foundry reproducers... Done! (0.001376298s)
 Saving coverage... Done! (0.073927636s)
+

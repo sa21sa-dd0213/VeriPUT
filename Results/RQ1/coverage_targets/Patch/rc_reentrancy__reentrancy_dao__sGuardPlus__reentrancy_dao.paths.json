@@ -1,0 +1,97 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 3,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "ReentrancyDAO",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 7,
+  "path_reachable_branch_items": 3,
+  "runtime_anchor_pcs": 3,
+  "runtime_instructions": 461,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "e4785b38d43e6cfff25a78acfa400cd7312da0010659878798b090124618827e",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "rc_reentrancy__reentrancy_dao__sGuardPlus__reentrancy_dao",
+  "unanchored_branch_items": 0,
+  "units": {
+    "0x853828b6": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "26:1:0": 2
+          },
+          {},
+          {
+            "-1:-1:1": 1,
+            "29:2:0": 3,
+            "29:2:1": 4
+          },
+          {
+            "-1:-1:1": 1
+          },
+          {
+            "-1:-1:0": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        77
+      ],
+      "entry_states": 1,
+      "language_states": 5,
+      "machine_states": 328,
+      "path_count": 5,
+      "source_range": [
+        652,
+        883
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xd0e30db0": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        430
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 186,
+      "path_count": 2,
+      "source_range": [
+        885,
+        974
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}
