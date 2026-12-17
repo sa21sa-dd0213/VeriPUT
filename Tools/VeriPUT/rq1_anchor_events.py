@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-
 from __future__ import annotations
 
 import argparse
@@ -14,15 +13,10 @@ from pathlib import Path
 from typing import Any, Iterable
 
 
-
-
-
-
 Identity = tuple[str, str, str, str, str]
 
 
 def load_solast(path: Path) -> dict[str, Any]:
-    pass
     try:
         text = path.read_text(encoding="utf-8")
     except OSError:
@@ -72,7 +66,6 @@ def _array_length(node: dict[str, Any]) -> str:
 
 def canonical_abi_type(type_name: dict[str, Any], declarations: dict[int, dict[str, Any]],
                        active: frozenset[int] = frozenset()) -> str:
-    pass
     kind = type_name.get("nodeType")
     if kind == "ElementaryTypeName":
         name = str(type_name.get("name") or "")
@@ -333,8 +326,6 @@ def indexed_topic(abi_type: str, literal: str) -> str:
         return f"bytes32(uint256(int256({literal})))"
     if re.fullmatch(r"bytes[0-9]+", abi_type):
         return f"bytes32({literal})"
-
-
     raise ValueError(f"indexed event type {abi_type!r} needs unsupported in-place encoding")
 
 
@@ -576,7 +567,6 @@ def _test_span(source: str, test_name: str) -> tuple[int, int]:
 
 def inject_event_oracles(source: str, test_name: str, unit: str,
                          oracles: list[dict[str, Any]]) -> str:
-    pass
     if not re.search(r'import\s*\{[^}]*\bVm\b[^}]*\}\s*from\s*["\']forge-std/Vm.sol["\']',
                      source):
         imports = list(re.finditer(r'^\s*import\b[^;]*;\s*$', source, re.M))
@@ -632,12 +622,6 @@ def inject_event_oracles(source: str, test_name: str, unit: str,
             if line not in seen:
                 assertion_lines.append(indent + line)
                 seen.add(line)
-
-
-
-
-
-
     record_prefix = (body[:statement_start] + indent.lstrip("\n")
                      + "vm.recordLogs();\n")
     after = ("\n" + indent + "Vm.Log[] memory _veriputLogs = vm.getRecordedLogs();\n"

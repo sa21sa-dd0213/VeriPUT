@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.671009471s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_soltg__branches_inside_modifiers_3/src/flat.sol:Cb4
 Running slither on `src/flat.sol`... Done! (0.684877724s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
@@ -7,11 +7,11 @@ Loaded 0 transaction sequences from corpus/coverage
   Call sequence:
 Cb4.g() Time delay: 522178 seconds Block delay: 35248
 
-Saved reproducer to corpus/reproducers-unshrunk/5308933646837380910.txt
+ Saved reproducer to corpus/reproducers-unshrunk/5308933646837380910.txt
 [Worker 0] New coverage: 109 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/5826378677611810354.txt
+ Saved reproducer to corpus/coverage/5826378677611810354.txt
 [Worker 0] New coverage: 112 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/5023852282960457995.txt
+ Saved reproducer to corpus/coverage/5023852282960457995.txt
 [status] tests: 1/2, fuzzing: 49379/100000000, values: [], cov: 112, corpus: 2, gas/s: 711952903
 [status] tests: 1/2, fuzzing: 96810/100000000, values: [], cov: 112, corpus: 2, gas/s: 683650934
 [status] tests: 1/2, fuzzing: 139117/100000000, values: [], cov: 112, corpus: 2, gas/s: 609841641
@@ -213,11 +213,11 @@ Saved reproducer to corpus/coverage/5023852282960457995.txt
 [status] tests: 1/2, fuzzing: 6068836/100000000, values: [], cov: 112, corpus: 2, gas/s: 406192979
 [Worker 0] Time limit reached. Stopping.
 [status] tests: 1/2, fuzzing: 6091338/100000000, values: [], cov: 112, corpus: 2, gas/s: 324391840
-g(): failed!💥
+g(): failed!💥  
   Call sequence:
     Cb4.g()
 
-Traces:
+Traces: 
 
 AssertionFailed(..): passing
 
@@ -231,3 +231,4 @@ Saving test reproducers... Done! (0.000493067s)
 Saving corpus... Done! (0.000105789s)
 Saving foundry reproducers... Done! (0.000936905s)
 Saving coverage... Done! (0.00185431s)
+

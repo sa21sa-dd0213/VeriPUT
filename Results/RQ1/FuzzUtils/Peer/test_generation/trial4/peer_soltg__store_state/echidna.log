@@ -1,21 +1,21 @@
 Compiling `src/flat.sol`... Done! (0.622837077s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_soltg__store_state/src/flat.sol:Storage
 Running slither on `src/flat.sol`... Done! (0.698142394s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 329 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/4177625632554460313.txt
+ Saved reproducer to corpus/coverage/4177625632554460313.txt
 [Worker 0] New coverage: 332 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/6450101856009617175.txt
+ Saved reproducer to corpus/coverage/6450101856009617175.txt
 [status] tests: 0/3, fuzzing: 22634/100000000, values: [], cov: 332, corpus: 2, gas/s: 193459636
 [Worker 0] Test balanceCheck() falsified!
   Call sequence:
 Storage.set_state_var(287) Value: 0x424d01fb20a3d4798 Time delay: 361136 seconds Block delay: 53011
 Storage.balanceCheck() Time delay: 136394 seconds Block delay: 997
 
-Saved reproducer to corpus/reproducers-unshrunk/3292032408860697213.txt
+ Saved reproducer to corpus/reproducers-unshrunk/3292032408860697213.txt
 [Worker 0] New coverage: 345 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/6164244497305785135.txt
+ Saved reproducer to corpus/coverage/6164244497305785135.txt
 [status] tests: 1/3, fuzzing: 35871/100000000, values: [], cov: 345, corpus: 3, gas/s: 113312289
 [status] tests: 1/3, fuzzing: 57175/100000000, values: [], cov: 345, corpus: 3, gas/s: 182665960
 [status] tests: 1/3, fuzzing: 77053/100000000, values: [], cov: 345, corpus: 3, gas/s: 170481225
@@ -216,12 +216,12 @@ Saved reproducer to corpus/coverage/6164244497305785135.txt
 [status] tests: 1/3, fuzzing: 3108420/100000000, values: [], cov: 345, corpus: 3, gas/s: 135633388
 [Worker 0] Time limit reached. Stopping.
 [status] tests: 1/3, fuzzing: 3121218/100000000, values: [], cov: 345, corpus: 3, gas/s: 164683915
-balanceCheck(): failed!💥
+balanceCheck(): failed!💥  
   Call sequence:
     Storage.set_state_var(0) Value: 0x3e9
     Storage.balanceCheck()
 
-Traces:
+Traces: 
 
 set_state_var(uint256): passing
 AssertionFailed(..): passing
@@ -236,3 +236,4 @@ Saving test reproducers... Done! (0.000690008s)
 Saving corpus... Done! (0.000210043s)
 Saving foundry reproducers... Done! (0.005374187s)
 Saving coverage... Done! (0.010893027s)
+

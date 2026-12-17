@@ -1,0 +1,25 @@
+$ (cd work/B_L4__FeeVault_M2 && forge test -vv --threads 1 --fuzz-runs 10000 --fuzz-seed 0x56657269505554 --match-contract ^DiscountTest$ --match-test ^test_discountLowersFee\()
+# forge build rc=0
+Compiler run successful with warnings:
+Warning (3420): Source file does not specify required compiler version!
+--> test/L4.t.sol
+
+
+# forge test rc=1 wall=0.294s
+No files changed, compilation skipped
+
+Ran 1 test for test/L4.t.sol:DiscountTest
+[FAIL: assertion failed: 2792 > 335; counterexample: calldata=0x073e24ac00000000000000000000000000000000000000000000000000000000000000fa00000000000000000000000000000000000000000000000000000000000008ad0000000000000000000000000000000000000000000000000000000000001896 args=[250, 2221, 6294]] test_discountLowersFee(uint256,uint256,uint16) (runs: 1, μ: 132291, ~: 132291)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 8.61ms (8.06ms CPU time)
+
+Ran 1 test suite in 12.88ms (8.61ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/L4.t.sol:DiscountTest
+[FAIL: assertion failed: 2792 > 335; counterexample: calldata=0x073e24ac00000000000000000000000000000000000000000000000000000000000000fa00000000000000000000000000000000000000000000000000000000000008ad0000000000000000000000000000000000000000000000000000000000001896 args=[250, 2221, 6294]] test_discountLowersFee(uint256,uint256,uint16) (runs: 1, μ: 132291, ~: 132291)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+
+Fuzz seed: 0x56657269505554 (use `--fuzz-seed` to reproduce)

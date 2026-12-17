@@ -1,14 +1,14 @@
 Compiling `src/flat.sol`... Done! (1.846815127s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/balancer__balancer-v3-monorepo__ClaimSignatureRegistry/src/flat.sol:ClaimSignatureRegistry
 Running slither on `src/flat.sol`... Done! (1.573200198s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 1431 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/3393616208221847642.txt
+ Saved reproducer to corpus/coverage/3393616208221847642.txt
 [Worker 0] New coverage: 1434 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/5692486267263641274.txt
+ Saved reproducer to corpus/coverage/5692486267263641274.txt
 [Worker 0] New coverage: 1590 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/3633050154179862730.txt
+ Saved reproducer to corpus/coverage/3633050154179862730.txt
 [status] tests: 0/5, fuzzing: 8242/100000000, values: [], cov: 1590, corpus: 3, gas/s: 79244057
 [status] tests: 0/5, fuzzing: 18642/100000000, values: [], cov: 1590, corpus: 3, gas/s: 99796857
 [status] tests: 0/5, fuzzing: 28092/100000000, values: [], cov: 1590, corpus: 3, gas/s: 90507381
@@ -226,3 +226,4 @@ Saving test reproducers... Done! (0.000002451s)
 Saving corpus... Done! (0.000472404s)
 Saving foundry reproducers... Done! (0.000749852s)
 Saving coverage... Done! (0.213334762s)
+

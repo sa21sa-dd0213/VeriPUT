@@ -1,24 +1,24 @@
 [
-  [
-    {
-      "args": [
-        "anonymous_hex_00021",
-        "anonymous_hex_00028"
-      ],
-      "frm": "anonymous_hex_00019",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00020",
-        5
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "setStaticSwapFeePercentage",
-      "n": 2,
-      "value": 0
-    }
-  ]
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [
+    "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+    "0xb4B5c555876D057122a84e628A29222C7c0eeaD0"
+   ],
+   "frm": "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "setStaticSwapFeePercentage",
+   "args": [
+    "0x2488918781150C8428DB81A7f72FAD955Ac9491c",
+    5
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ]
 ]

@@ -1,18 +1,18 @@
 Compiling `src/flat.sol`... Done! (0.478453033s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/rc_time_manipulation__roulette__SolGPT__roulette_1round/src/flat.sol:Roulette
 Running slither on `src/flat.sol`... Done! (0.739180723s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 105 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/805804292527809502.txt
+ Saved reproducer to corpus/coverage/805804292527809502.txt
 [Worker 0] New coverage: 140 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/2291942918997267175.txt
+ Saved reproducer to corpus/coverage/2291942918997267175.txt
 [Worker 0] New coverage: 203 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/6390899300890774098.txt
+ Saved reproducer to corpus/coverage/6390899300890774098.txt
 [status] tests: 0/2, fuzzing: 51768/100000000, values: [], cov: 203, corpus: 3, gas/s: 363094528
 [status] tests: 0/2, fuzzing: 110857/100000000, values: [], cov: 203, corpus: 3, gas/s: 414288535
 [Worker 0] New coverage: 206 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/2199514496210358105.txt
+ Saved reproducer to corpus/coverage/2199514496210358105.txt
 [status] tests: 0/2, fuzzing: 166946/100000000, values: [], cov: 206, corpus: 4, gas/s: 236047567
 [status] tests: 0/2, fuzzing: 223375/100000000, values: [], cov: 206, corpus: 4, gas/s: 396841718
 [status] tests: 0/2, fuzzing: 280487/100000000, values: [], cov: 206, corpus: 4, gas/s: 401749800
@@ -25,7 +25,7 @@ Saved reproducer to corpus/coverage/2199514496210358105.txt
 [status] tests: 0/2, fuzzing: 667810/100000000, values: [], cov: 206, corpus: 4, gas/s: 379121736
 [status] tests: 0/2, fuzzing: 720074/100000000, values: [], cov: 206, corpus: 4, gas/s: 367584367
 [Worker 0] New coverage: 209 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/7682154293588156202.txt
+ Saved reproducer to corpus/coverage/7682154293588156202.txt
 [status] tests: 0/2, fuzzing: 770491/100000000, values: [], cov: 209, corpus: 5, gas/s: 213108512
 [status] tests: 0/2, fuzzing: 825891/100000000, values: [], cov: 209, corpus: 5, gas/s: 390567123
 [status] tests: 0/2, fuzzing: 883512/100000000, values: [], cov: 209, corpus: 5, gas/s: 406242507
@@ -227,3 +227,4 @@ Saving test reproducers... Done! (0.000001552s)
 Saving corpus... Done! (0.000326796s)
 Saving foundry reproducers... Done! (0.00062483s)
 Saving coverage... Done! (0.005551501s)
+

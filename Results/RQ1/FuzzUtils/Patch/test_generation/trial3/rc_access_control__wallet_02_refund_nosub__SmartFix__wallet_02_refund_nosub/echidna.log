@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.527440526s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/rc_access_control__wallet_02_refund_nosub__SmartFix__wallet_02_refund_nosub/src/flat.sol:Wallet
 Running slither on `src/flat.sol`... Done! (-0.537239703s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
@@ -8,19 +8,19 @@ Loaded 0 transaction sequences from corpus/coverage
 Wallet.migrateTo(0x10000) Time delay: 511822 seconds Block delay: 49415
 Wallet.deposit() Time delay: 439556 seconds Block delay: 15369
 
-Saved reproducer to corpus/reproducers-unshrunk/8907537182509155599.txt
+ Saved reproducer to corpus/reproducers-unshrunk/8907537182509155599.txt
 [Worker 0] New coverage: 707 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/4057843534749440508.txt
+ Saved reproducer to corpus/coverage/4057843534749440508.txt
 [Worker 0] New coverage: 714 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/4271261219572766164.txt
+ Saved reproducer to corpus/coverage/4271261219572766164.txt
 [Worker 0] New coverage: 725 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/775030793173552882.txt
+ Saved reproducer to corpus/coverage/775030793173552882.txt
 [Worker 0] New coverage: 728 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/6555734608449162786.txt
+ Saved reproducer to corpus/coverage/6555734608449162786.txt
 [Worker 0] New coverage: 731 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/4569240512731876732.txt
+ Saved reproducer to corpus/coverage/4569240512731876732.txt
 [Worker 0] New coverage: 734 instr, 1 contracts, 6 seqs in corpus
-Saved reproducer to corpus/coverage/3782841839371251494.txt
+ Saved reproducer to corpus/coverage/3782841839371251494.txt
 [status] tests: 1/5, fuzzing: 17107/100000000, values: [], cov: 734, corpus: 6, gas/s: 159043355
 [status] tests: 1/5, fuzzing: 33862/100000000, values: [], cov: 734, corpus: 6, gas/s: 156394899
 [status] tests: 1/5, fuzzing: 49994/100000000, values: [], cov: 734, corpus: 6, gas/s: 150322841
@@ -225,11 +225,11 @@ Saved reproducer to corpus/coverage/3782841839371251494.txt
 withdraw(uint256): passing
 migrateTo(address): passing
 refund(): passing
-deposit(): failed!💥
+deposit(): failed!💥  
   Call sequence:
     Wallet.deposit()
 
-Traces:
+Traces: 
 
 AssertionFailed(..): passing
 
@@ -243,3 +243,4 @@ Saving test reproducers... Done! (0.000479627s)
 Saving corpus... Done! (0.000453733s)
 Saving foundry reproducers... Done! (0.004836758s)
 Saving coverage... Done! (0.005491886s)
+

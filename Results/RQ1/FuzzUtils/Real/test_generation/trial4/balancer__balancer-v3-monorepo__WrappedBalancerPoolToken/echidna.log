@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (4.740046582s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/balancer__balancer-v3-monorepo__WrappedBalancerPoolToken/src/flat.sol:WrappedBalancerPoolToken
 Running slither on `src/flat.sol`... Done! (2.773471522s)
 
 echidna: Constructor arguments are required: [("vault_",address),("balancerPoolToken_",address),("name_",string),("symbol_",string)]

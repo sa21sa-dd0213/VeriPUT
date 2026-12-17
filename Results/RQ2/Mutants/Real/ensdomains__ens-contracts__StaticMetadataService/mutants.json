@@ -6,7 +6,7 @@
       "compile_status": "ok",
       "end_line": 11,
       "function": "constructor",
-      "mutant_id": "m000001",
+      "mutant_id": "m93e86493",
       "operator": "CCD",
       "original_expression": "constructor(string memory _metaDataUri) {\n        _uri = _metaDataUri;\n    }",
       "replacement_expression": "",
@@ -16,7 +16,7 @@
       "compile_status": "failed",
       "end_line": 9,
       "function": "constructor",
-      "mutant_id": "m000002",
+      "mutant_id": "mff6aae30",
       "operator": "DLR",
       "original_expression": "string memory _metaDataUri",
       "replacement_expression": "string storage _metaDataUri",
@@ -26,7 +26,7 @@
       "compile_status": "failed",
       "end_line": 13,
       "function": "uri",
-      "mutant_id": "m000003",
+      "mutant_id": "mc179e7e0",
       "operator": "DLR",
       "original_expression": "string memory",
       "replacement_expression": "string storage",
@@ -36,12 +36,11 @@
       "compile_status": "ok",
       "end_line": 14,
       "function": "uri",
-      "mutant_id": "m000004",
+      "mutant_id": "m913547fd",
       "operator": "RSD",
       "original_expression": "return _uri;",
       "replacement_expression": "/* return _uri; */",
       "start_line": 14
     }
-  ],
-  "subject_id": "ensdomains__ens-contracts__StaticMetadataService"
+  ]
 }

@@ -1,0 +1,5 @@
+Compiling `src/flat.sol`... Done! (0.715340399s)
+Analyzing contract: <workspace>/bugfix124/rcx_reentrancy__0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4__SmartFix/src/flat.sol:PrivateBank
+Running slither on `src/flat.sol`... Done! (0.726530693s)
+
+echidna: Constructor arguments are required: [("_log",address)]

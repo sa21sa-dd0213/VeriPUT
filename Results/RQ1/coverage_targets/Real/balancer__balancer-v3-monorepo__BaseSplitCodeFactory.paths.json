@@ -1,0 +1,84 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 0,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "BaseSplitCodeFactory",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 3,
+  "path_reachable_branch_items": 0,
+  "runtime_anchor_pcs": 0,
+  "runtime_instructions": 456,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "3935fa883d59035b42bf26bc64fc0f318268e12053e8572c2e387fe65c362c5e",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "balancer__balancer-v3-monorepo__BaseSplitCodeFactory",
+  "unanchored_branch_items": 0,
+  "units": {
+    "0x00c194db": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        117
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 390,
+      "path_count": 2,
+      "source_range": [
+        1855,
+        1969
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x174481fa": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        147
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 127,
+      "path_count": 1,
+      "source_range": [
+        1677,
+        1844
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

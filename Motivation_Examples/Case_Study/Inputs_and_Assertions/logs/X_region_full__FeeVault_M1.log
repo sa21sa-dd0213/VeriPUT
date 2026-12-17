@@ -1,0 +1,28 @@
+$ (cd work/X_region_full__FeeVault_M1 && forge test -vv --threads 1 --fuzz-runs 10000 --fuzz-seed 0x56657269505554 --match-contract ^FeeVaultCovTest_0_FeeVault_withdraw_put119p1$ --match-test ^test_put_FeeVault_withdraw_path119p1\()
+# forge build rc=0
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:178:5:
+    |
+178 |     uint256 _post_discountBps_msg_sender = (uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(3))))) & 65535);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+# forge test rc=1 wall=0.370s
+No files changed, compilation skipped
+
+Ran 1 test for test/Put.t.sol:FeeVaultCovTest_0_FeeVault_withdraw_put119p1
+[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf802316700000000000000000000000000000000000000000000000000000000000004e000000000000000000000000000000000000000000000000000000000ffffffff000000000000000000000000000000000000000000000000000000000000007d000000000000000000000000ffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000016b0000000000000000000000000000000000000000000000000000000000000002 args=[0x00000000000000000000000000000000000004E0, 4294967295 [4.294e9], 125, 1461501637330902918203684832716283019655932542975 [1.461e48], 363, 2]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 11.46ms (11.01ms CPU time)
+
+Ran 1 test suite in 12.45ms (11.46ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Put.t.sol:FeeVaultCovTest_0_FeeVault_withdraw_put119p1
+[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf802316700000000000000000000000000000000000000000000000000000000000004e000000000000000000000000000000000000000000000000000000000ffffffff000000000000000000000000000000000000000000000000000000000000007d000000000000000000000000ffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000016b0000000000000000000000000000000000000000000000000000000000000002 args=[0x00000000000000000000000000000000000004E0, 4294967295 [4.294e9], 125, 1461501637330902918203684832716283019655932542975 [1.461e48], 363, 2]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+
+Fuzz seed: 0x56657269505554 (use `--fuzz-seed` to reproduce)

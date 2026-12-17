@@ -1,5 +1,5 @@
-
-
+//Generated Test by TG
+//[[['Reentrance', 'contract', 87, 'state_type', 'state', 'uint', 'msg.value', 'address', 'msg.sender'], ['getBalance', 17, 'state_type', 'state', 'uint', 'msg.value', 'address', 'msg.sender', 'address', 'u'], ['addToBalance', 46, 'state_type', 'state', 'uint', 'msg.value', 'address', 'msg.sender'], ['withdrawBalance', 86, 'state_type', 'state', 'uint', 'msg.value', 'address', 'msg.sender']]]
 import "forge-std/Test.sol";
 import "../src/Target.sol";
 contract Reentrance_Test is Test {
@@ -11,10 +11,10 @@ contract Reentrance_Test is Test {
 	}
 	function test_Reentrance_0() public {
 		vm.prank(0x1E27000000000000000000000000000000000000);
-		reentrance0.addToBalance();
+		reentrance0.addToBalance(); //addToBalance__46("address(this).balance=38", 0, 7719)
 	}
 	function test_Reentrance_1() public {
 		vm.prank(0xc54D4c36e1018307000000000000000000000000);
-		reentrance1.getBalance(0x0000000000000000000000000000000000000000);
+		reentrance1.getBalance(0x0000000000000000000000000000000000000000); //getBalance__17("address(this).balance=38", 0, 0, 0)
 	}
 }

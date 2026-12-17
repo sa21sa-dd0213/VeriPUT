@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.876591136s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/compound-finance__comet__MarketUpdateProposer/src/flat.sol:MarketUpdateProposer
 Running slither on `src/flat.sol`... Done! (0.643455524s)
 
 echidna: Constructor arguments are required: [("governor_",address),("marketAdmin_",address),("proposalGuardian_",address),("timelock_",address)]

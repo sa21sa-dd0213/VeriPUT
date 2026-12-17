@@ -1,0 +1,88 @@
+$ (cd work/S_exit__FeeVault_M1 && forge test -vv --threads 1 --fuzz-runs 10000 --fuzz-seed 0x56657269505554 --match-contract ^FeeVaultCovTest_0_FeeVault_withdraw_put119p1$ --match-test ^test_put_FeeVault_withdraw_path119p1\()
+# forge build rc=0
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:143:5:
+    |
+143 |     uint256 _pre_feeReceiver = (uint256(vm.load(address(c0), bytes32(uint256(1)))) & 1461501637330902918203684832716283019655932542975);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:144:5:
+    |
+144 |     uint256 _pre_deposits_19_msg_sender = uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(2)))));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:145:5:
+    |
+145 |     uint256 _pre_discountBps_23_msg_sender = (uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(3))))) & 65535);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:146:5:
+    |
+146 |     uint256 _pre_deposits_msg_sender = uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(2)))));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:147:5:
+    |
+147 |     uint256 _pre_discountBps_msg_sender = (uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(3))))) & 65535);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:160:5:
+    |
+160 |     uint256 _put_ret = c0.withdraw(amount);
+    |     ^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:162:5:
+    |
+162 |     uint256 _post_feeReceiver = (uint256(vm.load(address(c0), bytes32(uint256(1)))) & 1461501637330902918203684832716283019655932542975);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:163:5:
+    |
+163 |     uint256 _post_deposits_19_msg_sender = uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(2)))));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:164:5:
+    |
+164 |     uint256 _post_discountBps_23_msg_sender = (uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(3))))) & 65535);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:165:5:
+    |
+165 |     uint256 _post_deposits_msg_sender = uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(2)))));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:166:5:
+    |
+166 |     uint256 _post_discountBps_msg_sender = (uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(3))))) & 65535);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+# forge test rc=1 wall=0.258s
+No files changed, compilation skipped
+
+Ran 1 test for test/Put.t.sol:FeeVaultCovTest_0_FeeVault_withdraw_put119p1
+[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf8023167000000000000000000000000000000000000000000000000000000000000032f000000000000000000000000ffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000697066735800000000000000000000000000000000000000000000000000000000ffffffff000000000000000000000000000000000000000000000000016345785d8a00000000000000000000000000000000000000000000000000000000000000000001 args=[0x000000000000000000000000000000000000032F, 1461501637330902918203684832716283019655932542975 [1.461e48], 452857328472 [4.528e11], 4294967295 [4.294e9], 100000000000000000 [1e17], 1]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 11.08ms (10.66ms CPU time)
+
+Ran 1 test suite in 12.15ms (11.08ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Put.t.sol:FeeVaultCovTest_0_FeeVault_withdraw_put119p1
+[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf8023167000000000000000000000000000000000000000000000000000000000000032f000000000000000000000000ffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000697066735800000000000000000000000000000000000000000000000000000000ffffffff000000000000000000000000000000000000000000000000016345785d8a00000000000000000000000000000000000000000000000000000000000000000001 args=[0x000000000000000000000000000000000000032F, 1461501637330902918203684832716283019655932542975 [1.461e48], 452857328472 [4.528e11], 4294967295 [4.294e9], 100000000000000000 [1e17], 1]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 0, μ: 0, ~: 0)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+
+Fuzz seed: 0x56657269505554 (use `--fuzz-seed` to reproduce)

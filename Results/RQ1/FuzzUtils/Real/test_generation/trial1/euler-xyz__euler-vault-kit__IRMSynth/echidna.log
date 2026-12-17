@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.745027511s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/euler-xyz__euler-vault-kit__IRMSynth/src/flat.sol:IRMSynth
 Running slither on `src/flat.sol`... Done! (1.055797577s)
 
 echidna: Constructor arguments are required: [("synth_",address),("referenceAsset_",address),("oracle_",address),("targetQuote_",uint256)]

@@ -1,455 +1,455 @@
 [
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00021",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00020",
-        16568167625821727694330608587945262783981107914339169391175759524037945963021
-      ],
-      "frm": "anonymous_hex_00017",
-      "method": "transfer",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00028",
-        94854427236314352180487726070077314794792591788468148932793987759868292796204
-      ],
-      "frm": "anonymous_hex_00025",
-      "method": "increaseAllowance",
-      "n": 3,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00020",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00022",
-        89421147224134796727955862278875549106407043280666046568773401031306542731073
-      ],
-      "frm": "anonymous_hex_00019",
-      "method": "decreaseAllowance",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00021",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [],
-      "frm": "anonymous_hex_00019",
-      "method": "symbol",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "includeAccount",
-      "n": 3,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00026",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00028",
-        "anonymous_hex_00021"
-      ],
-      "frm": "anonymous_hex_00026",
-      "method": "allowance",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "includeAccount",
-      "n": 3,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00025",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        12
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "setMaxTxPercent",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00020",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017"
-      ],
-      "frm": "anonymous_hex_00019",
-      "method": "isExcluded",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00021",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00026"
-      ],
-      "frm": "anonymous_hex_00021",
-      "method": "excludeAccount",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "includeAccount",
-      "n": 3,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00026",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        false
-      ],
-      "frm": "anonymous_hex_00025",
-      "method": "setBuyCooldown",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "includeAccount",
-      "n": 3,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00025",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "includeAccount",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00019",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017"
-      ],
-      "frm": "anonymous_hex_00016",
-      "method": "balanceOf",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        52054438140843185130234499073298221413340197120832045800046806113966501823570,
-        false
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "reflectionFromToken",
-      "n": 3,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00028",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [],
-      "frm": "anonymous_hex_00022",
-      "method": "decimals",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "includeAccount",
-      "n": 3,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00019",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        52054438140843185130234499073298221413340197120832045800046806113966501823570,
-        false
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "reflectionFromToken",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00019",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [],
-      "frm": "anonymous_hex_00016",
-      "method": "totalSupply",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        52054438140843185130234499073298221413340197120832045800046806113966501823570,
-        false
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "reflectionFromToken",
-      "n": 3,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00025",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00028",
-        "anonymous_hex_00016",
-        84987632022078340025183090008890000528912732224083388024092777061767384534887
-      ],
-      "frm": "anonymous_hex_00021",
-      "method": "transferFrom",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00028",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017",
-        "anonymous_hex_00028",
-        44261860060062303824796146951756961576960422623094599397752515667507517540932
-      ],
-      "frm": "anonymous_hex_00020",
-      "method": "transferFrom",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        38
-      ],
-      "frm": "anonymous_hex_00025",
-      "method": "tokenFromReflection",
-      "n": 3,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "includeAccount",
-      "n": 4,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00020",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [],
-      "frm": "anonymous_hex_00020",
-      "method": "totalFees",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017",
-        108295235546519171109177587499228475555483829707837490624641121815497017890021
-      ],
-      "frm": "anonymous_hex_00028",
-      "method": "decreaseAllowance",
-      "n": 3,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00025",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        75165
-      ],
-      "frm": "anonymous_hex_00027",
-      "method": "reflect",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00027",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [],
-      "frm": "anonymous_hex_00025",
-      "method": "name",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00028",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00026",
-        50
-      ],
-      "frm": "anonymous_hex_00026",
-      "method": "approve",
-      "n": 2,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017"
-      ],
-      "frm": "anonymous_hex_00022",
-      "method": "includeAccount",
-      "n": 3,
-      "value": 0
-    }
-  ]
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "transfer",
+   "args": [
+    "0x2488918781150C8428DB81A7f72FAD955Ac9491c",
+    16568167625821727694330608587945262783981107914339169391175759524037945963021
+   ],
+   "frm": "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "increaseAllowance",
+   "args": [
+    "0xb4B5c555876D057122a84e628A29222C7c0eeaD0",
+    94854427236314352180487726070077314794792591788468148932793987759868292796204
+   ],
+   "frm": "0x8bFF2bc58366ED025b7c9F82ea83376FfDa17eb1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x2488918781150C8428DB81A7f72FAD955Ac9491c",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "decreaseAllowance",
+   "args": [
+    "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+    89421147224134796727955862278875549106407043280666046568773401031306542731073
+   ],
+   "frm": "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "symbol",
+   "args": [],
+   "frm": "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "includeAccount",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "allowance",
+   "args": [
+    "0xb4B5c555876D057122a84e628A29222C7c0eeaD0",
+    "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA"
+   ],
+   "frm": "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "includeAccount",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x8bFF2bc58366ED025b7c9F82ea83376FfDa17eb1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "setMaxTxPercent",
+   "args": [
+    12
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x2488918781150C8428DB81A7f72FAD955Ac9491c",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "isExcluded",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB"
+   ],
+   "frm": "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "excludeAccount",
+   "args": [
+    "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899"
+   ],
+   "frm": "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "includeAccount",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "setBuyCooldown",
+   "args": [
+    false
+   ],
+   "frm": "0x8bFF2bc58366ED025b7c9F82ea83376FfDa17eb1",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "includeAccount",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x8bFF2bc58366ED025b7c9F82ea83376FfDa17eb1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "includeAccount",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "balanceOf",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB"
+   ],
+   "frm": "0x04652563659ad343922d0347b49bCfdc526B4695",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "reflectionFromToken",
+   "args": [
+    52054438140843185130234499073298221413340197120832045800046806113966501823570,
+    false
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0xb4B5c555876D057122a84e628A29222C7c0eeaD0",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "decimals",
+   "args": [],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "includeAccount",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "reflectionFromToken",
+   "args": [
+    52054438140843185130234499073298221413340197120832045800046806113966501823570,
+    false
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "totalSupply",
+   "args": [],
+   "frm": "0x04652563659ad343922d0347b49bCfdc526B4695",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "reflectionFromToken",
+   "args": [
+    52054438140843185130234499073298221413340197120832045800046806113966501823570,
+    false
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x8bFF2bc58366ED025b7c9F82ea83376FfDa17eb1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "transferFrom",
+   "args": [
+    "0xb4B5c555876D057122a84e628A29222C7c0eeaD0",
+    "0x04652563659ad343922d0347b49bCfdc526B4695",
+    84987632022078340025183090008890000528912732224083388024092777061767384534887
+   ],
+   "frm": "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0xb4B5c555876D057122a84e628A29222C7c0eeaD0",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "transferFrom",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB",
+    "0xb4B5c555876D057122a84e628A29222C7c0eeaD0",
+    44261860060062303824796146951756961576960422623094599397752515667507517540932
+   ],
+   "frm": "0x2488918781150C8428DB81A7f72FAD955Ac9491c",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "tokenFromReflection",
+   "args": [
+    38
+   ],
+   "frm": "0x8bFF2bc58366ED025b7c9F82ea83376FfDa17eb1",
+   "value": 0
+  },
+  {
+   "n": 4,
+   "method": "includeAccount",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x2488918781150C8428DB81A7f72FAD955Ac9491c",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "totalFees",
+   "args": [],
+   "frm": "0x2488918781150C8428DB81A7f72FAD955Ac9491c",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "decreaseAllowance",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB",
+    108295235546519171109177587499228475555483829707837490624641121815497017890021
+   ],
+   "frm": "0xb4B5c555876D057122a84e628A29222C7c0eeaD0",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x8bFF2bc58366ED025b7c9F82ea83376FfDa17eb1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "reflect",
+   "args": [
+    75165
+   ],
+   "frm": "0xa6a5ED73F9BA23F534aAF40d35128a707fa88273",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0xa6a5ED73F9BA23F534aAF40d35128a707fa88273",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "name",
+   "args": [],
+   "frm": "0x8bFF2bc58366ED025b7c9F82ea83376FfDa17eb1",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0xb4B5c555876D057122a84e628A29222C7c0eeaD0",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "approve",
+   "args": [
+    "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899",
+    50
+   ],
+   "frm": "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899",
+   "value": 0
+  },
+  {
+   "n": 3,
+   "method": "includeAccount",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB"
+   ],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  }
+ ]
 ]

@@ -1,0 +1,3317 @@
+{
+  "auto_partial_loops": true,
+  "auto_unwind": 2,
+  "cell": {
+    "labels": [
+      "UNNAMED"
+    ],
+    "missing": 0,
+    "mixed": false
+  },
+  "cert_path": "<workspace>/Work/motivation-kill/cert_repro_t1.jsonl",
+  "cleared_fallback_shape_skips": [],
+  "deliverable_b": {
+    "b": 1,
+    "certified_region_rows": 2,
+    "forge_seen": {
+      "concrete": {
+        "Failure": 0,
+        "Success": 1,
+        "other": 0
+      },
+      "put": {
+        "Failure": 0,
+        "Success": 1,
+        "other": 0
+      }
+    },
+    "foundry_replay": {
+      "final_gate_wall_s": 0.116,
+      "outside_generation_timeout": true,
+      "runs": 2,
+      "self_check_wall_s": 2.233,
+      "timeout_s_per_run": 600,
+      "timeouts": 0,
+      "wall_s": 2.349
+    },
+    "quality": {
+      "concrete_rows": 1,
+      "put_rate_among_valid": 0.5,
+      "put_rows": 1,
+      "r1r2_rate_among_valid": 0.5,
+      "r1r2_rows": 1,
+      "valid_reference_rows": 2
+    },
+    "refused": 0,
+    "rows": [
+      {
+        "assertion_backed": true,
+        "assertion_backed_non_parameterized": false,
+        "assertion_backed_parameterized": true,
+        "assertion_oracles": [
+          {
+            "canonical_text": "post == pre",
+            "class_combo": "R1",
+            "classes": [
+              "R1"
+            ],
+            "coordinate_classes": [],
+            "coordinates": [],
+            "emitted_in_test": true,
+            "guarded": false,
+            "layer": "state",
+            "r2_subfamily": null,
+            "refinement_source": "oracle-refinement",
+            "text": "post == pre",
+            "var": "feeReceiver",
+            "verdict": "HOLDS"
+          },
+          {
+            "canonical_text": "post == pre",
+            "class_combo": "R1",
+            "classes": [
+              "R1"
+            ],
+            "coordinate_classes": [],
+            "coordinates": [],
+            "emitted_in_test": true,
+            "guarded": false,
+            "layer": "state",
+            "r2_subfamily": null,
+            "refinement_source": "oracle-refinement",
+            "text": "post == pre",
+            "var": "deposits[msg.sender]",
+            "verdict": "HOLDS"
+          },
+          {
+            "canonical_text": "post == pre",
+            "class_combo": "R1",
+            "classes": [
+              "R1"
+            ],
+            "coordinate_classes": [],
+            "coordinates": [],
+            "emitted_in_test": true,
+            "guarded": false,
+            "layer": "state",
+            "r2_subfamily": null,
+            "refinement_source": "oracle-refinement",
+            "text": "post == pre",
+            "var": "discountBps[msg.sender]",
+            "verdict": "HOLDS"
+          },
+          {
+            "canonical_text": "post >= pre",
+            "class_combo": "R2",
+            "classes": [
+              "R2"
+            ],
+            "coordinate_classes": [],
+            "coordinates": [],
+            "emitted_in_test": true,
+            "guarded": false,
+            "layer": "state",
+            "r2_subfamily": "R2.1",
+            "refinement_source": "oracle-refinement",
+            "text": "post >= pre",
+            "var": "feeReceiver",
+            "verdict": "HOLDS"
+          },
+          {
+            "canonical_text": "post <= pre",
+            "class_combo": "R2",
+            "classes": [
+              "R2"
+            ],
+            "coordinate_classes": [],
+            "coordinates": [],
+            "emitted_in_test": true,
+            "guarded": false,
+            "layer": "state",
+            "r2_subfamily": "R2.1",
+            "refinement_source": "oracle-refinement",
+            "text": "post <= pre",
+            "var": "feeReceiver",
+            "verdict": "HOLDS"
+          },
+          {
+            "canonical_text": "post >= pre",
+            "class_combo": "R2",
+            "classes": [
+              "R2"
+            ],
+            "coordinate_classes": [],
+            "coordinates": [],
+            "emitted_in_test": true,
+            "guarded": false,
+            "layer": "state",
+            "r2_subfamily": "R2.1",
+            "refinement_source": "oracle-refinement",
+            "text": "post >= pre",
+            "var": "deposits[msg.sender]",
+            "verdict": "HOLDS"
+          },
+          {
+            "canonical_text": "post <= pre",
+            "class_combo": "R2",
+            "classes": [
+              "R2"
+            ],
+            "coordinate_classes": [],
+            "coordinates": [],
+            "emitted_in_test": true,
+            "guarded": false,
+            "layer": "state",
+            "r2_subfamily": "R2.1",
+            "refinement_source": "oracle-refinement",
+            "text": "post <= pre",
+            "var": "deposits[msg.sender]",
+            "verdict": "HOLDS"
+          },
+          {
+            "canonical_text": "post >= pre",
+            "class_combo": "R2",
+            "classes": [
+              "R2"
+            ],
+            "coordinate_classes": [],
+            "coordinates": [],
+            "emitted_in_test": true,
+            "guarded": false,
+            "layer": "state",
+            "r2_subfamily": "R2.1",
+            "refinement_source": "oracle-refinement",
+            "text": "post >= pre",
+            "var": "discountBps[msg.sender]",
+            "verdict": "HOLDS"
+          },
+          {
+            "canonical_text": "post <= pre",
+            "class_combo": "R2",
+            "classes": [
+              "R2"
+            ],
+            "coordinate_classes": [],
+            "coordinates": [],
+            "emitted_in_test": true,
+            "guarded": false,
+            "layer": "state",
+            "r2_subfamily": "R2.1",
+            "refinement_source": "oracle-refinement",
+            "text": "post <= pre",
+            "var": "discountBps[msg.sender]",
+            "verdict": "HOLDS"
+          },
+          {
+            "canonical_text": "path exits through revert",
+            "class_combo": "R0",
+            "classes": [
+              "R0"
+            ],
+            "coordinate_classes": [],
+            "coordinates": [],
+            "emitted_in_test": true,
+            "guarded": false,
+            "layer": "exit",
+            "r2_subfamily": null,
+            "refinement_source": null,
+            "text": "path exits through revert",
+            "var": "exit",
+            "verdict": "HOLDS"
+          }
+        ],
+        "asserts": 10,
+        "b": true,
+        "benchmark": "stress243__motivation_FeeVault",
+        "certification_source": "esbmc-certify",
+        "certified_detail_source": "esbmc-certify",
+        "certified_detail_stage4_kind": null,
+        "derived_by": {
+          "claim_budget": 0,
+          "cut_policy": "spec",
+          "esbmc_args": [
+            "--extcall-nondet",
+            "--unwindsetname",
+            "_ESBMC_alloc_nested_2d:0:16,nondet_string:0:33"
+          ],
+          "geometric_bracket": false,
+          "level0": true,
+          "level0_perturb": true,
+          "level0_points": {
+            "6": "(none)"
+          },
+          "max_holes": 3,
+          "max_region_pieces": 4,
+          "max_tx": 1,
+          "probe_ladder": true,
+          "probe_ladder_budget": 8,
+          "probes": 8,
+          "refine_rounds": 1,
+          "region_refinement_used": false,
+          "scope": "deposit,setDiscount,withdraw",
+          "shrink_rounds": 4,
+          "sibling_subtraction": true,
+          "skip_bracket": true
+        },
+        "enc": 6,
+        "exit_kind_asserts": 1,
+        "file": "<workspace>/Work/motivation-kill/stage4_repro_t1/stress243__motivation_FeeVault__cert_repro_t1/test/FeeVaultCovTest_FeeVault_withdraw_put6p1.t.sol",
+        "forge_status": "Success",
+        "fuzz_params": 2,
+        "gates": {
+          "assert": true,
+          "corpus": true,
+          "fuzz": true,
+          "green": true,
+          "width": true
+        },
+        "guarded_asserts": 0,
+        "has_r1r2": true,
+        "is_concrete": false,
+        "is_put": true,
+        "kind": "put",
+        "materialization": {
+          "fallback_after_put_attempt": false,
+          "has_R0": true,
+          "has_R1": true,
+          "has_R1_or_R2": true,
+          "has_R2": true,
+          "is_concrete": false,
+          "is_put": true,
+          "is_refusal": false,
+          "oracle_class_combinations": [
+            "R0",
+            "R1",
+            "R2"
+          ],
+          "oracle_class_combo_counts": {
+            "R0": 1,
+            "R1": 3,
+            "R2": 6
+          },
+          "oracle_class_counts": {
+            "R0": 1,
+            "R1": 3,
+            "R2": 6
+          },
+          "oracle_classes": [
+            "R0",
+            "R1",
+            "R2"
+          ],
+          "oracle_tags": [
+            "R0",
+            "R1",
+            "R2"
+          ],
+          "put_failure_reason": null,
+          "r1r2_failure_reason": null,
+          "r2_fuzz_prefilter": {
+            "candidate_budget": 96,
+            "candidates": [
+              {
+                "key": "s0:v0:equals:src0",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount - state.maxFee)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s0:v1:equals:src1",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (state.deposits[msg.sender] - amount)",
+                "var": "deposits[msg.sender]",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e0",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == msg.sender",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e0",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == msg.sender",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:a1",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [amount, amount]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:a0",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [amount, amount]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e1",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == state.feeReceiver",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e1",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == state.feeReceiver",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:a2",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [msg.value, msg.value]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:a1",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [msg.value, msg.value]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e2",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == amount",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e2",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == amount",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:a3",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [state.feeBps, state.feeBps]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:a2",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [state.feeBps, state.feeBps]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e3",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == msg.value",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e3",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == msg.value",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:a4",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [state.maxFee, state.maxFee]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:a3",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [state.maxFee, state.maxFee]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e4",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == state.feeBps",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e4",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == state.feeBps",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:a7",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [10000, 10000]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:a4",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, 0]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e5",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == state.maxFee",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e5",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == state.maxFee",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:a8",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [115792089237316195423570985008687907853269984665640564039457584007913129639935, 115792089237316195423570985008687907853269984665640564039457584007913129639935]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:a5",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [250, 250]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e8",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == 10000",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e6",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == 0",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:a9",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [1461501637330902918203684832716283019655932542975, 1461501637330902918203684832716283019655932542975]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:a6",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [10000, 10000]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e9",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == 115792089237316195423570985008687907853269984665640564039457584007913129639935",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e7",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == 250",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac0",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, pre]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:a7",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [115792089237316195423570985008687907853269984665640564039457584007913129639935, 115792089237316195423570985008687907853269984665640564039457584007913129639935]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e10",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == 1461501637330902918203684832716283019655932542975",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e8",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == 10000",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac1",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, amount]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:a8",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [1461501637330902918203684832716283019655932542975, 1461501637330902918203684832716283019655932542975]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e12",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre + pre)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e9",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == 115792089237316195423570985008687907853269984665640564039457584007913129639935",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac3",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, state.feeBps]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:a9",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [100000000000000000, 100000000000000000]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e14",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre * pre)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e10",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == 1461501637330902918203684832716283019655932542975",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac4",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, state.maxFee]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac0",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, amount]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e15",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre + amount)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e11",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == 100000000000000000",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac7",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, 10000]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac1",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, msg.value]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e16",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre - amount)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e12",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount + amount)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac8",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, 115792089237316195423570985008687907853269984665640564039457584007913129639935]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac2",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, state.feeBps]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e17",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre * amount)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e13",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount - amount)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac11",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre + pre)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac3",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, state.maxFee]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e18",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre + msg.value)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e14",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount * amount)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac13",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre * pre)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac5",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, 250]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e21",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre + state.feeBps)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e15",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount + msg.value)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac14",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre + amount)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac6",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, 10000]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e22",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre - state.feeBps)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e16",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount - msg.value)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac15",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre - amount)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac7",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, 115792089237316195423570985008687907853269984665640564039457584007913129639935]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e23",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre * state.feeBps)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e17",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount * msg.value)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac16",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre * amount)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac8",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, 1461501637330902918203684832716283019655932542975]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e24",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre + state.maxFee)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e18",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount + state.feeBps)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac20",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre + state.feeBps)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac9",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, 100000000000000000]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e25",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre - state.maxFee)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e19",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount - state.feeBps)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac21",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre - state.feeBps)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac10",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount + amount)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e26",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre * state.maxFee)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e20",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount * state.feeBps)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac22",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre * state.feeBps)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac11",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount - amount)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e33",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre + 10000)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e21",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount + state.maxFee)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac23",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre + state.maxFee)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac12",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount * amount)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e34",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre - 10000)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e23",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount * state.maxFee)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac24",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre - state.maxFee)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac13",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount + msg.value)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e35",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre * 10000)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e24",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount + 0)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac25",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre * state.maxFee)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac14",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount - msg.value)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e36",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre + 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e25",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount - 0)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac32",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre + 10000)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac15",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount * msg.value)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e37",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre - 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e26",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount * 0)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac33",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre - 10000)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac16",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount + state.feeBps)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e38",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre * 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e27",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount + 250)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac34",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre * 10000)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac17",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount - state.feeBps)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e39",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre + 1461501637330902918203684832716283019655932542975)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e28",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount - 250)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac35",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre + 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac18",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount * state.feeBps)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e40",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre - 1461501637330902918203684832716283019655932542975)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e29",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount * 250)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac36",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre - 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac19",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount + state.maxFee)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e41",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (pre * 1461501637330902918203684832716283019655932542975)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e30",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount + 10000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac37",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre * 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac20",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount - state.maxFee)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e46",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount - pre)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e31",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount - 10000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac38",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre + 1461501637330902918203684832716283019655932542975)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac21",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount * state.maxFee)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e48",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount + amount)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e32",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount * 10000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac39",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre - 1461501637330902918203684832716283019655932542975)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac22",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount + 0)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e50",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount * amount)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e33",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount + 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac40",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (pre * 1461501637330902918203684832716283019655932542975)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac23",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount - 0)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e54",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount + state.feeBps)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e34",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount - 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac45",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount - pre)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac24",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount * 0)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e55",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount - state.feeBps)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e35",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount * 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac47",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount + amount)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac25",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount + 250)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e56",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount * state.feeBps)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e36",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount + 1461501637330902918203684832716283019655932542975)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac49",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount * amount)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac26",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount - 250)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e57",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount + state.maxFee)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e37",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount - 1461501637330902918203684832716283019655932542975)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac53",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount + state.feeBps)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac27",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount * 250)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e58",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount - state.maxFee)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e38",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount * 1461501637330902918203684832716283019655932542975)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac54",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount - state.feeBps)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac28",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount + 10000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e59",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount * state.maxFee)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e39",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount + 100000000000000000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac55",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount * state.feeBps)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac29",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount - 10000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e66",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount + 10000)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e40",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount - 100000000000000000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac56",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount + state.maxFee)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac30",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount * 10000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e67",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount - 10000)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e41",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (amount * 100000000000000000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac57",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount - state.maxFee)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac31",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount + 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e68",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount * 10000)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e42",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value + amount)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac58",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount * state.maxFee)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac32",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount - 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e69",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount + 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e43",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value - amount)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac65",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount + 10000)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac33",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount * 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e70",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount - 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e44",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value * amount)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac66",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount - 10000)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac34",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount + 1461501637330902918203684832716283019655932542975)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e71",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount * 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e45",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value + msg.value)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac67",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount * 10000)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac35",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount - 1461501637330902918203684832716283019655932542975)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e72",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount + 1461501637330902918203684832716283019655932542975)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e46",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value - msg.value)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac68",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount + 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac36",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount * 1461501637330902918203684832716283019655932542975)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e73",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount - 1461501637330902918203684832716283019655932542975)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e47",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value * msg.value)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac69",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount - 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac37",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount + 100000000000000000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e74",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (amount * 1461501637330902918203684832716283019655932542975)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e48",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value + state.feeBps)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac70",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount * 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac38",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount - 100000000000000000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e79",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (msg.value - pre)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e49",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value - state.feeBps)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac71",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount + 1461501637330902918203684832716283019655932542975)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac39",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (amount * 100000000000000000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e82",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (msg.value - amount)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e50",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value * state.feeBps)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac72",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount - 1461501637330902918203684832716283019655932542975)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac40",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value + amount)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e88",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (msg.value - state.feeBps)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e51",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value + state.maxFee)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac73",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (amount * 1461501637330902918203684832716283019655932542975)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac41",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value - amount)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e91",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (msg.value - state.maxFee)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e52",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value - state.maxFee)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac78",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (msg.value - pre)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac42",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value * amount)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e100",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (msg.value - 10000)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e53",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value * state.maxFee)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac81",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (msg.value - amount)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac43",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value + msg.value)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e103",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (msg.value - 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e54",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value + 0)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac87",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (msg.value - state.feeBps)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac44",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value - msg.value)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e106",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (msg.value - 1461501637330902918203684832716283019655932542975)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e55",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value - 0)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac90",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (msg.value - state.maxFee)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac45",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value * msg.value)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e112",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (state.feeBps - pre)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e56",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value * 0)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac99",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (msg.value - 10000)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac46",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value + state.feeBps)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e115",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (state.feeBps - amount)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e57",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value + 250)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac102",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (msg.value - 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac47",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value - state.feeBps)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e120",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (state.feeBps + state.feeBps)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e58",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value - 250)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac104",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (msg.value + 1461501637330902918203684832716283019655932542975)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac48",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value * state.feeBps)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e122",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (state.feeBps * state.feeBps)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e59",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value * 250)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac105",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (msg.value - 1461501637330902918203684832716283019655932542975)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac49",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value + state.maxFee)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e123",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (state.feeBps + state.maxFee)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e60",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value + 10000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac111",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (state.feeBps - pre)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac50",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value - state.maxFee)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e124",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (state.feeBps - state.maxFee)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e61",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value - 10000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac114",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (state.feeBps - amount)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac51",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value * state.maxFee)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:equals:e125",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post == (state.feeBps * state.maxFee)",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e62",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value * 10000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v0:abs:ac119",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "post in [0, (state.feeBps + state.feeBps)]",
+                "var": "feeReceiver",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac52",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value + 0)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e63",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value + 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac53",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value - 0)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e64",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value - 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac54",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value * 0)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e65",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value * 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac55",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value + 250)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e66",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value + 1461501637330902918203684832716283019655932542975)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac56",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value - 250)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e67",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value - 1461501637330902918203684832716283019655932542975)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac57",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value * 250)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e68",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value * 1461501637330902918203684832716283019655932542975)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac58",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value + 10000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e69",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value + 100000000000000000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac59",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value - 10000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e70",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value - 100000000000000000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac60",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value * 10000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e71",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (msg.value * 100000000000000000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac61",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value + 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e72",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps + amount)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac62",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value - 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e73",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps - amount)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac63",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value * 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e74",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps * amount)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac64",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value + 1461501637330902918203684832716283019655932542975)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e75",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps + msg.value)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac65",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value - 1461501637330902918203684832716283019655932542975)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e76",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps - msg.value)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac66",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value * 1461501637330902918203684832716283019655932542975)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e77",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps * msg.value)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac67",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value + 100000000000000000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e78",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps + state.feeBps)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac68",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value - 100000000000000000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e79",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps - state.feeBps)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac69",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (msg.value * 100000000000000000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e80",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps * state.feeBps)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac70",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps + amount)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e81",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps + state.maxFee)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac71",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps - amount)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e82",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps - state.maxFee)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac72",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps * amount)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e83",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps * state.maxFee)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac73",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps + msg.value)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e84",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps + 0)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac74",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps - msg.value)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e85",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps - 0)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac75",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps * msg.value)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e86",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps * 0)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac76",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps + state.feeBps)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e87",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps + 250)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac77",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps - state.feeBps)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e88",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps - 250)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac78",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps * state.feeBps)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e89",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps * 250)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac79",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps + state.maxFee)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e90",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps + 10000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac80",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps - state.maxFee)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e91",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps - 10000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac81",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps * state.maxFee)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e92",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps * 10000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac82",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps + 0)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e93",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps + 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac83",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps - 0)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e94",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps - 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac84",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps * 0)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e95",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps * 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac85",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps + 250)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e96",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps + 1461501637330902918203684832716283019655932542975)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac86",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps - 250)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e97",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps - 1461501637330902918203684832716283019655932542975)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac87",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps * 250)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e98",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps * 1461501637330902918203684832716283019655932542975)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac88",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps + 10000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e99",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps + 100000000000000000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac89",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps - 10000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e100",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps - 100000000000000000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac90",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps * 10000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e101",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.feeBps * 100000000000000000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac91",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps + 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e102",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee + amount)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac92",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps - 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e103",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee - amount)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac93",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps * 115792089237316195423570985008687907853269984665640564039457584007913129639935)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e104",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee * amount)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac94",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps + 1461501637330902918203684832716283019655932542975)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e105",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee + msg.value)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac95",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps - 1461501637330902918203684832716283019655932542975)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e106",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee - msg.value)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac96",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps * 1461501637330902918203684832716283019655932542975)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e107",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee * msg.value)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac97",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps + 100000000000000000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e108",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee + state.feeBps)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac98",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps - 100000000000000000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e109",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee - state.feeBps)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac99",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.feeBps * 100000000000000000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e110",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee * state.feeBps)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac100",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee + amount)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e111",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee + state.maxFee)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac101",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee - amount)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e112",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee - state.maxFee)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac102",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee * amount)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e113",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee * state.maxFee)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac103",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee + msg.value)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e114",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee + 0)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac104",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee - msg.value)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e115",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee - 0)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac105",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee * msg.value)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e116",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee * 0)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac106",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee + state.feeBps)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e117",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee + 250)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac107",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee - state.feeBps)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e118",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee - 250)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac108",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee * state.feeBps)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e119",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee * 250)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac109",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee + state.maxFee)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e120",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee + 10000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac110",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee - state.maxFee)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e121",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee - 10000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac111",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee * state.maxFee)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e122",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee * 10000)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac112",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee + 0)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e123",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee + 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac113",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee - 0)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e124",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee - 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac114",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee * 0)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e125",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee * 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac115",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee + 250)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e126",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee + 1461501637330902918203684832716283019655932542975)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac116",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee - 250)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:equals:e127",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return == (state.maxFee - 1461501637330902918203684832716283019655932542975)",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac117",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee * 250)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              },
+              {
+                "key": "s1:v1:abs:ac118",
+                "reason": "rollback path has no observable R2 post-state",
+                "text": "return in [0, (state.maxFee + 10000)]",
+                "var": "return",
+                "verdict": "NOT-RUN"
+              }
+            ],
+            "command": [],
+            "enabled": true,
+            "fuzz_runs": 64,
+            "not_refuted": 0,
+            "not_run": 381,
+            "proof_consumer": "ESBMC",
+            "proves_candidates": false,
+            "ran": 0,
+            "reason": "rollback path has no observable R2 post-state",
+            "refutation_only": true,
+            "refuted": 0,
+            "rendered": 0,
+            "requested": 381,
+            "returncode": null,
+            "selected": 96,
+            "timed_out": false
+          },
+          "r2_ladder": {
+            "candidate_combo_counts": {
+              "R1+R2": 21,
+              "R2": 360
+            },
+            "candidate_count": 381,
+            "candidate_examples": [
+              {
+                "key": "s0:v0:equals:src0",
+                "r2_subfamily": "R2.3",
+                "text": "return == (amount - state.maxFee)",
+                "var": "return"
+              },
+              {
+                "key": "s0:v1:equals:src1",
+                "r2_subfamily": "R2.3",
+                "text": "post == (state.deposits[msg.sender] - amount)",
+                "var": "deposits[msg.sender]"
+              },
+              {
+                "key": "s1:v0:equals:e0",
+                "r2_subfamily": "R2.3",
+                "text": "post == msg.sender",
+                "var": "feeReceiver"
+              },
+              {
+                "key": "s1:v1:equals:e0",
+                "r2_subfamily": "R2.3",
+                "text": "return == msg.sender",
+                "var": "return"
+              },
+              {
+                "key": "s1:v0:abs:a1",
+                "r2_subfamily": "R2.3",
+                "text": "post in [amount, amount]",
+                "var": "feeReceiver"
+              },
+              {
+                "key": "s1:v1:abs:a0",
+                "r2_subfamily": "R2.3",
+                "text": "return in [amount, amount]",
+                "var": "return"
+              },
+              {
+                "key": "s1:v0:equals:e1",
+                "r2_subfamily": "R2.3",
+                "text": "post == state.feeReceiver",
+                "var": "feeReceiver"
+              },
+              {
+                "key": "s1:v1:equals:e1",
+                "r2_subfamily": "R2.3",
+                "text": "return == state.feeReceiver",
+                "var": "return"
+              }
+            ],
+            "dedup_dropped": 133,
+            "esbmc_proved": 0,
+            "esbmc_refuted": 0,
+            "esbmc_rows_total": 0,
+            "esbmc_unknown": 0,
+            "fuzz_not_refuted": 0,
+            "fuzz_not_run": 381,
+            "fuzz_proves_candidates": false,
+            "fuzz_refutation_only": true,
+            "fuzz_refuted": 0,
+            "fuzz_rendered": 0,
+            "fuzz_selected": 96,
+            "proof_consumer": "ESBMC",
+            "proved_combo_counts": {},
+            "r2_subfamily_counts": {
+              "R2.1": 0,
+              "R2.2": 0,
+              "R2.3": 0
+            },
+            "requested": true,
+            "row_combo_counts": {},
+            "skip_reason": "rollback path has no observable R2 post-state",
+            "soundness_note": "Forge fuzz is used only to refute candidates with concrete counterexamples. HOLDS/PUT-valid requires ESBMC proof.",
+            "survivors_sent_to_esbmc": 0,
+            "verifier_rows": []
+          },
+          "r2_requested": true,
+          "wide_fuzz_coords": [
+            "amount",
+            "msg.sender"
+          ]
+        },
+        "materialized_put": true,
+        "oracle_class_combinations": [
+          "R0",
+          "R1",
+          "R2"
+        ],
+        "oracle_class_combo_counts": {
+          "R0": 1,
+          "R1": 3,
+          "R2": 6
+        },
+        "oracle_class_counts": {
+          "R0": 1,
+          "R1": 3,
+          "R2": 6
+        },
+        "oracle_classes": [
+          "R0",
+          "R1",
+          "R2"
+        ],
+        "parameterized_width": true,
+        "piece": "1",
+        "put_failure_reason": null,
+        "put_json": "<workspace>/Work/motivation-kill/stage4_repro_t1/_wd/stress243__motivation_FeeVault__withdraw__pf193__6p1__cert_repro_t1/put.json",
+        "r1r2_failure_reason": null,
+        "rc": 0,
+        "refusal_reason": null,
+        "refused": false,
+        "region_refinement_used": false,
+        "rendered_width": {
+          "amount": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+          "msg.sender": 1461501637330902918203684832716283019655932542975
+        },
+        "stage2_source": "certified-region",
+        "stage4_kind": "certified-region",
+        "stale": null,
+        "storage_layout_available": true,
+        "storage_layout_error": null,
+        "test": "test_put_FeeVault_withdraw_path6p1",
+        "timing": {
+          "generation_timeout_s": 588,
+          "generation_wall_s": 8.397,
+          "put_driver_wall_s": 8.745
+        },
+        "unconditional_asserts": 10,
+        "unit": "withdraw",
+        "valid_reference_test": true,
+        "verifier_asserts": 9
+      },
+      {
+        "assertion_backed": false,
+        "assertion_backed_non_parameterized": false,
+        "assertion_backed_parameterized": false,
+        "assertion_oracles": [
+          {
+            "assertion": "assertEq(_veriput_fixed_state_feeReceiver_1, uint256(0), \"fixed witness state\");",
+            "class": "concrete-value",
+            "expected": "uint256(0)",
+            "kind": "storage-slot-post-state",
+            "observed": "_veriput_fixed_state_feeReceiver_1",
+            "provenance": "stage2-witness",
+            "source": "vm.load",
+            "storage_expression": "(uint256(vm.load(address(c0), bytes32(uint256(1)))) & 1461501637330902918203684832716283019655932542975)",
+            "storage_offset_bytes": 0,
+            "storage_slot": 1,
+            "storage_variable": "feeReceiver",
+            "storage_width_bytes": 20,
+            "target_receiver": "c0"
+          },
+          {
+            "assertion": "assertEq(_veriput_fixed_state_owner_3, uint256(0), \"fixed witness state\");",
+            "class": "concrete-value",
+            "expected": "uint256(0)",
+            "kind": "storage-slot-post-state",
+            "observed": "_veriput_fixed_state_owner_3",
+            "provenance": "stage2-witness",
+            "source": "vm.load",
+            "storage_expression": "(uint256(vm.load(address(c0), bytes32(uint256(0)))) & 1461501637330902918203684832716283019655932542975)",
+            "storage_offset_bytes": 0,
+            "storage_slot": 0,
+            "storage_variable": "owner",
+            "storage_width_bytes": 20,
+            "target_receiver": "c0"
+          },
+          {
+            "assertion": "assertFalse(ok6, \"value sent to a non-payable entry must revert\");",
+            "class": "R0",
+            "expected": false,
+            "kind": "call-status",
+            "observed": "ok6",
+            "provenance": "stage2-witness",
+            "target_receiver": "c0"
+          }
+        ],
+        "asserts": 3,
+        "b": false,
+        "benchmark": "stress243__motivation_FeeVault",
+        "certification_source": null,
+        "certified_detail_source": null,
+        "certified_detail_stage4_kind": null,
+        "concrete_reason": "Stage-2 no-coordinate-concrete-fallback with witness_check=NOT-CERTIFIED-CE-FALLBACK",
+        "enc": 2,
+        "exit_kind_asserts": 1,
+        "file": "<workspace>/Work/motivation-kill/stage4_repro_t1/stress243__motivation_FeeVault__cert_repro_t1/test/FeeVaultCovTest_FeeVault_withdraw_concrete2_fb.t.sol",
+        "forge_status": "Success",
+        "fuzz_params": 0,
+        "gates": {
+          "assert": null,
+          "corpus": true,
+          "fuzz": false,
+          "green": true,
+          "width": null
+        },
+        "guarded_asserts": 0,
+        "has_r1r2": false,
+        "is_concrete": true,
+        "is_put": false,
+        "kind": "concrete",
+        "materialization": {
+          "fallback_after_put_attempt": false,
+          "has_R0": false,
+          "has_R1": false,
+          "has_R1_or_R2": false,
+          "has_R2": false,
+          "is_concrete": true,
+          "is_put": false,
+          "is_refusal": false,
+          "oracle_class_combinations": [],
+          "oracle_class_combo_counts": {},
+          "oracle_class_counts": {},
+          "oracle_classes": [],
+          "oracle_tags": [],
+          "put_failure_reason": "Stage-2 concrete-only fallback; no assertion ladder or PUT proof was run",
+          "r1r2_failure_reason": "Stage-2 concrete-only fallback; no assertion ladder or PUT proof was run",
+          "r2_fuzz_prefilter": {
+            "enabled": false
+          },
+          "r2_ladder": {},
+          "r2_requested": false,
+          "wide_fuzz_coords": []
+        },
+        "materialized_put": false,
+        "oracle_class_combinations": [],
+        "oracle_class_combo_counts": {},
+        "oracle_class_counts": {},
+        "oracle_classes": [],
+        "parameterized_width": false,
+        "piece": null,
+        "put_failure_reason": "Stage-2 concrete-only fallback; no assertion ladder or PUT proof was run",
+        "put_json": "<workspace>/Work/motivation-kill/stage4_repro_t1/_wd/stress243__motivation_FeeVault__withdraw__pf193__2__cert_repro_t1/put.json",
+        "r1r2_failure_reason": "Stage-2 concrete-only fallback; no assertion ladder or PUT proof was run",
+        "rc": 0,
+        "refusal_reason": null,
+        "refused": false,
+        "rendered_width": {},
+        "stage2_source": "no-coordinate-concrete-fallback",
+        "stage2_witness_check": "NOT-CERTIFIED-CE-FALLBACK",
+        "stage4_kind": "no-coordinate-concrete-fallback",
+        "stale": null,
+        "storage_layout_available": null,
+        "storage_layout_error": null,
+        "test": "test_cov_5",
+        "timing": {
+          "generation_timeout_s": 580,
+          "generation_wall_s": 17.4,
+          "put_driver_wall_s": 17.715
+        },
+        "unconditional_asserts": 3,
+        "unit": "withdraw",
+        "valid_reference_test": true,
+        "verifier_asserts": 0
+      }
+    ],
+    "stage2_source_counts": {
+      "certified-region": 1,
+      "no-coordinate-concrete-fallback": 1
+    },
+    "stage4_candidate_rows": 2,
+    "stale": 0,
+    "storage_layout_counts": {
+      "available": 1
+    },
+    "valid_reference_tests": {
+      "concrete": 1,
+      "put": 1,
+      "total": 2
+    }
+  },
+  "emission": {
+    "certified_region_rows": 2,
+    "concrete_replays_emitted": 1,
+    "puts_emitted": 1,
+    "stage4_candidate_rows": 2,
+    "with_both": 1,
+    "with_fuzz_parameters": 1,
+    "with_oracle": 1
+  },
+  "max_tx": 1,
+  "only": "",
+  "quality": {
+    "concrete_rows": 1,
+    "put_rate_among_valid": 0.5,
+    "put_rows": 1,
+    "r1r2_rate_among_valid": 0.5,
+    "r1r2_rows": 1,
+    "valid_reference_rows": 2
+  },
+  "retained_concrete_bases": [],
+  "schema": "veriput-put-summary/1",
+  "scope": "deposit,setDiscount,withdraw",
+  "stage2": {
+    "certified": 1,
+    "concrete_fallback": 1,
+    "detail_unknown": 0,
+    "method_unsupported": 0,
+    "no_verdict": 0,
+    "not_certified": 1,
+    "records": 1,
+    "witnessed": 2,
+    "witnessed_unknown": 0
+  },
+  "stage4_recipe_version": "veriput-strong/30-free-state-coords",
+  "timing": {
+    "emission_wall_s": 26.48,
+    "forge_timeout_s_per_run": 600,
+    "foundry_replay_outside_generation_timeout": true,
+    "foundry_replay_wall_s": 2.349,
+    "generation_timeout_s": 600,
+    "generation_wall_s": 26.48,
+    "total_wall_s": 28.837
+  }
+}

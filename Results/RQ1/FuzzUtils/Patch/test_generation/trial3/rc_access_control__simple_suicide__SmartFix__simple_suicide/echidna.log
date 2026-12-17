@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (0.511314071s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/rc_access_control__simple_suicide__SmartFix__simple_suicide/src/flat.sol:SimpleSuicide
 Running slither on `src/flat.sol`... Done! (-0.390044869s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 102 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/3413045595062164148.txt
+ Saved reproducer to corpus/coverage/3413045595062164148.txt
 [Worker 0] New coverage: 191 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/2069620591343011445.txt
+ Saved reproducer to corpus/coverage/2069620591343011445.txt
 [status] tests: 0/3, fuzzing: 38985/100000000, values: [], cov: 191, corpus: 2, gas/s: 323786501
 [status] tests: 0/3, fuzzing: 70305/100000000, values: [], cov: 191, corpus: 2, gas/s: 259895677
 [status] tests: 0/3, fuzzing: 98502/100000000, values: [], cov: 191, corpus: 2, gas/s: 234262477
@@ -222,3 +222,4 @@ Saving test reproducers... Done! (0.000001288s)
 Saving corpus... Done! (0.000149242s)
 Saving foundry reproducers... Done! (0.000492653s)
 Saving coverage... Done! (0.002782836s)
+

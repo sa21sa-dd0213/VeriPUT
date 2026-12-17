@@ -1,10 +1,10 @@
 Compiling `src/flat.sol`... Done! (0.625170797s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/euler-xyz__euler-vault-kit__HookTargetSynth/src/flat.sol:HookTargetSynth
 Running slither on `src/flat.sol`... Done! (0.625405115s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 381 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/8626985438627285683.txt
+ Saved reproducer to corpus/coverage/8626985438627285683.txt
 [status] tests: 0/3, fuzzing: 27867/100000000, values: [], cov: 381, corpus: 1, gas/s: 199850204
 [status] tests: 0/3, fuzzing: 53519/100000000, values: [], cov: 381, corpus: 1, gas/s: 183963492
 [status] tests: 0/3, fuzzing: 76463/100000000, values: [], cov: 381, corpus: 1, gas/s: 164522157
@@ -220,3 +220,4 @@ Saving test reproducers... Done! (0.000001936s)
 Saving corpus... Done! (0.00015682s)
 Saving foundry reproducers... Done! (0.000898396s)
 Saving coverage... Done! (0.022880345s)
+

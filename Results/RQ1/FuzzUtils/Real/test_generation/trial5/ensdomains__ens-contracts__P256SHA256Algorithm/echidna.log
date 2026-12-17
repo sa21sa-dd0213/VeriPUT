@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (0.482107612s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ensdomains__ens-contracts__P256SHA256Algorithm/src/flat.sol:P256SHA256Algorithm
 Running slither on `src/flat.sol`... Done! (0.402180418s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 300 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/7948019482248732194.txt
+ Saved reproducer to corpus/coverage/7948019482248732194.txt
 [Worker 0] New coverage: 303 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/4642680290986881062.txt
+ Saved reproducer to corpus/coverage/4642680290986881062.txt
 [status] tests: 0/2, fuzzing: 20971/100000000, values: [], cov: 303, corpus: 2, gas/s: 167946008
 [status] tests: 0/2, fuzzing: 40557/100000000, values: [], cov: 303, corpus: 2, gas/s: 156855868
 [status] tests: 0/2, fuzzing: 59018/100000000, values: [], cov: 303, corpus: 2, gas/s: 147865581
@@ -221,3 +221,4 @@ Saving test reproducers... Done! (0.000000972s)
 Saving corpus... Done! (0.000192093s)
 Saving foundry reproducers... Done! (0.000663918s)
 Saving coverage... Done! (0.005997335s)
+

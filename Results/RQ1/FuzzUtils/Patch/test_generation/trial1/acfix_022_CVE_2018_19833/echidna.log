@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.476539403s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/acfix_022_CVE_2018_19833/src/flat.sol:ERCDDAToken
 Running slither on `src/flat.sol`... Done! (0.590058296s)
 
 echidna: Constructor arguments are required: [("initialSupply",uint256),("tokenName",string),("tokenSymbol",string)]

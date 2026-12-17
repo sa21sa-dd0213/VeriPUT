@@ -11,19 +11,19 @@ contract CCSolBMCDerived is Test {
     receive() external payable {}
 
     function setUp() public {
-
-
-
+        // ⛔ HARNESS CONVENTION, not tool output: constructor arguments are zero-valued.
+        // A counterexample never carries them; the same convention applies to every tool
+        // so the comparison does not turn on CE format.
         target = new FrontRunner();
     }
 
     function test_ce_0_kill() public {
-
+        // counterexample #0, violated assertion at line 198
 
         target.kill();
     }
     function test_ce_1_approve() public {
-
+        // counterexample #2, violated assertion at line 222
 
         target.approve(ERC20(address(uint160(0))));
     }

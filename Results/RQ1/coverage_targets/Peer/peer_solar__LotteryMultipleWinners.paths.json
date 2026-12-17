@@ -1,0 +1,188 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 14,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "LotteryMultipleWinners",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 25,
+  "path_reachable_branch_items": 14,
+  "runtime_anchor_pcs": 14,
+  "runtime_instructions": 1685,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "efa5b4889bd4d90b9b8a1585d48350e3519d50ae1ecffa1097c621aacdab90a0",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "peer_solar__LotteryMultipleWinners",
+  "unanchored_branch_items": 0,
+  "units": {
+    "0x1a0de74c": {
+      "dfa": {
+        "accepting": [
+          3
+        ],
+        "edges": [
+          {
+            "18:0:0": 1,
+            "18:0:1": 2
+          },
+          {
+            "-1:-1:1": 3
+          },
+          {
+            "-1:-1:0": 3,
+            "-1:-1:1": 3
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        201
+      ],
+      "entry_states": 1,
+      "language_states": 4,
+      "machine_states": 1631,
+      "path_count": 3,
+      "source_range": [
+        871,
+        1107
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x1a9b0b7c": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "50:6:0": 2,
+            "50:6:1": 2
+          },
+          {},
+          {
+            "-1:-1:0": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        472
+      ],
+      "entry_states": 1,
+      "language_states": 3,
+      "machine_states": 189,
+      "path_count": 4,
+      "source_range": [
+        1371,
+        1623
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xc885bc58": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:1": 1,
+            "42:4:0": 2,
+            "42:4:1": 3,
+            "50:6:0": 4,
+            "50:6:1": 4
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          },
+          {
+            "43:5:0": 2,
+            "43:5:1": 5
+          },
+          {
+            "42:4:0": 2,
+            "42:4:1": 3
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        624
+      ],
+      "entry_states": 1,
+      "language_states": 6,
+      "machine_states": 397,
+      "path_count": 13,
+      "source_range": [
+        1113,
+        1365
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xcb3e9b84": {
+      "dfa": {
+        "accepting": [
+          3
+        ],
+        "edges": [
+          {
+            "28:1:0": 1,
+            "28:1:1": 2
+          },
+          {
+            "-1:-1:1": 3
+          },
+          {
+            "29:2:0": 1,
+            "29:2:1": 4
+          },
+          {},
+          {
+            "-1:-1:1": 3,
+            "30:3:0": 1,
+            "30:3:1": 5
+          },
+          {
+            "-1:-1:0": 3
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        996
+      ],
+      "entry_states": 1,
+      "language_states": 6,
+      "machine_states": 424,
+      "path_count": 5,
+      "source_range": [
+        532,
+        865
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

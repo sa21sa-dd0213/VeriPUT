@@ -1,14 +1,14 @@
 Compiling `src/flat.sol`... Done! (0.476780275s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_soltg__constructor_6/src/flat.sol:B6
 Running slither on `src/flat.sol`... Done! (0.398469405s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 257 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/4904670715838378563.txt
+ Saved reproducer to corpus/coverage/4904670715838378563.txt
 [Worker 0] New coverage: 282 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/7791153855543551569.txt
+ Saved reproducer to corpus/coverage/7791153855543551569.txt
 [Worker 0] New coverage: 285 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/8244322242816281972.txt
+ Saved reproducer to corpus/coverage/8244322242816281972.txt
 [status] tests: 0/4, fuzzing: 29911/100000000, values: [], cov: 285, corpus: 3, gas/s: 240545610
 [status] tests: 0/4, fuzzing: 61387/100000000, values: [], cov: 285, corpus: 3, gas/s: 253073072
 [status] tests: 0/4, fuzzing: 90225/100000000, values: [], cov: 285, corpus: 3, gas/s: 231878161
@@ -42,7 +42,7 @@ Saved reproducer to corpus/coverage/8244322242816281972.txt
 [status] tests: 0/4, fuzzing: 879325/100000000, values: [], cov: 285, corpus: 3, gas/s: 232350483
 [status] tests: 0/4, fuzzing: 907508/100000000, values: [], cov: 285, corpus: 3, gas/s: 226632778
 [Worker 0] New coverage: 285 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/7979464275061043136.txt
+ Saved reproducer to corpus/coverage/7979464275061043136.txt
 [status] tests: 0/4, fuzzing: 935818/100000000, values: [], cov: 285, corpus: 4, gas/s: 227600597
 [status] tests: 0/4, fuzzing: 964008/100000000, values: [], cov: 285, corpus: 4, gas/s: 226534287
 [status] tests: 0/4, fuzzing: 991494/100000000, values: [], cov: 285, corpus: 4, gas/s: 220942929
@@ -227,3 +227,4 @@ Saving test reproducers... Done! (0.000001292s)
 Saving corpus... Done! (0.000183928s)
 Saving foundry reproducers... Done! (0.00094505s)
 Saving coverage... Done! (0.003670625s)
+

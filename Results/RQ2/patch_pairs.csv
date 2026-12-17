@@ -1,0 +1,121 @@
+subject,source,vulnerability,vulnerable_version_from,detected,how_the_test_fails,family,checks_patched_behaviour,is_the_vulnerability,transactions_needed,undetected_reason
+acfix_002_Templedao,ACFix,access control,on-chain or project,no,,,,,1,"valid tests, none on the patched function"
+acfix_015_CVE_2018_10666,ACFix,access control,on-chain or project,yes,an assertion fails after the target call,R0,yes,yes,1,
+acfix_016_CVE_2018_10705,ACFix,access control,on-chain or project,yes,an assertion fails after the target call,R0,yes,yes,1,
+acfix_021_CVE_2018_19832,ACFix,access control,on-chain or project,yes,an assertion fails after the target call,R0,yes,yes,1,
+acfix_022_CVE_2018_19833,ACFix,access control,on-chain or project,yes,an assertion fails after the target call,R0,yes,yes,1,
+acfix_026_CVE_2019_15080,ACFix,access control,on-chain or project,yes,an assertion fails after the target call,R0,yes,yes,1,
+acfix_030_CVE_2021_34272,ACFix,access control,on-chain or project,yes,an assertion fails after the target call,R0,yes,yes,1,
+acfix_031_CVE_2021_34273,ACFix,access control,on-chain or project,yes,an assertion fails after the target call,R0,yes,yes,1,
+acfix_032_CVE_2021_39167,ACFix,access control,on-chain or project,no,,,,,cannot tell,"valid tests, none on the patched function"
+acfix_033_CVE_2021_39168,ACFix,access control,on-chain or project,no,,,,,cannot tell,"valid tests, none on the patched function"
+acfix_077_L1Block,ACFix,access control,on-chain or project,yes,an assertion fails after the target call,R0,yes,no,1,
+acfix_088_EmergencyOracleFactory,ACFix,access control,on-chain or project,yes,an assertion fails after the target call,R0;fixed replay,yes,yes,1,
+acfix_3_5_015_CVE_2018_10666,ACFix-3.5,access control,on-chain or project,yes,an assertion fails after the target call,R0,yes,yes,1,
+acfix_3_5_016_CVE_2018_10705,ACFix-3.5,access control,on-chain or project,yes,an assertion fails after the target call,R0,yes,yes,1,
+acfix_3_5_076_RoundFactory,ACFix-3.5,access control,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+acfix_3_5_077_L1Block,ACFix-3.5,access control,on-chain or project,no,,,,,no difference,a test on the patched function passes on both versions
+acfix_3_5_088_EmergencyOracleFactory,ACFix-3.5,access control,on-chain or project,yes,an assertion fails after the target call,R0,yes,yes,1,
+acfix_3_5_101_ANCHToken,ACFix-3.5,access control,on-chain or project,no,,,,,cannot tell,no valid test
+acfix_fixlink_DepositLog,ACFix-fixlink,access control,on-chain or project,yes,the test does not build,,no,no,1,
+acfix_fixlink_DnGmxBatchingManager,ACFix-fixlink,access control,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+acfix_fixlink_MStableYieldSource,ACFix-fixlink,access control,on-chain or project,no,,,,,1,no valid test
+acfix_fixlink_Product,ACFix-fixlink,access control,on-chain or project,no,,,,,>1,"valid tests, none on the patched function"
+acfix_fixlink_Product2,ACFix-fixlink,access control,on-chain or project,no,,,,,>1,"valid tests, none on the patched function"
+acfix_llama3_017_CVE_2018_11329,ACFix-llama3,access control,on-chain or project,yes,an assertion fails after the target call,R0,yes,yes,1,
+acfix_llama3_022_CVE_2018_19833,ACFix-llama3,access control,on-chain or project,yes,an assertion fails after the target call,R0,yes,yes,1,
+acfix_llama3_024_CVE_2019_15078,ACFix-llama3,access control,on-chain or project,yes,"at the witness, the call returns where the patched version reverts",R0,yes,yes,1,
+acfix_real_BaseEscalationManager,ACFix-real,access control,on-chain or project,yes,the test does not build,,no,no,1,
+acfix_real_FlashGovernanceArbiter,ACFix-real,access control,on-chain or project,yes,an assertion fails after the target call,R1,no,no,cannot tell,
+ct_20_Pool_sol_Synth_sol_Failing_Max_Value_Al,ContractTinker,application-specific logic,on-chain or project,no,,,,,cannot tell,no valid test
+ct_5_Proposals_can_be_cancelled,ContractTinker,application-specific logic,on-chain or project,no,,,,,>1,a test on the patched function passes on both versions
+pop_001_Multicall,PoP,application-specific logic,on-chain or project,yes,the test does not build,,no,no,>1,
+pop_009_PrivatePool,PoP,application-specific logic,on-chain or project,no,,,,,cannot tell,"valid tests, none on the patched function"
+pop_018_PrivatePool,PoP,application-specific logic,on-chain or project,no,,,,,>1,"valid tests, none on the patched function"
+pop_020_GSPFunding,PoP,application-specific logic,on-chain or project,no,,,,,>1,"valid tests, none on the patched function"
+pop_032_PuttyV2,PoP,application-specific logic,on-chain or project,no,,,,,cannot tell,"valid tests, none on the patched function"
+pop_033_PrivatePool,PoP,application-specific logic,on-chain or project,no,,,,,1,"valid tests, none on the patched function"
+pop_042_VaultAdapter,PoP,application-specific logic,on-chain or project,no,,,,,>1,"valid tests, none on the patched function"
+pop_046_CVXStaker,PoP,application-specific logic,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+pop_048_PrivatePool,PoP,application-specific logic,on-chain or project,no,,,,,cannot tell,"valid tests, none on the patched function"
+pop_049_Cooler,PoP,application-specific logic,on-chain or project,no,,,,,>1,"valid tests, none on the patched function"
+pop_051_LiquidityPool,PoP,application-specific logic,on-chain or project,no,,,,,>1,"valid tests, none on the patched function"
+pop_058_PuttyV2,PoP,application-specific logic,on-chain or project,no,,,,,1,"valid tests, none on the patched function"
+pop_066_LRTDepositPool,PoP,application-specific logic,on-chain or project,no,,,,,cannot tell,a test on the patched function passes on both versions
+pop_070_PhiNFT1155,PoP,application-specific logic,on-chain or project,no,,,,,>1,"valid tests, none on the patched function"
+pop_077_GameItems,PoP,application-specific logic,on-chain or project,no,,,,,>1,"valid tests, none on the patched function"
+pop_077_MergingPool,PoP,application-specific logic,on-chain or project,no,,,,,>1,a test on the patched function passes on both versions
+rc_access_control__mycontract__SmartFix__mycontract,RepairComp,access control,benchmark,yes,"at the witness, the call reverts where the patched version returns",R0,yes,no,1,
+rc_access_control__mycontract__SolGPT__mycontract_2round,RepairComp,access control,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_access_control__mycontract__sGuard__mycontract,RepairComp,access control,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_access_control__phishable__SmartFix__phishable,RepairComp,access control,benchmark,yes,"at the witness, the call reverts where the patched version returns",R0,yes,no,1,
+rc_access_control__phishable__TIPS__phishable,RepairComp,access control,benchmark,yes,"at the witness, the call reverts where the patched version returns",R0,yes,no,1,
+rc_access_control__phishable__sGuardPlus__phishable,RepairComp,access control,benchmark,yes,"at the witness, the call reverts where the patched version returns",R0,yes,no,1,
+rc_access_control__phishable__sGuard__phishable,RepairComp,access control,benchmark,yes,"at the witness, the call reverts where the patched version returns",R0,yes,no,1,
+rc_access_control__proxy__SolGPT__proxy_4round,RepairComp,access control,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_access_control__simple_suicide__SmartFix__simple_suicide,RepairComp,access control,benchmark,yes,an assertion fails after the target call,R0,yes,yes,1,
+rc_access_control__simple_suicide__sGuardPlus__simple_suicide,RepairComp,access control,benchmark,yes,an assertion fails after the target call,R0,yes,yes,1,
+rc_access_control__wallet_02_refund_nosub__SmartFix__wallet_02_refund_nosub,RepairComp,access control,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_access_control__wallet_02_refund_nosub__SolGPT__wallet_02_refund_nosub_2round,RepairComp,access control,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_bad_randomness__old_blockhash__SolGPT__old_blockhash_1round,RepairComp,bad randomness,benchmark,yes,"at the witness, the call returns where the patched version reverts",R0,yes,no,>1,
+rc_bad_randomness__old_blockhash__SolGPT__old_blockhash_2round,RepairComp,bad randomness,benchmark,yes,"at the witness, the call returns where the patched version reverts",R0,yes,no,>1,
+rc_bad_randomness__old_blockhash__SolGPT__old_blockhash_3round,RepairComp,bad randomness,benchmark,yes,"at the witness, the call returns where the patched version reverts",R0,yes,no,>1,
+rc_reentrancy__modifier_reentrancy__SmartFix__modifier_reentrancy,RepairComp,reentrancy,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_reentrancy__reentrancy_bonus__SmartFix__reentrancy_bonus,RepairComp,reentrancy,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_reentrancy__reentrancy_dao__SmartFix__reentrancy_dao,RepairComp,reentrancy,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_reentrancy__reentrancy_dao__SolGPT__reentrancy_dao_1round,RepairComp,reentrancy,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_reentrancy__reentrancy_dao__sGuardPlus__reentrancy_dao,RepairComp,reentrancy,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_reentrancy__reentrancy_simple__SmartFix__reentrancy_simple,RepairComp,reentrancy,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_reentrancy__reentrancy_simple__sGuard__reentrancy_simple,RepairComp,reentrancy,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_time_manipulation__ether_lotto__SolGPT__ether_lotto_1round,RepairComp,time manipulation,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_time_manipulation__ether_lotto__SolGPT__ether_lotto_2round,RepairComp,time manipulation,benchmark,no,,,,,1,a test on the patched function passes on both versions
+rc_time_manipulation__roulette__SolGPT__roulette_1round,RepairComp,time manipulation,benchmark,yes,an assertion fails after the target call,R2.1,yes,cannot tell,1,
+rc_time_manipulation__roulette__SolGPT__roulette_3round,RepairComp,time manipulation,benchmark,no,,,,,1,"valid tests, none on the patched function"
+rc_unchecked_low_level_calls__0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e__SolGPT__0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e_3round,RepairComp,unchecked low-level call,on-chain or project,yes,the deployment fails,,yes,no,>1,
+rc_unchecked_low_level_calls__0x2972d548497286d18e92b5fa1f8f9139e5653fd2__SolGPT__0x2972d548497286d18e92b5fa1f8f9139e5653fd2_3round,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rc_unchecked_low_level_calls__0x4051334adc52057aca763453820cb0e045076ef3__SolGPT__0x4051334adc52057aca763453820cb0e045076ef3_2round,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rc_unchecked_low_level_calls__0x4051334adc52057aca763453820cb0e045076ef3__TIPS__0x4051334adc52057aca763453820cb0e045076ef3U1,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rc_unchecked_low_level_calls__0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152__SolGPT__0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152_1round,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rc_unchecked_low_level_calls__0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152__TIPS__0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152U1,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rc_unchecked_low_level_calls__0x7d09edb07d23acb532a82be3da5c17d9d85806b4__TIPS__0x7d09edb07d23acb532a82be3da5c17d9d85806b4U2,RepairComp,unchecked low-level call,on-chain or project,no,,,,,>1,a test on the patched function passes on both versions
+rc_unchecked_low_level_calls__0xa1fceeff3acc57d257b917e30c4df661401d6431__SolGPT__0xa1fceeff3acc57d257b917e30c4df661401d6431_1round,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rc_unchecked_low_level_calls__0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7__sGuardPlus__0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rc_unchecked_low_level_calls__0xd5967fed03e85d1cce44cab284695b41bc675b5c__SolGPT__0xd5967fed03e85d1cce44cab284695b41bc675b5c_1round,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rc_unchecked_low_level_calls__0xe894d54dca59cb53fe9cbc5155093605c7068220__TIPS__0xe894d54dca59cb53fe9cbc5155093605c7068220U1,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rcx_reentrancy__0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4__SmartFix,RepairComp,reentrancy,on-chain or project,yes,"at the witness, the call returns where the patched version reverts",R0,yes,no,1,
+rcx_reentrancy__0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1__SmartFix,RepairComp,reentrancy,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rcx_reentrancy__0x4e73b32ed6c35f570686b89848e5f39f20ecc106__SmartFix,RepairComp,reentrancy,on-chain or project,yes,"at the witness, the call returns where the patched version reverts",R0,yes,no,1,
+rcx_reentrancy__0x561eac93c92360949ab1f1403323e6db345cbf31__SmartFix,RepairComp,reentrancy,on-chain or project,yes,"at the witness, the call returns where the patched version reverts",R0,yes,no,1,
+rcx_reentrancy__0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3__SmartFix,RepairComp,reentrancy,on-chain or project,no,,,,,>1,a test on the patched function passes on both versions
+rcx_reentrancy__0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3__sGuard,RepairComp,reentrancy,on-chain or project,no,,,,,>1,a test on the patched function passes on both versions
+rcx_reentrancy__0x93c32845fae42c83a70e5f06214c8433665c2ab5__SmartFix,RepairComp,reentrancy,on-chain or project,no,,,,,>1,a test on the patched function passes on both versions
+rcx_reentrancy__0x93c32845fae42c83a70e5f06214c8433665c2ab5__sGuard,RepairComp,reentrancy,on-chain or project,no,,,,,>1,a test on the patched function passes on both versions
+rcx_reentrancy__0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b__SmartFix,RepairComp,reentrancy,on-chain or project,yes,"at the witness, the call returns where the patched version reverts",R0,yes,no,>1,
+rcx_reentrancy__0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b__sGuard,RepairComp,reentrancy,on-chain or project,no,,,,,>1,a test on the patched function passes on both versions
+rcx_reentrancy__0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8__SmartFix,RepairComp,reentrancy,on-chain or project,yes,"at the witness, the call returns where the patched version reverts",R0,yes,no,1,
+rcx_reentrancy__0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12__SmartFix,RepairComp,reentrancy,on-chain or project,yes,"at the witness, the call returns where the patched version reverts",R0,yes,no,1,
+rcx_reentrancy__0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888__SmartFix,RepairComp,reentrancy,on-chain or project,yes,"at the witness, the call returns where the patched version reverts",R0,yes,no,>1,
+rcx_reentrancy__0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888__sGuard,RepairComp,reentrancy,on-chain or project,no,,,,,>1,a test on the patched function passes on both versions
+rcx_reentrancy__0xf015c35649c82f5467c9c74b7f28ee67665aad68__SmartFix,RepairComp,reentrancy,on-chain or project,no,,,,,>1,a test on the patched function passes on both versions
+rcx_reentrancy__0xf015c35649c82f5467c9c74b7f28ee67665aad68__sGuard,RepairComp,reentrancy,on-chain or project,no,,,,,>1,a test on the patched function passes on both versions
+rcx_unchecked_low_level_calls__0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859__SmartFix,RepairComp,unchecked low-level call,on-chain or project,no,,,,,no difference,"valid tests, none on the patched function"
+rcx_unchecked_low_level_calls__0x4a66ad0bca2d700f11e1f2fc2c106f7d3264504c__SmartFix,RepairComp,unchecked low-level call,on-chain or project,no,,,,,no difference,a test on the patched function passes on both versions
+rcx_unchecked_low_level_calls__0x4a66ad0bca2d700f11e1f2fc2c106f7d3264504c__TIPS,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rcx_unchecked_low_level_calls__0x4a66ad0bca2d700f11e1f2fc2c106f7d3264504c__sGuard,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rcx_unchecked_low_level_calls__0x5aa88d2901c68fda244f1d0584400368d2c8e739__SmartFix,RepairComp,unchecked low-level call,on-chain or project,no,,,,,no difference,"valid tests, none on the patched function"
+rcx_unchecked_low_level_calls__0x610495793564aed0f9c7fc48dc4c7c9151d34fd6__SmartFix,RepairComp,unchecked low-level call,on-chain or project,no,,,,,no difference,"valid tests, none on the patched function"
+rcx_unchecked_low_level_calls__0x610495793564aed0f9c7fc48dc4c7c9151d34fd6__TIPS,RepairComp,unchecked low-level call,on-chain or project,yes,"at the witness, the call reverts where the patched version returns",R0,yes,no,1,
+rcx_unchecked_low_level_calls__0x610495793564aed0f9c7fc48dc4c7c9151d34fd6__sGuard,RepairComp,unchecked low-level call,on-chain or project,yes,"at the witness, the call reverts where the patched version returns",R0,yes,no,1,
+rcx_unchecked_low_level_calls__0x610495793564aed0f9c7fc48dc4c7c9151d34fd6__sGuardPlus,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rcx_unchecked_low_level_calls__0xa46edd6a9a93feec36576ee5048146870ea2c3ae__TIPS,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rcx_unchecked_low_level_calls__0xa46edd6a9a93feec36576ee5048146870ea2c3ae__sGuard,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rcx_unchecked_low_level_calls__0xb37f18af15bafb869a065b61fc83cfc44ed9cc27__SmartFix,RepairComp,unchecked low-level call,on-chain or project,no,,,,,no difference,"valid tests, none on the patched function"
+rcx_unchecked_low_level_calls__0xb37f18af15bafb869a065b61fc83cfc44ed9cc27__TIPS,RepairComp,unchecked low-level call,on-chain or project,yes,"at the witness, the call reverts where the patched version returns",R0,yes,no,1,
+rcx_unchecked_low_level_calls__0xb37f18af15bafb869a065b61fc83cfc44ed9cc27__sGuard,RepairComp,unchecked low-level call,on-chain or project,yes,"at the witness, the call reverts where the patched version returns",R0,yes,no,1,
+rcx_unchecked_low_level_calls__0xb37f18af15bafb869a065b61fc83cfc44ed9cc27__sGuardPlus,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rcx_unchecked_low_level_calls__0xd5967fed03e85d1cce44cab284695b41bc675b5c__TIPS,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rcx_unchecked_low_level_calls__0xd5967fed03e85d1cce44cab284695b41bc675b5c__sGuard,RepairComp,unchecked low-level call,on-chain or project,no,,,,,1,a test on the patched function passes on both versions
+rcx_unchecked_low_level_calls__0xf29ebe930a539a60279ace72c707cba851a57707__TIPS,RepairComp,unchecked low-level call,on-chain or project,yes,the target call reverts,R0,yes,no,1,
+rcx_unchecked_low_level_calls__0xf29ebe930a539a60279ace72c707cba851a57707__sGuard,RepairComp,unchecked low-level call,on-chain or project,yes,the target call reverts,R0,yes,no,1,
+rcx_unchecked_low_level_calls__0xf29ebe930a539a60279ace72c707cba851a57707__sGuardPlus,RepairComp,unchecked low-level call,on-chain or project,yes,the target call reverts,R0,yes,no,1,
+reprod_DCFToken,ReprodRepair,application-specific logic,on-chain or project,no,,,,,1,no valid test

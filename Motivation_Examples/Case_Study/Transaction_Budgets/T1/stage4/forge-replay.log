@@ -1,0 +1,7 @@
+# VeriPUT final gate: `forge test --json`
+# timed_out=False wall_s=0.116 timeout_s=600
+# ---- stdout ----
+{"test/FeeVaultCovTest_FeeVault_withdraw_concrete2_fb.t.sol:FeeVaultCovTest_FeeVault_withdraw_concrete2_fb":{"duration":"576µs 518ns","test_results":{"test_cov_5()":{"status":"Success","reason":null,"counterexample":null,"logs":[],"decoded_logs":[],"kind":{"Unit":{"gas":22646}},"traces":[],"labeled_addresses":{},"duration":"117µs 733ns","breakpoints":{},"gas_snapshots":{}}},"warnings":[]},"test/FeeVaultCovTest_FeeVault_withdraw_put6p1.t.sol:FeeVaultCovTest_FeeVault_withdraw_put6p1":{"duration":"7ms 837µs 488ns","test_results":{"test_put_FeeVault_withdraw_path6p1(address,uint256)":{"status":"Success","reason":null,"counterexample":null,"logs":[],"decoded_logs":[],"kind":{"Fuzz":{"first_case":{"gas":42333,"stipend":21908},"runs":256,"mean_gas":20424,"median_gas":20425,"failed_corpus_replays":0}},"traces":[],"labeled_addresses":{},"duration":"7ms 377µs 634ns","breakpoints":{},"gas_snapshots":{}}},"warnings":[]}}
+
+# ---- stderr ----
+

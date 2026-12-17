@@ -1,42 +1,42 @@
 Compiling `src/flat.sol`... Done! (0.916520609s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/euler-xyz__euler-vault-kit__DToken/src/flat.sol:DToken
 Running slither on `src/flat.sol`... Done! (0.59406711s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 367 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/1797294356482309577.txt
+ Saved reproducer to corpus/coverage/1797294356482309577.txt
 [Worker 0] New coverage: 370 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/880252847198680251.txt
+ Saved reproducer to corpus/coverage/880252847198680251.txt
 [Worker 0] New coverage: 445 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/524326867591737913.txt
+ Saved reproducer to corpus/coverage/524326867591737913.txt
 [Worker 0] New coverage: 526 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/644033405822487503.txt
+ Saved reproducer to corpus/coverage/644033405822487503.txt
 [status] tests: 0/13, fuzzing: 9612/100000000, values: [], cov: 526, corpus: 4, gas/s: 74618504
 [Worker 0] New coverage: 606 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/3463780497302329486.txt
+ Saved reproducer to corpus/coverage/3463780497302329486.txt
 [Worker 0] New coverage: 687 instr, 1 contracts, 6 seqs in corpus
-Saved reproducer to corpus/coverage/5873908441612995116.txt
+ Saved reproducer to corpus/coverage/5873908441612995116.txt
 [Worker 0] New coverage: 720 instr, 1 contracts, 7 seqs in corpus
-Saved reproducer to corpus/coverage/7023624963118121458.txt
+ Saved reproducer to corpus/coverage/7023624963118121458.txt
 [status] tests: 0/13, fuzzing: 18661/100000000, values: [], cov: 720, corpus: 7, gas/s: 70437232
 [Worker 0] New coverage: 845 instr, 1 contracts, 8 seqs in corpus
-Saved reproducer to corpus/coverage/1141667064461772090.txt
+ Saved reproducer to corpus/coverage/1141667064461772090.txt
 [Worker 0] New coverage: 878 instr, 1 contracts, 9 seqs in corpus
-Saved reproducer to corpus/coverage/5267905549135745904.txt
+ Saved reproducer to corpus/coverage/5267905549135745904.txt
 [status] tests: 0/13, fuzzing: 26482/100000000, values: [], cov: 878, corpus: 9, gas/s: 60848263
 [Worker 0] New coverage: 968 instr, 1 contracts, 10 seqs in corpus
-Saved reproducer to corpus/coverage/3449390379412776318.txt
+ Saved reproducer to corpus/coverage/3449390379412776318.txt
 [status] tests: 0/13, fuzzing: 34742/100000000, values: [], cov: 968, corpus: 10, gas/s: 64288749
 [status] tests: 0/13, fuzzing: 41997/100000000, values: [], cov: 968, corpus: 10, gas/s: 56481407
 [Worker 0] New coverage: 1032 instr, 1 contracts, 11 seqs in corpus
-Saved reproducer to corpus/coverage/1404475040026214849.txt
+ Saved reproducer to corpus/coverage/1404475040026214849.txt
 [status] tests: 0/13, fuzzing: 48869/100000000, values: [], cov: 1032, corpus: 11, gas/s: 80238742
 [Worker 0] New coverage: 1114 instr, 1 contracts, 12 seqs in corpus
-Saved reproducer to corpus/coverage/5957511332896341874.txt
+ Saved reproducer to corpus/coverage/5957511332896341874.txt
 [status] tests: 0/13, fuzzing: 55812/100000000, values: [], cov: 1114, corpus: 12, gas/s: 54046741
 [status] tests: 0/13, fuzzing: 62648/100000000, values: [], cov: 1114, corpus: 12, gas/s: 53155533
 [Worker 0] New coverage: 1182 instr, 1 contracts, 13 seqs in corpus
-Saved reproducer to corpus/coverage/3372761584424698573.txt
+ Saved reproducer to corpus/coverage/3372761584424698573.txt
 [status] tests: 0/13, fuzzing: 69527/100000000, values: [], cov: 1182, corpus: 13, gas/s: 53502709
 [status] tests: 0/13, fuzzing: 76394/100000000, values: [], cov: 1182, corpus: 13, gas/s: 53424738
 [status] tests: 0/13, fuzzing: 83054/100000000, values: [], cov: 1182, corpus: 13, gas/s: 51803684
@@ -254,3 +254,4 @@ Saving test reproducers... Done! (0.000001071s)
 Saving corpus... Done! (0.001485848s)
 Saving foundry reproducers... Done! (0.000551178s)
 Saving coverage... Done! (0.026165594s)
+

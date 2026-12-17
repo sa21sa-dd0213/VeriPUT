@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (0.441390653s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/rc_reentrancy__reentrancy_dao__SolGPT__reentrancy_dao_1round/src/flat.sol:ReentrancyDAO
 Running slither on `src/flat.sol`... Done! (0.656530246s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 365 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/5612526404492636766.txt
+ Saved reproducer to corpus/coverage/5612526404492636766.txt
 [Worker 0] New coverage: 368 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/2225467167049869056.txt
+ Saved reproducer to corpus/coverage/2225467167049869056.txt
 [status] tests: 0/3, fuzzing: 17202/100000000, values: [], cov: 368, corpus: 2, gas/s: 197046894
 [status] tests: 0/3, fuzzing: 39309/100000000, values: [], cov: 368, corpus: 2, gas/s: 252033052
 [status] tests: 0/3, fuzzing: 58484/100000000, values: [], cov: 368, corpus: 2, gas/s: 217973719
@@ -222,3 +222,4 @@ Saving test reproducers... Done! (0.000001472s)
 Saving corpus... Done! (0.000161841s)
 Saving foundry reproducers... Done! (0.000565351s)
 Saving coverage... Done! (0.004625079s)
+

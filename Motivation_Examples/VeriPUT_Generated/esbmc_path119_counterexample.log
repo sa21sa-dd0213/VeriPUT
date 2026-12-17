@@ -1,7 +1,7 @@
 # ESBMC path-witness (non-vacuity counterexample) for FeeVault.withdraw enc=119
 # Harness: esbmc_path119_witness.sol  (freeT certified region, the region the presented PUT uses)
 # Command: esbmc esbmc_path119_witness.sol --solidity-max-tx 1 --extcall-nondet
-# Binary : $ESBMC_REPO/build-release-static/src/esbmc/esbmc (ESBMC 8.2.0), solc 0.8.34, bitwuzla
+# Binary : $ESBMC_REPO/build-release-static/src/esbmc/esbmc (ESBMC 8.2.0), bitwuzla
 #
 # The target-exit assertion assert(tr==123 && cnt==6) is NEGATED, so VERIFICATION FAILED
 # returns a concrete input reaching enc=119's normal exit == the non-vacuity witness.
@@ -23,7 +23,7 @@
 Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Solidity: auto-selecting 'bitwuzla' as SMT backend (Z3 is much slower on 256-bit bit-vector arithmetic). Override with --z3 / --cvc5 / --bitwuzla / --boolector or --default-solver.
 Parsing <workspace>
-Compiling Solidity AST using: /usr/local/bin/solc (v0.8.34)
+Compiling Solidity AST using: /usr/local/bin/solc
 Converting
 WARNING: Solidity harness: transaction sequence bounded to 1 tx (default). A VERIFICATION SUCCESSFUL result is bounded -- it means no violation within 1 transaction(s), NOT an unbounded proof; bugs requiring more transactions are not explored. Use --solidity-precise (or --solidity-max-tx 0) for an unbounded proof.
 Generating GOTO Program

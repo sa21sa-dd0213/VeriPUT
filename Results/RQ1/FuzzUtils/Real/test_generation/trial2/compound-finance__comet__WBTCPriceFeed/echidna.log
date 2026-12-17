@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.560553308s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/compound-finance__comet__WBTCPriceFeed/src/flat.sol:WBTCPriceFeed
 Running slither on `src/flat.sol`... Done! (0.535625235s)
 
 echidna: Constructor arguments are required: [("WBTCToBTCPriceFeed_",address),("BTCToUSDPriceFeed_",address),("decimals_",uint8)]

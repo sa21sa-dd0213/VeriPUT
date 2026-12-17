@@ -1,0 +1,403 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 5,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "ENSRegistry",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 25,
+  "path_reachable_branch_items": 5,
+  "runtime_anchor_pcs": 5,
+  "runtime_instructions": 2374,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "ab7fbb5ae438e4c34dc564041782bffe2c8eb22c3b8797f7f25c1d9e04e40cbd",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "ensdomains__ens-contracts__ENSRegistry",
+  "unanchored_branch_items": 0,
+  "units": {
+    "0x0178b8bf": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        639
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 104,
+      "path_count": 1,
+      "source_range": [
+        4131,
+        4270
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x02571be3": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "192:1:0": 2
+          },
+          {},
+          {
+            "-1:-1:0": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        698
+      ],
+      "entry_states": 1,
+      "language_states": 3,
+      "machine_states": 126,
+      "path_count": 2,
+      "source_range": [
+        3867,
+        4110
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x06ab5923": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        822
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 415,
+      "path_count": 2,
+      "source_range": [
+        2830,
+        3165
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x14ab9038": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1196
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 196,
+      "path_count": 2,
+      "source_range": [
+        3415,
+        3592
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x16a25cbd": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1565
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 91,
+      "path_count": 1,
+      "source_range": [
+        4291,
+        4405
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x1896f70a": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1613
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 209,
+      "path_count": 2,
+      "source_range": [
+        3186,
+        3394
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x5b0fc9c3": {
+      "dfa": {
+        "accepting": [
+          3
+        ],
+        "edges": [
+          {
+            "84:0:0": 1,
+            "84:0:1": 2
+          },
+          {
+            "-1:-1:1": 3
+          },
+          {
+            "-1:-1:0": 3
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2005
+      ],
+      "entry_states": 1,
+      "language_states": 4,
+      "machine_states": 219,
+      "path_count": 2,
+      "source_range": [
+        2619,
+        2804
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x5ef2c7f0": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "244:2:0": 2,
+            "249:3:0": 3
+          },
+          {},
+          {
+            "-1:-1:0": 1,
+            "249:3:0": 3
+          },
+          {
+            "-1:-1:0": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2326
+      ],
+      "entry_states": 1,
+      "language_states": 4,
+      "machine_states": 666,
+      "path_count": 5,
+      "source_range": [
+        2304,
+        2598
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xa22cb465": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2359
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 125,
+      "path_count": 1,
+      "source_range": [
+        3618,
+        3846
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xcf408823": {
+      "dfa": {
+        "accepting": [
+          3
+        ],
+        "edges": [
+          {
+            "84:0:0": 1,
+            "84:0:1": 2
+          },
+          {
+            "-1:-1:1": 3
+          },
+          {
+            "-1:-1:0": 3,
+            "244:2:0": 4,
+            "249:3:0": 5
+          },
+          {},
+          {
+            "-1:-1:0": 3,
+            "249:3:0": 5
+          },
+          {
+            "-1:-1:0": 3
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2607
+      ],
+      "entry_states": 1,
+      "language_states": 6,
+      "machine_states": 518,
+      "path_count": 5,
+      "source_range": [
+        2039,
+        2268
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xe985e9c5": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2634
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 111,
+      "path_count": 1,
+      "source_range": [
+        4605,
+        4782
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xf79fe538": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        2776
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 98,
+      "path_count": 1,
+      "source_range": [
+        4426,
+        4579
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

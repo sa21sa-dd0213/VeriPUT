@@ -1,46 +1,46 @@
 [
-  [
-    {
-      "args": [
-        "anonymous_hex_00025",
-        "anonymous_hex_00019"
-      ],
-      "frm": "anonymous_hex_00026",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00025",
-        64
-      ],
-      "frm": "anonymous_hex_00028",
-      "method": "setProtocolSwapFeePercentage",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [
-        "anonymous_hex_00025",
-        "anonymous_hex_00021"
-      ],
-      "frm": "anonymous_hex_00021",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00019",
-        1
-      ],
-      "frm": "anonymous_hex_00017",
-      "method": "setProtocolYieldFeePercentage",
-      "n": 2,
-      "value": 0
-    }
-  ]
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [
+    "0x8bFF2bc58366ED025b7c9F82ea83376FfDa17eb1",
+    "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1"
+   ],
+   "frm": "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "setProtocolSwapFeePercentage",
+   "args": [
+    "0x8bFF2bc58366ED025b7c9F82ea83376FfDa17eb1",
+    64
+   ],
+   "frm": "0xb4B5c555876D057122a84e628A29222C7c0eeaD0",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [
+    "0x8bFF2bc58366ED025b7c9F82ea83376FfDa17eb1",
+    "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA"
+   ],
+   "frm": "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "setProtocolYieldFeePercentage",
+   "args": [
+    "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+    1
+   ],
+   "frm": "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB",
+   "value": 0
+  }
+ ]
 ]

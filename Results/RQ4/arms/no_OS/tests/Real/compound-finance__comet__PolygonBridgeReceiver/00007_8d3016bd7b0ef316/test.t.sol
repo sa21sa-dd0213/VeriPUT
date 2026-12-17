@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.0;
+
+import {Test} from "forge-std/Test.sol";
+import {PolygonBridgeReceiver} from "../src/flat.sol";
+
+contract PolygonBridgeReceiverCovTest_PolygonBridgeReceiver_state_put6p1 is Test {
+  PolygonBridgeReceiver c0;
+  function setUp() public {
+    c0 = new PolygonBridgeReceiver(address(uint160(0)));
+  }
+
+  uint256 _pre_localTimelock;
+  uint256 _pre_proposalCount;
+  uint256 _pre_proposals_proposalId__eta;
+  uint256 _pre_proposals_proposalId__executed;
+  uint256 _pre_proposals_proposalId__id;
+  uint256 _pre_proposalCount_63;
+  uint256 _post_localTimelock;
+  uint256 _post_proposalCount;
+  uint256 _post_proposals_proposalId__eta;
+  uint256 _post_proposals_proposalId__executed;
+  uint256 _post_proposals_proposalId__id;
+  function _veriput_parameterized(address p_msg_sender, uint256 proposalId) internal {
+    p_msg_sender = address(uint160(bound(uint256(uint160(p_msg_sender)), 1, 1461501637330902918203684832716283019655932542975)));
+    proposalId = bound(proposalId, 0, 0);
+    _pre_localTimelock = (uint256(vm.load(address(c0), bytes32(uint256(1)))) & 1461501637330902918203684832716283019655932542975);
+    _pre_proposalCount = uint256(vm.load(address(c0), bytes32(uint256(2))));
+    _pre_proposals_proposalId__eta = uint256(vm.load(address(c0), bytes32(uint256(keccak256(abi.encode(proposalId, uint256(3)))) + 5)));
+    _pre_proposals_proposalId__executed = (uint256(vm.load(address(c0), bytes32(uint256(keccak256(abi.encode(proposalId, uint256(3)))) + 6))) & 255);
+    _pre_proposals_proposalId__id = uint256(vm.load(address(c0), keccak256(abi.encode(proposalId, uint256(3)))));
+    _pre_proposalCount_63 = uint256(vm.load(address(c0), bytes32(uint256(2))));
+    vm.warp(115792089237316195423570985008687907853269984665640564039457584007913129639934);
+    vm.warp(115792089237316195423570985008687907853269984665640564039457584007913129639934);
+    vm.roll(115792089237316195423570985008687907853269984665640564039457584007913129639934);
+    vm.chainId(0);
+    vm.fee(0);
+    vm.blobBaseFee(0);
+    vm.prevrandao(uint256(0));
+    vm.txGasPrice(0);
+    vm.coinbase(address(uint160(0)));
+    vm.prank(p_msg_sender);
+    bool _put_ok = true;
+    try c0.state(proposalId) {} catch { _put_ok = false; }
+    if (p_msg_sender == address(uint160(0)) && proposalId == uint256(0)) {
+    }
+    _post_localTimelock = (uint256(vm.load(address(c0), bytes32(uint256(1)))) & 1461501637330902918203684832716283019655932542975);
+    _post_proposalCount = uint256(vm.load(address(c0), bytes32(uint256(2))));
+    _post_proposals_proposalId__eta = uint256(vm.load(address(c0), bytes32(uint256(keccak256(abi.encode(proposalId, uint256(3)))) + 5)));
+    _post_proposals_proposalId__executed = (uint256(vm.load(address(c0), bytes32(uint256(keccak256(abi.encode(proposalId, uint256(3)))) + 6))) & 255);
+    _post_proposals_proposalId__id = uint256(vm.load(address(c0), keccak256(abi.encode(proposalId, uint256(3)))));
+  }
+
+  function test_put_PolygonBridgeReceiver_state_path6p1(address p_msg_sender, uint256 proposalId) public {
+    _veriput_parameterized(p_msg_sender, proposalId);
+  }
+}

@@ -1,0 +1,337 @@
+===== FeeVault =====  (src/flat.sol = Motivation_Examples/FeeVault.sol; test/Put.t.sol = FeeVault_withdraw_put119.t.sol; test/KillPoint.t.sol = KillPoint.t.sol)
+$ forge test --match-contract KillPoint --fuzz-runs 10000 --fuzz-seed 0x56657269505554 -vv
+No files changed, compilation skipped
+
+Ran 2 tests for test/KillPoint.t.sol:KillPoint
+[PASS] test_point_discount100_deposits100() (gas: 200037)
+Logs:
+  Bound result 4660
+  Bound result 0
+  Bound result 0
+  Bound result 1
+  Bound result 100
+  Bound result 100
+
+[PASS] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 10000, μ: 202685, ~: 203383)
+Logs:
+  Bound result 1601097254
+  Bound result 1290739
+  Bound result 1728620165458319785646955084497077639658184001371005272
+  Bound result 1
+  Bound result 77171377791014117085248735268779934822244
+  Bound result 3
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 550.05ms (544.52ms CPU time)
+
+Ran 1 test suite in 558.75ms (550.05ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+
+===== FeeVault_M1 =====  (src/flat.sol = Motivation_Examples/FeeVault_M1.sol; test/Put.t.sol = FeeVault_withdraw_put119.t.sol; test/KillPoint.t.sol = KillPoint.t.sol)
+$ forge test --match-contract KillPoint --fuzz-runs 10000 --fuzz-seed 0x56657269505554 -vv
+Compiling 22 files with Solc 0.8.35
+Solc 0.8.35 finished in 1.04s
+Compiler run successful with warnings:
+1296 |         string calldata error
+
+1310 |         string calldata error
+
+1318 |     function assertApproxEqAbs(uint256 left, uint256 right, uint256 maxDelta, string calldata error) external pure;
+
+1325 |     function assertApproxEqAbs(int256 left, int256 right, uint256 maxDelta, string calldata error) external pure;
+
+1342 |         string calldata error
+
+1360 |         string calldata error
+
+1370 |     function assertApproxEqRel(uint256 left, uint256 right, uint256 maxPercentDelta, string calldata error)
+
+1381 |     function assertApproxEqRel(int256 left, int256 right, uint256 maxPercentDelta, string calldata error)
+
+1390 |     function assertEqDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
+
+1397 |     function assertEqDecimal(int256 left, int256 right, uint256 decimals, string calldata error) external pure;
+
+1403 |     function assertEq(bool left, bool right, string calldata error) external pure;
+
+1409 |     function assertEq(string calldata left, string calldata right, string calldata error) external pure;
+
+1415 |     function assertEq(bytes calldata left, bytes calldata right, string calldata error) external pure;
+
+1421 |     function assertEq(bool[] calldata left, bool[] calldata right, string calldata error) external pure;
+
+1427 |     function assertEq(uint256[] calldata left, uint256[] calldata right, string calldata error) external pure;
+
+1433 |     function assertEq(int256[] calldata left, int256[] calldata right, string calldata error) external pure;
+
+1442 |     function assertEq(address[] calldata left, address[] calldata right, string calldata error) external pure;
+
+1448 |     function assertEq(bytes32[] calldata left, bytes32[] calldata right, string calldata error) external pure;
+
+1454 |     function assertEq(string[] calldata left, string[] calldata right, string calldata error) external pure;
+
+1460 |     function assertEq(bytes[] calldata left, bytes[] calldata right, string calldata error) external pure;
+
+1463 |     function assertEq(uint256 left, uint256 right, string calldata error) external pure;
+
+1469 |     function assertEq(int256 left, int256 right, string calldata error) external pure;
+
+1475 |     function assertEq(address left, address right, string calldata error) external pure;
+
+1481 |     function assertEq(bytes32 left, bytes32 right, string calldata error) external pure;
+
+1487 |     function assertFalse(bool condition, string calldata error) external pure;
+
+1495 |     function assertGeDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
+
+1503 |     function assertGeDecimal(int256 left, int256 right, uint256 decimals, string calldata error) external pure;
+
+1510 |     function assertGe(uint256 left, uint256 right, string calldata error) external pure;
+
+1517 |     function assertGe(int256 left, int256 right, string calldata error) external pure;
+
+1525 |     function assertGtDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
+
+1533 |     function assertGtDecimal(int256 left, int256 right, uint256 decimals, string calldata error) external pure;
+
+1540 |     function assertGt(uint256 left, uint256 right, string calldata error) external pure;
+
+1547 |     function assertGt(int256 left, int256 right, string calldata error) external pure;
+
+1555 |     function assertLeDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
+
+1563 |     function assertLeDecimal(int256 left, int256 right, uint256 decimals, string calldata error) external pure;
+
+1570 |     function assertLe(uint256 left, uint256 right, string calldata error) external pure;
+
+1577 |     function assertLe(int256 left, int256 right, string calldata error) external pure;
+
+1585 |     function assertLtDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
+
+1593 |     function assertLtDecimal(int256 left, int256 right, uint256 decimals, string calldata error) external pure;
+
+1600 |     function assertLt(uint256 left, uint256 right, string calldata error) external pure;
+
+1607 |     function assertLt(int256 left, int256 right, string calldata error) external pure;
+
+1614 |     function assertNotEqDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
+
+1621 |     function assertNotEqDecimal(int256 left, int256 right, uint256 decimals, string calldata error) external pure;
+
+1627 |     function assertNotEq(bool left, bool right, string calldata error) external pure;
+
+1633 |     function assertNotEq(string calldata left, string calldata right, string calldata error) external pure;
+
+1639 |     function assertNotEq(bytes calldata left, bytes calldata right, string calldata error) external pure;
+
+1645 |     function assertNotEq(bool[] calldata left, bool[] calldata right, string calldata error) external pure;
+
+1651 |     function assertNotEq(uint256[] calldata left, uint256[] calldata right, string calldata error) external pure;
+
+1657 |     function assertNotEq(int256[] calldata left, int256[] calldata right, string calldata error) external pure;
+
+1666 |     function assertNotEq(address[] calldata left, address[] calldata right, string calldata error) external pure;
+
+1672 |     function assertNotEq(bytes32[] calldata left, bytes32[] calldata right, string calldata error) external pure;
+
+1678 |     function assertNotEq(string[] calldata left, string[] calldata right, string calldata error) external pure;
+
+1684 |     function assertNotEq(bytes[] calldata left, bytes[] calldata right, string calldata error) external pure;
+
+1687 |     function assertNotEq(uint256 left, uint256 right, string calldata error) external pure;
+
+1693 |     function assertNotEq(int256 left, int256 right, string calldata error) external pure;
+
+1699 |     function assertNotEq(address left, address right, string calldata error) external pure;
+
+1705 |     function assertNotEq(bytes32 left, bytes32 right, string calldata error) external pure;
+
+1711 |     function assertTrue(bool condition, string calldata error) external pure;
+
+Ran 2 tests for test/KillPoint.t.sol:KillPoint
+[FAIL: return: return == amount: 0 != 1] test_point_discount100_deposits100() (gas: 176761)
+Logs:
+  Bound result 4660
+  Bound result 0
+  Bound result 0
+  Bound result 1
+  Bound result 100
+  Bound result 100
+
+[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf8023167000000000000000000000000000000000000000000000000000000000000050bffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000000000096000000000000000000000000000000000000000000000000000000000000271000000000000000000000000000000000000000000000000000000000000001990000000000000000000000000000000000000000000000000000000000000002 args=[0x000000000000000000000000000000000000050B, 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77], 150, 10000 [1e4], 409, 2]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 3, μ: 197604, ~: 203383)
+Logs:
+  Bound result 1291
+  Bound result 115792089237316195423570985008687907853269984665640564039457584007913129639935
+  Bound result 150
+  Bound result 1
+  Bound result 409
+  Bound result 2
+
+Suite result: FAILED. 0 passed; 2 failed; 0 skipped; finished in 7.76ms (8.09ms CPU time)
+
+Ran 1 test suite in 8.44ms (7.76ms CPU time): 0 tests passed, 2 failed, 0 skipped (2 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/KillPoint.t.sol:KillPoint
+[FAIL: return: return == amount: 0 != 1] test_point_discount100_deposits100() (gas: 176761)
+[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf8023167000000000000000000000000000000000000000000000000000000000000050bffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000000000096000000000000000000000000000000000000000000000000000000000000271000000000000000000000000000000000000000000000000000000000000001990000000000000000000000000000000000000000000000000000000000000002 args=[0x000000000000000000000000000000000000050B, 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77], 150, 10000 [1e4], 409, 2]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 3, μ: 197604, ~: 203383)
+
+Encountered a total of 2 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+
+Fuzz seed: 0x56657269505554 (use `--fuzz-seed` to reproduce)
+
+===== FeeVault_M2 =====  (src/flat.sol = Motivation_Examples/FeeVault_M2.sol; test/Put.t.sol = FeeVault_withdraw_put119.t.sol; test/KillPoint.t.sol = KillPoint.t.sol)
+$ forge test --match-contract KillPoint --fuzz-runs 10000 --fuzz-seed 0x56657269505554 -vv
+Compiling 22 files with Solc 0.8.35
+Solc 0.8.35 finished in 934.82ms
+Compiler run successful with warnings:
+1296 |         string calldata error
+
+1310 |         string calldata error
+
+1318 |     function assertApproxEqAbs(uint256 left, uint256 right, uint256 maxDelta, string calldata error) external pure;
+
+1325 |     function assertApproxEqAbs(int256 left, int256 right, uint256 maxDelta, string calldata error) external pure;
+
+1342 |         string calldata error
+
+1360 |         string calldata error
+
+1370 |     function assertApproxEqRel(uint256 left, uint256 right, uint256 maxPercentDelta, string calldata error)
+
+1381 |     function assertApproxEqRel(int256 left, int256 right, uint256 maxPercentDelta, string calldata error)
+
+1390 |     function assertEqDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
+
+1397 |     function assertEqDecimal(int256 left, int256 right, uint256 decimals, string calldata error) external pure;
+
+1403 |     function assertEq(bool left, bool right, string calldata error) external pure;
+
+1409 |     function assertEq(string calldata left, string calldata right, string calldata error) external pure;
+
+1415 |     function assertEq(bytes calldata left, bytes calldata right, string calldata error) external pure;
+
+1421 |     function assertEq(bool[] calldata left, bool[] calldata right, string calldata error) external pure;
+
+1427 |     function assertEq(uint256[] calldata left, uint256[] calldata right, string calldata error) external pure;
+
+1433 |     function assertEq(int256[] calldata left, int256[] calldata right, string calldata error) external pure;
+
+1442 |     function assertEq(address[] calldata left, address[] calldata right, string calldata error) external pure;
+
+1448 |     function assertEq(bytes32[] calldata left, bytes32[] calldata right, string calldata error) external pure;
+
+1454 |     function assertEq(string[] calldata left, string[] calldata right, string calldata error) external pure;
+
+1460 |     function assertEq(bytes[] calldata left, bytes[] calldata right, string calldata error) external pure;
+
+1463 |     function assertEq(uint256 left, uint256 right, string calldata error) external pure;
+
+1469 |     function assertEq(int256 left, int256 right, string calldata error) external pure;
+
+1475 |     function assertEq(address left, address right, string calldata error) external pure;
+
+1481 |     function assertEq(bytes32 left, bytes32 right, string calldata error) external pure;
+
+1487 |     function assertFalse(bool condition, string calldata error) external pure;
+
+1495 |     function assertGeDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
+
+1503 |     function assertGeDecimal(int256 left, int256 right, uint256 decimals, string calldata error) external pure;
+
+1510 |     function assertGe(uint256 left, uint256 right, string calldata error) external pure;
+
+1517 |     function assertGe(int256 left, int256 right, string calldata error) external pure;
+
+1525 |     function assertGtDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
+
+1533 |     function assertGtDecimal(int256 left, int256 right, uint256 decimals, string calldata error) external pure;
+
+1540 |     function assertGt(uint256 left, uint256 right, string calldata error) external pure;
+
+1547 |     function assertGt(int256 left, int256 right, string calldata error) external pure;
+
+1555 |     function assertLeDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
+
+1563 |     function assertLeDecimal(int256 left, int256 right, uint256 decimals, string calldata error) external pure;
+
+1570 |     function assertLe(uint256 left, uint256 right, string calldata error) external pure;
+
+1577 |     function assertLe(int256 left, int256 right, string calldata error) external pure;
+
+1585 |     function assertLtDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
+
+1593 |     function assertLtDecimal(int256 left, int256 right, uint256 decimals, string calldata error) external pure;
+
+1600 |     function assertLt(uint256 left, uint256 right, string calldata error) external pure;
+
+1607 |     function assertLt(int256 left, int256 right, string calldata error) external pure;
+
+1614 |     function assertNotEqDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
+
+1621 |     function assertNotEqDecimal(int256 left, int256 right, uint256 decimals, string calldata error) external pure;
+
+1627 |     function assertNotEq(bool left, bool right, string calldata error) external pure;
+
+1633 |     function assertNotEq(string calldata left, string calldata right, string calldata error) external pure;
+
+1639 |     function assertNotEq(bytes calldata left, bytes calldata right, string calldata error) external pure;
+
+1645 |     function assertNotEq(bool[] calldata left, bool[] calldata right, string calldata error) external pure;
+
+1651 |     function assertNotEq(uint256[] calldata left, uint256[] calldata right, string calldata error) external pure;
+
+1657 |     function assertNotEq(int256[] calldata left, int256[] calldata right, string calldata error) external pure;
+
+1666 |     function assertNotEq(address[] calldata left, address[] calldata right, string calldata error) external pure;
+
+1672 |     function assertNotEq(bytes32[] calldata left, bytes32[] calldata right, string calldata error) external pure;
+
+1678 |     function assertNotEq(string[] calldata left, string[] calldata right, string calldata error) external pure;
+
+1684 |     function assertNotEq(bytes[] calldata left, bytes[] calldata right, string calldata error) external pure;
+
+1687 |     function assertNotEq(uint256 left, uint256 right, string calldata error) external pure;
+
+1693 |     function assertNotEq(int256 left, int256 right, string calldata error) external pure;
+
+1699 |     function assertNotEq(address left, address right, string calldata error) external pure;
+
+1705 |     function assertNotEq(bytes32 left, bytes32 right, string calldata error) external pure;
+
+1711 |     function assertTrue(bool condition, string calldata error) external pure;
+
+Ran 2 tests for test/KillPoint.t.sol:KillPoint
+[FAIL: return: return == amount: 0 != 1] test_point_discount100_deposits100() (gas: 176761)
+Logs:
+  Bound result 4660
+  Bound result 0
+  Bound result 0
+  Bound result 1
+  Bound result 100
+  Bound result 100
+
+[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf8023167000000000000000000000000000000000000000000000000000000000000050dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000b400000000000000000000000000000000000000000000000000000000ffbfffff00000000000000000000000000000000000000000000000000000000000001990000000000000000000000000000000000000000000000000000000000000002 args=[0x000000000000000000000000000000000000050D, 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77], 180, 4290772991 [4.29e9], 409, 2]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 1, μ: 186048, ~: 186048)
+Logs:
+  Bound result 1293
+  Bound result 115792089237316195423570985008687907853269984665640564039457584007913129639935
+  Bound result 180
+  Bound result 1
+  Bound result 409
+  Bound result 2
+
+Suite result: FAILED. 0 passed; 2 failed; 0 skipped; finished in 8.24ms (7.89ms CPU time)
+
+Ran 1 test suite in 9.16ms (8.24ms CPU time): 0 tests passed, 2 failed, 0 skipped (2 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/KillPoint.t.sol:KillPoint
+[FAIL: return: return == amount: 0 != 1] test_point_discount100_deposits100() (gas: 176761)
+[FAIL: panic: arithmetic underflow or overflow (0x11); counterexample: calldata=0xf8023167000000000000000000000000000000000000000000000000000000000000050dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000b400000000000000000000000000000000000000000000000000000000ffbfffff00000000000000000000000000000000000000000000000000000000000001990000000000000000000000000000000000000000000000000000000000000002 args=[0x000000000000000000000000000000000000050D, 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77], 180, 4290772991 [4.29e9], 409, 2]] test_put_FeeVault_withdraw_path119p1(address,uint256,uint256,uint256,uint256,uint16) (runs: 1, μ: 186048, ~: 186048)
+
+Encountered a total of 2 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+
+Fuzz seed: 0x56657269505554 (use `--fuzz-seed` to reproduce)
+

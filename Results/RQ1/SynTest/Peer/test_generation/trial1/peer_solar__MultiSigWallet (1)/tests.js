@@ -1,8 +1,8 @@
-const MultiSigWallet = artifacts.require("MultiSigWallet");
+const MultiSigWallet_1 = artifacts.require("MultiSigWallet_1");
 
-contract('MultiSigWallet', (accounts) => {
-	it('test for MultiSigWallet', async () => {
-		const contractCWTLM8S = await MultiSigWallet.new({from: accounts[3]});
+contract('MultiSigWallet_1', (accounts) => {
+	it('test for MultiSigWallet_1', async () => {
+		const contractCWTLM8S = await MultiSigWallet_1.new({from: accounts[3]});
 		const amountvAwN08k = BigInt("807")
 		const to23U1IR = accounts[5]
 		const amountlzmybK6 = BigInt("1186")
@@ -15,8 +15,8 @@ contract('MultiSigWallet', (accounts) => {
 		await contractCWTLM8S.send.call({from: accounts[3]});
 	});
 
-	it('test for MultiSigWallet', async () => {
-		const contractqNJPtpn = await MultiSigWallet.new({from: accounts[4]});
+	it('test for MultiSigWallet_1', async () => {
+		const contractqNJPtpn = await MultiSigWallet_1.new({from: accounts[4]});
 		const transactionIdyiFmhp8 = BigInt("542")
 		const ownerpwlMLsr = accounts[3]
 		const owneroojI8GZ = accounts[3]
@@ -27,8 +27,8 @@ contract('MultiSigWallet', (accounts) => {
 		await contractqNJPtpn.null.call({from: accounts[1]});
 	});
 
-	it('test for MultiSigWallet', async () => {
-		const contractkgi1S2 = await MultiSigWallet.new({from: "0x0000000000000000000000000000000000000001"});
+	it('test for MultiSigWallet_1', async () => {
+		const contractkgi1S2 = await MultiSigWallet_1.new({from: "0x0000000000000000000000000000000000000001"});
 		const ownerYNaOXB = accounts[4]
 		const ownerGB4VByD = accounts[5]
 		const amountwxidliu = BigInt("800")
@@ -40,15 +40,15 @@ contract('MultiSigWallet', (accounts) => {
 		await contractkgi1S2.deleteTransaction.call(transactionIdRLmcOjJ, {from: accounts[2]});
 	});
 
-	it('test for MultiSigWallet', async () => {
-		const contractNkhLtVy = await MultiSigWallet.new({from: accounts[1]});
+	it('test for MultiSigWallet_1', async () => {
+		const contractNkhLtVy = await MultiSigWallet_1.new({from: accounts[1]});
 		const transactionIdIYn26G = BigInt("1127")
 		await contractNkhLtVy.signTransaction.call(transactionIdIYn26G, {from: accounts[1]});
 		const nulli5oxmFz = await contractNkhLtVy.getActiveTransactions.call({from: accounts[0]});
 	});
 
-	it('test for MultiSigWallet', async () => {
-		const contractteb1UR5 = await MultiSigWallet.new({from: accounts[4]});
+	it('test for MultiSigWallet_1', async () => {
+		const contractteb1UR5 = await MultiSigWallet_1.new({from: accounts[4]});
 		const transactionIdDdONvvH = BigInt("342")
 		const amountPa9OzCl = BigInt("1063")
 		const topRF6hM3 = accounts[3]
@@ -59,8 +59,8 @@ contract('MultiSigWallet', (accounts) => {
 		await contractteb1UR5.signTransaction.call(transactionIdi7mYaDs, {from: accounts[3]});
 	});
 
-	it('test for MultiSigWallet', async () => {
-		const contract5PfiYk = await MultiSigWallet.new({from: accounts[2]});
+	it('test for MultiSigWallet_1', async () => {
+		const contract5PfiYk = await MultiSigWallet_1.new({from: accounts[2]});
 		const ownerckC32de = accounts[1]
 		const ownereKn8RsJ = accounts[1]
 		const ownertuPocpl = accounts[2]
@@ -74,8 +74,8 @@ contract('MultiSigWallet', (accounts) => {
 		await contract5PfiYk.send.call({from: accounts[4]});
 	});
 
-	it('test for MultiSigWallet', async () => {
-		const contractSXuI6h = await MultiSigWallet.new({from: accounts[0]});
+	it('test for MultiSigWallet_1', async () => {
+		const contractSXuI6h = await MultiSigWallet_1.new({from: accounts[0]});
 		const amountWmB4A0n = BigInt("631")
 		const transactionIdwJW8ol3 = BigInt("126")
 		const amountaFuAXri = BigInt("315")
@@ -89,8 +89,8 @@ contract('MultiSigWallet', (accounts) => {
 		await contractSXuI6h.removeOwner.call(owners9FJcCw, {from: accounts[4]});
 	});
 
-	it('test for MultiSigWallet', async () => {
-		const contractzqPg6c8 = await MultiSigWallet.new({from: accounts[3]});
+	it('test for MultiSigWallet_1', async () => {
+		const contractzqPg6c8 = await MultiSigWallet_1.new({from: accounts[3]});
 		const ownerHzaVKD2 = accounts[1]
 		const ownerUaJ8ATr = accounts[0]
 		const ownero3wEpGs = accounts[0]
@@ -103,16 +103,16 @@ contract('MultiSigWallet', (accounts) => {
 		await contractzqPg6c8.withdraw.call(amountSahvA93, {from: accounts[3]});
 	});
 
-	it('test for MultiSigWallet', async () => {
-		const contractl7KJD9d = await MultiSigWallet.new({from: accounts[3]});
+	it('test for MultiSigWallet_1', async () => {
+		const contractl7KJD9d = await MultiSigWallet_1.new({from: accounts[3]});
 		const transactionIdmmZSSXh = BigInt("413")
 		const transactionIdiWULB83 = BigInt("1011")
 		await contractl7KJD9d.deleteTransaction.call(transactionIdmmZSSXh, {from: accounts[3]});
 		await contractl7KJD9d.signTransaction.call(transactionIdiWULB83, {from: accounts[4]});
 	});
 
-	it('test for MultiSigWallet', async () => {
-		const contractFt3UREM = await MultiSigWallet.new({from: accounts[0]});
+	it('test for MultiSigWallet_1', async () => {
+		const contractFt3UREM = await MultiSigWallet_1.new({from: accounts[0]});
 		const amountaRgT4i = BigInt("1498")
 		const toXwvXecd = accounts[1]
 		const nullxpiqjVl = await contractFt3UREM.walletBalance.call({from: accounts[5]});

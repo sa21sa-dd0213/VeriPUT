@@ -1,0 +1,107 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 3,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "MetaCoin",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 94,
+  "path_reachable_branch_items": 3,
+  "runtime_anchor_pcs": 3,
+  "runtime_instructions": 437,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "bf4dc3b346107ce16b573f60919c1945ffe85edfbe7489f3c4c8859b74365daa",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "peer_syntest__MetaCoin",
+  "unanchored_branch_items": 0,
+  "units": {
+    "0x90b98a11": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "14:0:0": 2,
+            "14:0:1": 3,
+            "18:1:0": 4
+          },
+          {},
+          {
+            "-1:-1:0": 1
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "14:0:1": 5,
+            "18:1:0": 6
+          },
+          {
+            "-1:-1:1": 1,
+            "14:0:1": 3
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "14:0:1": 7,
+            "18:1:0": 8
+          },
+          {
+            "-1:-1:1": 1,
+            "14:0:1": 5
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "14:0:1": 9,
+            "18:1:0": 10
+          },
+          {
+            "-1:-1:1": 1,
+            "14:0:1": 7
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1,
+            "14:0:1": 11,
+            "18:1:0": 12
+          },
+          {
+            "-1:-1:1": 1,
+            "14:0:1": 9
+          },
+          {},
+          {
+            "-1:-1:1": 1,
+            "14:0:1": 11
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        94
+      ],
+      "entry_states": 1,
+      "language_states": 13,
+      "machine_states": 1339,
+      "path_count": 94,
+      "source_range": [
+        178,
+        483
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

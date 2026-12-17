@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-
 from __future__ import annotations
 
 import os
@@ -11,7 +10,6 @@ VERIPUT_ROOT = Path(os.environ.get("VERIPUT_ROOT", Path.cwd()))
 
 
 def is_under(path: Path, root: Path) -> bool:
-    pass
     try:
         path.expanduser().resolve().relative_to(root.expanduser().resolve())
         return True
@@ -20,21 +18,19 @@ def is_under(path: Path, root: Path) -> bool:
 
 
 def protected_roots(veriput_root: Path = VERIPUT_ROOT) -> list[Path]:
-    pass
     root = Path(veriput_root)
     return [root / "Datasets", root / "Results"]
 
 
 def allowed_result_roots(veriput_root: Path = VERIPUT_ROOT) -> list[Path]:
-    pass
     root = Path(veriput_root)
     return [
         root / "Results" / "RQ1" / "VeriPUT",
+        root / "Results" / "RQ1_KInduction_Fair600",
     ]
 
 
 def ensure_path_not_protected(label: str, path: str | os.PathLike[str] | None):
-    pass
     if not path:
         return
     p = Path(path)
@@ -48,7 +44,6 @@ def ensure_path_not_protected(label: str, path: str | os.PathLike[str] | None):
 
 
 def argv_value(argv: list, flag: str) -> str | None:
-    pass
     prefix = flag + "="
     for pos, arg in enumerate(argv):
         text = str(arg)

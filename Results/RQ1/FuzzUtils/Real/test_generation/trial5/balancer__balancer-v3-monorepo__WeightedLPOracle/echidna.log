@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (1.731832815s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/balancer__balancer-v3-monorepo__WeightedLPOracle/src/flat.sol:WeightedLPOracle
 Running slither on `src/flat.sol`... Done! (1.914605518s)
 
 echidna: Constructor arguments are required: [("vault_",address),("pool_",address),("feeds",address[]),("sequencerUptimeFeed",address),("uptimeResyncWindow",uint256),("shouldUseBlockTimeForOldestFeedUpdate",bool),("shouldRevertIfVaultUnlocked",bool),("version_",uint256)]

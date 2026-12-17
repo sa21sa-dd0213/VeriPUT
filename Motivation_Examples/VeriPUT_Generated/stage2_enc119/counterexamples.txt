@@ -35,7 +35,7 @@ bound               : kind=bounded max_tx=3 unwind=4
 2. THE PATH-ENUMERATION COUNTEREXAMPLE OF enc=119
 ==============================================================================
 condition      : withdraw:path:119       status F, exit normal, depth 6
-file/line      : flat.sol line 22 function withdraw
+file/line      : <workspace> line 22 function withdraw
 entry_storage  : {"deposits[0]": "1", "discountBps[0]": "1", "feeBps": "250", "feeReceiver": "0", "maxFee": "100000000000000000", "owner": "0"}
 env            : {"block.basefee": "0", "block.blobbasefee": "0", "block.chainid": "0", "block.coinbase": "0", "block.difficulty": "0", "block.gaslimit": "0", "block.number": "0", "block.prevrandao": "0", "block.timestamp": "0", "msg.data": "0", "msg.sender": "0", "msg.sig": "0", "msg.value": "0", "tx.gasprice": "0", "tx.origin": "0"}
 inputs         : {"amount": "1"}

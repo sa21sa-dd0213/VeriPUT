@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.543514738s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/compound-finance__comet__MarketAdminPermissionChecker/src/flat.sol:MarketAdminPermissionChecker
 Running slither on `src/flat.sol`... Done! (0.876124679s)
 
 echidna: Constructor arguments are required: [("initialOwner",address),("marketAdmin_",address),("marketAdminPauseGuardian_",address)]

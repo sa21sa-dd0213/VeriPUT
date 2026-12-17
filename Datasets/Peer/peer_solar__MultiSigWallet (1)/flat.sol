@@ -7,8 +7,8 @@ contract MultiSigWallet {
     address private _owner;
     mapping(address => uint8) private _owners;
 
-    uint _transactionIdx;
-    uint[] private _pendingTransactions;
+    uint constant MIN_SIGNATURES = 2;
+    uint private _transactionIdx;
 
     struct Transaction {
       address from;
@@ -18,12 +18,16 @@ contract MultiSigWallet {
       mapping (address => uint8) signatures;
     }
 
-    mapping(uint => Transaction) _transactions;
-    uint8 constant private _sigRequiredCount = 2;
+    mapping (uint => Transaction) private _transactions;
+    uint[] private _pendingTransactions;
+
+    modifier isOwner() {
+        require(msg.sender == _owner);
+        _;
+    }
 
     modifier validOwner() {
         require(msg.sender == _owner || _owners[msg.sender] == 1);
-        //require(_owners[msg.sender] == 1);
         _;
     }
 
@@ -34,22 +38,17 @@ contract MultiSigWallet {
 
     constructor()
          {
-        // Set master contract owner
         _owner = msg.sender;
-        //_owners[msg.sender] = 1;
     }
 
     function addOwner(address owner)
-        // isOwner
-        validOwner
+        isOwner
         public {
         _owners[owner] = 1;
     }
 
     function removeOwner(address owner)
-        // isOwner
-        // The owner validation was missing
-        validOwner
+        isOwner
         public {
         _owners[owner] = 0;
     }
@@ -58,12 +57,7 @@ contract MultiSigWallet {
         emit DepositFunds(msg.sender, msg.value);
     }
 
-    function send()
-      public
-      payable{}
-
     function withdraw(uint amount)
-        validOwner
         public {
         transferTo(msg.sender, amount);
     }
@@ -73,6 +67,7 @@ contract MultiSigWallet {
         public {
         require(address(this).balance >= amount);
         uint transactionId = _transactionIdx++;
+
         // [manual 0.8 port] Transaction contains a nested mapping, so a `memory`
         // local is illegal. Writing straight into the storage slot is equivalent
         // here: _transactionIdx was just incremented, so the slot is fresh, and the
@@ -82,14 +77,16 @@ contract MultiSigWallet {
         transaction.to = to;
         transaction.amount = amount;
         transaction.signatureCount = 0;
+
         // [manual 0.8 port] already written in place above
         _pendingTransactions.push(transactionId);
+
         emit TransactionCreated(msg.sender, to, amount, transactionId);
     }
 
-    function getActiveTransactions()
-      validOwner
+    function getPendingTransactions()
       view
+      validOwner
       public
       returns (uint[] memory) {
       return _pendingTransactions;
@@ -103,20 +100,20 @@ contract MultiSigWallet {
 
       // Transaction must exist
       require(address(0) != transaction.from);
-      //Creator cannot sign this
+      // Creator cannot sign the transaction
       require(msg.sender != transaction.from);
-      // Has not already signed this transaction
-      require(transaction.signatures[msg.sender] == 0);
+      // Cannot sign a transaction more than once
+      require(transaction.signatures[msg.sender] != 1);
 
       transaction.signatures[msg.sender] = 1;
       transaction.signatureCount++;
 
       emit TransactionSigned(msg.sender, transactionId);
 
-      if (transaction.signatureCount >= _sigRequiredCount) {
+      if (transaction.signatureCount >= MIN_SIGNATURES) {
         require(address(this).balance >= transaction.amount);
         payable(transaction.to).transfer(transaction.amount);
-        emit TransactionCompleted(msg.sender, transaction.to, transaction.amount, transactionId);
+        emit TransactionCompleted(transaction.from, transaction.to, transaction.amount, transactionId);
         deleteTransaction(transactionId);
       }
     }
@@ -125,31 +122,22 @@ contract MultiSigWallet {
       validOwner
       public {
       uint8 replace = 0;
-      require(_pendingTransactions.length > 0);
       for(uint i = 0; i < _pendingTransactions.length; i++) {
-          if (1 == replace) {
-              _pendingTransactions[i-1] = _pendingTransactions[i];
-          } else if (_pendingTransactions[i] == transactionId) {
-              replace = 1;
-          }
+        if (1 == replace) {
+          _pendingTransactions[i-1] = _pendingTransactions[i];
+        } else if (transactionId == _pendingTransactions[i]) {
+          replace = 1;
+        }
       }
-      assert(replace == 1);
-      // Created an Overflow
       delete _pendingTransactions[_pendingTransactions.length - 1];
       _pendingTransactions.pop();
       delete _transactions[transactionId];
     }
 
-    function getPendingTransactionLength()
-      public
-      view
-      returns (uint) {
-      return _pendingTransactions.length;
-    }
-
     function walletBalance()
-        view
-        public returns (uint) {
-        return address(this).balance;
+      view
+      public
+      returns (uint) {
+      return address(this).balance;
     }
 }

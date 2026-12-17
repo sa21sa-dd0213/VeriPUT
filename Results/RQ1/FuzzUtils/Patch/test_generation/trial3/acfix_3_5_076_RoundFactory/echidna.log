@@ -1,33 +1,33 @@
 Compiling `src/flat.sol`... Done! (0.468390311s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/acfix_3_5_076_RoundFactory/src/flat.sol:RoundFactory
 Running slither on `src/flat.sol`... Done! (0.528005793s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 1267 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/8146733035508939332.txt
+ Saved reproducer to corpus/coverage/8146733035508939332.txt
 [Worker 0] New coverage: 1276 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/5426642859110965281.txt
+ Saved reproducer to corpus/coverage/5426642859110965281.txt
 [Worker 0] New coverage: 1310 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/497603305581507572.txt
+ Saved reproducer to corpus/coverage/497603305581507572.txt
 [Worker 0] New coverage: 1313 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/6580389026638281247.txt
+ Saved reproducer to corpus/coverage/6580389026638281247.txt
 [Worker 0] New coverage: 1389 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/1176324059568349697.txt
+ Saved reproducer to corpus/coverage/1176324059568349697.txt
 [Worker 0] New coverage: 1414 instr, 1 contracts, 6 seqs in corpus
-Saved reproducer to corpus/coverage/4803697433891747571.txt
+ Saved reproducer to corpus/coverage/4803697433891747571.txt
 [Worker 0] New coverage: 1563 instr, 1 contracts, 7 seqs in corpus
-Saved reproducer to corpus/coverage/812318790163515129.txt
+ Saved reproducer to corpus/coverage/812318790163515129.txt
 [status] tests: 0/12, fuzzing: 10647/100000000, values: [], cov: 1563, corpus: 7, gas/s: 87683139
 [Worker 0] New coverage: 1563 instr, 1 contracts, 8 seqs in corpus
-Saved reproducer to corpus/coverage/8540949605271371318.txt
+ Saved reproducer to corpus/coverage/8540949605271371318.txt
 [Worker 0] New coverage: 1563 instr, 1 contracts, 9 seqs in corpus
-Saved reproducer to corpus/coverage/7469939297912155041.txt
+ Saved reproducer to corpus/coverage/7469939297912155041.txt
 [Worker 0] New coverage: 1597 instr, 1 contracts, 10 seqs in corpus
-Saved reproducer to corpus/coverage/2989256410821152184.txt
+ Saved reproducer to corpus/coverage/2989256410821152184.txt
 [Worker 0] New coverage: 1695 instr, 1 contracts, 11 seqs in corpus
-Saved reproducer to corpus/coverage/62128245814500799.txt
+ Saved reproducer to corpus/coverage/62128245814500799.txt
 [Worker 0] New coverage: 1776 instr, 1 contracts, 12 seqs in corpus
-Saved reproducer to corpus/coverage/7708726874754281502.txt
+ Saved reproducer to corpus/coverage/7708726874754281502.txt
 [status] tests: 0/12, fuzzing: 20709/100000000, values: [], cov: 1776, corpus: 12, gas/s: 82578235
 [status] tests: 0/12, fuzzing: 29930/100000000, values: [], cov: 1776, corpus: 12, gas/s: 75730255
 [status] tests: 0/12, fuzzing: 38922/100000000, values: [], cov: 1776, corpus: 12, gas/s: 110844270
@@ -251,3 +251,4 @@ Saving test reproducers... Done! (0.000000753s)
 Saving corpus... Done! (0.000595643s)
 Saving foundry reproducers... Done! (0.000571675s)
 Saving coverage... Done! (0.024195574s)
+

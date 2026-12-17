@@ -1,44 +1,44 @@
 Compiling `src/flat.sol`... Done! (0.688849368s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_syntest__EdenCoin/src/flat.sol:EdenCoin
 Running slither on `src/flat.sol`... Done! (0.705367631s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 1858 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/8517792928486795690.txt
+ Saved reproducer to corpus/coverage/8517792928486795690.txt
 [Worker 0] New coverage: 1903 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/5123208191426545905.txt
+ Saved reproducer to corpus/coverage/5123208191426545905.txt
 [Worker 0] New coverage: 1906 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/548096806133943355.txt
+ Saved reproducer to corpus/coverage/548096806133943355.txt
 [Worker 0] New coverage: 2149 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/2494067086573652336.txt
+ Saved reproducer to corpus/coverage/2494067086573652336.txt
 [Worker 0] New coverage: 2152 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/6655324001674115051.txt
+ Saved reproducer to corpus/coverage/6655324001674115051.txt
 [Worker 0] New coverage: 2279 instr, 1 contracts, 6 seqs in corpus
-Saved reproducer to corpus/coverage/5639531061469373775.txt
+ Saved reproducer to corpus/coverage/5639531061469373775.txt
 [Worker 0] New coverage: 2524 instr, 1 contracts, 7 seqs in corpus
-Saved reproducer to corpus/coverage/5135252001074024291.txt
+ Saved reproducer to corpus/coverage/5135252001074024291.txt
 [status] tests: 0/13, fuzzing: 6708/100000000, values: [], cov: 2524, corpus: 7, gas/s: 65593405
 [Worker 0] New coverage: 2545 instr, 1 contracts, 8 seqs in corpus
-Saved reproducer to corpus/coverage/77545557491406611.txt
+ Saved reproducer to corpus/coverage/77545557491406611.txt
 [Worker 0] New coverage: 2611 instr, 1 contracts, 9 seqs in corpus
-Saved reproducer to corpus/coverage/7983995175972464963.txt
+ Saved reproducer to corpus/coverage/7983995175972464963.txt
 [Worker 0] New coverage: 2694 instr, 1 contracts, 10 seqs in corpus
-Saved reproducer to corpus/coverage/1799657932072327197.txt
+ Saved reproducer to corpus/coverage/1799657932072327197.txt
 [Worker 0] New coverage: 2788 instr, 1 contracts, 11 seqs in corpus
-Saved reproducer to corpus/coverage/5432918952349313972.txt
+ Saved reproducer to corpus/coverage/5432918952349313972.txt
 [status] tests: 0/13, fuzzing: 14643/100000000, values: [], cov: 2788, corpus: 11, gas/s: 76785565
 [Worker 0] New coverage: 2913 instr, 1 contracts, 12 seqs in corpus
 [status] tests: 0/13, fuzzing: 21334/100000000, values: [], cov: 2913, corpus: 12, gas/s: 64936862
-Saved reproducer to corpus/coverage/5496263484735385290.txt
+ Saved reproducer to corpus/coverage/5496263484735385290.txt
 [Worker 0] New coverage: 3001 instr, 1 contracts, 13 seqs in corpus
-Saved reproducer to corpus/coverage/895451815708344214.txt
+ Saved reproducer to corpus/coverage/895451815708344214.txt
 [status] tests: 0/13, fuzzing: 27643/100000000, values: [], cov: 3001, corpus: 13, gas/s: 60959670
 [status] tests: 0/13, fuzzing: 33690/100000000, values: [], cov: 3001, corpus: 13, gas/s: 58836110
 [status] tests: 0/13, fuzzing: 39403/100000000, values: [], cov: 3001, corpus: 13, gas/s: 55298134
 [status] tests: 0/13, fuzzing: 45026/100000000, values: [], cov: 3001, corpus: 13, gas/s: 54591475
 [status] tests: 0/13, fuzzing: 50524/100000000, values: [], cov: 3001, corpus: 13, gas/s: 53446471
 [Worker 0] New coverage: 3001 instr, 1 contracts, 14 seqs in corpus
-Saved reproducer to corpus/coverage/967593112066278691.txt
+ Saved reproducer to corpus/coverage/967593112066278691.txt
 [status] tests: 0/13, fuzzing: 56427/100000000, values: [], cov: 3001, corpus: 14, gas/s: 57360420
 [status] tests: 0/13, fuzzing: 62119/100000000, values: [], cov: 3001, corpus: 14, gas/s: 82943108
 [status] tests: 0/13, fuzzing: 67796/100000000, values: [], cov: 3001, corpus: 14, gas/s: 55123706
@@ -256,3 +256,4 @@ Saving test reproducers... Done! (0.000001403s)
 Saving corpus... Done! (0.001442281s)
 Saving foundry reproducers... Done! (0.000564773s)
 Saving coverage... Done! (0.049560171s)
+

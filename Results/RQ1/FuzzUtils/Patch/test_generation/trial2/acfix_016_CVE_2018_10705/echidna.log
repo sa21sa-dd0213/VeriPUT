@@ -1,18 +1,18 @@
 Compiling `src/flat.sol`... Done! (0.606243663s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/acfix_016_CVE_2018_10705/src/flat.sol:Owned
 Running slither on `src/flat.sol`... Done! (0.536709807s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 271 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/3818790094081806168.txt
+ Saved reproducer to corpus/coverage/3818790094081806168.txt
 [Worker 0] New coverage: 274 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/2575613661752210013.txt
+ Saved reproducer to corpus/coverage/2575613661752210013.txt
 [Worker 0] New coverage: 344 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/7322250847420032767.txt
+ Saved reproducer to corpus/coverage/7322250847420032767.txt
 [status] tests: 0/3, fuzzing: 10256/100000000, values: [], cov: 344, corpus: 3, gas/s: 80619314
 [status] tests: 0/3, fuzzing: 35698/100000000, values: [], cov: 344, corpus: 3, gas/s: 199990896
 [Worker 0] New coverage: 344 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/162139675872798525.txt
+ Saved reproducer to corpus/coverage/162139675872798525.txt
 [status] tests: 0/3, fuzzing: 58761/100000000, values: [], cov: 344, corpus: 4, gas/s: 181338995
 [status] tests: 0/3, fuzzing: 81193/100000000, values: [], cov: 344, corpus: 4, gas/s: 176372522
 [status] tests: 0/3, fuzzing: 101680/100000000, values: [], cov: 344, corpus: 4, gas/s: 161083096
@@ -226,3 +226,4 @@ Saving test reproducers... Done! (0.000000601s)
 Saving corpus... Done! (0.000346779s)
 Saving foundry reproducers... Done! (0.00029057s)
 Saving coverage... Done! (0.039297651s)
+

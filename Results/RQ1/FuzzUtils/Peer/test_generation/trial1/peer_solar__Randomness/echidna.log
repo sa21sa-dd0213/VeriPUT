@@ -1,19 +1,19 @@
 Compiling `src/flat.sol`... Done! (0.54540185s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_solar__Randomness/src/flat.sol:Randomness
 Running slither on `src/flat.sol`... Done! (0.711580409s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 573 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/7592327766613208488.txt
+ Saved reproducer to corpus/coverage/7592327766613208488.txt
 [Worker 0] New coverage: 576 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/5399397164396225018.txt
+ Saved reproducer to corpus/coverage/5399397164396225018.txt
 [Worker 0] New coverage: 597 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/1635033642340364789.txt
+ Saved reproducer to corpus/coverage/1635033642340364789.txt
 [Worker 0] New coverage: 600 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/6495803018373168363.txt
+ Saved reproducer to corpus/coverage/6495803018373168363.txt
 [status] tests: 0/4, fuzzing: 14378/100000000, values: [], cov: 600, corpus: 4, gas/s: 128721916
 [Worker 0] New coverage: 604 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/8283588664084293011.txt
+ Saved reproducer to corpus/coverage/8283588664084293011.txt
 [status] tests: 0/4, fuzzing: 31803/100000000, values: [], cov: 604, corpus: 5, gas/s: 156089425
 [status] tests: 0/4, fuzzing: 48411/100000000, values: [], cov: 604, corpus: 5, gas/s: 148681632
 [status] tests: 0/4, fuzzing: 64313/100000000, values: [], cov: 604, corpus: 5, gas/s: 142459963
@@ -229,3 +229,4 @@ Saving test reproducers... Done! (0.000001185s)
 Saving corpus... Done! (0.000579962s)
 Saving foundry reproducers... Done! (0.000610976s)
 Saving coverage... Done! (0.007983898s)
+

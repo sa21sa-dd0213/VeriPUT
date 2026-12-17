@@ -11,19 +11,19 @@ contract CCSolBMCDerived is Test {
     receive() external payable {}
 
     function setUp() public {
-
-
-
+        // ⛔ HARNESS CONVENTION, not tool output: constructor arguments are zero-valued.
+        // A counterexample never carries them; the same convention applies to every tool
+        // so the comparison does not turn on CE format.
         target = new ReferenceConduit();
     }
 
     function test_ce_0_updateChannel() public {
-
+        // counterexample #29, violated assertion at line 198
 
         target.updateChannel(address(uint160(0)), false);
     }
     function test_ce_1_updateChannel() public {
-
+        // counterexample #32, violated assertion at line 204
 
         target.updateChannel(address(uint160(0)), true);
     }

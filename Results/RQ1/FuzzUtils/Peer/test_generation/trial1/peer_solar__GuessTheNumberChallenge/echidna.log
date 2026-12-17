@@ -1,5 +1,6 @@
 Compiling `src/flat.sol`... Done! (0.508631726s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_solar__GuessTheNumberChallenge/src/flat.sol:GuessTheNumberChallenge
 Running slither on `src/flat.sol`... Done! (0.783757093s)
 
-echidna: Deploying the contract anonymous_hex_00015 failed (revert, out-of-gas, sending ether to a non-payable constructor, etc.):
+echidna: Deploying the contract 0x00a329c0648769A73afAc7F9381E08FB43dBEA72 failed (revert, out-of-gas, sending ether to a non-payable constructor, etc.):
+

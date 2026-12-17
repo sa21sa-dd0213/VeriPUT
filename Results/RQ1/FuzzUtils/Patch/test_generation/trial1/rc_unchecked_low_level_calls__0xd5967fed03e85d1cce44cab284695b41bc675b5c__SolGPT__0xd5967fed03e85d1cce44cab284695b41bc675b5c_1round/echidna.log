@@ -1,0 +1,226 @@
+Compiling `src/flat.sol`... Done! (0.439096565s)
+Analyzing contract: <workspace>/bugfix124/rc_unchecked_low_level_calls__0xd5967fed03e85d1cce44cab284695b41bc675b5c__SolGPT__0xd5967fed03e85d1cce44cab284695b41bc675b5c_1round/src/flat.sol:demo
+Running slither on `src/flat.sol`... Done! (0.283153882s)
+Loaded 0 transaction sequences from corpus/reproducers
+Loaded 0 transaction sequences from corpus/coverage
+[Worker 0] New coverage: 878 instr, 1 contracts, 1 seqs in corpus
+ Saved reproducer to corpus/coverage/2304833016646520536.txt
+[Worker 0] New coverage: 881 instr, 1 contracts, 2 seqs in corpus
+ Saved reproducer to corpus/coverage/3875374094059205052.txt
+[status] tests: 0/2, fuzzing: 404/100000000, values: [], cov: 881, corpus: 2, gas/s: 7442322
+[status] tests: 0/2, fuzzing: 1181/100000000, values: [], cov: 881, corpus: 2, gas/s: 14408949
+[status] tests: 0/2, fuzzing: 2090/100000000, values: [], cov: 881, corpus: 2, gas/s: 16754634
+[Worker 0] New coverage: 884 instr, 1 contracts, 3 seqs in corpus
+ Saved reproducer to corpus/coverage/5850497342332259988.txt
+[status] tests: 0/2, fuzzing: 3073/100000000, values: [], cov: 884, corpus: 3, gas/s: 18178613
+[status] tests: 0/2, fuzzing: 3950/100000000, values: [], cov: 884, corpus: 3, gas/s: 16044544
+[status] tests: 0/2, fuzzing: 4859/100000000, values: [], cov: 884, corpus: 3, gas/s: 16768648
+[status] tests: 0/2, fuzzing: 5922/100000000, values: [], cov: 884, corpus: 3, gas/s: 19506348
+[status] tests: 0/2, fuzzing: 6853/100000000, values: [], cov: 884, corpus: 3, gas/s: 17099926
+[status] tests: 0/2, fuzzing: 7858/100000000, values: [], cov: 884, corpus: 3, gas/s: 18516666
+[status] tests: 0/2, fuzzing: 8833/100000000, values: [], cov: 884, corpus: 3, gas/s: 17912906
+[status] tests: 0/2, fuzzing: 9742/100000000, values: [], cov: 884, corpus: 3, gas/s: 16905329
+[status] tests: 0/2, fuzzing: 10752/100000000, values: [], cov: 884, corpus: 3, gas/s: 18524380
+[status] tests: 0/2, fuzzing: 11720/100000000, values: [], cov: 884, corpus: 3, gas/s: 17805629
+[status] tests: 0/2, fuzzing: 12730/100000000, values: [], cov: 884, corpus: 3, gas/s: 18554729
+[status] tests: 0/2, fuzzing: 13639/100000000, values: [], cov: 884, corpus: 3, gas/s: 16760382
+[status] tests: 0/2, fuzzing: 14575/100000000, values: [], cov: 884, corpus: 3, gas/s: 17159821
+[status] tests: 0/2, fuzzing: 15482/100000000, values: [], cov: 884, corpus: 3, gas/s: 16667426
+[status] tests: 0/2, fuzzing: 16446/100000000, values: [], cov: 884, corpus: 3, gas/s: 17805468
+[status] tests: 0/2, fuzzing: 17355/100000000, values: [], cov: 884, corpus: 3, gas/s: 16890182
+[status] tests: 0/2, fuzzing: 18213/100000000, values: [], cov: 884, corpus: 3, gas/s: 15796177
+[status] tests: 0/2, fuzzing: 19175/100000000, values: [], cov: 884, corpus: 3, gas/s: 17796545
+[status] tests: 0/2, fuzzing: 20038/100000000, values: [], cov: 884, corpus: 3, gas/s: 16341512
+[status] tests: 0/2, fuzzing: 21017/100000000, values: [], cov: 884, corpus: 3, gas/s: 17953253
+[status] tests: 0/2, fuzzing: 21926/100000000, values: [], cov: 884, corpus: 3, gas/s: 16806279
+[status] tests: 0/2, fuzzing: 22809/100000000, values: [], cov: 884, corpus: 3, gas/s: 16372385
+[status] tests: 0/2, fuzzing: 23760/100000000, values: [], cov: 884, corpus: 3, gas/s: 17596975
+[status] tests: 0/2, fuzzing: 24623/100000000, values: [], cov: 884, corpus: 3, gas/s: 16219993
+[status] tests: 0/2, fuzzing: 25528/100000000, values: [], cov: 884, corpus: 3, gas/s: 16833374
+[status] tests: 0/2, fuzzing: 26437/100000000, values: [], cov: 884, corpus: 3, gas/s: 16519468
+[status] tests: 0/2, fuzzing: 27343/100000000, values: [], cov: 884, corpus: 3, gas/s: 16696839
+[status] tests: 0/2, fuzzing: 28252/100000000, values: [], cov: 884, corpus: 3, gas/s: 16496129
+[status] tests: 0/2, fuzzing: 29133/100000000, values: [], cov: 884, corpus: 3, gas/s: 16029218
+[status] tests: 0/2, fuzzing: 30010/100000000, values: [], cov: 884, corpus: 3, gas/s: 16416588
+[status] tests: 0/2, fuzzing: 30911/100000000, values: [], cov: 884, corpus: 3, gas/s: 16565247
+[status] tests: 0/2, fuzzing: 31820/100000000, values: [], cov: 884, corpus: 3, gas/s: 16572594
+[status] tests: 0/2, fuzzing: 32767/100000000, values: [], cov: 884, corpus: 3, gas/s: 17363406
+[status] tests: 0/2, fuzzing: 33660/100000000, values: [], cov: 884, corpus: 3, gas/s: 16360919
+[status] tests: 0/2, fuzzing: 34569/100000000, values: [], cov: 884, corpus: 3, gas/s: 16812041
+[status] tests: 0/2, fuzzing: 35462/100000000, values: [], cov: 884, corpus: 3, gas/s: 16709753
+[status] tests: 0/2, fuzzing: 36367/100000000, values: [], cov: 884, corpus: 3, gas/s: 16694997
+[status] tests: 0/2, fuzzing: 37238/100000000, values: [], cov: 884, corpus: 3, gas/s: 16062343
+[status] tests: 0/2, fuzzing: 38144/100000000, values: [], cov: 884, corpus: 3, gas/s: 16542032
+[status] tests: 0/2, fuzzing: 39053/100000000, values: [], cov: 884, corpus: 3, gas/s: 16767269
+[status] tests: 0/2, fuzzing: 39925/100000000, values: [], cov: 884, corpus: 3, gas/s: 16132383
+[status] tests: 0/2, fuzzing: 40733/100000000, values: [], cov: 884, corpus: 3, gas/s: 14914066
+[status] tests: 0/2, fuzzing: 41642/100000000, values: [], cov: 884, corpus: 3, gas/s: 16938722
+[status] tests: 0/2, fuzzing: 42522/100000000, values: [], cov: 884, corpus: 3, gas/s: 16188282
+[status] tests: 0/2, fuzzing: 43431/100000000, values: [], cov: 884, corpus: 3, gas/s: 17040918
+[status] tests: 0/2, fuzzing: 44340/100000000, values: [], cov: 884, corpus: 3, gas/s: 16913978
+[status] tests: 0/2, fuzzing: 45185/100000000, values: [], cov: 884, corpus: 3, gas/s: 15566306
+[status] tests: 0/2, fuzzing: 46087/100000000, values: [], cov: 884, corpus: 3, gas/s: 16610875
+[status] tests: 0/2, fuzzing: 47097/100000000, values: [], cov: 884, corpus: 3, gas/s: 18414827
+[status] tests: 0/2, fuzzing: 48006/100000000, values: [], cov: 884, corpus: 3, gas/s: 16693314
+[status] tests: 0/2, fuzzing: 48887/100000000, values: [], cov: 884, corpus: 3, gas/s: 16230924
+[status] tests: 0/2, fuzzing: 49830/100000000, values: [], cov: 884, corpus: 3, gas/s: 17168578
+[status] tests: 0/2, fuzzing: 50739/100000000, values: [], cov: 884, corpus: 3, gas/s: 16714927
+[status] tests: 0/2, fuzzing: 51565/100000000, values: [], cov: 884, corpus: 3, gas/s: 15393415
+[status] tests: 0/2, fuzzing: 52488/100000000, values: [], cov: 884, corpus: 3, gas/s: 16898944
+[status] tests: 0/2, fuzzing: 53405/100000000, values: [], cov: 884, corpus: 3, gas/s: 16910463
+[status] tests: 0/2, fuzzing: 54298/100000000, values: [], cov: 884, corpus: 3, gas/s: 16277916
+[status] tests: 0/2, fuzzing: 55207/100000000, values: [], cov: 884, corpus: 3, gas/s: 16680277
+[status] tests: 0/2, fuzzing: 56116/100000000, values: [], cov: 884, corpus: 3, gas/s: 16717959
+[status] tests: 0/2, fuzzing: 57025/100000000, values: [], cov: 884, corpus: 3, gas/s: 16790815
+[status] tests: 0/2, fuzzing: 57879/100000000, values: [], cov: 884, corpus: 3, gas/s: 15787706
+[status] tests: 0/2, fuzzing: 58838/100000000, values: [], cov: 884, corpus: 3, gas/s: 17633865
+[status] tests: 0/2, fuzzing: 59701/100000000, values: [], cov: 884, corpus: 3, gas/s: 15820530
+[status] tests: 0/2, fuzzing: 60610/100000000, values: [], cov: 884, corpus: 3, gas/s: 16669566
+[status] tests: 0/2, fuzzing: 61519/100000000, values: [], cov: 884, corpus: 3, gas/s: 16945333
+[status] tests: 0/2, fuzzing: 62431/100000000, values: [], cov: 884, corpus: 3, gas/s: 16773847
+[status] tests: 0/2, fuzzing: 63395/100000000, values: [], cov: 884, corpus: 3, gas/s: 17676961
+[status] tests: 0/2, fuzzing: 64276/100000000, values: [], cov: 884, corpus: 3, gas/s: 16477315
+[status] tests: 0/2, fuzzing: 65178/100000000, values: [], cov: 884, corpus: 3, gas/s: 16649466
+[status] tests: 0/2, fuzzing: 66053/100000000, values: [], cov: 884, corpus: 3, gas/s: 16125982
+[status] tests: 0/2, fuzzing: 66987/100000000, values: [], cov: 884, corpus: 3, gas/s: 16907938
+[status] tests: 0/2, fuzzing: 67872/100000000, values: [], cov: 884, corpus: 3, gas/s: 16415722
+[status] tests: 0/2, fuzzing: 68759/100000000, values: [], cov: 884, corpus: 3, gas/s: 16444730
+[status] tests: 0/2, fuzzing: 69661/100000000, values: [], cov: 884, corpus: 3, gas/s: 16588167
+[status] tests: 0/2, fuzzing: 70542/100000000, values: [], cov: 884, corpus: 3, gas/s: 16044285
+[status] tests: 0/2, fuzzing: 71430/100000000, values: [], cov: 884, corpus: 3, gas/s: 16415901
+[status] tests: 0/2, fuzzing: 72339/100000000, values: [], cov: 884, corpus: 3, gas/s: 16778440
+[status] tests: 0/2, fuzzing: 73241/100000000, values: [], cov: 884, corpus: 3, gas/s: 16981297
+[status] tests: 0/2, fuzzing: 74150/100000000, values: [], cov: 884, corpus: 3, gas/s: 16804913
+[status] tests: 0/2, fuzzing: 75059/100000000, values: [], cov: 884, corpus: 3, gas/s: 16468587
+[status] tests: 0/2, fuzzing: 75963/100000000, values: [], cov: 884, corpus: 3, gas/s: 16630124
+[status] tests: 0/2, fuzzing: 76809/100000000, values: [], cov: 884, corpus: 3, gas/s: 15754436
+[status] tests: 0/2, fuzzing: 77718/100000000, values: [], cov: 884, corpus: 3, gas/s: 16850108
+[status] tests: 0/2, fuzzing: 78597/100000000, values: [], cov: 884, corpus: 3, gas/s: 16101612
+[status] tests: 0/2, fuzzing: 79506/100000000, values: [], cov: 884, corpus: 3, gas/s: 16849612
+[status] tests: 0/2, fuzzing: 80413/100000000, values: [], cov: 884, corpus: 3, gas/s: 16950448
+[status] tests: 0/2, fuzzing: 81318/100000000, values: [], cov: 884, corpus: 3, gas/s: 16632776
+[status] tests: 0/2, fuzzing: 82227/100000000, values: [], cov: 884, corpus: 3, gas/s: 16973110
+[status] tests: 0/2, fuzzing: 83086/100000000, values: [], cov: 884, corpus: 3, gas/s: 15967634
+[status] tests: 0/2, fuzzing: 83967/100000000, values: [], cov: 884, corpus: 3, gas/s: 16362965
+[status] tests: 0/2, fuzzing: 84857/100000000, values: [], cov: 884, corpus: 3, gas/s: 16437458
+[status] tests: 0/2, fuzzing: 85766/100000000, values: [], cov: 884, corpus: 3, gas/s: 16727950
+[status] tests: 0/2, fuzzing: 86675/100000000, values: [], cov: 884, corpus: 3, gas/s: 16723673
+[status] tests: 0/2, fuzzing: 87634/100000000, values: [], cov: 884, corpus: 3, gas/s: 17675760
+[status] tests: 0/2, fuzzing: 88492/100000000, values: [], cov: 884, corpus: 3, gas/s: 15937508
+[status] tests: 0/2, fuzzing: 89438/100000000, values: [], cov: 884, corpus: 3, gas/s: 17422240
+[status] tests: 0/2, fuzzing: 90246/100000000, values: [], cov: 884, corpus: 3, gas/s: 15159298
+[status] tests: 0/2, fuzzing: 91183/100000000, values: [], cov: 884, corpus: 3, gas/s: 17143277
+[status] tests: 0/2, fuzzing: 92172/100000000, values: [], cov: 884, corpus: 3, gas/s: 17983015
+[status] tests: 0/2, fuzzing: 93081/100000000, values: [], cov: 884, corpus: 3, gas/s: 16671363
+[status] tests: 0/2, fuzzing: 93979/100000000, values: [], cov: 884, corpus: 3, gas/s: 16522642
+[status] tests: 0/2, fuzzing: 94859/100000000, values: [], cov: 884, corpus: 3, gas/s: 16170162
+[status] tests: 0/2, fuzzing: 95799/100000000, values: [], cov: 884, corpus: 3, gas/s: 17265891
+[status] tests: 0/2, fuzzing: 96660/100000000, values: [], cov: 884, corpus: 3, gas/s: 15641665
+[status] tests: 0/2, fuzzing: 97537/100000000, values: [], cov: 884, corpus: 3, gas/s: 16317881
+[status] tests: 0/2, fuzzing: 98446/100000000, values: [], cov: 884, corpus: 3, gas/s: 16596490
+[status] tests: 0/2, fuzzing: 99355/100000000, values: [], cov: 884, corpus: 3, gas/s: 17103971
+[status] tests: 0/2, fuzzing: 100260/100000000, values: [], cov: 884, corpus: 3, gas/s: 16720065
+[status] tests: 0/2, fuzzing: 101169/100000000, values: [], cov: 884, corpus: 3, gas/s: 16795674
+[status] tests: 0/2, fuzzing: 102020/100000000, values: [], cov: 884, corpus: 3, gas/s: 15763055
+[status] tests: 0/2, fuzzing: 102983/100000000, values: [], cov: 884, corpus: 3, gas/s: 17625048
+[status] tests: 0/2, fuzzing: 103761/100000000, values: [], cov: 884, corpus: 3, gas/s: 14456364
+[status] tests: 0/2, fuzzing: 104670/100000000, values: [], cov: 884, corpus: 3, gas/s: 16990925
+[status] tests: 0/2, fuzzing: 105579/100000000, values: [], cov: 884, corpus: 3, gas/s: 16773602
+[status] tests: 0/2, fuzzing: 106488/100000000, values: [], cov: 884, corpus: 3, gas/s: 16925248
+[status] tests: 0/2, fuzzing: 107397/100000000, values: [], cov: 884, corpus: 3, gas/s: 16731353
+[status] tests: 0/2, fuzzing: 108278/100000000, values: [], cov: 884, corpus: 3, gas/s: 16154307
+[status] tests: 0/2, fuzzing: 109247/100000000, values: [], cov: 884, corpus: 3, gas/s: 17943341
+[status] tests: 0/2, fuzzing: 110197/100000000, values: [], cov: 884, corpus: 3, gas/s: 17376615
+[status] tests: 0/2, fuzzing: 111049/100000000, values: [], cov: 884, corpus: 3, gas/s: 15846961
+[status] tests: 0/2, fuzzing: 111917/100000000, values: [], cov: 884, corpus: 3, gas/s: 15928578
+[status] tests: 0/2, fuzzing: 112827/100000000, values: [], cov: 884, corpus: 3, gas/s: 16550140
+[status] tests: 0/2, fuzzing: 113730/100000000, values: [], cov: 884, corpus: 3, gas/s: 16632272
+[status] tests: 0/2, fuzzing: 114623/100000000, values: [], cov: 884, corpus: 3, gas/s: 16588596
+[status] tests: 0/2, fuzzing: 115532/100000000, values: [], cov: 884, corpus: 3, gas/s: 16628930
+[status] tests: 0/2, fuzzing: 116441/100000000, values: [], cov: 884, corpus: 3, gas/s: 16976845
+[status] tests: 0/2, fuzzing: 117350/100000000, values: [], cov: 884, corpus: 3, gas/s: 16708528
+[status] tests: 0/2, fuzzing: 118259/100000000, values: [], cov: 884, corpus: 3, gas/s: 16764086
+[status] tests: 0/2, fuzzing: 119166/100000000, values: [], cov: 884, corpus: 3, gas/s: 16743431
+[status] tests: 0/2, fuzzing: 119974/100000000, values: [], cov: 884, corpus: 3, gas/s: 14929137
+[status] tests: 0/2, fuzzing: 120883/100000000, values: [], cov: 884, corpus: 3, gas/s: 16803537
+[status] tests: 0/2, fuzzing: 121754/100000000, values: [], cov: 884, corpus: 3, gas/s: 15992893
+[status] tests: 0/2, fuzzing: 122663/100000000, values: [], cov: 884, corpus: 3, gas/s: 16900272
+[status] tests: 0/2, fuzzing: 123572/100000000, values: [], cov: 884, corpus: 3, gas/s: 16928844
+[status] tests: 0/2, fuzzing: 124481/100000000, values: [], cov: 884, corpus: 3, gas/s: 17007826
+[status] tests: 0/2, fuzzing: 125319/100000000, values: [], cov: 884, corpus: 3, gas/s: 15657550
+[status] tests: 0/2, fuzzing: 126181/100000000, values: [], cov: 884, corpus: 3, gas/s: 15885864
+[status] tests: 0/2, fuzzing: 127090/100000000, values: [], cov: 884, corpus: 3, gas/s: 16691052
+[status] tests: 0/2, fuzzing: 128027/100000000, values: [], cov: 884, corpus: 3, gas/s: 16829431
+[status] tests: 0/2, fuzzing: 128936/100000000, values: [], cov: 884, corpus: 3, gas/s: 16792343
+[status] tests: 0/2, fuzzing: 129871/100000000, values: [], cov: 884, corpus: 3, gas/s: 17103596
+[status] tests: 0/2, fuzzing: 130679/100000000, values: [], cov: 884, corpus: 3, gas/s: 15137239
+[status] tests: 0/2, fuzzing: 131625/100000000, values: [], cov: 884, corpus: 3, gas/s: 17479954
+[status] tests: 0/2, fuzzing: 132525/100000000, values: [], cov: 884, corpus: 3, gas/s: 16495376
+[status] tests: 0/2, fuzzing: 133434/100000000, values: [], cov: 884, corpus: 3, gas/s: 16680592
+[status] tests: 0/2, fuzzing: 134393/100000000, values: [], cov: 884, corpus: 3, gas/s: 17575141
+[status] tests: 0/2, fuzzing: 135302/100000000, values: [], cov: 884, corpus: 3, gas/s: 16638730
+[status] tests: 0/2, fuzzing: 136108/100000000, values: [], cov: 884, corpus: 3, gas/s: 14911482
+[status] tests: 0/2, fuzzing: 137014/100000000, values: [], cov: 884, corpus: 3, gas/s: 16693968
+[status] tests: 0/2, fuzzing: 137923/100000000, values: [], cov: 884, corpus: 3, gas/s: 16786912
+[status] tests: 0/2, fuzzing: 138821/100000000, values: [], cov: 884, corpus: 3, gas/s: 16601205
+[status] tests: 0/2, fuzzing: 139775/100000000, values: [], cov: 884, corpus: 3, gas/s: 17435746
+[status] tests: 0/2, fuzzing: 140682/100000000, values: [], cov: 884, corpus: 3, gas/s: 16964212
+[status] tests: 0/2, fuzzing: 141490/100000000, values: [], cov: 884, corpus: 3, gas/s: 15017386
+[status] tests: 0/2, fuzzing: 142399/100000000, values: [], cov: 884, corpus: 3, gas/s: 16920708
+[status] tests: 0/2, fuzzing: 143328/100000000, values: [], cov: 884, corpus: 3, gas/s: 16950614
+[status] tests: 0/2, fuzzing: 144237/100000000, values: [], cov: 884, corpus: 3, gas/s: 16941784
+[status] tests: 0/2, fuzzing: 145146/100000000, values: [], cov: 884, corpus: 3, gas/s: 16686651
+[status] tests: 0/2, fuzzing: 146055/100000000, values: [], cov: 884, corpus: 3, gas/s: 16642271
+[status] tests: 0/2, fuzzing: 146890/100000000, values: [], cov: 884, corpus: 3, gas/s: 15354780
+[status] tests: 0/2, fuzzing: 147844/100000000, values: [], cov: 884, corpus: 3, gas/s: 17395263
+[status] tests: 0/2, fuzzing: 148753/100000000, values: [], cov: 884, corpus: 3, gas/s: 16708355
+[status] tests: 0/2, fuzzing: 149621/100000000, values: [], cov: 884, corpus: 3, gas/s: 16152567
+[status] tests: 0/2, fuzzing: 150521/100000000, values: [], cov: 884, corpus: 3, gas/s: 16815662
+[status] tests: 0/2, fuzzing: 151430/100000000, values: [], cov: 884, corpus: 3, gas/s: 16725127
+[status] tests: 0/2, fuzzing: 152325/100000000, values: [], cov: 884, corpus: 3, gas/s: 16588829
+[status] tests: 0/2, fuzzing: 153234/100000000, values: [], cov: 884, corpus: 3, gas/s: 16612714
+[status] tests: 0/2, fuzzing: 154205/100000000, values: [], cov: 884, corpus: 3, gas/s: 17800033
+[status] tests: 0/2, fuzzing: 155126/100000000, values: [], cov: 884, corpus: 3, gas/s: 16832669
+[status] tests: 0/2, fuzzing: 156035/100000000, values: [], cov: 884, corpus: 3, gas/s: 16902305
+[status] tests: 0/2, fuzzing: 156843/100000000, values: [], cov: 884, corpus: 3, gas/s: 14789662
+[status] tests: 0/2, fuzzing: 157796/100000000, values: [], cov: 884, corpus: 3, gas/s: 17464695
+[status] tests: 0/2, fuzzing: 158636/100000000, values: [], cov: 884, corpus: 3, gas/s: 15437711
+[status] tests: 0/2, fuzzing: 159545/100000000, values: [], cov: 884, corpus: 3, gas/s: 16864844
+[status] tests: 0/2, fuzzing: 160510/100000000, values: [], cov: 884, corpus: 3, gas/s: 17473196
+[status] tests: 0/2, fuzzing: 161318/100000000, values: [], cov: 884, corpus: 3, gas/s: 15003668
+[status] tests: 0/2, fuzzing: 162227/100000000, values: [], cov: 884, corpus: 3, gas/s: 16662011
+[status] tests: 0/2, fuzzing: 163121/100000000, values: [], cov: 884, corpus: 3, gas/s: 16558793
+[status] tests: 0/2, fuzzing: 164014/100000000, values: [], cov: 884, corpus: 3, gas/s: 16437567
+[status] tests: 0/2, fuzzing: 164923/100000000, values: [], cov: 884, corpus: 3, gas/s: 16931671
+[status] tests: 0/2, fuzzing: 165832/100000000, values: [], cov: 884, corpus: 3, gas/s: 16713752
+[status] tests: 0/2, fuzzing: 166628/100000000, values: [], cov: 884, corpus: 3, gas/s: 14700726
+[status] tests: 0/2, fuzzing: 167525/100000000, values: [], cov: 884, corpus: 3, gas/s: 16588182
+[status] tests: 0/2, fuzzing: 168443/100000000, values: [], cov: 884, corpus: 3, gas/s: 16722379
+[status] tests: 0/2, fuzzing: 169339/100000000, values: [], cov: 884, corpus: 3, gas/s: 16485212
+[status] tests: 0/2, fuzzing: 170224/100000000, values: [], cov: 884, corpus: 3, gas/s: 16277230
+[status] tests: 0/2, fuzzing: 171093/100000000, values: [], cov: 884, corpus: 3, gas/s: 16010455
+[status] tests: 0/2, fuzzing: 171991/100000000, values: [], cov: 884, corpus: 3, gas/s: 16300672
+[status] tests: 0/2, fuzzing: 172907/100000000, values: [], cov: 884, corpus: 3, gas/s: 16877978
+[status] tests: 0/2, fuzzing: 173816/100000000, values: [], cov: 884, corpus: 3, gas/s: 16637533
+[status] tests: 0/2, fuzzing: 174772/100000000, values: [], cov: 884, corpus: 3, gas/s: 17503126
+[status] tests: 0/2, fuzzing: 175681/100000000, values: [], cov: 884, corpus: 3, gas/s: 16916645
+[status] tests: 0/2, fuzzing: 176590/100000000, values: [], cov: 884, corpus: 3, gas/s: 16769898
+[status] tests: 0/2, fuzzing: 177477/100000000, values: [], cov: 884, corpus: 3, gas/s: 16188684
+[status] tests: 0/2, fuzzing: 178386/100000000, values: [], cov: 884, corpus: 3, gas/s: 16926690
+[status] tests: 0/2, fuzzing: 179281/100000000, values: [], cov: 884, corpus: 3, gas/s: 16370378
+[Worker 0] Time limit reached. Stopping.
+[status] tests: 0/2, fuzzing: 179958/100000000, values: [], cov: 884, corpus: 3, gas/s: 18640281
+transfer(address,address,address[],uint256): passing
+AssertionFailed(..): passing
+
+Unique instructions: 884
+Unique codehashes: 1
+Corpus size: 3
+Seed: 5533678223592199753
+Total calls: 179958
+
+Saving test reproducers... Done! (0.00000097s)
+Saving corpus... Done! (0.000533297s)
+Saving foundry reproducers... Done! (0.000106373s)
+Saving coverage... Done! (0.008101137s)
+

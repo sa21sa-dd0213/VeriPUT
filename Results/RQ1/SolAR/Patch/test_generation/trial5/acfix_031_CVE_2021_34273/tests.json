@@ -1,36 +1,36 @@
 [
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00022",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [],
-      "frm": "anonymous_hex_00026",
-      "method": "owned",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00028",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017"
-      ],
-      "frm": "anonymous_hex_00021",
-      "method": "transferOwnership",
-      "n": 2,
-      "value": 0
-    }
-  ]
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "owned",
+   "args": [],
+   "frm": "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0xb4B5c555876D057122a84e628A29222C7c0eeaD0",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "transferOwnership",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB"
+   ],
+   "frm": "0x35d0a51C738bd0f5E836F26e2a31A8d584073cDA",
+   "value": 0
+  }
+ ]
 ]

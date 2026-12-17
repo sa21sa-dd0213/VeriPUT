@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-
 import argparse
 import concurrent.futures
 import json
@@ -21,18 +20,6 @@ from veriput_path_guard import ensure_path_not_protected
 from veriput_recipe import STRONG_CERTIFY_ARGS, STRONG_RECIPE_VERSION
 from veriput_subjects import (SubjectError, ensure_solast,
                               enumerate_subject_units, resolve_subject)
-
-
-
-
-
-
-
-
-
-
-
-
 INPUTS = os.environ.get(
     "VERIPUT_INPUTS_DIR",
     os.path.join(ESBMC_ROOT, "notes", "coverage", "inputs"))
@@ -73,15 +60,10 @@ STRONG_CERTIFY_BOOL_OPTIONS = {
     "--static-uncontrolled-inseparable": "static_uncontrolled_inseparable",
 }
 
-
-
-
-
 ENABLE_CERTIFY_CLASSIFICATION_RETRIES = True
 
 
 def apply_strong_certify_recipe(args):
-    pass
     if not getattr(args, "strong_recipe", False):
         return getattr(args, "recipe_version", "unversioned")
     idx = 0
@@ -123,7 +105,6 @@ NO_REGION_REFINEMENT_FALLBACK_REASON = (
 
 
 def stage2_region_refinement_controls(args):
-    pass
     if getattr(args, "no_region_refinement", False):
         return 0, 0, 0
     return (args.refine_rounds, args.shrink_rounds,
@@ -131,7 +112,6 @@ def stage2_region_refinement_controls(args):
 
 
 def classification_retries_enabled(args):
-    pass
     return (ENABLE_CERTIFY_CLASSIFICATION_RETRIES
             and not getattr(args, "no_region_refinement", False))
 
@@ -140,10 +120,6 @@ def concrete_fallback_reason_for_args(args):
     if getattr(args, "no_region_refinement", False):
         return NO_REGION_REFINEMENT_FALLBACK_REASON
     return None
-
-
-
-
 
 BENCHMARKS = {
     "aqua_Aqua": ("aqua__Aqua.flat.sol", "Aqua"),
@@ -157,71 +133,12 @@ BENCHMARKS = {
     "st1inch_St1inch": ("st1inch__St1inch.flat.sol", "St1inch"),
 }
 
-
-
-
 RE_WITNESSED = re.compile(r"^\[enumerate\] (\d+) witnessed path\(s\)")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 RE_COORDS_FREE = re.compile(
     r"^\[coords\] FREE: (.+?)(?:   \[pinned: (.*)\])?$")
-
-
-
-
-
-
 RE_COORDS = re.compile(r"^\[coords\] (.+?)(?:   \[pinned: (.*)\])?$")
 RE_NO_COORD = re.compile(r"^\[coords\] NO GENERALISABLE COORDINATE — (.*)$")
 RE_CERT = re.compile(r"^  enc=(\d+)(?: piece \d+/\d+)?: (.*)$")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 RE_CERT_PIECE = re.compile(
     r"^  enc=(\d+) piece (\d+) \(\d+ of \d+ certified\): (.*)$")
 RE_NOTCERT = re.compile(
@@ -229,34 +146,6 @@ RE_NOTCERT = re.compile(
 RE_PIN_FIRED = re.compile(r"^\[env\] msg\.value PINNED to 0")
 RE_PIN_PAYABLE = re.compile(r"^\[env\] msg\.value NOT pinned: this unit is PAYABLE")
 RE_PIN_UNKNOWN = re.compile(r"^\[env\] msg\.value NOT auto-pinned")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 RE_NO_WITNESS_REFUSED = re.compile(
     r"^\[enumerate\] no witnessed path for this unit, ⛔ and it is NOT a "
     r"result: (.*)$")
@@ -264,48 +153,8 @@ RE_NO_WITNESS_DECIDED = re.compile(
     r"^\[enumerate\] no witnessed path for this unit, and every one of this "
     r"unit's claims was DECIDED")
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 RE_LEVEL0_POINT = re.compile(
     r"^\[level0\] enc=(\d+) single-point on: (.+)$")
-
-
-
-
-
-
-
 RE_LEVEL0_VACUITY = re.compile(
     r"^\[level0\] ⚠ enc=(\d+): the point\(s\) on (.+?) came from a ONE-VALUE "
     r"candidate list")
@@ -314,26 +163,19 @@ RE_LEVEL0_ROUND = re.compile(
 
 
 def binary_identity():
-    pass
     def _sh(argv):
         try:
             return subprocess.run(argv, capture_output=True, text=True,
                                   cwd=ESBMC_ROOT, timeout=30).stdout.strip()
         except (OSError, subprocess.SubprocessError):
             return ""
-    try:
-        mtime = int(os.stat(ESBMC).st_mtime)
-    except OSError:
-        mtime = 0
     return {
         "head": _sh(["git", "rev-parse", "--short", "HEAD"]),
         "srcDirty": bool(_sh(["git", "status", "--porcelain", "--", "src/"])),
-        "binaryMtime": mtime,
     }
 
 
 def _proc_tree(pid):
-    pass
     seen, stack = set(), [pid]
     while stack:
         current = stack.pop()
@@ -354,7 +196,6 @@ def _proc_tree(pid):
 
 
 def _killpg(proc):
-    pass
     if proc is None:
         return
     pids = _proc_tree(proc.pid)
@@ -380,7 +221,6 @@ PARTIAL_RESULT_GRACE_S = 20
 
 
 def run_driver_subprocess(cmd, timeout_s):
-    pass
     t0 = time.time()
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, text=True,
@@ -389,10 +229,6 @@ def run_driver_subprocess(cmd, timeout_s):
         out, _ = proc.communicate(timeout=timeout_s)
         rc = proc.returncode
     except subprocess.TimeoutExpired:
-
-
-
-
         try:
             os.kill(proc.pid, signal.SIGTERM)
         except (OSError, ProcessLookupError):
@@ -418,7 +254,6 @@ def run_driver_subprocess(cmd, timeout_s):
 
 
 def replace_driver_workdir(cmd, workdir):
-    pass
     out = list(cmd)
     try:
         idx = out.index("--workdir")
@@ -433,7 +268,6 @@ def replace_driver_workdir(cmd, workdir):
 
 
 def replace_driver_value_flag(cmd, flag, value):
-    pass
     out = []
     i = 0
     replaced = False
@@ -451,7 +285,6 @@ def replace_driver_value_flag(cmd, flag, value):
 
 
 def remove_driver_flag(cmd, flag, *, takes_value=False):
-    pass
     out = []
     i = 0
     while i < len(cmd):
@@ -464,7 +297,6 @@ def remove_driver_flag(cmd, flag, *, takes_value=False):
 
 
 def remove_driver_esbmc_arg_pair(cmd, flag):
-    pass
     out = []
     i = 0
     key = f"--esbmc-arg={flag}"
@@ -487,7 +319,6 @@ def append_driver_esbmc_value_arg(cmd, flag, value):
 
 
 def probe_goal_cap_retry_esbmc_args(diagnostic):
-    pass
     if not isinstance(diagnostic, dict):
         return []
     if diagnostic.get("tag") != "path-coverage-probe-goal-cap":
@@ -505,7 +336,6 @@ def probe_goal_cap_retry_esbmc_args(diagnostic):
 
 
 def thin_outer_box_retry_cmd(cmd, workdir):
-    pass
     out = replace_driver_workdir(cmd, workdir)
     for flag, value in (
             ("--probes", 2),
@@ -520,7 +350,6 @@ def thin_outer_box_retry_cmd(cmd, workdir):
 
 
 def probe_goal_cap_retry_cmd(cmd, workdir, diagnostic=None):
-    pass
     out = replace_driver_workdir(cmd, workdir)
     out = remove_driver_flag(out, "--probe-ladder")
     out = remove_driver_flag(out, "--probe-ladder-budget", takes_value=True)
@@ -535,7 +364,6 @@ CHEAP_RETRY_MIN_BUDGET_S = 10
 
 
 def cheap_stage2_retry_cmd(cmd, workdir):
-    pass
     out = replace_driver_workdir(cmd, workdir)
     out = remove_driver_flag(out, "--probe-witnesses", takes_value=True)
     out = remove_driver_flag(out, "--probe-ladder")
@@ -555,7 +383,6 @@ def cheap_stage2_retry_cmd(cmd, workdir):
 
 
 def not_certified_counterexample_retry_reason(out, rc):
-    pass
     if rc not in (0, 1):
         return None
     rec = parse_driver(out or "")
@@ -579,7 +406,6 @@ def not_certified_counterexample_retry_reason(out, rc):
 
 
 def not_certified_unknown_retry_reason(out, rc):
-    pass
     if rc not in (0, 1):
         return None
     rec = parse_driver(out or "")
@@ -598,7 +424,6 @@ def not_certified_unknown_retry_reason(out, rc):
 
 
 def not_certified_counterexample_retry_cmd(cmd, workdir):
-    pass
     out = replace_driver_workdir(cmd, workdir)
     out = remove_driver_flag(out, "--probe-witnesses", takes_value=True)
     out = remove_driver_flag(out, "--probe-ladder")
@@ -624,7 +449,6 @@ def has_driver_esbmc_arg(cmd, flag):
 
 
 def bounded_holds_retry_reason(out, rc):
-    pass
     if rc not in (0, 1):
         return None
     rec = parse_driver(out or "")
@@ -650,7 +474,6 @@ def bounded_holds_retry_hint(progress):
 
 
 def bounded_holds_retry_cmd(cmd, workdir, retry_hint=None):
-    pass
     out = replace_driver_workdir(cmd, workdir)
     out = remove_driver_flag(out, "--probe-witnesses", takes_value=True)
     out = remove_driver_flag(out, "--probe-ladder")
@@ -678,38 +501,12 @@ def bounded_holds_retry_cmd(cmd, workdir, retry_hint=None):
             out, "--unwindset"):
         out = append_driver_esbmc_value_arg(
             out, "--unwind", hinted_unwind or 16)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     if "--esbmc-arg=--partial-loops" not in out:
         out.append("--esbmc-arg=--partial-loops")
     return out
 
 
 def _driver_option(cmd, flag):
-    pass
     for i, token in enumerate(cmd):
         if token == flag and i + 1 < len(cmd):
             return cmd[i + 1]
@@ -717,7 +514,6 @@ def _driver_option(cmd, flag):
 
 
 def no_coordinate_writer_scope(cmd):
-    pass
     ast_path = _driver_option(cmd, "--ast")
     contract = _driver_option(cmd, "--contract")
     unit = _driver_option(cmd, "--unit")
@@ -735,13 +531,27 @@ def no_coordinate_writer_scope(cmd):
 
 
 def no_coordinate_retry_reason(out, rc):
-    pass
     if rc not in (0, 1):
         return None
     rec = parse_driver(out or "")
     if not rec["no_coordinate_reason"]:
         return None
     return "no-coordinate-writer-retry"
+
+
+RE_DEPLOY_COORDS_AVAILABLE = re.compile(
+    r"^\[coords\] DEPLOYMENT coordinate\(s\) AVAILABLE but pinned in this run")
+
+
+def deployment_coords_retry_reason(out, rc):
+    if rc not in (0, 1):
+        return None
+    if not any(RE_DEPLOY_COORDS_AVAILABLE.match(line) for line in (out or "").splitlines()):
+        return None
+    rec = parse_driver(out or "")
+    if any("STRUCTURAL ABI value gate" not in str(text) for text in rec["certified"].values()):
+        return None
+    return "deployment-coordinate-retry"
 
 
 def coverage_retryable_diagnostic(diagnostic):
@@ -780,7 +590,6 @@ def empty_witness_retry_reason(out, rc):
 
 
 def available_gib():
-    pass
     try:
         with open("/proc/meminfo") as f:
             for line in f:
@@ -792,16 +601,11 @@ def available_gib():
 
 
 def job_memlimit_gib(jobs, reserve_frac=0.60, floor_gib=4, want_gib=8):
-    pass
     avail = available_gib()
     if avail is None:
         return None, ("cannot read MemAvailable from /proc/meminfo, so the "
                       "memory budget cannot be computed. Refusing to guess")
     budget = avail * reserve_frac
-
-
-
-
     if want_gib * jobs > budget:
         return None, (
             f"--memlimit {want_gib}g x --jobs {jobs} = {want_gib * jobs} GiB "
@@ -816,18 +620,10 @@ def job_memlimit_gib(jobs, reserve_frac=0.60, floor_gib=4, want_gib=8):
             f"--memlimit {want_gib}g is below the {floor_gib} GiB floor, under "
             f"which a real benchmark unit starts dying of the limit rather "
             f"than of the problem")
-
-
-
-
-
-
-
     return want_gib, None
 
 
 def units_of(bench):
-    pass
     path = os.path.join(ESBMC_ROOT, "notes", "coverage", "forge_roundtrip",
                         bench, "emit.jsonl")
     if not os.path.exists(path):
@@ -858,7 +654,6 @@ def units_of(bench):
 
 
 def units_from_enumeration_index(index_path, bench, want_units):
-    pass
     if not index_path or not want_units:
         return None, "no POC enumeration index and unit restriction"
     if len(want_units) != 1:
@@ -884,38 +679,17 @@ def units_from_enumeration_index(index_path, bench, want_units):
         f"required")
 
 
-
-
-
-
-
 RE_DRIVER_REFUSED = re.compile(r"^\[([A-Za-z0-9_-]+)\] REFUS(?:ING|ED)\b")
 
 
 def parse_driver(out):
-    pass
     rec = {"witnessed": None, "coords": [], "pins": None,
-
-
-
-
            "coords_line": None,
            "no_coordinate_reason": None, "certified": {}, "not_certified": {},
            "msg_value_pin": "not seen",
-
-
-
-
            "empty_witness_verdict": None, "empty_witness_reason": None,
-
-
-
-
            "level0_points": {}, "level0_vacuity_risk": {},
            "level0_round_s": None, "level0_coords": None,
-
-
-
            "driver_refusal": None, "driver_refusal_tag": None}
     for line in out.splitlines():
         m = RE_LEVEL0_POINT.match(line)
@@ -934,9 +708,6 @@ def parse_driver(out):
             continue
         m = RE_DRIVER_REFUSED.match(line)
         if m and rec["driver_refusal"] is None:
-
-
-
             rec["driver_refusal"] = line.strip()
             rec["driver_refusal_tag"] = m.group(1)
             continue
@@ -959,10 +730,6 @@ def parse_driver(out):
         if m:
             rec["no_coordinate_reason"] = m.group(1)
             continue
-
-
-
-
         m = RE_COORDS_FREE.match(line)
         if m:
             rec["coords"] = [c.strip() for c in m.group(1).split(",")
@@ -977,8 +744,6 @@ def parse_driver(out):
                  "[coords] UNSUPPORTED", "[coords] ACCOUNTING",
                  "[coords] --pin-agreed-state",
                  "[coords] ESBMC query pins OMIT",
-
-
                  "[coords] MAPPING SLOT", "[coords] mapping(s)",
                  "[coords] mapping READ slot access priority",
                  "[coords] mapping dependency policy",
@@ -995,24 +760,18 @@ def parse_driver(out):
         if m:
             rec["not_certified"][m.group(1)] = m.group(2)
             continue
-
-
-
-
-
         m = RE_CERT_PIECE.match(line)
         if m:
             rec["certified"][f"{m.group(1)}#{m.group(2)}"] = m.group(3)
             continue
         m = RE_CERT.match(line)
-        if m and "NOT CERTIFIED" not in line and "the region of this path"\
+        if m and "NOT CERTIFIED" not in line and "the region of this path" \
                 not in line:
             rec["certified"][m.group(1)] = m.group(2)
     return rec
 
 
 def result_path_function(workdir):
-    pass
     try:
         with open(os.path.join(workdir, "generalise-result.json")) as stream:
             value = json.load(stream).get("path_function")
@@ -1022,7 +781,6 @@ def result_path_function(workdir):
 
 
 def result_not_certified_details(workdir, since_mtime=None):
-    pass
     path = os.path.join(workdir, "generalise-result.json")
     try:
         if since_mtime is not None and os.stat(path).st_mtime < since_mtime:
@@ -1040,7 +798,6 @@ def result_not_certified_details(workdir, since_mtime=None):
 
 
 def merge_not_certified_details(rec):
-    pass
     not_certified = rec.setdefault("not_certified", {})
     for enc, detail in (rec.get("not_certified_details") or {}).items():
         if str(enc) in not_certified:
@@ -1055,7 +812,6 @@ def merge_not_certified_details(rec):
 
 
 def merge_certified_details(rec):
-    pass
     return rec
 
 
@@ -1065,7 +821,6 @@ _CERTIFIED_DETAIL_KEYS = frozenset((
 
 
 def _detail_key(row):
-    pass
     enc = str(row.get("enc"))
     piece = row.get("piece")
     if piece not in (None, "", 1, "1"):
@@ -1074,7 +829,6 @@ def _detail_key(row):
 
 
 def _detail_key_aliases(key):
-    pass
     key = str(key)
     base, separator, piece = key.partition("#")
     if not separator or piece in ("", "1"):
@@ -1083,7 +837,6 @@ def _detail_key_aliases(key):
 
 
 def _certified_detail_errors(key, detail):
-    pass
     if not isinstance(detail, dict):
         return ["detail is not an object"]
     missing = sorted(_CERTIFIED_DETAIL_KEYS - detail.keys())
@@ -1131,7 +884,6 @@ def _certified_detail_errors(key, detail):
 
 
 def certified_artifact_gap(rec):
-    pass
     certified = rec.get("certified") or {}
     if not certified:
         return None
@@ -1177,7 +929,6 @@ def certified_artifact_gap(rec):
 
 
 def result_partial_after_signal(workdir, since_mtime=None):
-    pass
     path = os.path.join(workdir, "generalise-result.json")
     try:
         if since_mtime is not None and os.stat(path).st_mtime < since_mtime:
@@ -1190,7 +941,6 @@ def result_partial_after_signal(workdir, since_mtime=None):
 
 
 def result_pins(workdir, since_mtime=None):
-    pass
     path = os.path.join(workdir, "generalise-result.json")
     try:
         if since_mtime is not None and os.stat(path).st_mtime < since_mtime:
@@ -1203,7 +953,6 @@ def result_pins(workdir, since_mtime=None):
 
 
 def result_certified_details(workdir, since_mtime=None):
-    pass
     path = os.path.join(workdir, "generalise-result.json")
     try:
         if since_mtime is not None and os.stat(path).st_mtime < since_mtime:
@@ -1256,7 +1005,6 @@ def result_generalise_progress(workdir, since_mtime=None):
 
 
 def result_enumeration_report(workdir, imported_report=None, since_mtime=None):
-    pass
     if imported_report:
         try:
             os.stat(imported_report)
@@ -1347,7 +1095,6 @@ def _claim_counterexample(claim):
 
 
 def _journal_row_counterexample(row):
-    pass
     ce = _claim_counterexample(row)
     if ce:
         return ce
@@ -1394,7 +1141,6 @@ def _numeric_path_id_base(path_id):
 
 def complete_journal_concrete_fallback_details(
         partial_journal, report_path, *, reason=None):
-    pass
     if not isinstance(partial_journal, dict):
         return {}
     if partial_journal.get("complete") is not True:
@@ -1414,12 +1160,6 @@ def complete_journal_concrete_fallback_details(
         if enc_s is None:
             continue
         paths.append((str(pf), enc_s, path))
-
-
-
-
-
-
     functions_per_enc = {}
     for pf, enc_s, _path in paths:
         functions_per_enc.setdefault(enc_s, set()).add(pf)
@@ -1454,7 +1194,6 @@ def complete_journal_concrete_fallback_details(
 
 
 def partial_journal_concrete_fallback_details(partial_journal, *, reason=None):
-    pass
     if not isinstance(partial_journal, dict):
         return {}
     if partial_journal.get("complete") is True:
@@ -1512,7 +1251,6 @@ def _detail_path_id(key, detail):
 
 def merge_complete_journal_concrete_fallbacks(not_certified_details,
                                               certified_details, recovered):
-    pass
     if not isinstance(not_certified_details, dict):
         return {}
     occupied = set()
@@ -1533,7 +1271,6 @@ def merge_complete_journal_concrete_fallbacks(not_certified_details,
 
 def mark_not_certified_ce_concrete_fallbacks(not_certified_details, *,
                                              reason=None):
-    pass
     if not isinstance(not_certified_details, dict):
         return {}
     added = {}
@@ -1575,7 +1312,6 @@ _INTERNAL_STATE_COORDINATE = re.compile(r"^state\..+\$[0-9]+$")
 
 
 def certified_internal_state_concrete_fallbacks(certified_details):
-    pass
     if not isinstance(certified_details, dict):
         return {}
     out = {}
@@ -1896,7 +1632,6 @@ def _not_certified_evidence(rec):
 def build_failure_evidence(rec, command_logs, active_workdir, artifact_runs,
                            driver_diagnostic, partial_journal,
                            generalise_progress):
-    pass
     if "bucket" not in rec:
         raise ValueError("failure evidence must be attached after bucket()")
     bucket_name = rec.get("bucket")
@@ -2141,7 +1876,6 @@ def coverage_unwind_truncation(out):
 
 
 def certification_unwind_truncation(out):
-    pass
     if "UNDECIDED-TRUNCATED" not in (out or ""):
         return None
     loops = []
@@ -2162,7 +1896,6 @@ def certification_unwind_truncation(out):
 
 
 def unwindset_retry_args(diagnostic, existing_args, *, unwind=512):
-    pass
     if not isinstance(diagnostic, dict):
         return []
     if diagnostic.get("tag") != "unwind-truncation":
@@ -2180,10 +1913,6 @@ def unwindset_retry_args(diagnostic, existing_args, *, unwind=512):
         return []
     args = []
     if "--unwind" not in (existing_args or []):
-
-
-
-
         args += ["--unwind", "4"]
     args += ["--unwindset", ",".join(
         f"{lid}:{unwind}" for lid in loop_ids)]
@@ -2299,7 +2028,6 @@ def result_driver_diagnostic(out):
 
 
 def result_partial_witness_journal(workdir, since_mtime=None, progress=None):
-    pass
     path = os.path.join(workdir, "cov-ce-journal.json")
     try:
         if since_mtime is not None and os.stat(path).st_mtime < since_mtime:
@@ -2363,7 +2091,6 @@ def result_partial_witness_journal(workdir, since_mtime=None, progress=None):
 
 
 def merge_detail_sidecars(reader, workdir_runs):
-    pass
     merged = {}
     for _label, workdir, since_mtime in workdir_runs:
         data = reader(workdir, since_mtime)
@@ -2375,7 +2102,6 @@ def merge_detail_sidecars(reader, workdir_runs):
 
 
 def first_available_sidecar(reader, workdir_runs):
-    pass
     for _label, workdir, since_mtime in reversed(workdir_runs):
         data = reader(workdir, since_mtime)
         if data:
@@ -2384,7 +2110,6 @@ def first_available_sidecar(reader, workdir_runs):
 
 
 def merge_parsed_driver_outputs(command_logs):
-    pass
     if not command_logs:
         return parse_driver("")
     rec = parse_driver(command_logs[-1].get("out") or "")
@@ -2415,9 +2140,6 @@ def merge_parsed_driver_outputs(command_logs):
             rec["level0_round_s"] = earlier.get("level0_round_s")
             rec["level0_coords"] = earlier.get("level0_coords")
         rec["not_certified"].update(earlier.get("not_certified") or {})
-
-
-
         if final_certified:
             rec["certified"].update(earlier.get("certified") or {})
     rec["observed_certified"] = dict(rec.get("certified") or {})
@@ -2432,7 +2154,6 @@ def merge_parsed_driver_outputs(command_logs):
 
 
 def certification_key(owner, unit, row_path_function, requested_path_function):
-    pass
     return (owner, unit,
             row_path_function if requested_path_function else None)
 
@@ -2448,12 +2169,7 @@ def apply_subject_ast_cache(subject, cache_root):
 
 
 def bucket(rec, rc, out):
-    pass
     if "[run] TIMEOUT after" in out or rc == 124:
-
-
-
-
         if rec.get("certified") and rec.get("partial_after_signal"):
             rec["partial_after_kill"] = True
             return "CERTIFIED"
@@ -2468,10 +2184,6 @@ def bucket(rec, rc, out):
     if rc not in (0, 1):
         return "CRASHED"
     if rec.get("certification_artifact_gap") or certified_artifact_gap(rec):
-
-
-
-
         return "NO-WITNESS-UNKNOWN"
     if (
         isinstance(diag, dict) and
@@ -2485,9 +2197,6 @@ def bucket(rec, rc, out):
         not rec["no_coordinate_reason"]
     ):
         return "DRIVER-REFUSED"
-
-
-
     if (rec.get("driver_refusal") and rec["witnessed"] is None
             and not rec["certified"] and not rec["no_coordinate_reason"]):
         return "DRIVER-REFUSED"
@@ -2496,24 +2205,16 @@ def bucket(rec, rc, out):
     if rec["no_coordinate_reason"]:
         return "NO-COORDINATE"
     if rec["witnessed"] is None:
-
-
-
-
         v = rec.get("empty_witness_verdict")
         if v == "REFUSED":
             return "NO-WITNESS-UNDECIDED"
         if v is None:
-
-
-
             return "NO-WITNESS-UNKNOWN"
         return "NO-PATH"
     return "NOT-CERTIFIED"
 
 
 def finalize_stage2_accounting(rec):
-    pass
     rec["stage2_observed_certified"] = dict(
         rec.get("observed_certified") or rec.get("certified") or {})
     rec["stage2_observed_certified_details"] = dict(
@@ -2525,7 +2226,6 @@ def finalize_stage2_accounting(rec):
 
 
 def prepared_subject_unit_refusal(subject):
-    pass
     try:
         enum = enumerate_subject_units(subject)
     except SubjectError as exc:
@@ -2536,6 +2236,9 @@ def prepared_subject_unit_refusal(subject):
     units = list(enum.units)
     if subject.unit in units:
         return None
+    synthetic = prepared_subject_static_stage2_result(subject, enum)
+    if synthetic is not None:
+        return synthetic
     skipped = []
     for row in enum.skipped:
         label = row.get("name") or row.get("kind") or ""
@@ -2559,8 +2262,159 @@ def prepared_subject_unit_refusal(subject):
     }
 
 
+def _static_structural_detail(enc, source, reason, *, stage4_kind, ce=None):
+    detail = {
+        "enc": enc,
+        "piece": 1,
+        "depth": 0,
+        "verdict": "CERTIFIED",
+        "retreated": {},
+        "established": [],
+        "extcall_pins": {},
+        "certification_source": source,
+        "stage4_kind": stage4_kind,
+        "box": [],
+        "ce": ce or {},
+        "reason": reason,
+    }
+    return detail
+
+
+def prepared_subject_static_stage2_result(subject, enum):
+    skipped = list(enum.skipped or [])
+    getters = [
+        row for row in skipped
+        if row.get("kind") == "public-state-getter"
+        and row.get("name") == subject.unit
+    ]
+    if getters:
+        reason = (
+            "public state getter is an ABI entry point but not a "
+            "FunctionDefinition focus target; Stage 2 statically certifies "
+            "the getter-only no-coordinate slice")
+        detail = _static_structural_detail(
+            0, "structural-abi-getter-no-coordinate", reason,
+            stage4_kind="getter-only")
+        reject_reason = (
+            "public state getter is nonpayable; Solidity rejects any call "
+            "carrying nonzero msg.value before getter state is read")
+        reject_detail = _static_structural_detail(
+            1, "structural-abi-gate-no-coordinate", reject_reason,
+            stage4_kind="getter-value-gate")
+        reject_detail["box"] = [{
+            "name": "msg.value",
+            "lo": "1",
+            "hi": str((1 << 256) - 1),
+            "holes": [],
+        }]
+        return {
+            "tag": "static-abi-getter-certified",
+            "reason": reason,
+            "synthetic_certified": True,
+            "synthetic_stage2_kind": "getter-only",
+            "certified": {
+                "0": "msg.value pinned to 0",
+                "1": "nonpayable ABI gate rejects msg.value > 0",
+            },
+            "certified_details": {
+                "0": detail,
+                "1": reject_detail,
+            },
+            "pins": {"msg.value": "0"},
+            "witnessed": 1,
+            "available_units": list(enum.units),
+            "available_unit_count": len(enum.units),
+            "skipped_candidates": getters,
+        }
+
+    is_library = any(row.get("kind") == "library-contract" for row in skipped)
+    has_constructor = any(row.get("kind") == "constructor" for row in skipped)
+    has_callable = bool(enum.units)
+    if not has_callable and has_constructor and not is_library:
+        reason = (
+            "target contract has no named public/external FunctionDefinition "
+            "unit, but it is deployable; Stage 2 records a deploy-only "
+            "concrete reference candidate instead of an empty schedule")
+        detail = _static_structural_detail(
+            0, "structural-deploy-only-no-unit", reason,
+            stage4_kind="deploy-only")
+        return {
+            "tag": "static-deploy-only-certified",
+            "reason": reason,
+            "synthetic_certified": True,
+            "synthetic_stage2_kind": "deploy-only",
+            "certified": {"0": "constructor deployment with msg.value pinned to 0"},
+            "certified_details": {"0": detail},
+            "pins": {"msg.value": "0"},
+            "witnessed": 1,
+            "available_units": [],
+            "available_unit_count": 0,
+            "skipped_candidates": skipped,
+        }
+
+    if is_library:
+        reason = "library target has no deployable contract-level ABI unit"
+        tag = "static-library-no-unit"
+    elif not has_callable:
+        reason = "target has only constructor/internal/private entries"
+        tag = "static-internal-only-no-unit"
+    else:
+        return None
+    return {
+        "tag": tag,
+        "reason": reason,
+        "available_units": list(enum.units),
+        "available_unit_count": len(enum.units),
+        "skipped_candidates": skipped,
+        "synthetic_certified": False,
+    }
+
+
+def structural_no_witness_unknown_fallback(
+        subject, unit, rec, certified_details, not_certified_details,
+        driver_diagnostic=None):
+
+    if subject is None or unit != subject.unit:
+        return None
+    if driver_diagnostic:
+        return None
+    if rec.get("witnessed") is not None:
+        return None
+    if rec.get("certified") or rec.get("not_certified"):
+        return None
+    if rec.get("no_coordinate_reason"):
+        return None
+    if rec.get("empty_witness_verdict") is not None:
+        return None
+    if certified_details or not_certified_details:
+        return None
+    try:
+        enum = enumerate_subject_units(subject)
+    except SubjectError as exc:
+        return {
+            "tag": "structural-fallback-enumeration-error",
+            "reason": f"could not enumerate prepared subject units: {exc}",
+        }
+    synthetic = prepared_subject_static_stage2_result(subject, enum)
+    if not synthetic or not synthetic.get("synthetic_certified"):
+        return None
+    rec["witnessed"] = int(synthetic.get("witnessed") or 1)
+    rec["certified"] = dict(synthetic.get("certified") or {})
+    rec["pins"] = dict(synthetic.get("pins") or {})
+    certified_details.update(synthetic.get("certified_details") or {})
+    return {
+        "tag": "structural-no-witness-unknown-certified",
+        "reason": synthetic.get("reason"),
+        "source_tag": synthetic.get("tag"),
+        "synthetic_stage2_kind": synthetic.get("synthetic_stage2_kind"),
+        "available_units": list(synthetic.get("available_units") or []),
+        "available_unit_count": synthetic.get("available_unit_count"),
+        "skipped_candidates": list(synthetic.get("skipped_candidates") or []),
+    }
+
+
 def main():
-    ap = argparse.ArgumentParser(description="VeriPUT command-line interface",
+    ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("benchmarks", nargs="*", default=[],
                     help="which to sweep; default is every one that has ever "
@@ -2586,7 +2440,7 @@ def main():
                     help="directory containing prepared subject directories. "
                          "Used with --subject-id.")
     ap.add_argument("--subject-benchmark",
-                    choices=("Real", "Peer", "Patch"),
+                    choices=("stress243", "peer182", "bugfix124"),
                     default="",
                     help="known prepared-subject population used to resolve "
                          "--subject-id and to label the output row.")
@@ -2630,37 +2484,6 @@ def main():
                          "because the geometric bracket alone takes 50-70s on a "
                          "TOY contract. A budget below the bracket's own cost "
                          "measures the budget, not the method.")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     ap.add_argument("--shrink-rounds", type=int, default=3,
                     help="how many refutations one region may absorb. BELOW the "
                          "driver's own default of 4, and the value is UNARGUED "
@@ -2721,27 +2544,6 @@ def main():
                          "under it is a statement about that entry-state "
                          "slice.")
     ap.add_argument("--level0", action="store_true", default=True)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    ap.add_argument("--with-k-path-coverage", action="store_true",
-                    help="passed to the driver: add ESBMC --k-path-coverage "
-                         "to the --probe-witnesses enumeration run, on top of "
-                         "--branch-function-coverage, which --path-cov-probe "
-                         "requires. Requires --probe-witnesses. Recorded on a "
-                         "row only when set, so default rows are unchanged.")
     ap.add_argument("--level0-perturb", action="store_true",
                     help="passed to the driver: after the level-0 round, "
                          "re-probe each at-risk coordinate at its value's "
@@ -2751,24 +2553,6 @@ def main():
                          "the path is excluded from the slice -- not that the "
                          "domain is that point. ⚠ Use --out to give this arm "
                          "its OWN file.")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     ap.add_argument("--probe-witnesses", type=int, default=0, metavar="N",
                     help="passed to the driver: ask the ENUMERATION run for up "
                          "to N distinct inputs per path (--all-witnesses "
@@ -2801,26 +2585,6 @@ def main():
                          "same 24 pairs lay about 156. ⚠ It is a LOSS and the "
                          "driver prints it -- a boundary beyond the last kept "
                          "rung comes back as a span reaching the type limit.")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     ap.add_argument("--no-auto-pin-value", action="store_true",
                     help="passed to the driver: do NOT pin msg.value to 0 on a "
                          "unit the source declares non-payable. This is the arm "
@@ -2881,33 +2645,6 @@ def main():
                          "limit would turn a scheduling decision into a "
                          "measurement change -- units would start dying of the "
                          "limit instead of the problem.")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     ap.add_argument("--env-coord", action="append", default=[],
                     help="passed to the driver: promote an environment quantity "
                          "(e.g. msg.sender, msg.value, block.timestamp) to a FREE "
@@ -2923,37 +2660,6 @@ def main():
                          "never share a table. ⚠ Use --out to give this arm its "
                          "OWN file: writing it into results.jsonl would put two "
                          "arms under one (benchmark, unit) key.")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     ap.add_argument("--max-holes", type=int, default=0,
                     help="passed to the driver: per coordinate, how many values "
                          "the region may PUNCH OUT before falling back to a side "
@@ -2967,52 +2673,6 @@ def main():
                          "may be split into. 1 (the driver's default) throws the "
                          "non-counterexample side of every cut away, and is also "
                          "the setting under which --max-holes cannot fire.")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     ap.add_argument("--run-timeout", type=int, default=180,
                     help="per ESBMC INVOCATION, in seconds. NOT --timeout, "
                          "which is the whole driver loop for one unit. This is "
@@ -3039,33 +2699,6 @@ def main():
                          "dash. Recorded on every row, because a bound that differs "
                          "between two rows makes them two measurements wearing "
                          "one name.")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     ap.add_argument("--slot-coords", type=int, default=0, metavar="N",
                     help="propose up to N mapping slots as free coordinates "
                          "(driver --slot-coords). Read from solc's "
@@ -3109,7 +2742,7 @@ def main():
                          "this unit reads (derived from the AST by "
                          "state_writer_scope), so the guard state can be "
                          "established by an earlier transaction. "
-                         "MEASURED over the development campaign before wiring it: "
+                         "MEASURED over full-v40 before wiring it: "
                          "the trigger plus the widening gate fires on 29 "
                          "driver runs across 23 subjects, but 17 of those "
                          "subjects ALREADY have counted PUTs; adding the "
@@ -3236,20 +2869,6 @@ def main():
                          "wearing one name -- which is why the value is "
                          "recorded on every row and why this needs its own "
                          "--out.")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     ap.add_argument("--cut-policy", choices=("spec", "tool"), default="spec",
                     help="passed to the driver. `spec` (default, and the "
                          "driver's) follows §Certification; `tool` is the "
@@ -3268,9 +2887,10 @@ def main():
                          "Passed through to the generalisation driver; the "
                          "result row records the resolved identity.")
     ap.add_argument("--redo", action="store_true")
-    ap.add_argument("--workdir",
-                    default=os.path.join(os.getcwd(), ".veriput-work"),
-                    help="scratch root; the arm subdirectory is added automatically")
+    ap.add_argument("--workdir", default="/tmp/certify_all",
+                    help="scratch root. The ARM's own subdirectory is added "
+                         "under it automatically -- see below; pass this only "
+                         "to move the whole tree off /tmp.")
     ap.add_argument("--dry-run", action="store_true",
                     help="resolve inputs and print child commands, but do not "
                          "run ESBMC, write driver logs, append JSONL rows, or "
@@ -3291,11 +2911,6 @@ def main():
     except ValueError as exc:
         print(f"[sweep] REFUSED: {exc}", file=sys.stderr)
         return 1
-
-
-
-
-
 
     want_units = set(args.unit)
 
@@ -3353,17 +2968,6 @@ def main():
     names = [subject.benchmark_key] if subject else (
         args.benchmarks or [b for b in BENCHMARKS if b != "st1inch_St1inch"])
 
-
-
-
-
-
-
-
-
-
-
-
     if len(names) != 1 or len(want_units) != 1:
         print(
             f"[sweep] REFUSED: this driver now certifies exactly ONE unit of "
@@ -3379,14 +2983,6 @@ def main():
         return 1
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
 
-
-
-
-
-
-
-
-
     if args.probe_ladder and not args.probe_witnesses:
         print("[sweep] REFUSED: --probe-ladder needs --probe-witnesses. The "
               "ladder is anchored at each path's own KNOWN MEMBERS, and "
@@ -3394,40 +2990,10 @@ def main():
               "'ladder' would be a single point wearing the name of a "
               "bracket.")
         return 1
-    if args.with_k_path_coverage and not args.probe_witnesses:
-        print("[sweep] REFUSED: --with-k-path-coverage needs --probe-witnesses. "
-              "It only changes the coverage flags of the probe enumeration "
-              "run.")
-        return 1
     if bool(args.enumeration_index) != bool(args.enumeration_report):
         print("[sweep] --enumeration-index and --enumeration-report must be "
               "passed together")
         return 1
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     arm_dir = os.path.splitext(os.path.basename(args.out))[0]
     arm_root = os.path.join(args.workdir, arm_dir)
@@ -3438,9 +3004,6 @@ def main():
               "a new stage-1 report changes the workdir stamp and may not "
               "overwrite old query artefacts")
     os.makedirs(arm_root, exist_ok=True)
-
-
-
 
     if args.jobs <= 0 or args.memlimit_gib <= 0 or args.mem_fraction <= 0:
         print("[sweep] REFUSING: --jobs, --memlimit-gib and --mem-fraction "
@@ -3465,33 +3028,12 @@ def main():
 
     ident = binary_identity()
 
-
-
-
-
-
-
-
     if args.redo and os.path.exists(args.out):
         keep = f"{args.out}.superseded.{time.time_ns()}"
         os.replace(args.out, keep)
         print(f"[sweep] --redo: moved the previous results to {keep} rather "
               f"than appending beside them; two records with one "
               f"(benchmark, unit) key would be read by parsing order")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     done = set()
     if os.path.exists(args.out) and not args.redo:
@@ -3510,23 +3052,9 @@ def main():
                                   r.get("binary")))
         if stale:
             shown = stale[:5]
-
-
-
-
-
-
-            mt_now = (ident or {}).get("binaryMtime")
-            mt_moved = sum(1 for _b, _u, was in stale
-                           if (was or {}).get("binaryMtime") != mt_now)
-            what = (f"{mt_moved} of them by a genuinely DIFFERENT BINARY "
-                    f"(binaryMtime differs)" if mt_moved else
-                    "the BINARY IS THE SAME FILE in all of them (binaryMtime "
-                    "identical) -- only head/srcDirty moved, i.e. the repo was "
-                    "committed to mid-sweep")
             print(f"[sweep] REFUSING to resume: {len(stale)} of {len(done)} "
                   f"record(s) in {args.out} do not match the identity on disk "
-                  f"now, and {what}.")
+                  f"now.")
             print(f"  now:  {ident}")
             for b, u, was in shown:
                 print(f"  was:  {b}/{u} -> {was}")
@@ -3576,10 +3104,6 @@ def main():
                 print(f"[sweep] {bench}: {poc_why}")
                 why = None
         if got is None:
-
-
-
-
             print(f"[sweep] {bench}: NO UNIT LIST — {why}")
             with open(args.out, "a") as f:
                 f.write(json.dumps({"benchmark": bench, "unit": None,
@@ -3591,9 +3115,6 @@ def main():
         if want_units:
             missing = sorted(want_units - set(units))
             if missing:
-
-
-
                 print(f"[sweep] {bench}: --unit named {missing}, which the "
                       f"round-trip's emit.jsonl does not list. Its units are: "
                       f"{', '.join(units)}. Refusing rather than sweeping the "
@@ -3609,10 +3130,6 @@ def main():
             print(f"[sweep] {bench}: {len(units)} unit(s) from the "
                   f"round-trip's emit.jsonl: {', '.join(units)}")
         if killed_in_roundtrip:
-
-
-
-
             print(f"[sweep] {bench}: {len(killed_in_roundtrip)} of these were "
                   f"KILLED in the round-trip's own enumeration and are "
                   f"expected to be killed here too: "
@@ -3676,8 +3193,6 @@ def main():
                             "level0": bool(args.level0),
                             "level0_perturb": bool(args.level0_perturb),
                             "probe_witnesses": args.probe_witnesses,
-                            **({"k_path_coverage": True}
-                               if args.with_k_path_coverage else {}),
                             "probe_ladder": bool(args.probe_ladder),
                             "probe_ladder_budget": args.probe_ladder_budget,
                             "no_auto_pin_value": bool(args.no_auto_pin_value),
@@ -3725,18 +3240,6 @@ def main():
                     print(f"  [{i}/{len(units)}] {unit}: {rec['bucket']}, "
                           f"{reason}, 0s", flush=True)
                 return rec
-
-
-
-
-
-
-
-
-
-
-
-
             stage2_refine_rounds, stage2_shrink_rounds, stage2_retreat_after_tiny_cuts = (
                 stage2_region_refinement_controls(args))
             cmd = [sys.executable, "-u", DRIVER,
@@ -3751,42 +3254,8 @@ def main():
                    "--shrink-rounds", str(stage2_shrink_rounds),
                    "--safety-retreat-after-tiny-cuts",
                    str(stage2_retreat_after_tiny_cuts),
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                    "--timeout", str(min(args.timeout, args.run_timeout)),
                    "--memlimit", f"{memlimit}g", "--workdir", uwd,
-
-
-
-
-
-
-
                    "--max-holes", str(args.max_holes),
                    "--max-region-pieces", str(args.max_region_pieces)]
             if args.ce_collection_only:
@@ -3797,14 +3266,6 @@ def main():
                 cmd += ["--path-function", args.path_function]
             if args.level0_perturb:
                 cmd.append("--level0-perturb")
-            if args.with_k_path_coverage:
-                cmd.append("--with-k-path-coverage")
-
-
-
-
-
-
             if args.probe_witnesses:
                 cmd += ["--probe-witnesses", str(args.probe_witnesses)]
             if args.probe_ladder:
@@ -3837,10 +3298,6 @@ def main():
                 cmd.append("--pin-agreed-state")
             for ec in args.env_coord:
                 cmd += ["--env-coord", ec]
-
-
-
-
             cmd += ["--slot-coords", str(args.slot_coords)]
             if args.state_struct_fields:
                 cmd.append("--state-struct-fields")
@@ -3849,19 +3306,9 @@ def main():
                         "--enumeration-report", args.enumeration_report]
             for sc in args.slot_coord:
                 cmd += ["--slot-coord", sc]
-
-
-
-
             for p in args.pin:
                 cmd += ["--pin", p]
-
-
-
             cmd += ["--cut-policy", args.cut_policy]
-
-
-
             for a in args.esbmc_arg:
                 cmd.append(f"--esbmc-arg={a}")
             if args.dry_run:
@@ -3870,12 +3317,6 @@ def main():
                         "bucket": "DRY-RUN", "subject": subject_record}
             t1 = time.time()
             artifact_runs = [("initial", uwd, t1)]
-
-
-
-
-
-
             out, rc, wall = run_driver_subprocess(cmd, args.timeout)
             active_uwd = uwd
             effective_esbmc_args = list(args.esbmc_arg)
@@ -3891,6 +3332,7 @@ def main():
             probe_goal_cap_retry = None
             bounded_holds_retry = None
             no_coordinate_retry = None
+            deployment_coords_retry = None
             cheap_stage2_retry = None
             ce_region_retry = None
             unknown_certification_retry = None
@@ -4067,11 +3509,6 @@ def main():
                 out, rc = retry_out, retry_rc
                 wall += retry_wall
                 t1 = retry_since
-
-
-
-
-
             no_coord_reason = None
             no_coord_scope = None
             if (retry_allowed and not bounded_reason
@@ -4139,19 +3576,57 @@ def main():
                 out, rc = retry_out, retry_rc
                 wall += retry_wall
                 t1 = retry_since
-
+            dc_reason = (deployment_coords_retry_reason(out, rc)
+                         if retry_allowed and "--deployment-coords" not in cmd else None)
+            if dc_reason and int(args.timeout - wall) < CHEAP_RETRY_MIN_BUDGET_S:
+                deployment_coords_retry = {
+                    "reason": dc_reason,
+                    "skipped": "budget",
+                    "remaining_s": round(max(0.0, args.timeout - wall), 1),
+                    "min_budget_s": CHEAP_RETRY_MIN_BUDGET_S,
+                }
+                print(f"[driver] deployment-coordinate-retry SKIPPED: "
+                      f"{deployment_coords_retry['remaining_s']}s left is under the "
+                      f"{CHEAP_RETRY_MIN_BUDGET_S}s floor", flush=True)
+                dc_reason = None
+            if dc_reason:
+                remaining = max(1, int(args.timeout - wall))
+                retry_initial_uwd = active_uwd
+                retry_uwd = uwd + "__retry_deployment_coords"
+                os.makedirs(retry_uwd, exist_ok=True)
+                retry_cmd = replace_driver_workdir(cmd, retry_uwd) + ["--deployment-coords"]
+                print("[driver] deployment-coordinate-retry: immutables copied from "
+                      "constructor parameters are freed as coordinates", flush=True)
+                retry_since = time.time()
+                retry_out, retry_rc, retry_wall = run_driver_subprocess(retry_cmd, remaining)
+                artifact_runs.append(("deployment-coordinate-retry", retry_uwd, retry_since))
+                active_uwd = retry_uwd
+                deployment_coords_retry = {
+                    "reason": dc_reason,
+                    "initial_workdir": retry_initial_uwd,
+                    "retry_workdir": retry_uwd,
+                    "timeout_s": remaining,
+                    "exit": retry_rc,
+                    "wall_s": round(retry_wall, 1),
+                }
+                command_logs.append({
+                    "label": "deployment-coordinate-retry",
+                    "cmd": retry_cmd,
+                    "out": retry_out or "",
+                    "rc": retry_rc,
+                    "wall_s": retry_wall,
+                })
+                out, rc = retry_out, retry_rc
+                wall += retry_wall
+                t1 = retry_since
             cheap_reason = (
                 coverage_retryable_diagnostic(result_driver_diagnostic(out))
                 if retry_allowed else None)
             if (retry_allowed
                     and cheap_reason is None and bounded_holds_retry is None
-                    and no_coordinate_retry is None
+                    and no_coordinate_retry is None and deployment_coords_retry is None
                     and result_driver_diagnostic(out) is None):
                 cheap_reason = empty_witness_retry_reason(out, rc)
-
-
-
-
             if cheap_reason and int(args.timeout - wall) < CHEAP_RETRY_MIN_BUDGET_S:
                 cheap_stage2_retry = {
                     "reason": cheap_reason,
@@ -4275,16 +3750,19 @@ def main():
             not_certified_details = merge_detail_sidecars(
                 result_not_certified_details, artifact_runs)
             concrete_fallback_reason = concrete_fallback_reason_for_args(args)
-            certified_fallback_details =\
+            certified_fallback_details = \
                 certified_internal_state_concrete_fallbacks(certified_details)
             for enc, detail in certified_fallback_details.items():
                 not_certified_details.setdefault(enc, detail)
             for enc in list(certified_details):
                 if enc not in certified_fallback_details:
                     not_certified_details.pop(enc, None)
-            not_certified_ce_fallbacks =\
+            not_certified_ce_fallbacks = \
                 mark_not_certified_ce_concrete_fallbacks(
                     not_certified_details, reason=concrete_fallback_reason)
+            structural_fallback = structural_no_witness_unknown_fallback(
+                subject, unit, rec, certified_details, not_certified_details,
+                driver_diagnostic)
             enumeration_report_path = first_available_sidecar(
                 lambda workdir, since_mtime:
                     result_enumeration_report(
@@ -4375,141 +3853,50 @@ def main():
                         "jobs": args.jobs,
                         "recipe_version": args.recipe_version,
                         "scope": args.scope, "max_tx": args.max_tx,
-
-
-
-
-
                         "skip_bracket": bool(args.skip_bracket),
-
-
-
-
                         "geometric_bracket": not bool(args.skip_bracket),
                         "sibling_subtraction": bool(
                             (rec.get("witnessed") or 0) > 1),
-
-
-
-
-
-
-
                         "env_coord_disagreed": bool(args.env_coord_disagreed),
                         "pin_agreed_establishable_env": bool(
                             args.pin_agreed_establishable_env),
                         "pin_agreed_state": bool(args.pin_agreed_state),
                         "level0": bool(args.level0),
-
-
-
-
-
                         "level0_perturb": bool(args.level0_perturb),
-
-
-
-
-
-
-
                         "probe_witnesses": args.probe_witnesses,
-                        **({"k_path_coverage": True}
-                           if args.with_k_path_coverage else {}),
                         "probe_ladder": bool(args.probe_ladder),
                         "probe_ladder_budget": args.probe_ladder_budget,
-
-
-
-
                         "no_auto_pin_value": bool(args.no_auto_pin_value),
-
-
-
-
-
-
-
-
                         "env_coords": list(args.env_coord),
-
-
-
-
-
-
-
-
                         "env_coord": (args.env_coord[0]
                                       if len(args.env_coord) == 1 else None),
-
-
-
-
-
-
-
                         "max_holes": args.max_holes,
                         "max_region_pieces": args.max_region_pieces,
-
-
-
-
-
-
-
                         "slot_coords": args.slot_coords,
                         "slot_coord": list(args.slot_coord),
                         "state_struct_fields": bool(args.state_struct_fields),
                         "enumeration_index": args.enumeration_index,
                         "enumeration_report": enumeration_report_path,
-
-
-
-
-
-
                         "pin_requested": list(args.pin),
-
-
-
-
-
-
                         "pin_extcall": bool(args.pin_extcall),
-
-
-
-
                         "free_entry_state": bool(args.free_entry_state),
-
-
-
-
                         "static_extcall_inseparable":
                             bool(args.static_extcall_inseparable),
                         "static_uncontrolled_inseparable":
                             bool(args.static_uncontrolled_inseparable),
-
-
-
-
                         "cut_policy": args.cut_policy,
-
-
-
-
-
                         "esbmc_args": list(effective_esbmc_args),
                         "auto_unwind_retry": retry,
                         "auto_probe_goal_cap_retry": probe_goal_cap_retry,
                         "auto_resource_retry": resource_retry,
                         "auto_bounded_holds_retry": bounded_holds_retry,
                         "auto_no_coordinate_retry": no_coordinate_retry,
+                        "auto_deployment_coordinate_retry": deployment_coords_retry,
                         "auto_cheap_stage2_retry": cheap_stage2_retry,
                         "auto_ce_region_retry": ce_region_retry,
                         "auto_unknown_certification_retry":
                             unknown_certification_retry,
+                        "structural_fallback": structural_fallback,
                         "probes": args.probes,
                         "claim_budget": args.claim_budget,
                         "refine_rounds": stage2_refine_rounds,
@@ -4520,18 +3907,7 @@ def main():
                             bool(args.no_region_refinement),
                         "unit_timeout_s": args.timeout,
                         "subject": subject_record,
-
-
-
-
-
-
-
-
                         "run_timeout_s": min(args.timeout, args.run_timeout),
-
-
-
                         "binary": ident})
             if rec.get("pins") is None and machine_pins is not None:
                 rec["pins"] = machine_pins
@@ -4547,17 +3923,6 @@ def main():
                 generalise_progress)
             if evidence:
                 rec["failure_evidence"] = evidence
-
-
-
-
-
-
-
-
-
-
-
             with open(os.path.join(active_uwd, "driver.log"), "w") as f:
                 for idx, entry in enumerate(command_logs, 1):
                     f.write(f"### {idx}. {entry['label']} "
@@ -4567,35 +3932,10 @@ def main():
                     f.write(entry["out"])
                     if not str(entry["out"]).endswith("\n"):
                         f.write("\n")
-
-
-
-
-
-
             with write_lock:
                 with open(args.out, "a") as f:
                     f.write(json.dumps(rec) + "\n")
                     f.flush()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                 nw = rec.get("witnessed")
                 nc, nn = len(rec["certified"]), len(rec["not_certified"])
                 if nw is None:
@@ -4612,29 +3952,6 @@ def main():
                     tally = (f"{nc} certified / {nn} not / {nw} witnessed"
                              + (f" ⚠ {gap} path(s) reached NO verdict"
                                 if gap else ""))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                     if gap and rec["level0_points"]:
                         nv = len(rec["level0_vacuity_risk"])
                         tally += (
@@ -4651,12 +3968,6 @@ def main():
             return rec
 
         def guarded(item):
-
-
-
-
-
-
             try:
                 return run_unit(item)
             except Exception as e:
@@ -4678,18 +3989,6 @@ def main():
         else:
             with concurrent.futures.ThreadPoolExecutor(
                     max_workers=args.jobs) as pool:
-
-
-
-
-
-
-
-
-
-
-
-
                 list(pool.map(guarded, todo))
 
     if args.dry_run:

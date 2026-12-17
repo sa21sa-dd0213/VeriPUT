@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.678517607s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/compound-finance__comet__WstETHPriceFeed/src/flat.sol:WstETHPriceFeed
 Running slither on `src/flat.sol`... Done! (0.689977413s)
 
 echidna: Constructor arguments are required: [("stETHtoETHPriceFeed_",address),("wstETH_",address),("decimals_",uint8)]

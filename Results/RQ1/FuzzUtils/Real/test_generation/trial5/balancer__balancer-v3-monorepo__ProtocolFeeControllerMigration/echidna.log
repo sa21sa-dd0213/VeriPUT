@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (2.079224734s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/balancer__balancer-v3-monorepo__ProtocolFeeControllerMigration/src/flat.sol:ProtocolFeeControllerMigration
 Running slither on `src/flat.sol`... Done! (1.524797053s)
 
 echidna: Constructor arguments are required: [("_vault",address),("_newFeeController",address)]

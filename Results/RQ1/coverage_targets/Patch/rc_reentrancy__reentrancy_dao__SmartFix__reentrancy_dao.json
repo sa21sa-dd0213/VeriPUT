@@ -1,0 +1,345 @@
+{
+  "contract": "ReentrancyDAO",
+  "dataset": "Patch",
+  "definition": {
+    "branch": "Foundry LCOV BRDA row mapped to a target-contract branch trap",
+    "function": "Foundry LCOV FN row mapped to a target-contract callable body",
+    "line": "Foundry LCOV DA row mapped to a target-contract executable statement",
+    "oracle": "pinned forge coverage --report lcov --exclude-tests"
+  },
+  "denominator_source": "foundry-lcov",
+  "foundry_lcov_target_totals": {
+    "BRF": 5,
+    "FNF": 2,
+    "LF": 11
+  },
+  "offset_encoding": "utf-8-byte-v1",
+  "schema": "veriput-eval/coverage-targets/v8",
+  "source_sha256": "9efd11441e1759e2162f1de4341df55b9be75102606fc6bbb849367f2e26aa89",
+  "subject_id": "rc_reentrancy__reentrancy_dao__SmartFix__reentrancy_dao",
+  "targets": [
+    {
+      "declaration_line": 8,
+      "external_selector": "853828b6",
+      "function_kind": "function",
+      "id": "function:1",
+      "kind": "function",
+      "lcov": {
+        "line": 8,
+        "name": "ReentrancyDAO.withdrawAll",
+        "record": "FN"
+      },
+      "length": 262,
+      "line": 8,
+      "name": "withdrawAll",
+      "site": "body-entry",
+      "src": "142:262:0",
+      "start": 142,
+      "trap_id": 1,
+      "visibility": "public"
+    },
+    {
+      "declaration_line": 20,
+      "external_selector": "d0e30db0",
+      "function_kind": "function",
+      "id": "function:4",
+      "kind": "function",
+      "lcov": {
+        "line": 20,
+        "name": "ReentrancyDAO.deposit",
+        "record": "FN"
+      },
+      "length": 131,
+      "line": 20,
+      "name": "deposit",
+      "site": "body-entry",
+      "src": "444:131:0",
+      "start": 444,
+      "trap_id": 2,
+      "visibility": "public"
+    },
+    {
+      "declaration_line": 8,
+      "external_selector": "853828b6",
+      "id": "line:8",
+      "kind": "line",
+      "lcov": {
+        "line": 8,
+        "record": "DA"
+      },
+      "length": 262,
+      "line": 8,
+      "site": "body-entry",
+      "src": "142:262:0",
+      "start": 142,
+      "statement_type": "FunctionDefinition",
+      "trap_id": 3,
+      "visibility": "public"
+    },
+    {
+      "id": "line:9",
+      "kind": "line",
+      "lcov": {
+        "line": 9,
+        "record": "DA"
+      },
+      "length": 33,
+      "line": 9,
+      "site": "statement-entry",
+      "src": "152:33:0",
+      "start": 152,
+      "statement_type": "VariableDeclarationStatement",
+      "trap_id": 4
+    },
+    {
+      "id": "line:10",
+      "kind": "line",
+      "lcov": {
+        "line": 10,
+        "record": "DA"
+      },
+      "length": 203,
+      "line": 10,
+      "site": "statement-entry",
+      "src": "195:203:0",
+      "start": 195,
+      "statement_type": "IfStatement",
+      "trap_id": 5
+    },
+    {
+      "id": "line:11",
+      "kind": "line",
+      "lcov": {
+        "line": 11,
+        "record": "DA"
+      },
+      "length": 18,
+      "line": 11,
+      "site": "statement-entry",
+      "src": "226:18:0",
+      "start": 226,
+      "statement_type": "ExpressionStatement",
+      "trap_id": 6
+    },
+    {
+      "id": "line:13",
+      "kind": "line",
+      "lcov": {
+        "line": 13,
+        "record": "DA"
+      },
+      "length": 22,
+      "line": 13,
+      "site": "statement-entry",
+      "src": "259:22:0",
+      "start": 259,
+      "statement_type": "ExpressionStatement",
+      "trap_id": 7
+    },
+    {
+      "id": "line:14",
+      "kind": "line",
+      "lcov": {
+        "line": 14,
+        "record": "DA"
+      },
+      "length": 57,
+      "line": 14,
+      "site": "statement-entry",
+      "src": "295:57:0",
+      "start": 295,
+      "statement_type": "VariableDeclarationStatement",
+      "trap_id": 8
+    },
+    {
+      "id": "line:15",
+      "kind": "line",
+      "lcov": {
+        "line": 15,
+        "record": "DA"
+      },
+      "length": 20,
+      "line": 15,
+      "site": "statement-entry",
+      "src": "366:20:0",
+      "start": 366,
+      "statement_type": "ExpressionStatement",
+      "trap_id": 9
+    },
+    {
+      "declaration_line": 20,
+      "external_selector": "d0e30db0",
+      "id": "line:20",
+      "kind": "line",
+      "lcov": {
+        "line": 20,
+        "record": "DA"
+      },
+      "length": 131,
+      "line": 20,
+      "site": "body-entry",
+      "src": "444:131:0",
+      "start": 444,
+      "statement_type": "FunctionDefinition",
+      "trap_id": 10,
+      "visibility": "public"
+    },
+    {
+      "id": "line:21",
+      "kind": "line",
+      "lcov": {
+        "line": 21,
+        "record": "DA"
+      },
+      "length": 31,
+      "line": 21,
+      "site": "statement-entry",
+      "src": "454:31:0",
+      "start": 454,
+      "statement_type": "ExpressionStatement",
+      "trap_id": 11
+    },
+    {
+      "id": "line:22",
+      "kind": "line",
+      "lcov": {
+        "line": 22,
+        "record": "DA"
+      },
+      "length": 43,
+      "line": 22,
+      "site": "statement-entry",
+      "src": "495:43:0",
+      "start": 495,
+      "statement_type": "ExpressionStatement",
+      "trap_id": 12
+    },
+    {
+      "id": "line:23",
+      "kind": "line",
+      "lcov": {
+        "line": 23,
+        "record": "DA"
+      },
+      "length": 20,
+      "line": 23,
+      "site": "statement-entry",
+      "src": "548:20:0",
+      "start": 548,
+      "statement_type": "ExpressionStatement",
+      "trap_id": 13
+    },
+    {
+      "branch_id": "branch:2",
+      "condition_src": "199:11:0",
+      "id": "branch:2:true",
+      "kind": "branch",
+      "lcov": {
+        "block": 0,
+        "branch": 0,
+        "line": 10,
+        "record": "BRDA"
+      },
+      "lcov_branch": 0,
+      "length": 186,
+      "line": 10,
+      "outcome": true,
+      "site": "branch-entry",
+      "src": "212:186:0",
+      "start": 212,
+      "trap_id": 14
+    },
+    {
+      "branch_id": "branch:3",
+      "condition_src": "375:10:0",
+      "id": "branch:3:require-fail",
+      "kind": "branch",
+      "lcov": {
+        "block": 1,
+        "branch": 0,
+        "line": 15,
+        "record": "BRDA"
+      },
+      "lcov_branch": 0,
+      "length": 20,
+      "line": 15,
+      "outcome": false,
+      "require_arg_srcs": [
+        "375:10:0"
+      ],
+      "site": "require-branch",
+      "src": "366:20:0",
+      "start": 366,
+      "trap_id": 15
+    },
+    {
+      "branch_id": "branch:3",
+      "condition_src": "375:10:0",
+      "id": "branch:3:require-pass",
+      "kind": "branch",
+      "lcov": {
+        "block": 1,
+        "branch": 1,
+        "line": 15,
+        "record": "BRDA"
+      },
+      "lcov_branch": 1,
+      "length": 20,
+      "line": 15,
+      "outcome": true,
+      "require_arg_srcs": [
+        "375:10:0"
+      ],
+      "site": "require-branch",
+      "src": "366:20:0",
+      "start": 366,
+      "trap_id": 16
+    },
+    {
+      "branch_id": "branch:5",
+      "condition_src": "503:34:0",
+      "id": "branch:5:require-fail",
+      "kind": "branch",
+      "lcov": {
+        "block": 2,
+        "branch": 0,
+        "line": 22,
+        "record": "BRDA"
+      },
+      "lcov_branch": 0,
+      "length": 43,
+      "line": 22,
+      "outcome": false,
+      "require_arg_srcs": [
+        "503:34:0"
+      ],
+      "site": "require-branch",
+      "src": "495:43:0",
+      "start": 495,
+      "trap_id": 17
+    },
+    {
+      "branch_id": "branch:5",
+      "condition_src": "503:34:0",
+      "id": "branch:5:require-pass",
+      "kind": "branch",
+      "lcov": {
+        "block": 2,
+        "branch": 1,
+        "line": 22,
+        "record": "BRDA"
+      },
+      "lcov_branch": 1,
+      "length": 43,
+      "line": 22,
+      "outcome": true,
+      "require_arg_srcs": [
+        "503:34:0"
+      ],
+      "site": "require-branch",
+      "src": "495:43:0",
+      "start": 495,
+      "trap_id": 18
+    }
+  ]
+}

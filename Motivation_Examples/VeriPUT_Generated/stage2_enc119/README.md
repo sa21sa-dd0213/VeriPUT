@@ -1,7 +1,7 @@
 # Stage 2 of the motivation example — the ESBMC counterexamples
 
 This is the Stage-2 record of the run that produced `FeeVault_withdraw_put119.t.sol`
-(the `certify_all.py` command that wrote it is quoted in the parent README).
+(the `certify_all.py` command that wrote it is quoted in `Motivation_Examples/README.md`).
 
 | file | what it holds |
 |---|---|
@@ -57,8 +57,7 @@ So the certified region of the paper's example is a *partial* generalisation: th
 checked-arithmetic refutations (both subtractions: `rate = feeBps - discountBps[msg.sender]`
 at flat.sol:27 and `net = amount - fee` at flat.sol:35) cut
 `discountBps` down to `[1, 250]`, and `amount` could not be widened off its witness
-value at all, which is why the PUT's box reads `amount == 1`. The final box is the one
-printed in the parent README.
+value at all, which is why the PUT's box reads `amount == 1`.
 
 The raw ESBMC side of a refutation, `singlepoint_enc115.log` (enc=115, the sibling
 path that gets **no** test):

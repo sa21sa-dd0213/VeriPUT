@@ -11,14 +11,14 @@ contract CCSolBMCDerived is Test {
     receive() external payable {}
 
     function setUp() public {
-
-
-
+        // ⛔ HARNESS CONVENTION, not tool output: constructor arguments are zero-valued.
+        // A counterexample never carries them; the same convention applies to every tool
+        // so the comparison does not turn on CE format.
         target = new ShuffledGatewayProvider(IGatewayProvider(address(0xDEAD0000000000000000000000000000BEEF)));
     }
 
     function test_ce_0_shuffledGateways() public {
-
+        // counterexample #0, violated assertion at line 31
 
         target.shuffledGateways(0);
     }

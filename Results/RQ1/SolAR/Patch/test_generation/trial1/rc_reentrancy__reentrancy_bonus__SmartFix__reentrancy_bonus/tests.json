@@ -1,38 +1,38 @@
 [
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00020",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00016"
-      ],
-      "frm": "anonymous_hex_00017",
-      "method": "withdrawReward",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00025",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017"
-      ],
-      "frm": "anonymous_hex_00019",
-      "method": "getFirstWithdrawalBonus",
-      "n": 2,
-      "value": 0
-    }
-  ]
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x2488918781150C8428DB81A7f72FAD955Ac9491c",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "withdrawReward",
+   "args": [
+    "0x04652563659ad343922d0347b49bCfdc526B4695"
+   ],
+   "frm": "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x8bFF2bc58366ED025b7c9F82ea83376FfDa17eb1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "getFirstWithdrawalBonus",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB"
+   ],
+   "frm": "0x1C10572AAA160b7f83BfDD40f81150cBdc3269e1",
+   "value": 0
+  }
+ ]
 ]

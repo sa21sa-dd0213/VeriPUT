@@ -11,19 +11,19 @@ contract CCSolBMCDerived is Test {
     receive() external payable {}
 
     function setUp() public {
-
-
-
+        // ⛔ HARNESS CONVENTION, not tool output: constructor arguments are zero-valued.
+        // A counterexample never carries them; the same convention applies to every tool
+        // so the comparison does not turn on CE format.
         target = new cs6();
     }
 
     function test_ce_0_g() public {
-
+        // counterexample #0, violated assertion at line 11
 
         target.g(true);
     }
     function test_ce_1_g() public {
-
+        // counterexample #1, violated assertion at line 12
 
         target.g(false);
     }

@@ -1,18 +1,18 @@
 Compiling `src/flat.sol`... Done! (0.567968751s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_solar__OpenAddressLottery/src/flat.sol:OpenAddressLottery
 Running slither on `src/flat.sol`... Done! (0.604894093s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 1050 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/1692276096213205951.txt
+ Saved reproducer to corpus/coverage/1692276096213205951.txt
 [Worker 0] New coverage: 1202 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/8901060445505059432.txt
+ Saved reproducer to corpus/coverage/8901060445505059432.txt
 [Worker 0] New coverage: 1205 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/3424229451001764410.txt
+ Saved reproducer to corpus/coverage/3424229451001764410.txt
 [Worker 0] New coverage: 1205 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/1284937870925860606.txt
+ Saved reproducer to corpus/coverage/1284937870925860606.txt
 [Worker 0] New coverage: 1208 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/8991931506187702512.txt
+ Saved reproducer to corpus/coverage/8991931506187702512.txt
 [status] tests: 0/5, fuzzing: 18167/100000000, values: [], cov: 1208, corpus: 5, gas/s: 157326186
 [status] tests: 0/5, fuzzing: 35025/100000000, values: [], cov: 1208, corpus: 5, gas/s: 146905564
 [status] tests: 0/5, fuzzing: 50351/100000000, values: [], cov: 1208, corpus: 5, gas/s: 133288462
@@ -206,7 +206,7 @@ Saved reproducer to corpus/coverage/8991931506187702512.txt
 [status] tests: 0/5, fuzzing: 2291088/100000000, values: [], cov: 1208, corpus: 5, gas/s: 102075490
 [status] tests: 0/5, fuzzing: 2302973/100000000, values: [], cov: 1208, corpus: 5, gas/s: 103325345
 [Worker 0] New coverage: 1211 instr, 1 contracts, 6 seqs in corpus
-Saved reproducer to corpus/coverage/6492757297686494374.txt
+ Saved reproducer to corpus/coverage/6492757297686494374.txt
 [status] tests: 0/5, fuzzing: 2314117/100000000, values: [], cov: 1211, corpus: 6, gas/s: 96896712
 [status] tests: 0/5, fuzzing: 2326473/100000000, values: [], cov: 1211, corpus: 6, gas/s: 107184023
 [status] tests: 0/5, fuzzing: 2338238/100000000, values: [], cov: 1211, corpus: 6, gas/s: 102116149
@@ -232,3 +232,4 @@ Saving test reproducers... Done! (0.000004412s)
 Saving corpus... Done! (0.00041433s)
 Saving foundry reproducers... Done! (0.001379503s)
 Saving coverage... Done! (0.031806044s)
+

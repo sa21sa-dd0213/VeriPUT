@@ -1,0 +1,420 @@
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:17:2:
+   |
+17 | 	assert(!(msg.sender == owner ));
+   | 	^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  bps = 0
+  feeBps = 0
+  feeReceiver = 0
+  maxFee = 0
+  owner = 38
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:18:2:
+   |
+18 | 	assert(!(!(msg.sender == owner )));
+   | 	^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  bps = 0
+  feeBps = 0
+  feeReceiver = 0
+  maxFee = 0
+  owner = 38
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:19:2:
+   |
+19 | 	assert(!( bps <= feeBps));
+   | 	^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  bps = 0
+  feeBps = 0
+  feeReceiver = 0
+  maxFee = 0
+  owner = 0
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:20:2:
+   |
+20 | 	assert(!(!( bps <= feeBps)));
+   | 	^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  bps = 251
+  feeBps = 0
+  feeReceiver = 0
+  maxFee = 0
+  owner = 0
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:26:2:
+   |
+26 | 	assert(!(amount > 0 ));
+   | 	^^^^^^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  amount = 1
+  bps = 0
+  d = 38
+  deposits[msg.sender] = 38
+  fee = 0
+  feeBps = 0
+  feeReceiver = 0
+  maxFee = 0
+  net = 0
+  ok1 = false
+  ok2 = false
+  owner = 0
+  rate = 0
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+Note that external function calls are not inlined, even if the source code of the function is available. This is due to the possibility that the actual called contract has the same ABI but implements the function differently.
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:27:2:
+   |
+27 | 	assert(!(!(amount > 0 )));
+   | 	^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  amount = 0
+  bps = 0
+  d = 38
+  deposits[msg.sender] = 38
+  fee = 0
+  feeBps = 0
+  feeReceiver = 0
+  maxFee = 0
+  net = 0
+  ok1 = false
+  ok2 = false
+  owner = 0
+  rate = 0
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+Note that external function calls are not inlined, even if the source code of the function is available. This is due to the possibility that the actual called contract has the same ABI but implements the function differently.
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:28:2:
+   |
+28 | 	assert(!( amount <= d));
+   | 	^^^^^^^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  amount = 0
+  bps = 0
+  d = 38
+  deposits[msg.sender] = 38
+  fee = 0
+  feeBps = 0
+  feeReceiver = 0
+  maxFee = 0
+  net = 0
+  ok1 = false
+  ok2 = false
+  owner = 0
+  rate = 0
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+Note that external function calls are not inlined, even if the source code of the function is available. This is due to the possibility that the actual called contract has the same ABI but implements the function differently.
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:29:2:
+   |
+29 | 	assert(!(!( amount <= d)));
+   | 	^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  amount = 39
+  bps = 0
+  d = 38
+  deposits[msg.sender] = 38
+  fee = 0
+  feeBps = 0
+  feeReceiver = 0
+  maxFee = 0
+  net = 0
+  ok1 = false
+  ok2 = false
+  owner = 0
+  rate = 0
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+Note that external function calls are not inlined, even if the source code of the function is available. This is due to the possibility that the actual called contract has the same ABI but implements the function differently.
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:32:2:
+   |
+32 | 	assert(!(discountBps[msg.sender] > 0));
+   | 	^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  amount = 21239
+  bps = 0
+  d = 21239
+  deposits[msg.sender] = 21239
+  discountBps[msg.sender] = 39
+  fee = 0
+  feeBps = 0
+  feeReceiver = 0
+  maxFee = 0
+  net = 0
+  ok1 = false
+  ok2 = false
+  owner = 0
+  rate = 250
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+Note that external function calls are not inlined, even if the source code of the function is available. This is due to the possibility that the actual called contract has the same ABI but implements the function differently.
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:33:2:
+   |
+33 | 	assert(!(!(discountBps[msg.sender] > 0)));
+   | 	^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  amount = 7720
+  bps = 0
+  d = 7720
+  deposits[msg.sender] = 7720
+  discountBps[msg.sender] = 0
+  fee = 0
+  feeBps = 0
+  feeReceiver = 0
+  maxFee = 0
+  net = 0
+  ok1 = false
+  ok2 = false
+  owner = 0
+  rate = 250
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+Note that external function calls are not inlined, even if the source code of the function is available. This is due to the possibility that the actual called contract has the same ABI but implements the function differently.
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:38:2:
+   |
+38 | 	assert(!(fee > maxFee));
+   | 	^^^^^^^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  amount = 0x3635C9adc5DEA02710
+  bps = 0
+  d = 0x3635C9adc5DEA02710
+  deposits[msg.sender] = 0x3635C9adc5DEA02710
+  discountBps[msg.sender] = 249
+  fee = 0x016345785D8A0001
+  feeBps = 65535
+  feeReceiver = 2**160 - 1
+  maxFee = 2**256 - 1
+  net = 0
+  ok1 = false
+  ok2 = false
+  owner = 2**160 - 1
+  rate = 1
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+Note that external function calls are not inlined, even if the source code of the function is available. This is due to the possibility that the actual called contract has the same ABI but implements the function differently.
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:39:2:
+   |
+39 | 	assert(!(!(fee > maxFee)));
+   | 	^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  amount = 1
+  bps = 0
+  d = 1
+  deposits[msg.sender] = 1
+  discountBps[msg.sender] = 1
+  fee = 0
+  feeBps = 0
+  feeReceiver = 0
+  maxFee = 0
+  net = 0
+  ok1 = false
+  ok2 = false
+  owner = 0
+  rate = 249
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+Note that external function calls are not inlined, even if the source code of the function is available. This is due to the possibility that the actual called contract has the same ABI but implements the function differently.
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:46:2:
+   |
+46 | 	assert(!(ok1));
+   | 	^^^^^^^^^^^^^^
+Note: Counterexample:
+  amount = 0x3635C9adc5DEA02710
+  bps = 0
+  d = 2**256 - 1
+  deposits[msg.sender] = 2**256 - 1
+  discountBps[msg.sender] = 249
+  fee = 0x016345785D8A0000
+  feeBps = 65535
+  feeReceiver = 2**160 - 1
+  maxFee = 2**256 - 1
+  net = 0x363466684d81162710
+  ok1 = true
+  ok2 = false
+  owner = 0
+  rate = 1
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+Note that external function calls are not inlined, even if the source code of the function is available. This is due to the possibility that the actual called contract has the same ABI but implements the function differently.
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:47:2:
+   |
+47 | 	assert(!(!(ok1)));
+   | 	^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  amount = 0x3635C9adc5DEA02710
+  bps = 0
+  d = 2**256 - 1
+  deposits[msg.sender] = 2**256 - 1
+  discountBps[msg.sender] = 249
+  fee = 0x016345785D8A0000
+  feeBps = 65535
+  feeReceiver = 2**160 - 1
+  maxFee = 2**256 - 1
+  net = 0x363466684d81162710
+  ok1 = false
+  ok2 = false
+  owner = 0
+  rate = 1
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+Note that external function calls are not inlined, even if the source code of the function is available. This is due to the possibility that the actual called contract has the same ABI but implements the function differently.
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:50:2:
+   |
+50 | 	assert(!(ok2));
+   | 	^^^^^^^^^^^^^^
+Note: Counterexample:
+  amount = 1
+  bps = 0
+  d = 1
+  deposits[msg.sender] = 1
+  discountBps[msg.sender] = 1
+  fee = 0
+  feeBps = 0
+  feeReceiver = 0
+  maxFee = 0
+  net = 1
+  ok1 = true
+  ok2 = true
+  owner = 0
+  rate = 249
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+Note that external function calls are not inlined, even if the source code of the function is available. This is due to the possibility that the actual called contract has the same ABI but implements the function differently.
+
+CheckPoint
+Warning: BMC: Assertion violation happens here.
+  --> Results/FeeVault-bmc/FeeVault_mod.sol:51:2:
+   |
+51 | 	assert(!(!(ok2)));
+   | 	^^^^^^^^^^^^^^^^^
+Note: Counterexample:
+  amount = 1
+  bps = 0
+  d = 1
+  deposits[msg.sender] = 1
+  discountBps[msg.sender] = 1
+  fee = 0
+  feeBps = 0
+  feeReceiver = 0
+  maxFee = 0
+  net = 1
+  ok1 = true
+  ok2 = false
+  owner = 0
+  rate = 249
+  u = 0
+
+Note: Callstack:
+Note: 
+Note that array aliasing is not supported, therefore all mapping information is erased after a mapping local variable/parameter is assigned.
+You can re-introduce information using require().
+Note that external function calls are not inlined, even if the source code of the function is available. This is due to the possibility that the actual called contract has the same ABI but implements the function differently.
+

@@ -1,0 +1,16 @@
+17 | 	assert(!(msg.sender == owner ));
+18 | 	assert(!(!(msg.sender == owner )));
+19 | 	assert(!( bps <= feeBps));
+20 | 	assert(!(!( bps <= feeBps)));
+26 | 	assert(!(amount > 0 ));
+27 | 	assert(!(!(amount > 0 )));
+28 | 	assert(!( amount <= d));
+29 | 	assert(!(!( amount <= d)));
+32 | 	assert(!(discountBps[msg.sender] > 0));
+33 | 	assert(!(!(discountBps[msg.sender] > 0)));
+38 | 	assert(!(fee > maxFee));
+39 | 	assert(!(!(fee > maxFee)));
+46 | 	assert(!(ok1));
+47 | 	assert(!(!(ok1)));
+50 | 	assert(!(ok2));
+51 | 	assert(!(!(ok2)));

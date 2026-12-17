@@ -1,0 +1,167 @@
+{
+  "claims_decided": 10,
+  "claims_total": 10,
+  "complete": true,
+  "fingerprint": "5b6a72f7e08fa7f2",
+  "kind": "solidity-complete-path-ce-journal",
+  "partial": false,
+  "version": 3,
+  "witnesses": {
+    "sol:@C@FeeVault@F@withdraw#193:path:119#nonvacuous\tfile <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol line 22 function withdraw": {
+      "claim": "sol:@C@FeeVault@F@withdraw#193:path:119#nonvacuous",
+      "compact_trace": false,
+      "condition": "withdraw:path:119#nonvacuous",
+      "dropped_internal": 42,
+      "entry_storage": [
+        {
+          "name": "deposits[0]",
+          "value": "131071"
+        },
+        {
+          "name": "discountBps[0]",
+          "value": "63"
+        },
+        {
+          "name": "feeBps",
+          "value": "250"
+        },
+        {
+          "name": "feeReceiver",
+          "value": "0"
+        },
+        {
+          "name": "maxFee",
+          "value": "100000000000000000"
+        },
+        {
+          "name": "owner",
+          "value": "0"
+        }
+      ],
+      "entry_storage_known": true,
+      "env": [
+        {
+          "name": "block_basefee",
+          "value": "0"
+        },
+        {
+          "name": "block_blobbasefee",
+          "value": "0"
+        },
+        {
+          "name": "block_chainid",
+          "value": "0"
+        },
+        {
+          "name": "block_coinbase",
+          "value": "0"
+        },
+        {
+          "name": "block_difficulty",
+          "value": "0"
+        },
+        {
+          "name": "block_gaslimit",
+          "value": "0"
+        },
+        {
+          "name": "block_number",
+          "value": "0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE"
+        },
+        {
+          "name": "block_prevrandao",
+          "value": "0"
+        },
+        {
+          "name": "block_timestamp",
+          "value": "0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE"
+        },
+        {
+          "name": "msg_data",
+          "value": "0"
+        },
+        {
+          "name": "msg_sender",
+          "value": "0"
+        },
+        {
+          "name": "msg_sig",
+          "value": "0"
+        },
+        {
+          "name": "msg_value",
+          "value": "0"
+        },
+        {
+          "name": "tx_gasprice",
+          "value": "0"
+        },
+        {
+          "name": "tx_origin",
+          "value": "0"
+        }
+      ],
+      "extcall_returns": [
+        {
+          "name": "certify_coord$22",
+          "value": "1"
+        },
+        {
+          "name": "certify_coord$23",
+          "value": "1"
+        },
+        {
+          "name": "ok1",
+          "value": "1"
+        },
+        {
+          "name": "ok2",
+          "value": "1"
+        }
+      ],
+      "final_state": [
+        {
+          "name": "deposits[0]",
+          "value": "121071"
+        },
+        {
+          "name": "discountBps[0]",
+          "value": "63"
+        },
+        {
+          "name": "feeBps",
+          "value": "250"
+        },
+        {
+          "name": "feeReceiver",
+          "value": "0"
+        },
+        {
+          "name": "maxFee",
+          "value": "100000000000000000"
+        },
+        {
+          "name": "owner",
+          "value": "0"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "amount",
+          "value": "10000"
+        }
+      ],
+      "loc": "file <workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol line 22 function withdraw",
+      "path_function": "sol:@C@FeeVault@F@withdraw#193",
+      "path_id": "119#nonvacuous",
+      "payload_symbols_protected": true,
+      "return_value": "9813",
+      "return_value_known": true,
+      "revert_pre_rollback": false,
+      "scoped_to_claim": true,
+      "sliced": true,
+      "state_written_unrendered": [],
+      "witness_count": 1
+    }
+  }
+}

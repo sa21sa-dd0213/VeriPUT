@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (-0.474425396s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/rc_reentrancy__reentrancy_bonus__SmartFix__reentrancy_bonus/src/flat.sol:Reentrancy_bonus
 Running slither on `src/flat.sol`... Done! (0.462911864s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 594 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/3716568279880229471.txt
+ Saved reproducer to corpus/coverage/3716568279880229471.txt
 [Worker 0] New coverage: 597 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/7136601363931706761.txt
+ Saved reproducer to corpus/coverage/7136601363931706761.txt
 [status] tests: 0/4, fuzzing: 9749/100000000, values: [], cov: 597, corpus: 2, gas/s: 234131585
 [status] tests: 0/4, fuzzing: 21884/100000000, values: [], cov: 597, corpus: 2, gas/s: 291541240
 [status] tests: 0/4, fuzzing: 33159/100000000, values: [], cov: 597, corpus: 2, gas/s: 269999316
@@ -223,3 +223,4 @@ Saving test reproducers... Done! (0.000000814s)
 Saving corpus... Done! (0.000122141s)
 Saving foundry reproducers... Done! (0.000786721s)
 Saving coverage... Done! (0.010997361s)
+

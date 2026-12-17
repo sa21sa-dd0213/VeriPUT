@@ -1,17 +1,17 @@
 Compiling `src/flat.sol`... Done! (0.585832541s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_soltg__state_machine_1_fail/src/flat.sol:Csm1
 Running slither on `src/flat.sol`... Done! (0.506132744s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
-Saved reproducer to corpus/reproducers-unshrunk/8373003392918296525.txt
+ Saved reproducer to corpus/reproducers-unshrunk/8373003392918296525.txt
 [Worker 0] New coverage: 152 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/4032413768053632852.txt
+ Saved reproducer to corpus/coverage/4032413768053632852.txt
 [Worker 0] New coverage: 158 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/7474295270329459691.txt
+ Saved reproducer to corpus/coverage/7474295270329459691.txt
 [Worker 0] New coverage: 174 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/3200773396598679097.txt
+ Saved reproducer to corpus/coverage/3200773396598679097.txt
 [Worker 0] New coverage: 177 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/8126704463209326636.txt
+ Saved reproducer to corpus/coverage/8126704463209326636.txt
 [status] tests: 1/6, fuzzing: 25523/100000000, values: [], cov: 177, corpus: 4, gas/s: 199285055
 [status] tests: 1/6, fuzzing: 54689/100000000, values: [], cov: 177, corpus: 4, gas/s: 227560447
 [status] tests: 1/6, fuzzing: 86633/100000000, values: [], cov: 177, corpus: 4, gas/s: 249535040
@@ -217,12 +217,12 @@ f(): passing
 j(): passing
 h(): passing
 g(): passing
-i(): failed!💥
+i(): failed!💥  
   Call sequence:
     Csm1.j()
     Csm1.i()
 
-Traces:
+Traces: 
 
 AssertionFailed(..): passing
 
@@ -236,3 +236,4 @@ Saving test reproducers... Done! (0.001515199s)
 Saving corpus... Done! (0.000380738s)
 Saving foundry reproducers... Done! (0.005822337s)
 Saving coverage... Done! (0.006787665s)
+

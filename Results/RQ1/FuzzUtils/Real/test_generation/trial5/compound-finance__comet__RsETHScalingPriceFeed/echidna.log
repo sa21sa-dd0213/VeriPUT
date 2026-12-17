@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.478350565s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/compound-finance__comet__RsETHScalingPriceFeed/src/flat.sol:RsETHScalingPriceFeed
 Running slither on `src/flat.sol`... Done! (0.387761866s)
 
 echidna: Constructor arguments are required: [("underlyingPriceFeed_",address),("decimals_",uint8),("description_",string)]

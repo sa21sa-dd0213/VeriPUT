@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (0.52397583s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/peer182/peer_ccsolbmc__UniswapV3MigratorProxy/src/flat.sol:UniswapV3MigratorProxy
 Running slither on `src/flat.sol`... Done! (0.549770722s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 486 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/5485594090372951595.txt
+ Saved reproducer to corpus/coverage/5485594090372951595.txt
 [Worker 0] New coverage: 540 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/5466154713341357220.txt
+ Saved reproducer to corpus/coverage/5466154713341357220.txt
 [status] tests: 0/4, fuzzing: 22765/100000000, values: [], cov: 540, corpus: 2, gas/s: 187663780
 [status] tests: 0/4, fuzzing: 45695/100000000, values: [], cov: 540, corpus: 2, gas/s: 188916359
 [status] tests: 0/4, fuzzing: 65672/100000000, values: [], cov: 540, corpus: 2, gas/s: 164765756
@@ -75,7 +75,7 @@ Saved reproducer to corpus/coverage/5466154713341357220.txt
 [status] tests: 0/4, fuzzing: 1042992/100000000, values: [], cov: 540, corpus: 2, gas/s: 137772633
 [status] tests: 0/4, fuzzing: 1056606/100000000, values: [], cov: 540, corpus: 2, gas/s: 112278658
 [Worker 0] New coverage: 540 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/4077637118160786478.txt
+ Saved reproducer to corpus/coverage/4077637118160786478.txt
 [status] tests: 0/4, fuzzing: 1070882/100000000, values: [], cov: 540, corpus: 3, gas/s: 117505052
 [status] tests: 0/4, fuzzing: 1086158/100000000, values: [], cov: 540, corpus: 3, gas/s: 125485617
 [status] tests: 0/4, fuzzing: 1100849/100000000, values: [], cov: 540, corpus: 3, gas/s: 120689994
@@ -225,3 +225,4 @@ Saving test reproducers... Done! (0.000001254s)
 Saving corpus... Done! (0.000223983s)
 Saving foundry reproducers... Done! (0.001005713s)
 Saving coverage... Done! (0.019043221s)
+

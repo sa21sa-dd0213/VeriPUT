@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-
 STRONG_RECIPE_VERSION = "veriput-strong/30-free-state-coords"
 STRONG_PROBE_WITNESSES = 16
 STRONG_PROBE_LADDER_BUDGET = 8
@@ -35,14 +34,6 @@ STRONG_CERTIFY_ARGS = [
     "--skip-bracket",
     "--env-coord-disagreed",
     "--pin-agreed-establishable-env",
-
-
-
-
-
-
-
-
     "--pin-agreed-state",
     "--max-holes", str(STRONG_MAX_HOLES),
     "--max-region-pieces", str(STRONG_MAX_REGION_PIECES),
@@ -55,32 +46,11 @@ STRONG_CERTIFY_ARGS = [
     "--esbmc-arg=--path-cov-arith-resolve",
     "--esbmc-arg=--unwindsetname",
     "--esbmc-arg=_ESBMC_alloc_nested_2d:0:16,nondet_string:0:33",
-
-
-
-
-
-
-
-
-
-
-
-
-
     "--esbmc-arg=--extcall-nondet",
-
-
-
-
-
-
     "--certify-esbmc-arg=--overflow-check",
     "--certify-esbmc-arg=--div-by-zero-check",
     "--certify-esbmc-arg=--path-cov-arith-resolve",
 ]
-
-
 STRONG_PUT_PROOF_ESBMC_ARGS = [
     "--overflow-check",
     "--div-by-zero-check",
@@ -125,3 +95,25 @@ def strong_put_args():
         "--fuzz-r2-prefilter-timeout", str(STRONG_PUT_FUZZ_R2_PREFILTER_TIMEOUT),
         "--min-r2-esbmc-budget", str(STRONG_PUT_MIN_R2_ESBMC_BUDGET),
     ] + [f"--proof-esbmc-arg={x}" for x in STRONG_PUT_PROOF_ESBMC_ARGS]
+
+
+STRUCTURAL_CERTIFICATION_SOURCES = (
+    "structural-abi-gate-no-coordinate",
+    "structural-abi-getter-no-coordinate",
+)
+STRUCTURAL_STAGE4_KINDS = ("abi-value-gate", "getter-value-gate")
+
+
+def is_structural_certificate_row(row, record=None):
+    row = row if isinstance(row, dict) else {}
+    record = record if isinstance(record, dict) else {}
+    for source in (row.get("certification_source"), record.get("certification_source"),
+                   row.get("certified_detail_source"), record.get("certified_detail_source")):
+        if source in STRUCTURAL_CERTIFICATION_SOURCES:
+            return True
+    for kind in (row.get("stage4_kind"), record.get("stage4_kind"),
+                 row.get("certified_detail_stage4_kind"),
+                 record.get("certified_detail_stage4_kind")):
+        if kind in STRUCTURAL_STAGE4_KINDS:
+            return True
+    return False

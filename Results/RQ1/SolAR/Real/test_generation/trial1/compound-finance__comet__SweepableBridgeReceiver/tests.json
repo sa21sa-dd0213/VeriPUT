@@ -1,39 +1,39 @@
 [
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00022",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00017",
-        "anonymous_hex_00026"
-      ],
-      "frm": "anonymous_hex_00020",
-      "method": "sweepToken",
-      "n": 2,
-      "value": 0
-    }
-  ],
-  [
-    {
-      "args": [],
-      "frm": "anonymous_hex_00017",
-      "method": "constructor",
-      "n": 1,
-      "value": 0
-    },
-    {
-      "args": [
-        "anonymous_hex_00016"
-      ],
-      "frm": "anonymous_hex_00017",
-      "method": "sweepNativeToken",
-      "n": 2,
-      "value": 0
-    }
-  ]
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x542a6C7F19398b6A2B677Ee5994dEdF759a207C1",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "sweepToken",
+   "args": [
+    "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB",
+    "0xCDc77f9Bf73B4d88A4696C075Ba268AE4E774899"
+   ],
+   "frm": "0x2488918781150C8428DB81A7f72FAD955Ac9491c",
+   "value": 0
+  }
+ ],
+ [
+  {
+   "n": 1,
+   "method": "constructor",
+   "args": [],
+   "frm": "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB",
+   "value": 0
+  },
+  {
+   "n": 2,
+   "method": "sweepNativeToken",
+   "args": [
+    "0x04652563659ad343922d0347b49bCfdc526B4695"
+   ],
+   "frm": "0x0D2B4bE9900d5C2E2AA121E33d06B9CAcA0279FB",
+   "value": 0
+  }
+ ]
 ]

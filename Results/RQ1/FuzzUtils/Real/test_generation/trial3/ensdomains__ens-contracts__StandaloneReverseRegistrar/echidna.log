@@ -1,12 +1,12 @@
 Compiling `src/flat.sol`... Done! (0.526419219s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ensdomains__ens-contracts__StandaloneReverseRegistrar/src/flat.sol:StandaloneReverseRegistrar
 Running slither on `src/flat.sol`... Done! (0.700230913s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 575 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/7186005297701773539.txt
+ Saved reproducer to corpus/coverage/7186005297701773539.txt
 [Worker 0] New coverage: 578 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/6985900530594656199.txt
+ Saved reproducer to corpus/coverage/6985900530594656199.txt
 [status] tests: 0/3, fuzzing: 14833/100000000, values: [], cov: 578, corpus: 2, gas/s: 114131297
 [status] tests: 0/3, fuzzing: 34019/100000000, values: [], cov: 578, corpus: 2, gas/s: 147211642
 [status] tests: 0/3, fuzzing: 49793/100000000, values: [], cov: 578, corpus: 2, gas/s: 121014195
@@ -222,3 +222,4 @@ Saving test reproducers... Done! (0.000001624s)
 Saving corpus... Done! (0.000347236s)
 Saving foundry reproducers... Done! (0.00097463s)
 Saving coverage... Done! (0.017671619s)
+

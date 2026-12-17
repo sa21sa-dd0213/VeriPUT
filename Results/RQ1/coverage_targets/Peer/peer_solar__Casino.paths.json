@@ -1,0 +1,280 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 23,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "Casino",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 31,
+  "path_reachable_branch_items": 23,
+  "runtime_anchor_pcs": 23,
+  "runtime_instructions": 1350,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "76bf4c2f63ba7e7342daf31bece71476ee47c50688510f538d82771bf5a5476e",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "peer_solar__Casino",
+  "unanchored_branch_items": 0,
+  "units": {
+    "0x03446b18": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:1": 1,
+            "64:3:0": 2,
+            "64:3:1": 3
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          },
+          {
+            "-1:-1:1": 1,
+            "65:4:0": 2,
+            "65:4:1": 4
+          },
+          {
+            "67:5:0": 2,
+            "67:5:1": 5
+          },
+          {
+            "69:6:0": 2,
+            "69:6:1": 6
+          },
+          {
+            "-1:-1:1": 1,
+            "70:7:0": 2,
+            "70:7:1": 7
+          },
+          {
+            "-1:-1:0": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        369
+      ],
+      "entry_states": 1,
+      "language_states": 8,
+      "machine_states": 597,
+      "path_count": 9,
+      "source_range": [
+        1343,
+        1886
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x324a7d34": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        735
+      ],
+      "entry_states": 1,
+      "language_states": 2,
+      "machine_states": 220,
+      "path_count": 2,
+      "source_range": [
+        754,
+        923
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x4e71d92d": {
+      "dfa": {
+        "accepting": [
+          3
+        ],
+        "edges": [
+          {
+            "92:11:0": 1,
+            "92:11:1": 2
+          },
+          {
+            "-1:-1:1": 3
+          },
+          {
+            "-1:-1:0": 3,
+            "-1:-1:1": 3
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        796
+      ],
+      "entry_states": 1,
+      "language_states": 4,
+      "machine_states": 118,
+      "path_count": 3,
+      "source_range": [
+        2366,
+        2618
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x67dd74ca": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:1": 1,
+            "50:0:0": 2,
+            "50:0:1": 3
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          },
+          {
+            "52:1:0": 2,
+            "52:1:1": 4
+          },
+          {
+            "54:2:0": 2,
+            "54:2:1": 5
+          },
+          {
+            "-1:-1:0": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1070
+      ],
+      "entry_states": 1,
+      "language_states": 6,
+      "machine_states": 257,
+      "path_count": 5,
+      "source_range": [
+        929,
+        1337
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0x8404e45b": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:1": 1,
+            "50:0:0": 2,
+            "50:0:1": 3
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          },
+          {
+            "52:1:0": 2,
+            "52:1:1": 4
+          },
+          {
+            "54:2:0": 2,
+            "54:2:1": 5
+          },
+          {
+            "-1:-1:0": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1358
+      ],
+      "entry_states": 1,
+      "language_states": 6,
+      "machine_states": 441,
+      "path_count": 5,
+      "source_range": [
+        588,
+        748
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    },
+    "0xad38867e": {
+      "dfa": {
+        "accepting": [
+          1
+        ],
+        "edges": [
+          {
+            "-1:-1:1": 1,
+            "79:8:0": 2,
+            "79:8:1": 3
+          },
+          {},
+          {
+            "-1:-1:1": 1
+          },
+          {
+            "-1:-1:1": 1,
+            "80:9:0": 2,
+            "80:9:1": 4
+          },
+          {
+            "-1:-1:0": 1,
+            "81:10:0": 5
+          },
+          {
+            "-1:-1:0": 1,
+            "-1:-1:1": 1
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        1385
+      ],
+      "entry_states": 1,
+      "language_states": 6,
+      "machine_states": 736,
+      "path_count": 7,
+      "source_range": [
+        1892,
+        2360
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

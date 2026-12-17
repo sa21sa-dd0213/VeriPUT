@@ -1,0 +1,74 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 7,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "SafeToL2Setup",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 5,
+  "path_reachable_branch_items": 7,
+  "runtime_anchor_pcs": 7,
+  "runtime_instructions": 522,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "56c66a2baecd5d1c9749fb219b2d4ef0a8573b6ae00399429a33622a9cfd8b1f",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "safe-fndn__safe-smart-account__SafeToL2Setup",
+  "unanchored_branch_items": 0,
+  "units": {
+    "0xfe51f643": {
+      "dfa": {
+        "accepting": [
+          3
+        ],
+        "edges": [
+          {
+            "111:0:0": 1,
+            "111:0:1": 2
+          },
+          {
+            "-1:-1:1": 3
+          },
+          {
+            "119:1:0": 1,
+            "119:1:1": 4
+          },
+          {},
+          {
+            "128:2:0": 1,
+            "128:2:1": 5
+          },
+          {
+            "-1:-1:0": 3,
+            "138:3:0": 6
+          },
+          {
+            "-1:-1:0": 3
+          }
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        74
+      ],
+      "entry_states": 1,
+      "language_states": 7,
+      "machine_states": 435,
+      "path_count": 5,
+      "source_range": [
+        1550,
+        1789
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

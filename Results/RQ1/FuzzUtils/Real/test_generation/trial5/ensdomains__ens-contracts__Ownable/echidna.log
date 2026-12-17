@@ -1,24 +1,24 @@
 Compiling `src/flat.sol`... Done! (0.481666452s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ensdomains__ens-contracts__Ownable/src/flat.sol:Ownable
 Running slither on `src/flat.sol`... Done! (0.425788679s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 258 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/9045842607612750384.txt
+ Saved reproducer to corpus/coverage/9045842607612750384.txt
 [Worker 0] New coverage: 326 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/7380889619064688635.txt
+ Saved reproducer to corpus/coverage/7380889619064688635.txt
 [Worker 0] New coverage: 401 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/6965424137344661125.txt
+ Saved reproducer to corpus/coverage/6965424137344661125.txt
 [status] tests: 0/4, fuzzing: 32896/100000000, values: [], cov: 401, corpus: 3, gas/s: 259601701
 [Worker 0] New coverage: 401 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/1244287977370114141.txt
+ Saved reproducer to corpus/coverage/1244287977370114141.txt
 [status] tests: 0/4, fuzzing: 69179/100000000, values: [], cov: 401, corpus: 4, gas/s: 286320778
 [status] tests: 0/4, fuzzing: 104343/100000000, values: [], cov: 401, corpus: 4, gas/s: 277472228
 [status] tests: 0/4, fuzzing: 140160/100000000, values: [], cov: 401, corpus: 4, gas/s: 282588775
 [status] tests: 0/4, fuzzing: 174930/100000000, values: [], cov: 401, corpus: 4, gas/s: 274324016
 [status] tests: 0/4, fuzzing: 208451/100000000, values: [], cov: 401, corpus: 4, gas/s: 264520241
 [Worker 0] New coverage: 401 instr, 1 contracts, 5 seqs in corpus
-Saved reproducer to corpus/coverage/1170912003016219906.txt
+ Saved reproducer to corpus/coverage/1170912003016219906.txt
 [status] tests: 0/4, fuzzing: 243567/100000000, values: [], cov: 401, corpus: 5, gas/s: 277136133
 [status] tests: 0/4, fuzzing: 278574/100000000, values: [], cov: 401, corpus: 5, gas/s: 276396977
 [status] tests: 0/4, fuzzing: 311430/100000000, values: [], cov: 401, corpus: 5, gas/s: 259417497
@@ -229,3 +229,4 @@ Saving test reproducers... Done! (0.000000942s)
 Saving corpus... Done! (0.000280471s)
 Saving foundry reproducers... Done! (0.001060231s)
 Saving coverage... Done! (0.004630233s)
+

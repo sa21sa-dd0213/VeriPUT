@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.0;
+
+import {Test} from "forge-std/Test.sol";
+import {LocalConduit} from "../src/flat.sol";
+
+contract LocalConduitCovTest_LocalConduit_updateChannel_put2p1 is Test {
+  LocalConduit c0;
+  function setUp() public {
+    c0 = new LocalConduit();
+  }
+
+  function _veriput_parameterized(address p_msg_sender, uint256 p_msg_value, address channel, bool isOpen) internal {
+    p_msg_sender = address(uint160(bound(uint256(uint160(p_msg_sender)), 1, 1461501637330902918203684832716283019655932542975)));
+    p_msg_value = bound(p_msg_value, 1, 115792089237316195423570985008687907853269984665640564039457584007913129639935);
+    channel = address(uint160(bound(uint256(uint160(channel)), 0, 1461501637330902918203684832716283019655932542975)));
+    uint256 _pre_channels_channel = (uint256(vm.load(address(c0), keccak256(abi.encode(channel, uint256(0))))) & 255);
+    vm.deal(p_msg_sender, p_msg_value);
+    vm.prank(p_msg_sender);
+    (bool _esbmc_value_gate_ok, ) = address(c0).call{value: p_msg_value}(abi.encodeWithSignature("updateChannel(address,bool)", channel, isOpen));
+    uint256 _post_channels_channel = (uint256(vm.load(address(c0), keccak256(abi.encode(channel, uint256(0))))) & 255);
+
+  }
+
+  function test_put_LocalConduit_updateChannel_path2p1(address p_msg_sender, uint256 p_msg_value, address channel, bool isOpen) public {
+    { uint256 _veriput_s0 = vm.snapshotState();
+    { uint256 _s0s0 = vm.snapshotState(); vm.warp(1); vm.roll(1); LocalConduitCovTest_1__S00 _s0_0 = new LocalConduitCovTest_1__S00(); vm.deal(address(_s0_0), type(uint96).max); _s0_0.setUp(); _s0_0._w_test_cov_2(); require(vm.revertToState(_s0s0), "veriput stage0: revertToState"); }
+
+      require(vm.revertToState(_veriput_s0), "veriput stage0: revertToState"); }
+
+    _veriput_parameterized(p_msg_sender, p_msg_value, channel, isOpen);
+  }
+}
+
+contract LocalConduitCovTest_1__S00 is Test {
+  LocalConduit c0;
+  function setUp() public {
+    vm.startPrank(address(uint160(2147483647)));
+    c0 = new LocalConduit();
+    vm.stopPrank();
+  }
+  function _w_test_cov_2() public {
+    _veriput_test = "test_cov_2";
+    { bool _ok0 = false; try c0.updateChannel{gas: 16000000}(address(uint160(0)), false) { _ok0 = true; } catch {} _veriput_oracle_r0(0, _ok0); }
+  }
+  function _veriput_expected_test_cov_2(uint256 n) internal pure returns (bool) {
+    if (n == 0) return false;
+    revert("veriput oracle: unknown call index");
+  }
+
+  function _veriput_oracle_r0(uint256 n, bool ok) internal {
+  }
+  string internal _veriput_test;
+  function _veriput_expected(uint256 n) internal view returns (bool) {
+    if (keccak256(bytes(_veriput_test)) == keccak256(bytes("test_cov_2"))) return _veriput_expected_test_cov_2(n);
+    revert("veriput oracle: unknown test");
+  }
+}

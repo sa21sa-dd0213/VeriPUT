@@ -1,0 +1,72 @@
+$ (cd work/X_witness_exit__FeeVault && forge test -vv --threads 1 --fuzz-runs 10000 --fuzz-seed 0x56657269505554 --match-contract ^Point_witness$ --match-test ^test_point_witness\()
+# forge build rc=0
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:152:5:
+    |
+152 |     uint256 _pre_feeReceiver = (uint256(vm.load(address(c0), bytes32(uint256(1)))) & 1461501637330902918203684832716283019655932542975);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:153:5:
+    |
+153 |     uint256 _pre_deposits_19_msg_sender = uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(2)))));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:154:5:
+    |
+154 |     uint256 _pre_discountBps_23_msg_sender = (uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(3))))) & 65535);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:155:5:
+    |
+155 |     uint256 _pre_deposits_msg_sender = uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(2)))));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:172:5:
+    |
+172 |     uint256 _put_ret = c0.withdraw(amount);
+    |     ^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:174:5:
+    |
+174 |     uint256 _post_feeReceiver = (uint256(vm.load(address(c0), bytes32(uint256(1)))) & 1461501637330902918203684832716283019655932542975);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:175:5:
+    |
+175 |     uint256 _post_deposits_19_msg_sender = uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(2)))));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:176:5:
+    |
+176 |     uint256 _post_discountBps_23_msg_sender = (uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(3))))) & 65535);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:177:5:
+    |
+177 |     uint256 _post_deposits_msg_sender = uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(2)))));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/Put.t.sol:178:5:
+    |
+178 |     uint256 _post_discountBps_msg_sender = (uint256(vm.load(address(c0), keccak256(abi.encode(p_msg_sender, uint256(3))))) & 65535);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+# forge test rc=0 wall=0.261s
+No files changed, compilation skipped
+
+Ran 1 test for test/Point.t.sol:Point_witness
+[PASS] test_point_witness() (gas: 155880)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 783.95µs (278.86µs CPU time)
+
+Ran 1 test suite in 9.56ms (783.95µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

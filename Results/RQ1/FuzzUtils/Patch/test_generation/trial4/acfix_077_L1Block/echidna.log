@@ -1,10 +1,10 @@
 Compiling `src/flat.sol`... Done! (0.452187175s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/acfix_077_L1Block/src/flat.sol:L1Block
 Running slither on `src/flat.sol`... Done! (0.480809709s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 1060 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/4140951958678458508.txt
+ Saved reproducer to corpus/coverage/4140951958678458508.txt
 [status] tests: 0/13, fuzzing: 11816/100000000, values: [], cov: 1060, corpus: 1, gas/s: 91824353
 [status] tests: 0/13, fuzzing: 21807/100000000, values: [], cov: 1060, corpus: 1, gas/s: 77665010
 [status] tests: 0/13, fuzzing: 32367/100000000, values: [], cov: 1060, corpus: 1, gas/s: 82134954
@@ -230,3 +230,4 @@ Saving test reproducers... Done! (0.000001532s)
 Saving corpus... Done! (0.000132894s)
 Saving foundry reproducers... Done! (0.000820642s)
 Saving coverage... Done! (0.018681261s)
+

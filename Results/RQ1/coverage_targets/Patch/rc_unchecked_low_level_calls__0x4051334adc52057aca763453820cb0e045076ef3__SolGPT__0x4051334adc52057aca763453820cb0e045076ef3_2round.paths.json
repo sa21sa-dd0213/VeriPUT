@@ -1,0 +1,90 @@
+{
+  "algorithm_revision": "runtime-anchors-unitback4-all-callstack16-recursion4-v17",
+  "anchored_branch_items": 4,
+  "bound": {
+    "call_stack_depth": 16,
+    "same_internal_target_recursion": 4,
+    "unit_backward_transfer_budget": 4
+  },
+  "classification": "executable-runtime",
+  "contract": "airdrop",
+  "forge_version": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Profile: dist",
+  "foundry_lcov_attempt": "default",
+  "orphan_runtime_branch_items": 0,
+  "path_count": 16,
+  "path_reachable_branch_items": 4,
+  "runtime_anchor_pcs": 4,
+  "runtime_instructions": 874,
+  "schema": "veriput-eval/foundry-bytecode-path-denominator/v20",
+  "source_sha256": "79ce05b498a65fa6ba4074da55e898732c86416aee56a7d2c0b7ade3ca36b98c",
+  "special_units": [],
+  "split_boundaries": true,
+  "subject_id": "rc_unchecked_low_level_calls__0x4051334adc52057aca763453820cb0e045076ef3__SolGPT__0x4051334adc52057aca763453820cb0e045076ef3_2round",
+  "unanchored_branch_items": 0,
+  "units": {
+    "0x1561ae31": {
+      "dfa": {
+        "accepting": [
+          3
+        ],
+        "edges": [
+          {
+            "7:0:0": 1,
+            "7:0:1": 2
+          },
+          {
+            "-1:-1:1": 3
+          },
+          {
+            "-1:-1:0": 3,
+            "-1:-1:1": 3,
+            "11:1:0": 1,
+            "11:1:1": 4
+          },
+          {},
+          {
+            "-1:-1:0": 3,
+            "-1:-1:1": 3,
+            "11:1:0": 1,
+            "11:1:1": 5
+          },
+          {
+            "-1:-1:0": 3,
+            "-1:-1:1": 3,
+            "11:1:0": 1,
+            "11:1:1": 6
+          },
+          {
+            "-1:-1:0": 3,
+            "-1:-1:1": 3,
+            "11:1:0": 1,
+            "11:1:1": 7
+          },
+          {
+            "-1:-1:0": 3,
+            "-1:-1:1": 3,
+            "11:1:0": 1,
+            "11:1:1": 8
+          },
+          {}
+        ],
+        "start": 0
+      },
+      "entry_pcs": [
+        94
+      ],
+      "entry_states": 1,
+      "language_states": 9,
+      "machine_states": 2289,
+      "path_count": 16,
+      "source_range": [
+        45,
+        380
+      ],
+      "unit_kind": "function",
+      "unresolved_jump_states": 0,
+      "unresolved_jumps": []
+    }
+  },
+  "unresolved_jump_states": 0
+}

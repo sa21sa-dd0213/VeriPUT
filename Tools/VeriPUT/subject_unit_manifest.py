@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 
-
 from __future__ import annotations
 
 import argparse
 import json
 import os
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -346,7 +344,6 @@ def build_manifest(args):
         "schema": "veriput-unit-manifest/v1",
         "benchmark": args.benchmark or None,
         "target_manifest": args.target_manifest or None,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
         "generate_ast": bool(args.generate_ast),
         "ast_timeout_s": args.ast_timeout,
         "ast_cache_root": args.ast_cache_root or None,
@@ -359,7 +356,7 @@ def build_manifest(args):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="VeriPUT command-line interface")
+    ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--benchmark", choices=sorted(KNOWN_SUBJECT_ROOTS),
                     default="",
                     help="prepared-subject population label")

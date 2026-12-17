@@ -1,0 +1,467 @@
+## Abstract
+subjects	503
+path coverage of a PEER subject (%)	VeriPUT	30.4	strongest baseline	CC-SolBMC	9.5
+faults detected on PEER	VeriPUT	2,977	of	23,613	strongest baseline	CC-SolBMC	924
+PATCH pairs detected	45	of	120
+
+## Evaluation setup: Table tab:complexity
+Source	N	SLOC mean	SLOC median	SLOC min	SLOC max	Fun. mean	Fun. median	Con. mean	Con. median
+CC-SolBMC	70	248.7	269	16	739	39.3	45	5.5	6
+SolTG	57	20.9	19	10	54	2.2	2	1.3	1
+SolAR	35	81.1	51	13	384	11.2	6	1.3	1
+SynTest-Solidity	20	181.4	117	22	920	25.8	14	4.5	2
+PEER Subtotal	182	137.7	61	10	920	20.8	7	3.3	1
+ERC-3643/ERC-3643	19	408.7	382	81	1,004	86.6	62	11.8	11
+ProjectOpenSea/seaport	11	3882.7	3133	296	12,468	330.6	406	21.1	14
+Uniswap/v4-core	1	2330.0	2330	2330	2,330	215.0	215	43.0	43
+balancer/balancer-v3-monorepo	46	1949.4	2169	16	6,775	303.4	330	29.3	29
+compound-finance/comet	39	334.1	172	35	1,254	59.4	31	7.4	6
+ensdomains/ens-contracts	47	637.7	349	10	2,140	70.2	31	12.4	8
+euler-xyz/euler-vault-kit	19	1107.9	1394	13	2,539	227.1	279	31.3	42
+morpho-org/morpho-blue	1	628.0	628	628	628	81.0	81	20.0	20
+sablier-labs/evm-monorepo	6	2165.3	2298	99	3,959	252.3	244	22.7	23
+safe-fndn/safe-smart-account	12	240.8	115	18	878	33.6	22	11.8	6
+REAL Subtotal	201	1109.7	551	10	12,468	156.1	91	18.0	14
+ACFix	28	343.9	169	33	2,056	63.0	27	8.9	5
+Proof-of-Patch	16	1499.7	1083	329	5,008	162.9	116	21.2	16
+ContractTinker	2	409.5	409	268	551	127.0	127	9.0	9
+RepairComp	73	32.2	20	10	116	3.9	3	1.5	1
+ReprodRepair	1	763.0	763	763	763	128.0	128	12.0	12
+PATCH Subtotal	120	312.9	57	10	5,008	42.0	5	6.1	2
+All Total	503	567.9	145	10	12,468	79.9	21	9.8	4
+
+## Evaluation setup: pre-processing
+contracts lifted to Solidity 0.8	PEER	55	PATCH pairs	70	REAL	0
+REAL subjects compared	201	same code	193	only type names differ	5	bytecode differs	3
+bytecode differs: two builds of the project differ	2	moving the target contract changes the code	1
+PEER subjects that come as several files	9	same code	9
+
+## Evaluation setup: subjects and coverage targets
+subject removed	REAL	compound-finance__comet__CometStorage	no public or external function
+subject removed	REAL	safe-fndn__safe-smart-account__CompatibilityFallbackHandler	a target admits no trap
+POP	subjects	without a function target	without a line target	without a branch target	without a path target
+PEER	182	2	2	13	5
+REAL	201	11	11	57	0
+PATCH	120	0	0	2	0
+
+## RQ1 Table tab:rq1
+PEER	VeriPUT	15.01±12.74	14.42±12.45	145.3	82.14±27.62	67.06±30.36	52.93±33.14	30.45±23.02
+PEER	CC-SolBMC	5.96±6.91	2.28±3.15	0.8	33.87±37.62	32.95±35.15	25.20±30.14	9.47±13.62
+PEER	SolTG	1.80±2.98	1.26±2.53	121.7	28.39±41.35	24.60±37.45	17.31±29.91	8.91±17.03
+PEER	SolAR	3.06±4.81	1.54±2.43	107.4	35.53±42.17	27.60±35.41	15.07±28.06	7.09±12.22
+PEER	SynTest	5.58±6.64	0.63±1.34	586.5	18.78±35.06	15.95±31.22	9.94±25.13	4.21±10.89
+PEER	fuzz-utils	9.72±10.27	0.75±2.61	589.2	15.31±35.75	14.27±33.86	12.78±31.96	6.36±16.70
+REAL	VeriPUT	8.39±8.84	6.97±8.94	323.0	42.56±40.74	33.54±36.40	19.66±30.66	20.42±22.48
+REAL	CC-SolBMC	1.47±5.16	0.22±0.82	1.7	3.68±14.83	3.40±13.93	0.93±6.47	1.24±4.54
+REAL	SolTG	0.22±1.02	0.03±0.26	1.7	0.92±8.28	0.80±7.47	0.00±0.00	0.66±7.27
+REAL	SolAR	1.15±3.46	0.28±0.95	12.6	7.05±20.13	5.89±18.23	0.17±2.04	2.38±10.06
+REAL	SynTest	0.61±2.31	0.01±0.11	3.6	0.28±4.20	0.20±3.54	0.00±0.00	0.08±1.14
+REAL	fuzz-utils	2.75±9.82	0.03±0.28	5.2	1.05±10.21	1.05±10.21	0.00±0.00	0.66±7.41
+PATCH	VeriPUT	9.30±8.58	8.00±8.33	99.9	81.94±33.31	64.60±33.18	43.57±34.31	32.77±21.10
+PATCH	CC-SolBMC	2.62±4.41	1.23±2.41	0.7	29.29±35.92	26.11±34.35	10.91±20.67	8.01±11.64
+PATCH	SolTG	1.08±2.70	0.26±0.60	121.7	7.25±22.26	5.46±16.26	1.37±6.05	1.66±6.13
+PATCH	SolAR	2.70±5.17	0.79±1.42	602.5	18.61±31.27	14.16±24.84	2.93±9.36	4.85±9.13
+PATCH	SynTest	2.71±3.55	0.15±0.63	567.5	4.93±17.54	3.42±12.82	1.26±8.24	1.69±6.92
+PATCH	fuzz-utils	4.15±5.81	0.10±0.41	590.5	5.67±23.14	5.40±22.13	2.57±10.57	0.42±4.55
+every baseline keeps fewer than 0.3 valid units per subject on REAL	yes
+
+## RQ1 Table tab:boot
+POP	Measure	CC-SolBMC	SolTG	SolAR	SynTest-Solidity	fuzz-utils
+PEER	Function	+48.28 [+42.96,+53.76]	+53.76 [+47.89,+59.52]	+46.61 [+41.41,+51.84]	+63.36 [+58.07,+68.34]	+66.84 [+60.89,+72.52]
+PEER	Line	+34.11 [+29.52,+38.79]	+42.46 [+37.41,+47.50]	+39.46 [+34.88,+43.96]	+51.11 [+46.20,+55.90]	+52.79 [+47.41,+58.24]
+PEER	Branch	+27.72 [+23.16,+32.27]	+35.62 [+30.94,+40.37]	+37.86 [+32.24,+43.36]	+42.99 [+38.09,+47.88]	+40.14 [+34.04,+46.05]
+PEER	Path	+20.98 [+18.17,+23.82]	+21.54 [+18.51,+24.59]	+23.36 [+20.33,+26.38]	+26.24 [+22.95,+29.45]	+24.09 [+20.69,+27.53]
+PEER	Kills	+15.74 [+12.83,+18.87]	+18.86 [+16.10,+21.82]	+18.60 [+15.53,+21.82]	+17.44 [+14.60,+20.35]	+19.77 [+16.73,+23.13]
+REAL	Function	+38.88 [+33.19,+44.65]	+41.64 [+35.69,+47.53]	+35.51 [+29.94,+41.23]	+42.28 [+36.54,+48.11]	+41.50 [+35.91,+47.33]
+REAL	Line	+30.15 [+25.16,+35.27]	+32.74 [+27.65,+38.04]	+27.65 [+22.63,+32.61]	+33.34 [+28.37,+38.57]	+32.49 [+27.37,+37.56]
+REAL	Branch	+18.73 [+13.88,+23.86]	+19.66 [+14.84,+24.71]	+19.49 [+14.63,+24.56]	+19.66 [+14.86,+24.96]	+19.66 [+14.74,+24.86]
+REAL	Path	+19.18 [+16.26,+22.15]	+19.77 [+16.68,+22.94]	+18.04 [+15.07,+21.11]	+20.34 [+17.33,+23.45]	+19.76 [+16.61,+23.03]
+REAL	Kills	+7.87 [+5.49,+10.53]	+9.30 [+6.76,+12.13]	+8.73 [+6.27,+11.48]	+9.29 [+6.70,+12.11]	+9.18 [+6.65,+11.92]
+PATCH	Function	+52.65 [+45.86,+59.54]	+74.69 [+67.89,+81.00]	+63.33 [+56.67,+69.84]	+77.01 [+70.81,+82.67]	+76.28 [+69.54,+82.80]
+PATCH	Line	+38.48 [+32.00,+45.12]	+59.13 [+52.94,+64.96]	+50.43 [+44.45,+56.39]	+61.18 [+55.24,+66.86]	+59.19 [+52.97,+65.35]
+PATCH	Branch	+32.66 [+26.83,+38.41]	+42.20 [+36.13,+48.08]	+40.64 [+34.58,+46.96]	+42.31 [+36.43,+48.56]	+41.00 [+35.12,+47.03]
+PATCH	Path	+24.76 [+21.40,+28.08]	+31.12 [+27.39,+34.85]	+27.93 [+24.32,+31.61]	+31.08 [+27.48,+34.56]	+32.36 [+28.63,+36.16]
+PATCH	Kills	+30.83 [+22.50,+40.00]	+36.67 [+27.50,+45.83]	+37.50 [+29.17,+45.83]	+37.00 [+28.33,+45.67]	+37.50 [+28.33,+46.67]
+smallest lower bound, function/line/branch	+13.88	REAL	branch	CC-SolBMC
+intervals above zero, function/line/branch	45	45
+
+## RQ1 Table tab:tool-fail
+Tool	POP	Subject runs	No raw	None valid	Some valid	Raw units	Valid	Compilation	Invalid
+CC-SolBMC	PEER	182	35	30	117	1,085	415	19	651
+CC-SolBMC	REAL	201	159	17	25	296	45	49	202
+CC-SolBMC	PATCH	120	43	19	58	315	147	24	144
+SolTG	PEER	182	99	16	67	328	230	32	66
+SolTG	REAL	201	186	12	3	44	6	35	3
+SolTG	PATCH	120	78	19	23	130	31	61	38
+SolAR	PEER	910	353	119	438	2,781	1,404	0	1,377
+SolAR	REAL	1,005	765	101	139	1,151	284	0	867
+SolAR	PATCH	600	286	119	195	1,622	475	0	1,147
+SynTest-Solidity	PEER	910	170	483	257	5,074	573	110	4,391
+SynTest-Solidity	REAL	1,005	860	139	6	609	8	2	599
+SynTest-Solidity	PATCH	600	236	310	54	1,628	92	0	1,536
+fuzz-utils	PEER	910	170	595	145	8,843	679	2,064	6,100
+fuzz-utils	REAL	1,005	760	234	11	2,759	27	1,404	1,328
+fuzz-utils	PATCH	600	230	334	36	2,491	60	142	2,289
+
+## RQ1 generation time
+CC-SolBMC on PEER ends within 5 s (%)	73.6
+SolAR on PATCH runs to the budget	about half
+VeriPUT runs to the budget, largest share of a population (%)	5.5
+
+## RQ1 Table tab:cost
+POP	Subjects	Enum. and regions (h)	Oracles and constr. (h)	Validation (h)	Total (h)	Cert. runs	Clock	To budget	Per valid (s)	Per kill (s)
+PEER	182	4.67	6.93	0.34	13.72	1,405	48	10	18.8	16.6
+REAL	201	8.01	7.07	0.51	17.56	1,522	173	7	45.1	52.5
+PATCH	120	2.61	3.30	0.17	7.08	648	29	2	26.6	566.7
+All	503	15.29	17.30	1.02	38.37	3,575	250	19
+valid tests of the subjects that run to the budget	280	131	36
+generation runs over 660 s	0
+
+## RQ1 Table tab:tool-sub
+Baseline	POP	Subjects	Tool	Valid	Time	Fun.	Line	Branch	Path
+CC-SolBMC	PEER	117	CC-SolBMC	3.55±3.32	1.0	53.01±34.63	51.57±31.17	38.37±29.62	14.33±14.54
+CC-SolBMC	PEER	117	VeriPUT	15.80±12.23	163.2	87.58±21.11	73.40±26.77	58.24±32.15	33.21±23.31
+CC-SolBMC	REAL	25	CC-SolBMC	1.80±1.63	1.7	27.97±32.00	25.82±30.43	7.02±16.96	9.97±8.99
+CC-SolBMC	REAL	25	VeriPUT	12.16±10.81	333.9	46.83±38.84	39.68±36.27	26.80±37.89	34.98±20.35
+CC-SolBMC	PATCH	58	CC-SolBMC	2.53±2.96	0.7	60.60±27.61	54.03±30.48	22.58±24.98	16.58±11.77
+CC-SolBMC	PATCH	58	VeriPUT	9.33±7.92	102.8	95.98±10.42	78.83±19.03	49.96±32.64	41.62±17.22
+SolTG	PEER	67	SolTG	3.43±3.16	122.1	76.26±30.53	66.08±31.95	43.66±33.31	23.53±20.59
+SolTG	PEER	67	VeriPUT	9.15±7.75	95.0	95.23±12.55	83.23±19.37	71.61±29.87	37.58±23.06
+SolTG	REAL	3	SolTG	2.00±1.00	121.7	58.33±38.19	50.93±37.92	0.00±0.00	43.89±49.45
+SolTG	REAL	3	VeriPUT	9.67±11.55	60.7	58.33±14.43	59.26±15.30	22.22±38.49	52.78±24.06
+SolTG	PATCH	23	SolTG	1.35±0.65	121.7	37.83±38.34	28.51±27.27	7.35±12.55	8.65±11.84
+SolTG	PATCH	23	VeriPUT	5.04±3.38	59.6	97.39±12.51	84.10±18.54	52.42±39.55	44.58±13.41
+SolAR	PEER	105	SolAR	2.67±2.68	607.7	60.91±38.76	47.31±34.88	25.47±32.65	11.94±13.91
+SolAR	PEER	105	VeriPUT	12.62±11.11	104.7	90.76±19.15	77.68±24.35	60.58±31.60	39.67±20.88
+SolAR	REAL	32	SolAR	1.77±1.74	614.6	41.85±30.88	35.00±30.97	0.89±4.66	14.93±21.21
+SolAR	REAL	32	VeriPUT	12.06±10.94	261.1	68.33±29.38	57.82±32.09	22.92±32.36	34.69±22.03
+SolAR	PATCH	46	SolAR	2.07±1.62	616.1	48.55±33.12	36.95±27.72	7.68±13.91	12.64±10.91
+SolAR	PATCH	46	VeriPUT	11.20±9.67	107.3	95.03±13.17	75.20±20.69	39.15±29.73	36.67±14.83
+SynTest-Solidity	PEER	98	SynTest-Solidity	1.17±1.65	591.5	34.85±41.50	29.59±37.49	18.06±31.65	7.60±13.73
+SynTest-Solidity	PEER	98	VeriPUT	16.23±12.78	166.5	85.63±23.52	71.00±28.04	54.50±33.17	33.66±24.59
+SynTest-Solidity	REAL	5	SynTest-Solidity	0.32±0.63	612.1	10.45±24.25	7.62±20.86	0.00±0.00	3.12±6.64
+SynTest-Solidity	REAL	5	VeriPUT	20.00±13.06	458.7	80.67±12.94	67.47±26.96	54.11±36.52	51.80±18.72
+SynTest-Solidity	PATCH	25	SynTest-Solidity	0.74±1.21	589.0	23.67±32.23	16.41±24.08	5.93±17.16	8.12±13.36
+SynTest-Solidity	PATCH	25	VeriPUT	13.16±9.40	145.8	95.56±12.72	77.35±19.18	41.97±27.89	39.49±18.81
+fuzz-utils	PEER	29	fuzz-utils	4.68±4.93	589.1	98.40±5.67	91.71±16.12	83.09±28.19	38.79±21.12
+fuzz-utils	PEER	29	VeriPUT	6.72±5.79	65.1	98.96±3.87	89.39±14.51	67.71±34.24	42.03±23.66
+fuzz-utils	REAL	3	fuzz-utils	1.80±1.42	587.9	100.00±0.00	100.00±0.00	--	44.44±43.03
+fuzz-utils	REAL	3	VeriPUT	3.33±2.31	16.0	100.00±0.00	100.00±0.00	--	49.44±22.38
+fuzz-utils	PATCH	8	fuzz-utils	1.50±0.68	602.5	85.00±36.16	81.07±35.05	37.92±17.70	6.25±16.75
+fuzz-utils	PATCH	8	VeriPUT	2.25±1.16	55.5	100.00±0.00	94.64±7.39	71.88±14.04	38.02±21.87
+comparisons where VeriPUT covers more, path	15	15
+comparisons where VeriPUT covers more, line	13	15
+comparisons where the lead on lines is smaller than over all subjects	14	15
+lines run in entered functions, range	VeriPUT	83	92	baselines	87	94
+lines run in entered functions, baseline minus VeriPUT, range	2.1	4.4
+
+## RQ1 inputs per covered path
+PUTs	2,803
+no coordinate fixed	2,591	92.4
+some coordinates fixed	209	7.5
+no bounded coordinate	3
+coordinates ranging (%)	96.8
+coordinates per PUT, median	2
+log2 width of a ranging coordinate	median	160	upper quartile	256
+
+## RQ2 Table tab:rq2
+compilable mutants	PEER	23,613	REAL	117,361	PATCH pairs	120
+Tool	PEER Sub.	PEER Kill. sub.	PEER Kills	PEER Yield	REAL Sub.	REAL Kill. sub.	REAL Kills	REAL Yield	PATCH
+VeriPUT	174	162	2,977	12.61	133	125	1,204	1.03	45
+CC-SolBMC	113	105	924	3.91	18	17	119	0.10	8
+SolTG	67	37	245	1.04	2	0	0	0.00	1
+SolAR	77--93	57--69	431.8±62.0	1.83±0.26	21--25	13--15	66.2±11.9	0.06±0.01	0
+SynTest	48--56	44--50	867.6±241.2	3.67±1.02	0--2	0--1	0.4±0.9	0.00±0.00	0.6±0.5
+fuzz-utils	28--29	24--25	337.2±60.4	1.43±0.26	1	1	1.0±0.0	0.00±0.00	0
+VeriPUT PATCH detected, on-chain or project-maintained	34	94
+VeriPUT PATCH detected, benchmark	11	26
+SolTG PEER subjects scored, with a kill, without	67	37	30
+
+## RQ2 where the kills of VeriPUT lie
+PEER	kills	2,977	in subjects no baseline enters	197	share (%)	6.6
+REAL	subjects no baseline enters	151	kills	1,204	in subjects no baseline enters	635	share (%)	52.7
+PATCH	share (%)	24.4
+weakest kill difference of Table tab:boot	+7.87	lower bound	+5.49	REAL	CC-SolBMC
+
+## RQ2 mutants that both tools score
+intervals above zero	13	15
+smallest and largest difference among them	+8.23	PEER	SynTest	+49.00	PATCH	SynTest
+interval reaches zero	REAL	SolTG	subjects	2	difference	+5.69
+interval reaches zero	PATCH	fuzz-utils	subjects	8	difference	+0.00
+
+## RQ2 Table tab:kill-events
+Tool	POP	Kills	Assertion	Call reverts	Deploy fails	No build	No input
+VeriPUT	PEER	2,977	1,713	1,290	65	73	3
+VeriPUT	REAL	1,204	559	405	140	133	35
+VeriPUT	PATCH	45	29	12	1	3	0
+CC-SolBMC	PEER	924	0	898	0	26	0
+CC-SolBMC	REAL	119	0	112	0	7	0
+CC-SolBMC	PATCH	8	0	6	0	2	0
+SolTG	PEER	245	0	230	0	15	0
+SolTG	REAL	0	0	0	0	0	0
+SolTG	PATCH	1	0	1	0	0	0
+SolAR	PEER	431.8	0.0	431.8	0.0	0.0	0.0
+SolAR	REAL	66.2	0.0	60.2	0.0	6.0	0.0
+SolAR	PATCH	0.0	0.0	0.0	0.0	0.0	0.0
+SynTest-Solidity	PEER	867.6	498.0	372.2	0.0	17.6	0.0
+SynTest-Solidity	REAL	0.4	0.0	0.4	0.0	0.0	0.0
+SynTest-Solidity	PATCH	0.6	0.6	0.0	0.0	0.0	0.0
+fuzz-utils	PEER	337.2	0.0	317.8	0.0	19.4	0.0
+fuzz-utils	REAL	1.0	0.0	1.0	0.0	0.0	0.0
+fuzz-utils	PATCH	0.0	0.0	0.0	0.0	0.0	0.0
+share of the kills of VeriPUT with a failing assertion, lowest and highest (%)	46.4	64.4
+
+## RQ2 attribution of the kills of VeriPUT
+kills and detected pairs	4,226
+an assertion fails	3,773
+no assertion runs	453	no input satisfies the path condition on the faulty version	38
+fixed replay assertion (%)	41.4
+R0 (%)	44.6
+R2 (%)	13.0
+R1 (%)	0.9
+R0 kills from an exit assertion of the test (%)	41.0
+kills by PUTs alone (%)	61.9
+kills by concrete replay tests alone (%)	34.7
+kills by tests of both kinds (%)	3.4
+
+## RQ2 Table tab:operators
+Op.	PEER mutants	PEER kills	PEER yield	REAL mutants	REAL kills	REAL yield
+ACM	13	0	0.00	172	1	0.58
+AOR	274	2	0.73	2,247	3	0.13
+AVR	346	15	4.34	639	54	8.45
+BCRD	60	1	1.67	186	3	1.61
+BLR	826	82	9.93	1,235	14	1.13
+BOR	7,581	1,207	15.92	39,366	431	1.09
+CCD	68	29	42.65	125	52	41.60
+CSC	1,987	245	12.33	16,891	212	1.26
+DLR	300	0	0.00	877	0	0.00
+DOD	16	0	0.00	74	0	0.00
+ECS	50	1	2.00	2,243	0	0.00
+EED	466	6	1.29	828	16	1.93
+EHD	1,585	223	14.07	4,354	88	2.02
+ER	527	53	10.06	3,982	0	0.00
+ETR	156	1	0.64	292	0	0.00
+FCD	750	144	19.20	2,732	38	1.39
+GVR	256	47	18.36	391	4	1.02
+HLR	0	0	--	71	0	0.00
+ILR	4,340	515	11.87	22,706	102	0.45
+LSC	137	14	10.22	729	5	0.69
+MCR	27	1	3.70	484	0	0.00
+MOD	384	65	16.93	1,059	43	4.06
+OLFD	393	52	13.23	4,859	19	0.39
+ORFD	31	2	6.45	196	0	0.00
+PKD	21	3	14.29	353	2	0.57
+RSD	1,928	179	9.28	6,271	68	1.08
+RVS	164	1	0.61	542	0	0.00
+SKID	30	10	33.33	123	23	18.70
+SLR	195	0	0.00	868	0	0.00
+TOR	1	0	0.00	2	0	0.00
+UORD	637	70	10.99	2,438	25	1.03
+VUR	64	9	14.06	26	1	3.85
+operators with mutants in both populations and no kill	DLR	DOD	SLR	TOR
+PEER mutants on a line of the target contract that the tests run	6,735	28.5	detected	2,357	35.0
+REAL mutants on a line of the target contract that the tests run	2,034	1.7	detected	612	30.1
+AOR mutants	most in mathematical library functions	yes	on a line of the target contract that the tests run	97
+kills with a failing R2 assertion, most frequent operators	BOR	ILR	RSD
+
+## RQ2 Table tab:patch-class and the PATCH pairs
+detected pairs	45	undetected pairs	75
+An assertion fails after the target call	18
+The target call reverts	3
+At the witness, the call returns where the patched version reverts	11
+At the witness, the call reverts where the patched version returns	9
+The deployment fails	1
+The test does not build	3
+the call at the witness ends differently	20
+assertion after the target call, through R1	1
+the failing check concerns behavior that the patch changed	41
+the failing check concerns the recorded vulnerability	16
+undetected: a test on the patched function passes on both versions	49
+undetected: valid tests, none on the patched function	22
+undetected: no valid test	4
+more than one transaction needed	detected	7	undetected	20
+Vulnerability	Pairs	Detected	Undetected	More than one transaction, detected	More than one transaction, undetected
+Access control	40	25	15	0	2
+Unchecked low-level call	31	8	23	1	1
+Reentrancy	23	7	16	2	8
+Application-specific logic	19	1	18	1	9
+Time manipulation	4	1	3	0	0
+Bad randomness	3	3	0	3	0
+All	120	45	75	7	20
+
+## RQ3 Table tab:funnel
+	PEER	REAL	PATCH	All
+Enumerated	256,434	545,023	101,569	903,026
+With a witness	3,913	4,037	2,034	9,984
+Certified region	2,347	1,555	978	4,880
+With a test unit	1,619	914	682	3,215
+Budget of the unit ends first	159	177	58	394
+Test construction builds no test	569	464	238	1,271
+No certified region	1,566	2,482	1,056	5,104
+With a concrete replay test	1,093	717	432	2,242
+Without a test unit	473	1,765	624	2,862
+No query, with a test unit	19	56	2	77
+Paths with a test unit	2,731	1,687	1,116	5,534
+Valid	2,625	1,401	960	4,986
+Fails only when stripped	69	217	98	384
+Fails as emitted	37	69	58	164
+certified paths without a test unit	1,665
+test units that are not valid	548
+subjects where the target budget of 10,000 paths per unit stops the enumeration	33
+subjects with over 1,000 enumerated paths	103	share of the enumerated paths (%)	96.2	with a witness	2,723
+subjects with at most 100 enumerated paths	324	enumerated	7,417	with a witness	4,010
+no input within the bound follows the path	33,093
+no verdict of the verifier for the path	859,949
+
+## RQ3 runs of the certification stage
+runs	3,575
+certify at least one region (%)	82.7
+end with the wall clock (%)	7.0
+end without a certified region for other reasons (%)	10.3
+each other reason ends fewer runs than the wall clock	yes
+
+## RQ3 valid units
+valid test units	4,986
+PUT	2,803
+concrete replay	2,183
+
+## RQ3 generalized oracles
+R1 and R2 candidates on valid tests	28,324
+proved	13,420	47.4
+most of the others are refuted	yes
+R1 candidates proved (%)	68.2
+R2 candidates proved (%)	46.7
+PUTs carrying neither R1 nor R2	2,302	82.1
+PUTs carrying R1 (%)	3.6	PUTs carrying R2 (%)	17.4
+
+## RQ4 Table tab:rq4
+POP	Setting	Valid	Fun.	Line	Branch	Path	Detection	Verifier calls
+PEER	Full	14.42±12.45	--	--	--	--	--	10,962
+PEER	no_OS	13.53±12.18	+3.82 [+1.66,+6.38]	+3.30 [+1.67,+5.25]	+2.25 [+1.00,+3.80]	+1.00 [+0.37,+1.88]	+13.00 [+10.87,+15.34]	5,758
+PEER	no_RR	14.01±12.66	+1.75 [+0.79,+2.95]	+2.30 [+1.18,+3.63]	+2.20 [+0.93,+3.73]	+0.92 [+0.33,+1.77]	+2.17 [+0.85,+3.67]	6,863
+PEER	no_RC	14.26±13.07	+3.24 [+1.70,+5.01]	+3.07 [+1.73,+4.63]	+3.07 [+1.40,+5.06]	+1.93 [+1.07,+2.99]	+3.68 [+1.86,+5.66]	1,585
+REAL	Full	6.97±8.94	--	--	--	--	--	7,742
+REAL	no_OS	6.46±8.65	+2.68 [+1.15,+4.57]	+1.41 [+0.63,+2.37]	+0.93 [+0.07,+2.08]	+0.71 [+0.23,+1.31]	+5.25 [+3.61,+7.07]	5,470
+REAL	no_RR	6.93±9.00	+0.35 [+0.00,+1.05]	+0.26 [+0.00,+0.79]	+0.00 [+0.00,+0.00]	+0.35 [+0.06,+0.80]	+1.88 [+0.73,+3.42]	5,201
+REAL	no_RC	6.03±9.21	+0.57 [+0.02,+1.42]	+0.51 [+0.06,+1.18]	+0.35 [+0.00,+1.04]	+1.23 [+0.54,+2.04]	+3.31 [+1.74,+5.23]	1,847
+PATCH	Full	8.00±8.33	--	--	--	--	--	5,166
+PATCH	no_OS	7.62±8.04	+0.69 [+0.13,+1.59]	+1.28 [+0.18,+2.84]	+1.52 [+0.11,+3.39]	+0.46 [+0.02,+1.04]	+34.17 [+25.83,+42.50]	3,249
+PATCH	no_RR	8.21±8.38	+0.28 [+0.00,+0.83]	+1.56 [+0.33,+3.18]	+1.35 [+0.13,+3.11]	+0.65 [+0.20,+1.21]	+2.50 [+0.00,+5.83]	3,169
+PATCH	no_RC	7.88±8.80	+0.28 [+0.00,+0.83]	+1.56 [+0.33,+3.18]	+1.35 [+0.13,+3.11]	+0.65 [+0.20,+1.21]	+5.00 [+1.67,+9.17]	782
+detection intervals above zero	8	9
+each setting covers at most as much as the full system	yes	by less than four percentage points	yes
+
+## RQ4 valid units and kills
+valid units, full system	4,986
+valid units, no_RR	4,927
+valid units, no_RC	4,754
+valid units, no_OS	4,676
+POP	Full	no_RR	no_RC	no_OS
+PEER	2,977	2,636	2,454	1,140
+REAL	1,204	1,077	985	587
+PATCH	45	42	39	4
+no_RC kills fewer (%)	13	to	18
+no_RR kills fewer (%)	7	to	11
+no_OS loses more than half of the kills on every population	yes
+PEER	kills lost, no_RR	341	no_RC	523
+REAL	kills lost, no_RR	127	no_RC	219
+PATCH	kills lost, no_RR	3	no_RC	6
+no_RR loses at least half as many kills as no_RC	yes
+
+## RQ4 every PUT run at its witness, assertions unchanged
+POP	Full	at the witness	Full - at the witness
+PEER	2,977	2,838	+1.13 [+0.59,+1.78]
+REAL	1,204	1,183	+0.17 [+0.03,+0.42]
+PATCH	45	43	+1.67 [+0.00,+4.17]
+at the witness, kills fewer (%)	2	to	5
+
+## RQ4 Table tab:r12
+POP	Full - without R1/R2	Without R1/R2 - no_OS
+PEER	+22.01 [+15.77,+28.51]	+20.08 [+14.40,+26.38]
+REAL	+8.18 [+3.48,+13.85]	+20.33 [+12.59,+28.95]
+PATCH	+25.00 [+0.00,+75.00]	+25.00 [+0.00,+75.00]
+All	Full	1,135	Without R1/R2	875	no_OS	603
+detected only through R1 or R2	260
+
+## RQ4 Table tab:fuzz
+Assertions	Fuzzing passes	Fuzzing fails	Not executable	All
+Proved	13,305	0	115	13,420
+Refuted	3,059	6,160	1,776	10,995
+No verdict	1,394	1,622	893	3,909
+All	17,758	7,782	2,784	28,324
+Regions	Follows path	Leaves path	No comparison	All
+Certified	1,062	11	451	1,524
+Wall clock	2	9	47	58
+Other	615	1,633	1,013	3,261
+All	1,679	1,653	1,511	4,843
+Other, the verifier refutes the region	2,778
+
+## RQ4 the verifier against fuzzing
+passing candidates that the verifier refutes	3,059
+assertion fails at the counterexample	435	14.2
+assertion holds at the counterexample	1,901
+counterexample cannot be replayed as a test	723
+refuted among the passing candidates, still not proved with every bound of the test	1,944
+of these, assertion fails at the counterexample	4
+of these, assertion holds at the counterexample	1,697
+holds, and a literal or an operation does not fit the bit width	1,695
+verifier refutes the region and no sampled input leaves	492	of calls	4,843	11.2
+refuting witness leaves the path	55	stays on the path	47	not decided	390
+assertions: candidates of the table	28,324	fuzzing runs of the passing tests	178 million	hours	2.67	verifier calls	1,634	hours	2.45
+regions: sampling hours	21.03	verifier hours	2.51
+
+## RQ4 where the verifier and Foundry disagree
+certified regions with a sampled input that leaves the path	11	PATCH	3	PEER	8
+of these, paths that exit normally	4	that revert	7
+an assumption excludes a transfer that exceeds the balance	4
+the contents of an array parameter are zero in the harness	2
+the length of a storage array is read from the wrong place	2
+a transfer to a contract that cannot receive it	1
+the balance of a payable constructor	1
+the crediting of the transferred value	1
+witnesses replayed	4,892	follow their path	4,785	do not	107	2.2
+witnesses on a path that exits normally	2,516	do not follow their path	88
+witnesses on a reverting path	2,376	do not follow their path	19
+witnesses from a query with an entry-state coordinate	3,499	do not follow their path	42
+witnesses that execute an external call	654	do not follow their path	6
+difference between the verifier's model and the chain	49	1.0
+both executions are the same	28
+the witness is incomplete	30
+model: empty storage variable of a contract type	25
+model: argument of a modifier	6
+model: read from an empty storage array	7
+model: another value treated as arbitrary	11
+
+## RQ5 Table tab:tbudget
+T	Raw	Valid	Time (s)	Fun.	Line	Branch	Path (%)	Sub.	Kill. sub.	Kills	Yield (%)	Clock	Setup
+1	8.39±8.84	6.97±8.94	323.0	42.56±40.74	33.54±36.40	19.66±30.66	20.42±22.48	133	125	1,204	1.03	173 / 1,522	0
+2	6.40±7.59	5.27±7.84	542.2	40.64±41.30	33.34±37.34	18.67±31.34	18.75±22.37	128	110	894	0.76	493 / 1,651	38 (19)
+3	6.42±7.80	5.35±7.93	540.4	40.43±41.27	33.00±37.15	18.85±31.57	18.82±22.34	128	111	947	0.81	643 / 1,785	44 (24)
+
+## RQ5 text
+T	PUTs	paths with a witness	paths with a certified region	tests that pass on the reference	with a setup transaction	valid among them
+1	735	4,037	1,555			
+2	413	3,387	961	1,272	38	19
+3	392	3,188	865	1,266	44	24
+T	paths with a witness and none at T=1	with a valid test
+2	216	16
+3	187	15
+T	paired difference to T=1	kills T=1 misses	kills of T=1 it misses	of the former, on a path with no witness at T=1
+2	+1.15 [+0.30,+2.05]	134	444	4
+3	+0.95 [+0.06,+1.87]	135	392	4
+
+## Case study Table tab:case-cross
+Inputs	Assertions	Reference	M1	M2
+certified region	exit behavior	0	5,310	8,235
+certified region	exit behavior, R1, and R2	0	7,599	8,295
+unconstrained	exit behavior	5,271	7,542	7,678
+unconstrained	exit behavior, R1, and R2	9,080	9,771	9,803
+hand-written range	fee bounds	0	10,000	9,719
+completed calls inside the certified region	129	assertions hold for all	yes
+completed calls outside the certified region, assertions fail for most	yes
+seconds for the 10,000 inputs of a test, shortest and longest	1.0	2.2
+
+## Threats to validity: version lifting
+subjects run on the original and the lifted source	PEER	55	PATCH pairs	70
+generation completes, original against lifted	SolAR	88	86
+generation completes, original against lifted	SynTest-Solidity	93	102

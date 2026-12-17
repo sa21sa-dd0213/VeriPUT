@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-
 from __future__ import annotations
 
 import json
@@ -10,17 +9,21 @@ import shlex
 import subprocess
 import time
 from dataclasses import dataclass, replace
-from datetime import datetime, timezone
 from pathlib import Path
 
 VERIPUT_ROOT = Path(os.environ.get("VERIPUT_ROOT", Path.cwd()))
 DEFAULT_AST_TIMEOUT_S = 60.0
 
 KNOWN_SUBJECT_ROOTS = {
-    "Real": VERIPUT_ROOT / "Datasets" / "Real",
-    "Peer": VERIPUT_ROOT / "Datasets" / "Peer",
-    "Patch": VERIPUT_ROOT / "Datasets" / "Patch",
+    "stress243": VERIPUT_ROOT / "Datasets" / "Real",
+    "peer182": VERIPUT_ROOT / "Datasets" / "Peer",
+    "bugfix124": VERIPUT_ROOT / "Datasets" / "Patch",
 }
+FALLBACK_SUBJECT_ROOTS = {
+    "peer182": (VERIPUT_ROOT / "scripts" / "Results" / "workdirs" / "Peer182" / "subjects", ),
+    "bugfix124": (VERIPUT_ROOT / "scripts" / "Results" / "workdirs" / "BugFix124" / "subjects", ),
+}
+BUGFIX_DATASET_ROOT = VERIPUT_ROOT / "Datasets" / "Patch-Bug-Bench"
 
 
 class SubjectError(ValueError):
@@ -80,6 +83,27 @@ def _find_subject_in_roots(subject: str, roots: list[Path]) -> list[Path]:
             if _subject_dir_matches(child, subject):
                 found.append(child)
     return found
+
+
+def _bugfix_dataset_subject_roots() -> tuple[Path, ...]:
+    if not BUGFIX_DATASET_ROOT.is_dir():
+        return ()
+    return tuple(p for p in sorted(BUGFIX_DATASET_ROOT.iterdir())
+                 if p.is_dir() and p.name.startswith("class"))
+
+
+def _normalize_dataset_bugfix_meta(meta: dict, d: Path) -> dict:
+    out = dict(meta)
+    out.setdefault("subject_id", out.get("id") or d.name)
+    out.setdefault("benchmark", "bugfix124")
+    out.setdefault("contract", out.get("target_contract"))
+    out.setdefault("status", "ok")
+    version_block = out.get("solc_version") or {}
+    if isinstance(version_block, dict):
+        out.setdefault("solc", version_block.get("fix") or version_block.get("bug"))
+    out.setdefault("source_variant", "fix")
+    out.setdefault("source_layout", "patch-bug-bench-dataset")
+    return out
 
 
 def _rehome_veriput_path(path: str | None) -> str | None:
@@ -281,7 +305,10 @@ def subject_roots(benchmark: str) -> tuple[Path, ...]:
     if benchmark not in KNOWN_SUBJECT_ROOTS:
         raise SubjectError(f"unknown subject benchmark {benchmark!r}; known: " +
                            ", ".join(sorted(KNOWN_SUBJECT_ROOTS)))
-    return (KNOWN_SUBJECT_ROOTS[benchmark],)
+    roots = [KNOWN_SUBJECT_ROOTS[benchmark], *FALLBACK_SUBJECT_ROOTS.get(benchmark, ())]
+    if benchmark == "bugfix124":
+        roots.extend(_bugfix_dataset_subject_roots())
+    return tuple(roots)
 
 
 def _solast_for(flat: Path) -> Path:
@@ -312,10 +339,15 @@ def resolve_subject(subject: str | None = None,
     except json.JSONDecodeError as exc:
         raise SubjectError(f"{meta_path} is not valid JSON: {exc}") from exc
     flat = d / "flat.sol"
+    if (d / "generation" / "flat.sol").exists():
+        flat = d / "generation" / "flat.sol"
+    if not flat.exists() and benchmark == "bugfix124" and (d / "fix.flat.sol").exists():
+        flat = d / "fix.flat.sol"
+        meta = _normalize_dataset_bugfix_meta(meta, d)
     status = meta.get("status")
     if status is not None and status != "ok":
         raise SubjectError(f"{d} is not a usable subject: status={meta.get('status')!r}")
-    bench = benchmark or meta.get("dataset") or meta.get("benchmark") or d.parent.name
+    bench = benchmark or meta.get("benchmark") or d.parent.parent.name.lower()
     if not flat.exists():
         raise SubjectError(f"{d} has no flat.sol or dataset fix.flat.sol")
     contract = meta.get("contract") or meta.get("target_contract")
@@ -389,7 +421,7 @@ def _read_compact_ast(path: Path) -> dict:
     try:
         return json.loads(text[start:end + 1])
     except json.JSONDecodeError as exc:
-        raise SubjectError(f"{path} is not valid compact JSON AST: {exc}")\
+        raise SubjectError(f"{path} is not valid compact JSON AST: {exc}") \
             from exc
 
 
@@ -434,7 +466,6 @@ def _type_string(node: dict | None) -> str:
 
 
 def _state_getter_signature(var: dict) -> tuple[tuple[str, ...], tuple[str, ...]]:
-    pass
     params: list[str] = []
     node = var.get("typeName")
     leaf = node
@@ -452,7 +483,7 @@ def _state_getter_signature(var: dict) -> tuple[tuple[str, ...], tuple[str, ...]
             leaf = node
             continue
         break
-    ret = _type_string(leaf) or _type_string(var.get("typeName")) or\
+    ret = _type_string(leaf) or _type_string(var.get("typeName")) or \
         _type_string(var) or "unknown"
     return tuple(params), (ret, )
 
@@ -596,7 +627,8 @@ def _classify_no_unit_reason(skipped: list[dict], target_contract: str = "") -> 
         return "target contract is an interface with no executable public/external body"
     if "public-state-getter" in kinds and all(
             row.get("kind") == "public-state-getter" for row in (target_rows or skipped)):
-        return "target only exposes zero-argument public state getters"
+        return ("target only exposes zero-argument public state getters; "
+                "use structural getter-only concrete fallback")
     if "fallback" in kinds or "receive" in kinds:
         callable_kinds = {"fallback", "receive", "constructor"}
         if all(row.get("kind") in callable_kinds for row in (target_rows or skipped)):
@@ -614,7 +646,6 @@ def _classify_no_unit_reason(skipped: list[dict], target_contract: str = "") -> 
 
 
 def enumerate_subject_units(subject: PreparedSubject) -> UnitEnumeration:
-    pass
     ast_path = Path(subject.solast)
     if not ast_path.exists():
         raise SubjectError(f"{ast_path} does not exist; run ensure_solast() before "
@@ -632,8 +663,6 @@ def enumerate_subject_units(subject: PreparedSubject) -> UnitEnumeration:
         raise SubjectError(f"target contract {subject.contract!r} is ambiguous in "
                            f"{ast_path}: matching AST ids {ids}")
     target = target_matches[0]
-
-
 
     target_id = target.get("id")
     ordered_ids = [
@@ -663,7 +692,7 @@ def enumerate_subject_units(subject: PreparedSubject) -> UnitEnumeration:
                 units.append(name)
                 unit_info.append(info)
         for child in node.get("nodes") or []:
-            if child.get("nodeType") == "VariableDeclaration" and\
+            if child.get("nodeType") == "VariableDeclaration" and \
                     child.get("visibility") == "public":
                 getter_info = _state_getter_unit_info(child, owner)
                 getter_sig = None
@@ -673,8 +702,6 @@ def enumerate_subject_units(subject: PreparedSubject) -> UnitEnumeration:
                         tuple(getter_info.get("parameter_types") or ()),
                     )
                 if getter_sig is not None:
-
-
                     seen_signatures.add(getter_sig)
                 skipped.append({
                     "contract": owner,
@@ -718,7 +745,8 @@ def subject_dirs(benchmark: str, root: str | None = None):
         if benchmark not in KNOWN_SUBJECT_ROOTS:
             raise SubjectError(f"unknown subject benchmark {benchmark!r}; known: " +
                                ", ".join(sorted(KNOWN_SUBJECT_ROOTS)))
-        base = KNOWN_SUBJECT_ROOTS[benchmark]
+        base = next((r for r in subject_roots(benchmark) if r.is_dir()),
+                    KNOWN_SUBJECT_ROOTS[benchmark])
     if not base.is_dir():
         raise SubjectError(f"subject root does not exist: {base}")
     return sorted(p for p in base.iterdir() if (p / "meta.json").exists())
@@ -741,7 +769,6 @@ def _unlink_quietly(path: Path):
 
 
 def generate_solast(subject: PreparedSubject, timeout_s: float = DEFAULT_AST_TIMEOUT_S) -> dict:
-    pass
     ast = Path(subject.solast)
     if ast.exists():
         return {
@@ -812,7 +839,7 @@ def manifest_for_subject(subject: PreparedSubject,
         run_subject = subject
         if generate_ast and not run_subject.solc_bin and run_subject.inferred_solc_bin:
             run_subject = run_subject.with_inferred_solc_bin()
-        ast_info = generate_solast(run_subject, ast_timeout_s)\
+        ast_info = generate_solast(run_subject, ast_timeout_s) \
             if generate_ast else {
                 "generated": False,
                 "status": "not-requested",
@@ -861,7 +888,6 @@ def unit_manifest(benchmark: str,
     return {
         "schema": "veriput-unit-manifest/v1",
         "benchmark": benchmark,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
         "generate_ast": bool(generate_ast),
         "ast_timeout_s": ast_timeout_s,
         "summary": summary,
@@ -870,5 +896,4 @@ def unit_manifest(benchmark: str,
 
 
 def ensure_solast(subject: PreparedSubject, timeout_s: float = DEFAULT_AST_TIMEOUT_S) -> bool:
-    pass
     return bool(generate_solast(subject, timeout_s)["generated"])

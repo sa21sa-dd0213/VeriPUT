@@ -1,15 +1,15 @@
 Compiling `src/flat.sol`... Done! (0.538852259s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/bugfix124/rc_reentrancy__reentrancy_simple__sGuard__reentrancy_simple/src/flat.sol:Reentrance
 Running slither on `src/flat.sol`... Done! (0.784439806s)
 Loaded 0 transaction sequences from corpus/reproducers
 Loaded 0 transaction sequences from corpus/coverage
 [Worker 0] New coverage: 459 instr, 1 contracts, 1 seqs in corpus
-Saved reproducer to corpus/coverage/3043772599563124893.txt
+ Saved reproducer to corpus/coverage/3043772599563124893.txt
 [Worker 0] New coverage: 643 instr, 1 contracts, 2 seqs in corpus
-Saved reproducer to corpus/coverage/8144725052188765238.txt
+ Saved reproducer to corpus/coverage/8144725052188765238.txt
 [status] tests: 0/4, fuzzing: 9741/100000000, values: [], cov: 643, corpus: 2, gas/s: 170448567
 [Worker 0] New coverage: 646 instr, 1 contracts, 3 seqs in corpus
-Saved reproducer to corpus/coverage/4078682946294999936.txt
+ Saved reproducer to corpus/coverage/4078682946294999936.txt
 [status] tests: 0/4, fuzzing: 23949/100000000, values: [], cov: 646, corpus: 3, gas/s: 372629893
 [status] tests: 0/4, fuzzing: 38822/100000000, values: [], cov: 646, corpus: 3, gas/s: 259575933
 [status] tests: 0/4, fuzzing: 53919/100000000, values: [], cov: 646, corpus: 3, gas/s: 263191454
@@ -50,7 +50,7 @@ Saved reproducer to corpus/coverage/4078682946294999936.txt
 [status] tests: 0/4, fuzzing: 477151/100000000, values: [], cov: 646, corpus: 3, gas/s: 203385123
 [status] tests: 0/4, fuzzing: 489868/100000000, values: [], cov: 646, corpus: 3, gas/s: 221680986
 [Worker 0] New coverage: 646 instr, 1 contracts, 4 seqs in corpus
-Saved reproducer to corpus/coverage/2717381241827041289.txt
+ Saved reproducer to corpus/coverage/2717381241827041289.txt
 [status] tests: 0/4, fuzzing: 501503/100000000, values: [], cov: 646, corpus: 4, gas/s: 203277463
 [status] tests: 0/4, fuzzing: 513467/100000000, values: [], cov: 646, corpus: 4, gas/s: 208910514
 [status] tests: 0/4, fuzzing: 526264/100000000, values: [], cov: 646, corpus: 4, gas/s: 223501365
@@ -227,3 +227,4 @@ Saving test reproducers... Done! (0.000001691s)
 Saving corpus... Done! (0.000307934s)
 Saving foundry reproducers... Done! (0.000924737s)
 Saving coverage... Done! (0.012063072s)
+

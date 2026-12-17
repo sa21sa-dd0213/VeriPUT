@@ -4,10 +4,12 @@ echidna: Couldn't compile given file
 stdout:
 stderr:
 WARNING:CryticCompile:Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
-INFO:CryticCompile:'forge clean' running (wd: <workspace>
+INFO:CryticCompile:'forge clean' running (wd: <workspace>/real203/compound-finance__comet__CometFactoryWithExtendedAssetList)
 INFO:CryticCompile:'forge config --json' running
-INFO:CryticCompile:'forge build --build-info --deny never src/flat.sol' running (wd: <workspace>
+INFO:CryticCompile:'forge build --build-info --deny never src/flat.sol' running (wd: <workspace>/real203/compound-finance__comet__CometFactoryWithExtendedAssetList)
 ERROR:CryticCompile:'forge' returned non-zero exit code 1
+ERROR:CryticCompile:Compiling 1 files with Solc 0.8.15
+stdout: Solc 0.8.15 finished in 632.87ms
 ERROR:CryticCompile:Error: Compiler run failed:
 stderr: Error: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:52):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.
 stderr:     --> src/flat.sol:1677:25:
@@ -15,4 +17,5 @@ stderr:      |
 stderr: 1677 |         emit AbsorbDebt(absorber, account, basePaidOut, valueOfBasePaidOut);
 stderr:      |                         ^^^^^^^^
 ERROR:CryticCompile:Compilation failed. Can you run build command?
-<workspace> is not a directory.
+<workspace>/real203/compound-finance__comet__CometFactoryWithExtendedAssetList/out/build-info is not a directory.
+

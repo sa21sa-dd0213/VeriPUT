@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (2.288954769s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ensdomains__ens-contracts__DNSRegistrar/src/flat.sol:DNSRegistrar
 Running slither on `src/flat.sol`... Done! (0.755122841s)
 
 echidna: Constructor arguments are required: [("_previousRegistrar",address),("_resolver",address),("_dnssec",address),("_suffixes",address),("_ens",address)]

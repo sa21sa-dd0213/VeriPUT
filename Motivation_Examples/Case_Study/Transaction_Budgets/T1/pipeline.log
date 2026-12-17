@@ -1,0 +1,204 @@
++ export ESBMC_REPO=<esbmc>
++ ESBMC_REPO=<esbmc>
++ cd <workspace>
+++ date +%s
++ T0=<time>
++ python3 Tools/VeriPUT/certify_all.py --subject-dir Work/motivation-kill/subjects/motivation_FeeVault --unit withdraw --scope deposit,setDiscount,withdraw --max-tx 1 --recipe-version veriput-strong/27-noinsep-nochecks-extcallnondet-tx1-repro_t1 --jobs 1 --probes 8 --refine-rounds 1 --shrink-rounds 4 --safety-retreat-after-tiny-cuts 2 --claim-budget 0 --level0 --level0-perturb --probe-witnesses 16 --probe-ladder --skip-bracket --probe-ladder-budget 8 --env-coord-disagreed --pin-agreed-establishable-env --pin-agreed-state --max-holes 3 --max-region-pieces 4 --cut-policy spec --state-struct-fields --slot-coords 20 --free-entry-state --query-max-tx 1 --log-ladder --esbmc-arg=--extcall-nondet --certify-esbmc-arg=--overflow-check --certify-esbmc-arg=--div-by-zero-check --certify-esbmc-arg=--path-cov-arith-resolve --esbmc-arg=--unwindsetname --esbmc-arg=_ESBMC_alloc_nested_2d:0:16,nondet_string:0:33 --pin extcall.ok1=1 --pin extcall.ok2=1 --esbmc <esbmc>/build/src/esbmc/esbmc --memlimit-gib 12 --mem-fraction 3.0 --timeout 600 --run-timeout 600 --workdir Work/motivation-kill/wd_repro_t1 --out Work/motivation-kill/cert_repro_t1.jsonl --redo
+[sweep] prepared subject: stress243__motivation_FeeVault contract=FeeVault unit=withdraw flat=<workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol ast=<workspace>/Work/motivation-kill/subjects/motivation_FeeVault/flat.sol.solast
+[sweep] --jobs 1, --memlimit 12g each (MemAvailable 483.8 GiB; 1 x 12 = 12 GiB committed). Every esbmc run carries the limit, which is what makes running more than one of them an arithmetic question rather than a guess.
+[sweep] recipe veriput-strong/27-noinsep-nochecks-extcallnondet-tx1-repro_t1
+
+########## stress243__motivation_FeeVault (FeeVault) ##########
+[sweep] stress243__motivation_FeeVault: using explicit prepared-subject unit FeeVault.withdraw
+[sweep] stress243__motivation_FeeVault: --unit restricts this sweep to 1 of the benchmark's units
+[sweep] stress243__motivation_FeeVault: 1 unit(s) from the prepared subject resolver: withdraw
+  [1/1] withdraw: CERTIFIED, 1 certified / 1 not / 2 witnessed, 2 free coordinate(s), msg.value pin fired, 11s
+
+[sweep] wrote Work/motivation-kill/cert_repro_t1.jsonl
++ S2RC=0
+++ date +%s
++ T1=<time>
++ S2WALL=11
++ DEADLINE=589
++ echo 'STAGE2 rc=0 wall=11s deadline=589s'
+STAGE2 rc=0 wall=11s deadline=589s
++ '[' 0 -ne 0 ']'
++ '[' 589 -le 0 ']'
++ python3 Tools/VeriPUT/put_all.py --cert Work/motivation-kill/cert_repro_t1.jsonl --scope deposit,setDiscount,withdraw --max-tx 1 --strong-recipe --propose-r2 --esbmc <esbmc>/build/src/esbmc/esbmc --proof-esbmc-arg=--overflow-check --proof-esbmc-arg=--div-by-zero-check --proof-esbmc-arg=--path-cov-arith-resolve --memlimit-gib 12 --timeout 600 --forge-timeout 600 --wall-deadline 589 --out-root Work/motivation-kill/stage4_repro_t1
+=== 1 CERTIFIED region(s) recorded by stage 2 (cert_repro_t1.jsonl) ===
+
+STAGE 2 PATH ACCOUNTING for the selected unit(s)
+  records                         : 1
+  witnessed paths                 : 2
+  certified paths                 : 1
+  not-certified paths             : 1
+  ... with concrete fallback       : 1
+  ... method-level unsupported     : 0
+  ... legacy/unknown detail        : 0
+  witnessed paths with no verdict  : 0
+  These are Stage-2 outcomes, not B: fuzz/Foundry can refute candidates, while ESBMC certification is still the proof gate.
+=== ARM cert_repro_t1: PUTs go to their OWN project and workdir, so this table does not overwrite or get confused with another arm's. Two arms' PUT counts must never be summed. ===
+[order] solver-certified region(s) are emitted before structural ABI/getter gate rows, certified/non-concrete Stage-2 region(s) before concrete fallback rows, then normal exits before other exit kinds. This changes scheduling only; regions and certification are unchanged
+
+--- stress243__motivation_FeeVault.withdraw enc=6#1 ---
+[put] FeeVault.withdraw enc=6 depth=2
+[put] CELL UNNAMED: scope=deposit,setDiscount,withdraw --solidity-max-tx=1
+[put] step 1: emit the concrete suite (preamble source of truth)
+[put]   ESBMC budget for emit: 529s (reserved 59s for PUT assembly)
+[put]   ESBMC emit probe capped at 60s because a synthetic preamble can replace missing emitter output; the remaining budget is reserved for verifier-backed assertion/R2 queries
+[put]   exit=1 6.5s  emitted=['FeeVault.cov.t.sol']
+[put]   concrete case: test_cov_4 in contract FeeVaultCovTest
+[put]   ESBMC mapping store aliases: deposits -> deposits$19, discountBps -> discountBps$23
+[put] step 2a: storage layout — 2 readable scalar slot(s): feeReceiver, owner; 2 ESBMC-queryable mapping(s) with a value-type key: deposits$19, discountBps$23
+[put]   declared return: uint256
+[put]   state.deposits dependency distance 0: function withdraw#193 at AST src 1270:8:0
+[put]   state.discountBps dependency distance 0: function withdraw#193 at AST src 1017:11:0
+[put]   state.feeBps dependency distance 0: function withdraw#193 at AST src 1008:6:0
+[put]   state.feeReceiver dependency distance 0: function withdraw#193 at AST src 1328:11:0
+[put]   state.maxFee dependency distance 0: function withdraw#193 at AST src 1188:6:0
+[put]   mapping source slot priority: state.deposits[msg.sender] slot-access distance 0: function withdraw#193 at AST src 1270:20:0; state.discountBps[msg.sender] slot-access distance 0: function withdraw#193 at AST src 1017:23:0
+[put]   source-resolved mapping slots sent to the assertion ladder before fallback guesses: deposits[msg.sender], discountBps[msg.sender]
+[put]   state.deposits$19[...] fallback cross-product suppressed: solc resolved concrete key chain(s) for this mapping in the target's callable closure
+[put]   state.discountBps$23[...] fallback cross-product suppressed: solc resolved concrete key chain(s) for this mapping in the target's callable closure
+[put]   R1-priority certified state coordinates sent to the assertion ladder: feeReceiver
+[put]   R1-priority candidate skipped: block.basefee: environment coordinate is establishable/checkable in Foundry, but it is not a post-state ladder variable
+[put]   R1-priority candidate skipped: block.blobbasefee: environment coordinate is establishable/checkable in Foundry, but it is not a post-state ladder variable
+[put]   R1-priority candidate skipped: block.chainid: environment coordinate is establishable/checkable in Foundry, but it is not a post-state ladder variable
+[put]   R1-priority candidate skipped: block.coinbase: environment coordinate is establishable/checkable in Foundry, but it is not a post-state ladder variable
+[put]   R1-priority candidate skipped: block.difficulty: environment coordinate is establishable/checkable in Foundry, but it is not a post-state ladder variable
+[put]   R1-priority candidate skipped: block.number: environment coordinate is establishable/checkable in Foundry, but it is not a post-state ladder variable
+[put]   R1-priority candidate skipped: block.prevrandao: environment coordinate is establishable/checkable in Foundry, but it is not a post-state ladder variable
+[put]   R1-priority candidate skipped: block.timestamp: environment coordinate is establishable/checkable in Foundry, but it is not a post-state ladder variable
+[put]   R1-priority candidate skipped: msg.value: environment coordinate is establishable/checkable in Foundry, but it is not a post-state ladder variable
+[put]   R1-priority candidate skipped: state.feeBps: no scalar storage slot in solc layout
+[put]   R1-priority candidate skipped: state.maxFee: no scalar storage slot in solc layout
+[put]   R1-priority candidate skipped: tx.gasprice: environment coordinate is establishable/checkable in Foundry, but it is not a post-state ladder variable
+[put]   dependency-selected assertion candidates: feeReceiver, deposits[msg.sender], discountBps[msg.sender]
+[put]   mapping slots proposed to the ladder: deposits[msg.sender], discountBps[msg.sender]
+[put] step 2b: post-state assertion ladder over the certified region
+[put]   state.feeReceiver (not passed to --path-cov-assert: storage scalar entry-state regions are established in the Foundry test, but the ESBMC assertion ladder cannot resolve them as query coordinates today. The ladder is asked over the larger unconstrained-state superset instead; any HOLDS result is therefore still valid for the certified slice)
+[put]   state.feeBps (not passed to --path-cov-assert: solc's layout does not list this state pin with no solc storage slot, so the assertion ladder cannot resolve it)
+[put]   state.maxFee (not passed to --path-cov-assert: solc's layout does not list this state pin with no solc storage slot, so the assertion ladder cannot resolve it)
+[put]   ESBMC budget for ladder: 522s (reserved 59s for PUT assembly)
+[put]   ESBMC ladder probe capped at 492s to reserve 30s for verifier-backed R2 proof
+[put]   exit=0 1.6s  rows=21 summary=(21, 9, 12, 0, 0)
+[put]   slot candidates: 2 asked, 2 answered, 0 came back with NO ROW; 2 row(s) name a variable the spec never asked about (the component loop is not whitelisted by a slot-only spec, so those are expected)
+[put]   R2 integer atom 0 from unit withdraw at AST src 896:1:0
+[put]   R2 integer atom 0 from unit withdraw at AST src 984:1:0
+[put]   R2 integer atom 10000 from unit withdraw at AST src 1163:5:0
+[put]   R2 integer atom 250 from constant feeBps
+[put]   R2 region literal 0 from amount.lo
+[put]   R2 region literal 115792089237316195423570985008687907853269984665640564039457584007913129639935 from amount.hi
+[put]   R2 region literal 1461501637330902918203684832716283019655932542975 from state.feeReceiver.hi
+[put]   R2 region literal 250 from state.feeBps pin
+[put]   R2 region literal 100000000000000000 from state.maxFee pin
+[put]   R2 endpoint `amount` is nameable from region; pinned endpoints are constants in the assert spec but still useful source-assignment right-hand sides
+[put]   R2 source assignment candidate return: return == (amount - state.maxFee) from AST src 1242:18:0
+[put]   R2 source assignment candidate deposits[msg.sender]: post == (state.deposits[msg.sender] - amount) from AST src 1270:33:0
+[put]   typed R2 delta omitted for return: ordering did not decide (ge=None, le=None)
+[put]   typed R2 omitted for return: the R1 ladder emitted no ordering pair, so this is not an ordering-capable unsigned scalar
+[put]   typed R2 term budget kept 256 and named 173 mechanically generated term(s) as NOT ASKED
+[put]   typed R2 candidate budget kept 512 and named 422 generated candidate(s) as NOT ASKED
+[put]   typed R2 proposed ONE query with 512 candidate(s), depth=1, over 2 variable(s)
+[put]   boundary observations NOT RUN: no complete authenticated CE or no budget beyond the reserved ESBMC proof
+[put]   source R2 scheduled 2 source assignment candidate(s) before the mechanical batch
+[put]   typed R2 normalized candidate dedup dropped 133 equivalent candidate(s) before Forge/ESBMC
+[put]   Forge R2 prefilter NOT RUN: rollback path has no observable R2 post-state
+[put]   R2 ESBMC pass NOT RUN: this path rolls back, so its layer-2/3 post-state is unobservable; 381 candidate(s) would be dropped before emit
+[put]   R2 accounting: 381 candidate(s), 0 fuzz-refuted, 0 sent to ESBMC, 0 proved
+[put]   oracle input parts: 1 retained after 20 candidate query record(s)
+[put]     feeReceiver: post == pre  HOLDS
+[put]     feeReceiver: post != pre  REFUTED
+[put]     feeReceiver: post >= pre  HOLDS
+[put]     feeReceiver: post <= pre  HOLDS
+[put]     feeReceiver: post > pre  REFUTED
+[put]     feeReceiver: post < pre  REFUTED
+[put]     deposits[msg.sender]: post == pre  HOLDS
+[put]     deposits[msg.sender]: post != pre  REFUTED
+[put]     deposits[msg.sender]: post >= pre  HOLDS
+[put]     deposits[msg.sender]: post <= pre  HOLDS
+[put]     deposits[msg.sender]: post > pre  REFUTED
+[put]     deposits[msg.sender]: post < pre  REFUTED
+[put]     discountBps[msg.sender]: post == pre  HOLDS
+[put]     discountBps[msg.sender]: post != pre  REFUTED
+[put]     discountBps[msg.sender]: post >= pre  HOLDS
+[put]     discountBps[msg.sender]: post <= pre  HOLDS
+[put]     discountBps[msg.sender]: post > pre  REFUTED
+[put]     discountBps[msg.sender]: post < pre  REFUTED
+[put]     return: a value IS returned on this path (REFUTED == yes)  REFUTED
+[put]     return: return == 0  REFUTED
+[put]     return: return != 0  REFUTED
+[put] WROTE <workspace>/Work/motivation-kill/stage4_repro_t1/stress243__motivation_FeeVault__cert_repro_t1/test/FeeVaultCovTest_FeeVault_withdraw_put6p1.t.sol
+[put]   physical PUT tests: 1
+[put]   fuzz parameters : 2 (msg.sender, amount)
+[put]   oracle asserts  : 10 (9 post-state, 0 return value, 1 exit-kind)
+[put]     rung dropped: all return rungs DROPPED: no return rung HOLDS over the certified region (the value varies across it), which is a measurement, not a failure
+[put]     path guard dropped: '!(!(amount > 0 && amount <= d))' (`d` is assigned inside the unit before this source decision may execute, so it is not the calldata coordinate)
+[put]     entry state dropped: state.feeBps (no storage slot: solc's layout does not list it, so it is a constant/immutable and no test can set it)
+[put]     entry state dropped: state.feeReceiver in [0, 1461501637330902918203684832716283019655932542975] (width > 1, DROPPED: the entry state is not havoc'd, so this bound constrained nothing in the query -- the rungs were proved about the constructor's own value. Establishing a fuzz-chosen value here would test entry states the proof never covered, which is how this PUT came back RED on the unmodified contract. Both endpoints are the type's own limits, so there is not even an in-region check to make: the bound says nothing at all)
+[put]     entry state dropped: state.maxFee (no storage slot: solc's layout does not list it, so it is a constant/immutable and no test can set it)
+[put]   note: runtime low-level-call success fixture realizes Stage-2 external-call pin(s): extcall.ok1, extcall.ok2
+[put]   note: slot candidates asked=2 unanswered=0
+[put]   note: R2 ESBMC skipped: reverting path has no observable post-state
+[put]   note: msg.sender is absent from the certified region and pins; lifting the Foundry-executable nonzero address domain because the certification proof leaves sender unconstrained
+
+--- stress243__motivation_FeeVault.withdraw enc=2 ---
+[put] FeeVault.withdraw enc=2 depth=None
+[put] CELL UNNAMED: scope=deposit,setDiscount,withdraw --solidity-max-tx=1
+[put] step 1: emit the concrete suite (preamble source of truth)
+[put]   ESBMC budget for emit: 521s (reserved 58s for PUT assembly)
+[put]   ESBMC emit probe capped at 60s because a synthetic preamble can replace missing emitter output; the remaining budget is reserved for verifier-backed assertion/R2 queries
+[put]   exit=1 17.3s  emitted=['FeeVault.cov.t.sol']
+[put]   depth read from this run's own report: 1
+[put]   concrete case: test_cov_5 in contract FeeVaultCovTest
+[put] WROTE concrete-only replay <workspace>/Work/motivation-kill/stage4_repro_t1/stress243__motivation_FeeVault__cert_repro_t1/test/FeeVaultCovTest_FeeVault_withdraw_concrete2_fb.t.sol
+[put]   concrete replay : test_cov_5
+[put]   note: Stage-2 witness_check=NOT-CERTIFIED-CE-FALLBACK made this point eligible as a concrete replay only; no PUT proof or oracle ladder was run here
+
+====================================================================================
+STAGE 4: certified region -> PUT with oracle
+  Stage-4 recipe                  : veriput-strong/30-free-state-coords
+CELL: scope=deposit,setDiscount,withdraw --solidity-max-tx=1 -> UNNAMED, --auto-unwind 2
+====================================================================================
+benchmark                   unit                enc  rc  fuzz  asserts  outcome
+stress243__motivation_FeeVaultwithdraw            6#1   0     2       10  FeeVaultCovTest_FeeVault_withdraw_put6p1.t.sol
+stress243__motivation_FeeVaultwithdraw              2   0     0        3  CONCRETE FeeVaultCovTest_FeeVault_withdraw_concrete2_fb.t.sol
+
+  PUTs emitted                     : 1 of 2 Stage-4 candidate row(s)
+  Concrete replays emitted         : 1
+  ... of which carry FUZZ parameters: 1
+  ... of which carry an ORACLE      : 1
+  ... of which carry BOTH           : 1
+
+  A PUT with no fuzz parameter is still a PUT -- it carries the
+  certified region as an established entry state and the oracle --
+  but it is ONE point of the region, not a fuzz test over it, and
+  the two must not be added together.
+
+  ⚠ NONE of the four counters above is B. They are properties of the
+  EMITTED TEXT; B additionally requires the test to be GREEN on the
+  unmodified contract, which only forge can say. See the gate below.
+
+====================================================================================
+DELIVERABLE B — all five WORKORDER gates, per PUT
+====================================================================================
+benchmark               unit                enc   1.fuzz 2.width 3.assert 4.green 5.corpus  B
+  this tree: head= srcDirty=False
+stress243__motivation_FeeVaultwithdraw            6#1      yes     yes      yes     yes      yes  **B**
+stress243__motivation_FeeVaultwithdraw              2      n/a     n/a      n/a     yes      yes  CONCRETE
+
+  B = 1 of 2 Stage-4 candidate row(s)
+  Forge-visible PUT test functions: 1 green / 1 total
+  Forge-visible concrete replays  : 1 green / 1 total
+  Reference-valid generated tests : 2 total (1 PUT, 1 concrete)
+  0 row(s) were EXCLUDED as REFUSED -- the emitter produced no deliverable PUT for them in this tree, so nothing in their row was measured here. They are UNKNOWN, not failures.
+  0 row(s) were EXCLUDED as STALE -- their put.json names a different executable, so nothing about them was measured by this tree. Re-emit (drop --forge-only) to bring them back.
+  A row failing gate 4 with '?' was never seen by forge -- that is an
+  UNKNOWN, not a failure, and it is not counted toward B either.
+  PUT rate among valid            : 1/2 = 0.500000
+  R1/R2 rate among valid          : 1/2 = 0.500000
+
+  wrote machine-readable summary: <workspace>/Work/motivation-kill/stage4_repro_t1/put-summary.json
+++ date +%s
++ echo 'STAGE4 rc=0 total=40s'
+STAGE4 rc=0 total=40s

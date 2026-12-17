@@ -1,5 +1,5 @@
 Compiling `src/flat.sol`... Done! (0.535979572s)
-Analyzing contract: <workspace>
+Analyzing contract: <workspace>/real203/ERC-3643__ERC-3643__TokenProxy/src/flat.sol:TokenProxy
 Running slither on `src/flat.sol`... Done! (-0.510790816s)
 
 echidna: Constructor arguments are required: [("implementationAuthority",address),("_identityRegistry",address),("_compliance",address),("_name",string),("_symbol",string),("_decimals",uint8),("_onchainID",address)]
